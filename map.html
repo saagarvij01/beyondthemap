@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore landmarks, parks, museums, markets, and shopping neighborhoods across all five New York City boroughs.">
+    <title>NYC Map | Beyond the Map</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="navigation.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script defer src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script defer src="place-images.js"></script>
+    <script defer src="places.js"></script>
+    <script defer src="map.js"></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header>
+        <nav aria-label="Main navigation">
+            <a href="index.html" class="logo">
+                beyond<span>the</span>map.
+            </a>
+            <ul class="nav-links" id="navigation">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="places.html">Places</a></li>
+                <li class="nav-explore">
+                    <details class="nav-dropdown">
+                        <summary>Explore</summary>
+                        <ul class="nav-dropdown-links">
+                            <li><a href="explore.html">Explore overview</a></li>
+                            <li><a href="eat.html">Eat</a></li>
+                            <li><a href="stay.html">Stay</a></li>
+                            <li><a href="shopping.html">Shopping</a></li>
+                            <li><a href="boroughs.html">Boroughs</a></li>
+                            <li><a href="history.html">City History</a></li>
+                            <li><a href="visit.html">Visitor Resources</a></li>
+                            <li><a href="shortlist.html">Shortlist</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li><a href="events.html">Events &amp; Festivals</a></li>
+                <li><a href="map.html" aria-current="page">Map</a></li>
+                <li><a href="planner.html">Trip Planner</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main" class="map-page">
+        <section class="container map-heading">
+            <div class="section-label">The city, laid out / all five boroughs</div>
+            <h1 class="section-heading">Find your way<br>around New York.</h1>
+            <p>Browse 150 places to visit, eat, and stay across all five boroughs. Filter the pins or search by place and neighborhood; zoom in to separate nearby stops.</p>
+        </section>
+
+        <div class="container map-toolbar">
+            <div class="map-filters" role="group" aria-label="Filter map locations">
+                <button class="map-filter" type="button" data-map-filter="all" aria-pressed="true">Everything</button>
+                <button class="map-filter" type="button" data-map-filter="visit" aria-pressed="false">Visit</button>
+                <button class="map-filter" type="button" data-map-filter="eat" aria-pressed="false">Eat</button>
+                <button class="map-filter" type="button" data-map-filter="stay" aria-pressed="false">Stay</button>
+                <button class="map-filter" type="button" data-map-filter="shopping" aria-pressed="false">Shopping</button>
+            </div>
+            <label class="sr-only" for="map-search">Search map places</label>
+            <input id="map-search" class="map-search" type="search" placeholder="Search a place, neighborhood, or borough">
+        </div>
+
+        <div class="container map-layout">
+            <div>
+                <div id="city-map" role="application" aria-label="Interactive map of New York City locations">
+                    <p class="map-fallback">Loading the map…</p>
+                </div>
+                <div class="map-legend" aria-label="Map marker key">
+                    <span><i class="map-key" aria-hidden="true"></i>Visit</span>
+                    <span><i class="map-key map-key--eat" aria-hidden="true"></i>Eat</span>
+                    <span><i class="map-key map-key--stay" aria-hidden="true"></i>Stay</span>
+                    <span><i class="map-key map-key--shopping" aria-hidden="true"></i>Shopping</span>
+                </div>
+                <p class="map-credit">Map tiles &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Check official place sites for current hours, tickets, and accessibility details.</p>
+            </div>
+
+            <aside class="map-sidebar" aria-label="Map location directory">
+                <div class="map-sidebar-heading"><span id="map-count" aria-live="polite">Loading places</span><span>Place index</span></div>
+                <div id="map-places"></div>
+                <p id="map-empty" class="map-empty" hidden>No places match that search. Try another name or filter.</p>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-top">
+            <div>
+                <a href="index.html" class="logo">
+                    beyond<span>the</span>map.
+                </a>
+                <p>A small guide to a very big city. Start anywhere.</p>
+            </div>
+            <div class="footer-links">
+                <a href="places.html">Places</a>
+                <a href="explore.html">Explore</a>
+                <a href="events.html">Events &amp; Festivals</a>
+                <a href="map.html">Map</a>
+                <a href="planner.html">Trip Planner</a>
+                <a href="shortlist.html">Shortlist</a>
+                <a href="visit.html">Visitor resources</a>
+                <a href="sources.html">Sources &amp; Photo Credits</a>
+            </div>
+        </div>
+        <p class="copyright">&copy; <span id="year"></span> Beyond the Map. A student project. Created by Arhaan Shah, Vinish Mudaliar, and Saagar Vij.</p>
+    </footer>
+</body>
+</html>

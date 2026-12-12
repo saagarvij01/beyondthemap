@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A New York City field guide for finding places to visit, eat, and stay, plus a map, shortlist, and trip planner.">
+    <title>Beyond the Map | New York City Field Guide</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="navigation.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header>
+        <nav aria-label="Main navigation">
+            <a href="index.html" class="logo">beyond<span>the</span>map.</a>
+            <ul class="nav-links" id="navigation">
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="places.html">Places</a></li>
+                <li class="nav-explore">
+                    <details class="nav-dropdown">
+                        <summary>Explore</summary>
+                        <ul class="nav-dropdown-links">
+                            <li><a href="explore.html">Explore overview</a></li>
+                            <li><a href="eat.html">Eat</a></li>
+                            <li><a href="stay.html">Stay</a></li>
+                            <li><a href="shopping.html">Shopping</a></li>
+                            <li><a href="boroughs.html">Boroughs</a></li>
+                            <li><a href="history.html">City History</a></li>
+                            <li><a href="visit.html">Visitor Resources</a></li>
+                            <li><a href="shortlist.html">Shortlist</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li><a href="events.html">Events &amp; Festivals</a></li>
+                <li><a href="map.html">Map</a></li>
+                <li><a href="planner.html">Trip Planner</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="eyebrow">New York City</div>
+                <h1>The city is<br>better on foot.</h1>
+                <p>Find places to visit, upcoming events, and ways to plan your trip across New York City’s five boroughs.</p>
+                <a href="places.html" class="primary-button">Explore the city &darr;</a>
+                <a href="events.html" class="hero-secondary">See upcoming events &rarr;</a>
+                <a href="shortlist.html" class="hero-secondary">Not sure where to start? Build a shortlist.</a>
+                <a href="planner.html" class="hero-secondary">Planning a few days? Make a trip outline &rarr;</a>
+            </div>
+        </section>
+        <section class="intro">
+            <div class="container intro-layout">
+                <div>
+                    <div class="section-label">No checklist required</div>
+                    <h2 class="section-heading">Take the<br>long way.</h2>
+                </div>
+                <p>New York can feel like a hundred different trips packed into one. This guide keeps things simple: places worth your time, useful details before you go, and a nudge to explore beyond the obvious.</p>
+            </div>
+        </section>
+        <section class="featured-places" aria-labelledby="featured-places-title">
+            <div class="container">
+                <div class="featured-places-heading">
+                    <div class="section-label">A few city favorites</div>
+                    <h2 class="section-heading" id="featured-places-title">Start with the icons.</h2>
+                    <p>Some of New York’s best-known places make a good first stop. Pick one and explore the neighborhood around it.</p>
+                </div>
+                <div class="featured-places-grid">
+                    <article class="featured-place-card">
+                        <img class="featured-place-image" src="images/times-square.jpg" alt="Times Square at night" loading="lazy">
+                        <span class="featured-place-label">Midtown Manhattan</span>
+                        <h3>Times Square</h3>
+                        <p>Theater District lights and marquees, with plenty of side streets worth wandering.</p>
+                        <a href="map.html?place=times-square">Find it on the map &rarr;</a>
+                        <p class="featured-place-sources"><a href="https://www.timessquarenyc.org/explore/broadway">Times Square Alliance</a> · <a href="sources.html#times-square">Photo credit</a></p>
+                    </article>
+                    <article class="featured-place-card">
+                        <img class="featured-place-image" src="images/central-park.jpg" alt="Central Park" loading="lazy">
+                        <span class="featured-place-label">Manhattan</span>
+                        <h3>Central Park</h3>
+                        <p>Paths, lawns, lakes, and bridges—choose one area and take your time.</p>
+                        <a href="map.html?place=central-park">Find it on the map &rarr;</a>
+                        <p class="featured-place-sources"><a href="https://www.centralparknyc.org/locations/bow-bridge">Central Park Conservancy</a> · <a href="sources.html#central-park">Photo credit</a></p>
+                    </article>
+                    <article class="featured-place-card">
+                        <img class="featured-place-image" src="images/statue-of-liberty.jpg" alt="Statue of Liberty" loading="lazy">
+                        <span class="featured-place-label">New York Harbor</span>
+                        <h3>Statue of Liberty</h3>
+                        <p>A landmark visit by ferry. Reserve through the official ferry operator before you go.</p>
+                        <a href="map.html?place=statue-of-liberty">Find it on the map &rarr;</a>
+                        <p class="featured-place-sources"><a href="https://www.nps.gov/stli/planyourvisit/basicinfo.htm">National Park Service ferry information</a> · <a href="sources.html#statue-of-liberty">Photo credit</a></p>
+                    </article>
+                    <article class="featured-place-card">
+                        <img class="featured-place-image" src="images/brooklyn-bridge.jpg" alt="Brooklyn Bridge" loading="lazy" width="800" height="450">
+                        <span class="featured-place-label">Brooklyn & Manhattan</span>
+                        <h3>Brooklyn Bridge</h3>
+                        <p>Walk the pedestrian path above the East River and take in the city from both sides.</p>
+                        <a href="map.html?place=brooklyn-bridge">Find it on the map &rarr;</a>
+                        <p class="featured-place-sources"><a href="https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml">NYC DOT bridge information</a> &middot; <a href="sources.html#brooklyn-bridge">Photo credit</a></p>
+                    </article>
+                    <article class="featured-place-card">
+                        <img class="featured-place-image" src="images/empire-state-building.jpg" alt="Empire State Building" loading="lazy" width="800" height="450">
+                        <span class="featured-place-label">Midtown Manhattan</span>
+                        <h3>Empire State Building</h3>
+                        <p>An Art Deco landmark with observation decks and wide-open skyline views.</p>
+                        <a href="map.html?place=empire-state-building">Find it on the map &rarr;</a>
+                        <p class="featured-place-sources"><a href="https://www.esbnyc.com/observation-decks">Empire State Building observatory guide</a> &middot; <a href="sources.html#empire-state-building">Photo credit</a></p>
+                    </article>
+                    <article class="featured-place-card">
+                        <img class="featured-place-image" src="images/metropolitan-museum.jpg" alt="The Metropolitan Museum of Art" loading="lazy" width="800" height="450">
+                        <span class="featured-place-label">Upper East Side</span>
+                        <h3>The Metropolitan Museum of Art</h3>
+                        <p>A landmark collection on Fifth Avenue; check current admission and hours.</p>
+                        <a href="map.html?place=metropolitan-museum">Find it on the map &rarr;</a>
+                        <p class="featured-place-sources"><a href="https://www.metmuseum.org/plan-your-visit">The Met’s hours and admission</a> &middot; <a href="sources.html#metropolitan-museum">Photo credit</a></p>
+                    </article>
+                </div>
+                <a class="featured-places-all" href="places.html">Browse all 150 places &rarr;</a>
+            </div>
+        </section>
+        <section class="feature-directory" aria-labelledby="features-title">
+            <div class="container">
+                <div class="feature-directory-heading">
+                    <div class="section-label">Choose your next stop</div>
+                    <h2 class="section-heading" id="features-title">A guide with room to wander.</h2>
+                    <p>Each part of the guide has its own page, so you can jump straight to what you need.</p>
+                </div>
+                <div class="feature-grid">
+                    <a class="feature-card" href="places.html"><span class="feature-card-number">01 / Explore</span><h3>Places to visit</h3><p>Search a handpicked index of landmarks, parks, museums, and cultural stops.</p><strong>Browse places &rarr;</strong></a>
+                    <a class="feature-card" href="shortlist.html"><span class="feature-card-number">02 / Find your day</span><h3>Make a shortlist</h3><p>Get a few suggestions based on your interests, available time, and budget.</p><strong>Build my shortlist &rarr;</strong></a>
+                    <a class="feature-card" href="explore.html"><h3>Eat, stay, and shop</h3><p>Find neighborhood restaurants, hotels, and shopping areas.</p><strong>Explore NYC &rarr;</strong></a>
+                    <a class="feature-card" href="events.html"><h3>Events &amp; Festivals</h3><p>Plan around seasonal exhibitions, live music, markets, and citywide events.</p><strong>See what’s on &rarr;</strong></a>
+                    <a class="feature-card" href="boroughs.html"><span class="feature-card-number">06 / Neighborhoods</span><h3>The boroughs</h3><p>Get a quick feel for all five boroughs and what makes each one distinct.</p><strong>Meet the boroughs &rarr;</strong></a>
+                    <a class="feature-card" href="history.html"><span class="feature-card-number">07 / Context</span><h3>City history</h3><p>Follow a short timeline of the people and events that shaped New York.</p><strong>Read the timeline &rarr;</strong></a>
+                    <a class="feature-card" href="visit.html"><span class="feature-card-number">08 / Practical guide</span><h3>Plan your visit</h3><p>Find transit and accessibility resources before heading out.</p><strong>Get ready &rarr;</strong></a>
+                    <a class="feature-card" href="map.html"><span class="feature-card-number">09 / Find your way</span><h3>City map</h3><p>Explore 150 places to visit, eat, and stay across the five boroughs.</p><strong>Open the map &rarr;</strong></a>
+                    <a class="feature-card" href="planner.html"><span class="feature-card-number">10 / Make a plan</span><h3>Trip planner</h3><p>Build a flexible itinerary with local places and a pace that suits you.</p><strong>Plan a few days &rarr;</strong></a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-top">
+            <div>
+                <a href="index.html" class="logo">beyond<span>the</span>map.</a>
+                <p>A small guide to a very big city. Start anywhere.</p>
+            </div>
+            <div class="footer-links">
+                <a href="places.html">Places</a>
+                <a href="explore.html">Explore</a>
+                <a href="events.html">Events &amp; Festivals</a>
+                <a href="map.html">Map</a>
+                <a href="planner.html">Trip Planner</a>
+                <a href="shortlist.html">Shortlist</a>
+                <a href="visit.html">Visitor resources</a>
+                <a href="sources.html">Sources &amp; Photo Credits</a>
+            </div>
+        </div>
+        <p class="copyright">&copy; <span id="year"></span> Beyond the Map. A student project. Created by Arhaan Shah, Vinish Mudaliar, and Saagar Vij.</p>
+    </footer>
+    <script src="site.js"></script>
+</body>
+</html>

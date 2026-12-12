@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find NYC events, festivals, and seasonal activities with dates and official organizer links.">
+    <title>Events &amp; Festivals | Beyond the Map</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="navigation.js"></script>
+    <script defer src="trip-events.js"></script>
+    <script defer src="events.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header>
+        <nav aria-label="Main navigation">
+            <a href="index.html" class="logo">beyond<span>the</span>map.</a>
+            <ul class="nav-links" id="navigation">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="places.html">Places</a></li>
+                <li class="nav-explore">
+                    <details class="nav-dropdown">
+                        <summary>Explore</summary>
+                        <ul class="nav-dropdown-links">
+                            <li><a href="explore.html">Explore overview</a></li>
+                            <li><a href="eat.html">Eat</a></li>
+                            <li><a href="stay.html">Stay</a></li>
+                            <li><a href="shopping.html">Shopping</a></li>
+                            <li><a href="boroughs.html">Boroughs</a></li>
+                            <li><a href="history.html">City History</a></li>
+                            <li><a href="visit.html">Visitor Resources</a></li>
+                            <li><a href="shortlist.html">Shortlist</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li><a href="events.html" aria-current="page">Events &amp; Festivals</a></li>
+                <li><a href="map.html">Map</a></li>
+                <li><a href="planner.html">Trip Planner</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main" class="container guide-page">
+        <div class="guide-page-heading">
+            <h1 class="section-heading">Events &amp; Festivals</h1>
+            <p>Find seasonal events across the five boroughs. Check the organizer for current hours, tickets, and any schedule changes.</p>
+        </div>
+        <section class="live-events" aria-labelledby="live-events-title">
+            <div class="live-events-heading">
+                <div>
+                    <h2 id="live-events-title">Upcoming city-permitted events</h2>
+                    <p>Browse the next 30 days from <a href="https://data.cityofnewyork.us/d/tvpp-9vvx">NYC Open Data</a>. The city updates its feed daily. Permit dates can include setup and cleanup, so check organizers for public hours and admission.</p>
+                </div>
+                <div class="live-event-controls" id="live-event-controls" hidden>
+                    <label for="live-event-borough">Borough
+                        <select id="live-event-borough">
+                            <option value="">All boroughs</option>
+                            <option value="Bronx">The Bronx</option>
+                            <option value="Brooklyn">Brooklyn</option>
+                            <option value="Manhattan">Manhattan</option>
+                            <option value="Queens">Queens</option>
+                            <option value="Staten Island">Staten Island</option>
+                        </select>
+                    </label>
+                    <button type="button" class="filter" id="live-event-refresh">Refresh</button>
+                </div>
+            </div>
+            <p id="live-event-status" role="status">The live calendar needs JavaScript and an internet connection. The featured events below are available without the feed.</p>
+            <div class="event-grid" id="live-event-list"></div>
+            <button type="button" class="filter live-event-more" id="live-event-more" hidden>Show more events</button>
+        </section>
+        <section aria-labelledby="featured-events-title">
+            <h2 id="featured-events-title" class="featured-events-title">Featured events</h2>
+            <div class="event-grid">
+                <article class="event-card" data-event-end="2027-01-10" data-trip-borough="The Bronx" data-trip-anchor="new-york-botanical-garden">
+                    <p class="section-label"><time datetime="2026-11-14">Nov 14, 2026</time> – <time datetime="2027-01-10">Jan 10, 2027</time></p>
+                    <h2>Holiday Train Show</h2>
+                    <p class="event-location">New York Botanical Garden · The Bronx</p>
+                    <p>Model trains wind through miniature New York landmarks made with plant materials.</p>
+                    <p class="event-access">Ticketed exhibition</p>
+                    <div class="event-links">
+                        <a class="learn-more" href="https://www.nybg.org/event/holiday-train-show-2026/">Organizer details <span aria-hidden="true">&rarr;</span></a>
+                        <a class="learn-more" href="map.html?place=new-york-botanical-garden">Show on map <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                </article>
+                <article class="event-card" data-event-end="2027-01-16" data-trip-borough="Brooklyn" data-trip-anchor="williamsburg-bedford">
+                    <p class="section-label"><time datetime="2027-01-16">Jan 16, 2027</time></p>
+                    <h2>Winter Jazzfest Brooklyn Marathon</h2>
+                    <p class="event-location">Multiple venues in Williamsburg · Brooklyn</p>
+                    <p>Spend the evening moving between live jazz sets. Check the festival schedule for venues and set times.</p>
+                    <p class="event-access">Ticketed festival</p>
+                    <div class="event-links">
+                        <a class="learn-more" href="https://www.winterjazzfest.com/wjf-brooklyn-marathon-27">Organizer details <span aria-hidden="true">&rarr;</span></a>
+                        <a class="learn-more" href="map.html?place=williamsburg-bedford">Neighborhood map <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                </article>
+                <article class="event-card" data-event-end="2027-04-25" data-trip-borough="The Bronx" data-trip-anchor="new-york-botanical-garden">
+                    <p class="section-label"><time datetime="2027-02-06">Feb 6</time> – <time datetime="2027-04-25">Apr 25, 2027</time></p>
+                    <h2>The Orchid Show</h2>
+                    <p class="event-location">New York Botanical Garden · The Bronx</p>
+                    <p>Explore displays of orchids inside the garden’s conservatory.</p>
+                    <p class="event-access">Ticketed exhibition</p>
+                    <div class="event-links">
+                        <a class="learn-more" href="https://www.nybg.org/event/upcoming-exhibitions/the-orchid-show">Organizer details <span aria-hidden="true">&rarr;</span></a>
+                        <a class="learn-more" href="map.html?place=new-york-botanical-garden">Show on map <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                </article>
+                <article class="event-card" data-event-end="2027-02-17" data-trip-borough="Staten Island" data-trip-anchor="snug-harbor">
+                    <p class="section-label"><time datetime="2027-02-17">Feb 17, 2027</time></p>
+                    <h2>Painting to Music</h2>
+                    <p class="event-location">Staten Island Museum · Staten Island</p>
+                    <p>The museum’s Black History Month program includes hands-on art and short films from the New York International Children’s Film Festival.</p>
+                    <p class="event-access">See organizer for admission and registration</p>
+                    <div class="event-links">
+                        <a class="learn-more" href="https://www.statenislandmuseum.org/events/month/2027-02/">Organizer details <span aria-hidden="true">&rarr;</span></a>
+                        <a class="learn-more" href="https://www.openstreetmap.org/search?query=Staten%20Island%20Museum%20at%20Snug%20Harbor">Show on map <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                </article>
+                <article class="event-card" data-event-end="2027-04-10" data-trip-borough="Staten Island" data-trip-anchor="snug-harbor">
+                    <p class="section-label"><time datetime="2027-04-10">Apr 10, 2027</time></p>
+                    <h2>Earth Day How-To Festival</h2>
+                    <p class="event-location">Staten Island Museum · Staten Island</p>
+                    <p>Take part in hands-on science demonstrations and workshops at the museum’s all-ages festival.</p>
+                    <p class="event-access">Free admission</p>
+                    <div class="event-links">
+                        <a class="learn-more" href="https://www.statenislandmuseum.org/events/list/">Organizer details <span aria-hidden="true">&rarr;</span></a>
+                        <a class="learn-more" href="https://www.openstreetmap.org/search?query=Staten%20Island%20Museum%20at%20Snug%20Harbor">Show on map <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                </article>
+                <article class="event-card" data-event-end="2027-05-02">
+                    <p class="section-label"><time datetime="2027-05-02">May 2, 2027</time></p>
+                    <h2>TD Five Boro Bike Tour</h2>
+                    <p class="event-location">Route through all five boroughs</p>
+                    <p>Ride through the city on a route without car traffic. Check registration and route details with Bike New York.</p>
+                    <p class="event-access">Paid registration</p>
+                    <div class="event-links">
+                        <a class="learn-more" href="https://www.bike.nyc/events/td-five-boro-bike-tour/">Organizer details <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                </article>
+                <article class="event-card" data-event-end="2027-05-16" data-trip-borough="Manhattan">
+                    <p class="section-label"><time datetime="2027-05-12">May 12</time> – <time datetime="2027-05-16">16, 2027</time></p>
+                    <h2>Frieze New York</h2>
+                    <p class="event-location">The Shed · Manhattan</p>
+                    <p>Visit a contemporary art fair featuring galleries from New York and around the world.</p>
+                    <p class="event-access">See organizer for public ticket details</p>
+                    <div class="event-links">
+                        <a class="learn-more" href="https://www.frieze.com/article/applications-frieze-new-york-2027-now-open">Organizer details <span aria-hidden="true">&rarr;</span></a>
+                        <a class="learn-more" href="https://www.openstreetmap.org/search?query=The%20Shed%2C%20New%20York">Show on map <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                </article>
+                <article class="event-card">
+                    <p class="section-label">2027 dates to be announced</p>
+                    <h2>Queens Night Market</h2>
+                    <p class="event-location">Flushing Meadows Corona Park · Queens</p>
+                    <p>Explore food, art, and merchandise from independent vendors near the New York Hall of Science.</p>
+                    <p class="event-access">Check the organizer for entry details</p>
+                    <div class="event-links">
+                        <a class="learn-more" href="https://www.queensnightmarket.com/">Organizer details <span aria-hidden="true">&rarr;</span></a>
+                        <a class="learn-more" href="map.html?place=queens-night-market">Show on map <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-top">
+            <div><a href="index.html" class="logo">beyond<span>the</span>map.</a><p>A small guide to a very big city. Start anywhere.</p></div>
+            <div class="footer-links">
+                <a href="places.html">Places</a>
+                <a href="explore.html">Explore</a>
+                <a href="events.html">Events &amp; Festivals</a>
+                <a href="map.html">Map</a>
+                <a href="planner.html">Trip Planner</a>
+                <a href="shortlist.html">Shortlist</a>
+                <a href="visit.html">Visitor resources</a>
+                <a href="sources.html">Sources &amp; Photo Credits</a>
+            </div>
+        </div>
+        <p class="copyright">&copy; <span id="year"></span> Beyond the Map. A student project. Created by Arhaan Shah, Vinish Mudaliar, and Saagar Vij.</p>
+    </footer>
+    <script src="site.js"></script>
+</body>
+</html>
+

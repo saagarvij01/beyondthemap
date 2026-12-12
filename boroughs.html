@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Get to know Manhattan, Brooklyn, Queens, the Bronx, and Staten Island.">
+    <title>The Boroughs | Beyond the Map</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="navigation.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header>
+        <nav aria-label="Main navigation">
+            <a href="index.html" class="logo">beyond<span>the</span>map.</a>
+            <ul class="nav-links" id="navigation">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="places.html">Places</a></li>
+                <li class="nav-explore">
+                    <details class="nav-dropdown">
+                        <summary class="nav-parent-current">Explore</summary>
+                        <ul class="nav-dropdown-links">
+                            <li><a href="explore.html">Explore overview</a></li>
+                            <li><a href="eat.html">Eat</a></li>
+                            <li><a href="stay.html">Stay</a></li>
+                            <li><a href="shopping.html">Shopping</a></li>
+                            <li><a href="boroughs.html" aria-current="page">Boroughs</a></li>
+                            <li><a href="history.html">City History</a></li>
+                            <li><a href="visit.html">Visitor Resources</a></li>
+                            <li><a href="shortlist.html">Shortlist</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li><a href="events.html">Events &amp; Festivals</a></li>
+                <li><a href="map.html">Map</a></li>
+                <li><a href="planner.html">Trip Planner</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main">
+        <section class="boroughs" id="boroughs">
+            <div class="container">
+                <div class="section-label">Five boroughs / one city</div>
+                <h1 class="section-heading">There’s more than one New York.</h1>
+                <p>Manhattan gets the postcards. The rest of the city gets under your skin.</p>
+                <div class="borough-list">
+                    <article class="borough"><span class="borough-number manhattan">1</span><h2>Manhattan</h2><p>Iconic skyscrapers, Broadway theaters, world-famous museums and Central Park.</p></article>
+                    <article class="borough"><span class="borough-number brooklyn">2</span><h2>Brooklyn</h2><p>Waterfront views, historic brownstones, independent shops and creative communities.</p></article>
+                    <article class="borough"><span class="borough-number queens">3</span><h2>Queens</h2><p>Global cuisines, Flushing Meadows, diverse neighborhoods and cultural institutions.</p></article>
+                    <article class="borough"><span class="borough-number bronx">4</span><h2>The Bronx</h2><p>The birthplace of hip-hop, home to Yankee Stadium and the New York Botanical Garden.</p></article>
+                    <article class="borough"><span class="borough-number staten">5</span><h2>Staten Island</h2><p>Historic villages, peaceful green spaces and scenic views across New York Harbor.</p></article>
+                </div>
+                <a class="map-callout" href="map.html">Explore all five boroughs on the map <span aria-hidden="true">&rarr;</span></a>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-top">
+            <div><a href="index.html" class="logo">beyond<span>the</span>map.</a><p>A small guide to a very big city. Start anywhere.</p></div>
+            <div class="footer-links">
+                <a href="places.html">Places</a>
+                <a href="explore.html">Explore</a>
+                <a href="events.html">Events &amp; Festivals</a>
+                <a href="map.html">Map</a>
+                <a href="planner.html">Trip Planner</a>
+                <a href="shortlist.html">Shortlist</a>
+                <a href="visit.html">Visitor resources</a>
+                <a href="sources.html">Sources &amp; Photo Credits</a>
+            </div>
+        </div>
+        <p class="copyright">&copy; <span id="year"></span> Beyond the Map. A student project. Created by Arhaan Shah, Vinish Mudaliar, and Saagar Vij.</p>
+    </footer>
+    <script src="site.js"></script>
+</body>
+</html>
