@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A New York City field guide for finding places to visit, eat, and stay, plus a map and trip planner.">
+    <meta name="description" content="Choose one of five New York City borough outings, follow the stops, then explore the wider guide and plan a trip.">
     <title>Beyond the Map | New York City Field Guide</title>
     <link rel="canonical" href="https://saagarvij01.github.io/beyondthemap/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Beyond the Map | New York City Field Guide">
-    <meta property="og:description" content="A New York City field guide for finding places to visit, eat, and stay, plus a map and trip planner.">
+    <meta property="og:description" content="Choose one of five New York City borough outings, follow the stops, then explore the wider guide and plan a trip.">
     <meta property="og:image" content="https://saagarvij01.github.io/beyondthemap/images/times-square.jpg">
     <link rel="stylesheet" href="style.css">
     <script defer src="navigation.js"></script>
@@ -27,7 +27,7 @@
                         <summary>Explore</summary>
                         <ul class="nav-dropdown-links">
                             <li><a href="explore.html">Explore overview</a></li>
-                            <li><a href="walks.html">Walking guides</a></li>
+                            <li><a href="walks.html">Borough outings</a></li>
                             <li><a href="eat.html">Eat</a></li>
                             <li><a href="stay.html">Stay</a></li>
                             <li><a href="shopping.html">Shopping</a></li>
@@ -47,13 +47,19 @@
             <div class="hero-content">
                 <div class="eyebrow">New York City</div>
                 <h1>The city is<br>better on foot.</h1>
-                <p>Find places to visit, upcoming events, and ways to plan your trip across New York City’s five boroughs.</p>
-                <div class="hero-actions"><a href="places.html" class="primary-button">Explore the city &rarr;</a><a href="events.html" class="hero-secondary">See upcoming events &rarr;</a><a href="planner.html" class="hero-secondary">Plan a few days &rarr;</a></div>
+                <p>Choose an outing that connects New York’s landmarks, neighborhoods, and food across all five boroughs.</p>
+                <div class="hero-actions"><a href="walks.html" class="primary-button">Explore five borough outings &rarr;</a><a href="planner.html" class="hero-secondary">Plan a few days &rarr;</a><a href="places.html" class="hero-secondary">Browse the full place index &rarr;</a></div>
             </div>
         </section>
         <section class="container home-walks" aria-labelledby="home-walks-title">
-            <div class="section-label">Start with a route</div><h2 class="section-heading" id="home-walks-title">The city, one walk at a time.</h2><p>Three outings that connect the landmarks to the neighborhoods around them.</p>
-            <div class="home-walk-grid"><a class="home-walk-card" href="walk-queens.html"><span>Queens · 3–4 hours</span><strong>World’s Fair to Flushing food</strong><small>Start: Mets–Willets Point station</small><em>Open walk →</em></a><a class="home-walk-card" href="walk-bronx.html"><span>The Bronx · 4–5 hours</span><strong>Garden and Arthur Avenue</strong><small>Start: New York Botanical Garden</small><em>Open walk →</em></a><a class="home-walk-card" href="walk-staten-island.html"><span>Staten Island · 4–5 hours</span><strong>Harbor to gardens</strong><small>Start: Whitehall ferry terminal</small><em>Open walk →</em></a></div><a class="learn-more" href="walks.html">See all five borough walks →</a>
+            <div class="section-label">Start with an outing</div><h2 class="section-heading" id="home-walks-title">Five boroughs, five ways in.</h2><p>See the route type, starting point, and time before you choose.</p>
+            <div class="home-walk-grid">
+                <a class="home-walk-card" href="walk-manhattan.html"><span>Manhattan · 3–4 hours · Walking route</span><strong>Lower Manhattan stories</strong><small>Battery shoreline to the Tenement Museum and a Lower East Side deli.</small><em>Open Manhattan outing →</em></a>
+                <a class="home-walk-card" href="walk-brooklyn.html"><span>Brooklyn · 2–3 hours · Walking route</span><strong>Bridge to the waterfront</strong><small>Cross the East River, then spend time on Brooklyn Bridge Park’s piers.</small><em>Open Brooklyn outing →</em></a>
+                <a class="home-walk-card" href="walk-queens.html"><span>Queens · 3–4 hours · Walking route</span><strong>World’s Fair to Flushing food</strong><small>Pair the Unisphere and Queens Museum with a meal in downtown Flushing.</small><em>Open Queens outing →</em></a>
+                <a class="home-walk-card" href="walk-bronx.html"><span>The Bronx · 4–5 hours · Walking route</span><strong>Garden and Arthur Avenue</strong><small>Take time in the Botanical Garden, then explore Belmont’s market and food shops.</small><em>Open Bronx outing →</em></a>
+                <a class="home-walk-card" href="walk-staten-island.html"><span>Staten Island · 4–5 hours · Ferry, bus &amp; walking</span><strong>Harbor to gardens</strong><small>A free ferry, the S40 to Snug Harbor, and a Port Richmond pizza stop.</small><em>Open Staten Island outing →</em></a>
+            </div><a class="learn-more" href="walks.html">Compare all five outings →</a>
         </section>
         <section class="intro">
             <div class="container intro-layout">
@@ -67,61 +73,48 @@
         <section class="featured-places" aria-labelledby="featured-places-title">
             <div class="container">
                 <div class="featured-places-heading">
-                    <div class="section-label">A few city favorites</div>
-                    <h2 class="section-heading" id="featured-places-title">Start with the icons.</h2>
-                    <p>Some of New York’s best-known places make a good first stop. Pick one and explore the neighborhood around it.</p><a class="learn-more" href="features.html">See more featured places &rarr;</a>
+                    <div class="section-label">The outings, up close</div>
+                    <h2 class="section-heading" id="featured-places-title">Follow the connection.</h2>
+                    <p>Each route links a landmark or place to the neighborhood around it. Start with one stop, then follow the full outing.</p>
                 </div>
                 <div class="featured-places-grid">
                     <article class="featured-place-card">
-                        <img class="featured-place-image" src="images/times-square.jpg" alt="Times Square at night" loading="lazy">
-                        <span class="featured-place-label">Midtown Manhattan</span>
-                        <h3>Times Square</h3>
-                        <p>Theater District lights and marquees, with plenty of side streets worth wandering.</p>
-                        <a href="map.html?place=times-square">Find it on the map &rarr;</a>
-                        <p class="featured-place-sources"><a href="https://www.timessquarenyc.org/explore/broadway">Times Square Alliance</a> · <a href="sources.html#times-square">Photo credit</a></p>
+                        <span class="featured-place-label">Manhattan · civic history to immigrant stories</span>
+                        <h3>Tenement Museum</h3>
+                        <p>Federal Hall and Lower Manhattan’s civic beginnings lead toward the Lower East Side’s immigrant history. Book a museum tour before relying on an interior visit.</p>
+                        <a href="walk-manhattan.html">Follow the Manhattan outing &rarr;</a>
+                        <p class="featured-place-sources"><a href="map.html?place=tenement-museum">Map this stop</a> · <a href="https://www.tenement.org/visit/">Tenement Museum visit</a></p>
                     </article>
                     <article class="featured-place-card">
-                        <img class="featured-place-image" src="images/central-park.jpg" alt="Central Park" loading="lazy">
-                        <span class="featured-place-label">Manhattan</span>
-                        <h3>Central Park</h3>
-                        <p>Paths, lawns, lakes, and bridges—choose one area and take your time.</p>
-                        <a href="map.html?place=central-park">Find it on the map &rarr;</a>
-                        <p class="featured-place-sources"><a href="https://www.centralparknyc.org/locations/bow-bridge">Central Park Conservancy</a> · <a href="sources.html#central-park">Photo credit</a></p>
-                    </article>
-                    <article class="featured-place-card">
-                        <img class="featured-place-image" src="images/statue-of-liberty.jpg" alt="Statue of Liberty" loading="lazy">
-                        <span class="featured-place-label">New York Harbor</span>
-                        <h3>Statue of Liberty</h3>
-                        <p>A landmark visit by ferry. Reserve through the official ferry operator before you go.</p>
-                        <a href="map.html?place=statue-of-liberty">Find it on the map &rarr;</a>
-                        <p class="featured-place-sources"><a href="https://www.nps.gov/stli/planyourvisit/basicinfo.htm">National Park Service ferry information</a> · <a href="sources.html#statue-of-liberty">Photo credit</a></p>
-                    </article>
-                    <article class="featured-place-card">
-                        <img class="featured-place-image" src="images/brooklyn-bridge.jpg" alt="Brooklyn Bridge" loading="lazy" width="800" height="450">
-                        <span class="featured-place-label">Brooklyn & Manhattan</span>
+                        <span class="featured-place-label">Brooklyn · a crossing becomes a waterfront day</span>
                         <h3>Brooklyn Bridge</h3>
-                        <p>Walk the pedestrian path above the East River and take in the city from both sides.</p>
-                        <a href="map.html?place=brooklyn-bridge">Find it on the map &rarr;</a>
-                        <p class="featured-place-sources"><a href="https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml">NYC DOT bridge information</a> &middot; <a href="sources.html#brooklyn-bridge">Photo credit</a></p>
+                        <p>Cross from Manhattan, then leave time for the piers and neighborhood streets on the Brooklyn side.</p>
+                        <a href="walk-brooklyn.html">Follow the Brooklyn outing &rarr;</a>
+                        <p class="featured-place-sources"><a href="map.html?place=brooklyn-bridge">Map this stop</a> · <a href="https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml">NYC DOT bridge information</a></p>
                     </article>
                     <article class="featured-place-card">
-                        <img class="featured-place-image" src="images/empire-state-building.jpg" alt="Empire State Building" loading="lazy" width="800" height="450">
-                        <span class="featured-place-label">Midtown Manhattan</span>
-                        <h3>Empire State Building</h3>
-                        <p>An Art Deco landmark with observation decks and wide-open skyline views.</p>
-                        <a href="map.html?place=empire-state-building">Find it on the map &rarr;</a>
-                        <p class="featured-place-sources"><a href="https://www.esbnyc.com/observation-decks">Empire State Building observatory guide</a> &middot; <a href="sources.html#empire-state-building">Photo credit</a></p>
+                        <span class="featured-place-label">Queens · a World’s Fair landmark leads to Flushing</span>
+                        <h3>The Unisphere</h3>
+                        <p>Start with the park’s 1964 World’s Fair icon, see the city in miniature at the Queens Museum, then head east for Flushing food.</p>
+                        <a href="walk-queens.html">Follow the Queens outing &rarr;</a>
+                        <p class="featured-place-sources"><a href="map.html?place=flushing-meadows">Map this stop</a> · <a href="https://queensmuseum.org/visit/">Queens Museum visit</a></p>
                     </article>
                     <article class="featured-place-card">
-                        <img class="featured-place-image" src="images/metropolitan-museum.jpg" alt="The Metropolitan Museum of Art" loading="lazy" width="800" height="450">
-                        <span class="featured-place-label">Upper East Side</span>
-                        <h3>The Metropolitan Museum of Art</h3>
-                        <p>A landmark collection on Fifth Avenue; check current admission and hours.</p>
-                        <a href="map.html?place=metropolitan-museum">Find it on the map &rarr;</a>
-                        <p class="featured-place-sources"><a href="https://www.metmuseum.org/plan-your-visit">The Met’s hours and admission</a> &middot; <a href="sources.html#metropolitan-museum">Photo credit</a></p>
+                        <span class="featured-place-label">The Bronx · gardens meet a food neighborhood</span>
+                        <h3>New York Botanical Garden</h3>
+                        <p>Make room for the garden’s scale, then connect it to Arthur Avenue’s indoor market and nearby independent food shops.</p>
+                        <a href="walk-bronx.html">Follow the Bronx outing &rarr;</a>
+                        <p class="featured-place-sources"><a href="map.html?place=new-york-botanical-garden">Map this stop</a> · <a href="https://www.nybg.org/visit/">NYBG visitor information</a></p>
+                    </article>
+                    <article class="featured-place-card">
+                        <span class="featured-place-label">Staten Island · harbor crossing to historic gardens</span>
+                        <h3>Sailors’ Snug Harbor</h3>
+                        <p>The free ferry is only the start: take the S40 from St. George to explore Snug Harbor, then continue to Port Richmond.</p>
+                        <a href="walk-staten-island.html">Follow the Staten Island outing &rarr;</a>
+                        <p class="featured-place-sources"><a href="map.html?place=snug-harbor">Map this stop</a> · <a href="https://snug-harbor.org/visit/directions-parking/">Snug Harbor directions</a></p>
                     </article>
                 </div>
-                <a class="featured-places-all" href="places.html">Browse all places &rarr;</a>
+                <p class="home-broader-index">Want the broader city index? <a href="map.html?place=times-square">Times Square</a> · <a href="map.html?place=statue-of-liberty">Statue of Liberty</a> · <a href="features.html">More featured places</a> · <a class="featured-places-all" href="places.html">Browse all places &rarr;</a></p>
             </div>
         </section>
         <section class="feature-directory" aria-labelledby="features-title">

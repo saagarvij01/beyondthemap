@@ -39,7 +39,7 @@
                         <summary>Explore</summary>
                         <ul class="nav-dropdown-links">
                             <li><a href="explore.html">Explore overview</a></li>
-                            <li><a href="walks.html">Walking guides</a></li>
+                            <li><a href="walks.html">Borough outings</a></li>
                             <li><a href="eat.html">Eat</a></li>
                             <li><a href="stay.html">Stay</a></li>
                             <li><a href="shopping.html">Shopping</a></li>
@@ -77,6 +77,11 @@
         </div>
 
         <section class="container map-selected" id="map-selected" aria-label="Selected place details" tabindex="-1" hidden></section>
+        <section class="container map-route" id="map-route" aria-labelledby="map-route-title" hidden>
+            <h2 id="map-route-title" class="section-heading">Route order</h2>
+            <p>Stops are shown in sequence, and pin numbers follow this list. Directions and travel times can change; confirm your route before leaving.</p>
+            <ol id="map-route-stops"></ol>
+        </section>
         <div class="container map-view-switch" role="group" aria-label="Map display"><button type="button" id="map-view-map" aria-pressed="true">Map</button><button type="button" id="map-view-list" aria-pressed="false">List</button></div>
         <div class="container map-layout">
             <div>

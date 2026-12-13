@@ -23,6 +23,11 @@ const mapElement = document.getElementById("city-map");
 const selectedPanel = document.getElementById("map-selected");
 const query = new URLSearchParams(window.location.search);
 const focusedIds = new Set((query.get("ids") || "").split(",").filter(Boolean));
+const orderedIds = [...new Set((query.get("ids") || "").split(",").filter(id =>
+    mapPlaces.some(place => place.id === id)
+))];
+const routePanel = document.getElementById("map-route");
+const routeStops = document.getElementById("map-route-stops");
 mapSearch.value = query.get("search") || "";
 function shareMapView() {
     const url = new URL(window.location.href);
@@ -174,6 +179,10 @@ function matchesFilter(place, searchText) {
 function renderMapPlaces() {
     const searchText = mapSearch.value.trim().toLowerCase();
     const visiblePlaces = mapPlaces.filter(place => (!focusedIds.size || focusedIds.has(place.id)) && matchesFilter(place, searchText));
+    if (orderedIds.length) {
+        const order = new Map(orderedIds.map((id, index) => [id, index]));
+        visiblePlaces.sort((a, b) => (order.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (order.get(b.id) ?? Number.MAX_SAFE_INTEGER));
+    }
     mapList.replaceChildren(...visiblePlaces.slice(0, visibleMapCount).map(createMapEntry));
     mapMore.hidden = visiblePlaces.length <= visibleMapCount;
     mapCount.textContent = `Showing ${Math.min(visibleMapCount, visiblePlaces.length)} of ${visiblePlaces.length} places`;
@@ -214,7 +223,9 @@ document.getElementById("map-reset").addEventListener("click", () => {
     selectedPanel.hidden = true;
     activeMapFilter = "all";
     focusedIds.clear();
-    const resetUrl = new URL(window.location.href); resetUrl.searchParams.delete("ids"); history.replaceState(null, "", resetUrl);
+    const resetUrl = new URL(window.location.href); resetUrl.searchParams.delete("ids"); resetUrl.searchParams.delete("start"); history.replaceState(null, "", resetUrl);
+    routePanel.hidden = true;
+    routeStops.replaceChildren();
     mapSearch.value = "";
     mapBorough.value = "";
     updateMapAreas();
@@ -259,9 +270,10 @@ if (typeof L === "undefined") {
     cityMap.addLayer(markerLayer);
 
     mapPlaces.forEach((place, index) => {
+        const routeIndex = orderedIds.indexOf(place.id);
         const icon = L.divIcon({
             className: "",
-            html: '<span class="map-marker map-marker--' + markerClass(place) + '">' + String(index + 1).padStart(2, "0") + "</span>",
+            html: '<span class="map-marker map-marker--' + markerClass(place) + '">' + String(routeIndex >= 0 ? routeIndex + 1 : index + 1).padStart(2, "0") + "</span>",
             iconSize: [28, 28],
             iconAnchor: [14, 14]
         });
@@ -343,6 +355,39 @@ if (targetPlace && cityMap) {
 
 if (cityMap) {
     window.setTimeout(() => cityMap.invalidateSize(), 0);
+}
+
+if (orderedIds.length) {
+    routePanel.hidden = false;
+    const start = query.get("start");
+    if (start) {
+        const item = document.createElement("li");
+        item.append(makeElement("strong", "", `Start: ${start}`));
+        routeStops.append(item);
+    }
+    orderedIds.forEach((id, index) => {
+        const place = mapPlaces.find(item => item.id === id);
+        if (!place) return;
+        const item = document.createElement("li");
+        const button = makeElement("button", "map-route-stop", `${String(index + 1).padStart(2, "0")} · ${place.name}`);
+        button.type = "button";
+        button.addEventListener("click", () => {
+            selectPlace(place, true);
+            const marker = markerById.get(place.id);
+            if (!cityMap || !marker) return;
+            if (markerLayer.zoomToShowLayer) {
+                markerLayer.zoomToShowLayer(marker, () => {
+                    cityMap.setView(marker.getLatLng(), 16);
+                    marker.openPopup();
+                });
+            } else {
+                cityMap.setView(marker.getLatLng(), 16);
+                marker.openPopup();
+            }
+        });
+        item.append(button);
+        routeStops.append(item);
+    });
 }
 
 const mapPage=document.querySelector('.map-page');

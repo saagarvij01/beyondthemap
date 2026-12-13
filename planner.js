@@ -50,6 +50,12 @@ if (selectedTripEvent) {
     plannerForm.addEventListener("input", () => tripStartInput.setCustomValidity(""));
 }
 
+for (const eventName of ["input", "change"]) {
+    plannerForm.addEventListener(eventName, () => {
+        document.getElementById("planner-capacity-choice").hidden = true;
+    });
+}
+
 function makeElement(tag, className, text) {
     const element = document.createElement(tag);
     if (className) element.className = className;
@@ -197,10 +203,11 @@ function createDayCard(plan, index, stopCount, meal) {
     const heading = makeElement("div", "planner-day-heading");
     heading.append(
         makeElement("span", "planner-day-number", "DAY " + String(index + 1).padStart(2, "0")),
-        makeElement("h3", "", plan.borough),
+        makeElement("h3", "", plan.custom && !plan.stops.length ? "Build this day yourself" : plan.borough),
         makeElement("p", "", plan.date ? tripEventDateLabel.format(plan.date) :
             "A loose route through " + plan.borough + ". Leave time for the in-between.")
     );
+    if (plan.custom && !plan.stops.length) heading.append(makeElement("p", "planner-custom-day-note", "Choose a borough and add your own sightseeing stops."));
     if (plan.expanded) heading.append(makeElement("p", "planner-area-note", "Expanded beyond your preferred borough to fill this day."));
 
     const body = makeElement("div", "planner-day-body");
@@ -224,8 +231,11 @@ function createDayCard(plan, index, stopCount, meal) {
     plan.stops.forEach((place, stopIndex) => {
         stopList.append(createStop(place, stopIndex, stopCount, Boolean(plan.event)));
     });
-    body.append(stopList);
-    body.append(createMealCard(meal));
+    if (plan.stops.length) body.append(stopList);
+    if (!plan.stops.length && plan.custom) {
+        body.append(makeElement("p", "planner-custom-day-empty", "No stops selected yet. Use the controls below to choose a borough and add a place."));
+    }
+    if (!plan.custom || meal) body.append(createMealCard(meal));
     card.append(heading, body);
     return card;
 }
@@ -246,7 +256,7 @@ function createStayCard(place, index) {
     return card;
 }
 
-function buildTrip(formData, tripEvent = null) {
+function buildTrip(formData, tripEvent = null, customDays = false) {
     const days = Number(formData.get("days"));
     const budget = formData.get("budget");
     const maxCost = budgetLimits[budget] || budgetLimits.moderate;
@@ -292,6 +302,7 @@ function buildTrip(formData, tripEvent = null) {
         plans.push({
             borough, stops, meal, event: pinnedEvent,
             expanded: preferredBorough !== "any" && borough !== preferredBorough,
+            custom: customDays && !stops.length && !pinnedEvent,
             date: Number.isFinite(firstDay) ? firstDay + day * millisecondsPerDay : null
         });
         recentBoroughs.push(borough);
@@ -308,21 +319,30 @@ function buildTrip(formData, tripEvent = null) {
         })
         .slice(0, 3);
 
-    return {plans, stayOptions, interests, days, pace, requestedStops: stopCount, preferredBorough};
+    return {plans, stayOptions, interests, days, pace, requestedStops: stopCount, preferredBorough, customDays};
 }
 
-plannerForm.addEventListener("submit", event => {
-    event.preventDefault();
-    const data = new FormData(plannerForm);
-    if (selectedTripEvent) {
-        const dayIndex = (tripDateValue(eventDateInput.value) - tripDateValue(tripStartInput.value)) / millisecondsPerDay;
-        if (!Number.isInteger(dayIndex) || dayIndex < 0 || dayIndex >= Number(data.get("days"))) {
-            tripStartInput.setCustomValidity("Choose a trip start and length that include the day you plan to attend.");
-            tripStartInput.reportValidity();
-            return;
-        }
-    }
-    const trip = buildTrip(data, selectedTripEvent);
+function capacityShortfall(formData) {
+    if (selectedTripEvent || formData.get("borough") === "any" || formData.get("boroughMode") === "prefer") return null;
+    const days = Number(formData.get("days"));
+    const pace = formData.get("pace");
+    const stopsPerDay = pace === "easy" ? 2 : pace === "full" ? 4 : 3;
+    const maxCost = budgetLimits[formData.get("budget")] || budgetLimits.moderate;
+    const borough = formData.get("borough");
+    const availableStops = plannerPlaces.filter(place =>
+        place.status !== "closed" &&
+        place.type === "visit" &&
+        !["shopping", "markets"].includes(place.category) &&
+        place.costLevel <= maxCost &&
+        place.borough === borough
+    ).length;
+    return availableStops < days * stopsPerDay
+        ? {borough, days, stopsPerDay, availableStops}
+        : null;
+}
+
+function buildAndRender(data, customDays = false) {
+    const trip = buildTrip(data, selectedTripEvent, customDays);
     currentTrip = trip;
     dayMaps.forEach(map=>map.remove()); dayMaps=[];
     dayOutput.replaceChildren();
@@ -350,15 +370,60 @@ plannerForm.addEventListener("submit", event => {
         ? expandedDays.length ? ` The labeled days expand beyond ${trip.preferredBorough} to ${[...new Set(expandedDays.map(plan => plan.borough))].join(", ")}.` : ` The plan stays in ${trip.preferredBorough}.`
         : "";
     const capacityNote = shortDays.length ? ` This guide has fewer matching stops at your chosen pace (${shortDays.join("; ")}). Try fewer days, a slower pace, a higher budget, or Everything for borough.` : "";
-    document.getElementById("planner-summary").textContent =
-        trip.days + (trip.days === 1 ? " day" : " days") + " at " + paceSummary + ". " + interestSummary + eventSummary + areaNote + capacityNote;
+    const customDayCount = trip.plans.filter(plan => plan.custom).length;
+    const customNote = customDayCount
+        ? ` ${customDayCount} remaining day${customDayCount === 1 ? " is" : "s are"} ready for you to build: choose a borough, then add stops.`
+        : "";
+    trip.summaryBase = trip.days + (trip.days === 1 ? " day" : " days") + " at " + paceSummary + ". " + interestSummary + eventSummary + areaNote;
+    document.getElementById("planner-summary").textContent = trip.summaryBase + (customDays ? customNote : capacityNote);
     plannerResults.hidden = false;
+    document.getElementById("planner-capacity-choice").hidden = true;
     decorateEditableDays();
     plannerResults.focus();
     plannerResults.scrollIntoView({
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
         block: "start"
     });
+}
+
+plannerForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const data = new FormData(plannerForm);
+    if (selectedTripEvent) {
+        const dayIndex = (tripDateValue(eventDateInput.value) - tripDateValue(tripStartInput.value)) / millisecondsPerDay;
+        if (!Number.isInteger(dayIndex) || dayIndex < 0 || dayIndex >= Number(data.get("days"))) {
+            tripStartInput.setCustomValidity("Choose a trip start and length that include the day you plan to attend.");
+            tripStartInput.reportValidity();
+            return;
+        }
+    }
+    const shortfall = capacityShortfall(data);
+    if (shortfall) {
+        const panel = document.getElementById("planner-capacity-choice");
+        document.getElementById("planner-capacity-message").textContent =
+            `${shortfall.borough} has ${shortfall.availableStops} matching sightseeing stops for the current budget and pace; ${shortfall.days} days would request up to ${shortfall.days * shortfall.stopsPerDay}. Choose how to continue. The planner will not silently switch boroughs or present unfilled days as a finished itinerary.`;
+        document.getElementById("planner-capacity-one-day").textContent = `Make this a one-day ${shortfall.borough} outing`;
+        document.getElementById("planner-capacity-expand").textContent = `Keep ${shortfall.days} days and include other boroughs`;
+        document.getElementById("planner-capacity-one-day").hidden = shortfall.availableStops === 0;
+        document.getElementById("planner-capacity-custom").hidden = shortfall.days === 1 && shortfall.availableStops > 0;
+        panel.hidden = false;
+        panel.focus?.();
+        panel.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+        return;
+    }
+    buildAndRender(data);
+});
+
+document.getElementById("planner-capacity-one-day").addEventListener("click", () => {
+    document.getElementById("planner-days").value = "1";
+    buildAndRender(new FormData(plannerForm));
+});
+document.getElementById("planner-capacity-expand").addEventListener("click", () => {
+    document.getElementById("planner-borough-mode").value = "prefer";
+    buildAndRender(new FormData(plannerForm));
+});
+document.getElementById("planner-capacity-custom").addEventListener("click", () => {
+    buildAndRender(new FormData(plannerForm), true);
 });
 
 document.getElementById("planner-print").addEventListener("click", () => window.print());
@@ -380,6 +445,13 @@ function renderCurrentTrip() {
     stayOutput.replaceChildren();
     currentTrip.plans.forEach((plan,index) => dayOutput.append(createDayCard(plan,index,currentTrip.requestedStops,plan.meal)));
     currentTrip.stayOptions.forEach((place,index) => stayOutput.append(createStayCard(place,index)));
+    if (currentTrip.customDays) {
+        const remainingDays=currentTrip.plans.filter(plan=>plan.custom&&!plan.stops.length).length;
+        const remainingNote=remainingDays
+            ? ` ${remainingDays} remaining day${remainingDays===1?" is":"s are"} ready for you to build: choose a borough, then add stops.`
+            : " Your custom days now contain the stops you selected.";
+        document.getElementById("planner-summary").textContent=(currentTrip.summaryBase||"Shared trip outline.")+remainingNote;
+    }
     decorateEditableDays();
     plannerResults.hidden=false;
 }
@@ -388,9 +460,29 @@ function decorateEditableDays() {
     [...dayOutput.children].forEach((dayCard,dayIndex) => {
         const plan=currentTrip.plans[dayIndex];
         const links=makeElement('div','planner-day-links');
-        const map=makeElement('a','','Map day →');
-        map.href='map.html?ids='+plan.stops.map(place=>encodeURIComponent(place.id)).join(',');
-        links.append(map);
+        if (plan.stops.length) {
+            const map=makeElement('a','','Map day →');
+            map.href='map.html?ids='+plan.stops.map(place=>encodeURIComponent(place.id)).join(',');
+            links.append(map);
+        }
+        if (plan.custom) {
+            const boroughChoice=makeElement('select','');
+            boroughChoice.setAttribute('aria-label',`Choose a borough for day ${dayIndex+1}`);
+            boroughChoice.append(new Option('Choose a borough…',''));
+            ["Manhattan","Brooklyn","Queens","The Bronx","Staten Island"].forEach(borough => {
+                boroughChoice.append(new Option(borough, borough, false, borough === plan.borough));
+            });
+            boroughChoice.addEventListener('change', () => {
+                if (!boroughChoice.value) return;
+                plan.borough=boroughChoice.value;
+                plan.stops=[];
+                plan.meal=null;
+                plan.custom=true;
+                plan.expanded=false;
+                renderCurrentTrip();
+            });
+            links.append(boroughChoice);
+        }
         for (const [label, mode] of [['Walking route ↗', 'walking'], ['Transit options ↗', 'transit']]) {
             const directions = directionsFor(plan.stops, mode);
             if (!directions) continue;
@@ -418,13 +510,17 @@ function decorateEditableDays() {
         if (typeof L !== 'undefined' && plan.stops.length) {
             requestAnimationFrame(()=>{
                 if (!mapBox.isConnected) return;
-                const dayMap=L.map(mapBox,{scrollWheelZoom:false}).setView([plan.stops[0].lat,plan.stops[0].lng],13);
+                const dayMap=L.map(mapBox,{scrollWheelZoom:false,zoomAnimation:false,fadeAnimation:false}).setView([plan.stops[0].lat,plan.stops[0].lng],13);
                 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:19}).addTo(dayMap);
                 plan.stops.forEach((place,i)=>L.marker([place.lat,place.lng]).addTo(dayMap).bindPopup(`${i+1}. ${place.name}`));
-                dayMap.fitBounds(L.latLngBounds(plan.stops.map(place=>[place.lat,place.lng])),{padding:[28,28],maxZoom:14});
+                dayMap.fitBounds(L.latLngBounds(plan.stops.map(place=>[place.lat,place.lng])),{padding:[28,28],maxZoom:14,animate:false});
                 dayMaps.push(dayMap);
             });
-        } else mapBox.textContent=plan.stops.length ? 'The map needs an internet connection. Use the stop links and directions above.' : 'No stops yet. Use Add a stop above.';
+        } else mapBox.textContent=plan.stops.length
+            ? 'The map needs an internet connection. Use the stop links and directions above.'
+            : plan.custom
+                ? 'Choose a borough and add a stop to begin this day.'
+                : 'No stops yet. Use Add a stop above.';
         [...dayCard.querySelectorAll('.planner-stop')].forEach((stop,stopIndex)=>{
             const controls=makeElement('div','planner-stop-actions');
             const remove=makeElement('button','','Remove');remove.type='button';remove.setAttribute('aria-label',`Remove ${plan.stops[stopIndex].name}`);remove.onclick=()=>{plan.stops.splice(stopIndex,1);renderCurrentTrip();};controls.append(remove);
@@ -439,7 +535,7 @@ function decorateEditableDays() {
     });
 }
 function planPayload() {
-    return {v:1,plans:currentTrip.plans.map(day=>({borough:day.borough,stops:day.stops.map(p=>p.id),meal:day.meal?.id||null,date:day.date,event:day.event||null,expanded:day.expanded})),stays:currentTrip.stayOptions.map(p=>p.id),requestedStops:currentTrip.requestedStops};
+    return {v:1,plans:currentTrip.plans.map(day=>({borough:day.borough,stops:day.stops.map(p=>p.id),meal:day.meal?.id||null,date:day.date,event:day.event||null,expanded:day.expanded,custom:day.custom})),stays:currentTrip.stayOptions.map(p=>p.id),requestedStops:currentTrip.requestedStops,customDays:currentTrip.customDays===true};
 }
 function sharedPlanUrl() {
     const url=new URL(location.href);url.search='';url.searchParams.set('plan',JSON.stringify(planPayload()));return url.href;
@@ -465,8 +561,8 @@ if (incomingWalk) {
         const saved=JSON.parse(incomingParams.get('plan'));
         if(saved.v!==1||!Array.isArray(saved.plans)||saved.plans.length>14) throw Error('Invalid plan');
         const lookup=id=>plannerPlaces.find(p=>p.id===id&&p.status!=='closed');
-        currentTrip={plans:saved.plans.map(day=>({borough:String(day.borough),stops:day.stops.slice(0,8).map(lookup).filter(Boolean),meal:lookup(day.meal),date:day.date,event:day.event && /^https:\/\//.test(day.event.source||'') ? day.event : null,expanded:day.expanded})),stayOptions:(saved.stays||[]).map(lookup).filter(Boolean),requestedStops:saved.requestedStops||3};
-        document.getElementById('planner-summary').textContent='Shared trip outline. Edit any stop, then copy a new link.';
+        currentTrip={plans:saved.plans.map(day=>({borough:String(day.borough),stops:day.stops.slice(0,8).map(lookup).filter(Boolean),meal:lookup(day.meal),date:day.date,event:day.event && /^https:\/\//.test(day.event.source||'') ? day.event : null,expanded:day.expanded,custom:day.custom===true})),stayOptions:(saved.stays||[]).map(lookup).filter(Boolean),requestedStops:saved.requestedStops||3,customDays:saved.customDays===true,summaryBase:"Shared trip outline. Edit any stop, then copy a new link."};
+        document.getElementById('planner-summary').textContent=currentTrip.summaryBase;
         renderCurrentTrip();
     } catch {document.getElementById('planner-summary').textContent='This shared plan could not be opened.';plannerResults.hidden=false;}
 }
