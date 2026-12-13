@@ -1,22 +1,22 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
 :root {
-    --navy: #0b1935;
-    --navy-deep: #08142c;
-    --text: #ffe36e;
-    --text-muted: #e4ca73;
-    --border: #496084;
-    --gold: #ffdb45;
-    --gold-hover: #ffeb92;
-    --accent: #f3cc54;
-    --teal: #e3c46b;
-    --violet: #ffe99a;
-    --orange: #f5b945;
-    --surface: #132645;
-    --surface-soft: #10213e;
-    --surface-raised: #1b3257;
-    --surface-alt: #142b4d;
-    --surface-highlight: #21385c;
+    --navy: #0C1930;
+    --navy-deep: #0C1930;
+    --text: #F5F1E8;
+    --text-muted: #B8C7D8;
+    --border: #38506E;
+    --gold: #F2C94C;
+    --gold-hover: #FFE080;
+    --accent: #F2C94C;
+    --teal: #54C6B0;
+    --violet: #A996ED;
+    --orange: #F18B55;
+    --surface: #172B49;
+    --surface-soft: #172B49;
+    --surface-raised: #172B49;
+    --surface-alt: #172B49;
+    --surface-highlight: #274261;
 }
 
 * {
@@ -2893,3 +2893,19 @@ footer .footer-links a:hover {
 .area-view-label[hidden]{display:none}
 .place-image--contain{object-fit:contain!important;background:var(--surface-soft)}
 .featured-place-image[src$="statue-of-liberty.jpg"]{object-position:center 8%}
+
+/* Night field guide: keep gold for action while category pins carry their own meaning. */
+.map-marker--visit,.map-key--visit{background:#62A9D6;color:#0C1930}
+.map-marker--eat,.map-key--eat{background:var(--orange);color:#0C1930}
+.map-marker--stay,.map-key--stay{background:var(--teal);color:#0C1930}
+.map-marker--shopping,.map-key--shopping{background:var(--violet);color:#0C1930}
+.map-cluster,.map-cluster--medium,.map-cluster--large{background:#6F90B8;color:#0C1930}
+.section-label,.card-location,.place-index-type,.place-index-category,.place-guide-location,.map-place-category,.map-place-borough,.shopping-index{color:var(--text-muted)}
+.map-page .map-heading{padding-top:24px;padding-bottom:8px}
+.map-page .map-heading .section-heading{font-size:clamp(32px,3.5vw,50px);line-height:1.12;margin:4px 0 8px}
+.map-page .map-heading p{max-width:76ch;font-size:14px}
+.map-page .map-toolbar{gap:10px;margin:12px auto}
+.map-page .map-toolbar .filter-row{padding:10px 12px;margin:0}
+.map-page .map-toolbar .map-search{min-height:44px}
+.map-page .map-layout{margin-top:8px}
+.place-index-more{display:block;margin:24px auto 0}

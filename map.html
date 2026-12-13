@@ -53,8 +53,8 @@
     <main id="main" class="map-page">
         <section class="container map-heading">
             <div class="section-label">The city, laid out / all five boroughs</div>
-            <h1 class="section-heading">Find your way<br>around New York.</h1>
-            <p>Browse <span id="map-total">164</span> places to visit, eat, stay, and shop across all five boroughs. Filter the pins or search by place and neighborhood; zoom in to separate nearby stops.</p>
+            <h1 class="section-heading">Explore the NYC map.</h1>
+            <p>Search <span id="map-total">163</span> places across five boroughs. Choose a category or area, then select a pin or result.</p>
         </section>
 
         <div class="container map-toolbar">
@@ -68,6 +68,7 @@
             <div class="filter-row"><label class="filter-field" for="map-borough">Borough<select id="map-borough"><option value="">Everything</option><option value="Manhattan">Manhattan</option><option value="Brooklyn">Brooklyn</option><option value="Queens">Queens</option><option value="The Bronx">The Bronx</option><option value="Staten Island">Staten Island</option></select></label><label class="filter-field" for="map-area">Area<select id="map-area"><option value="">Every area</option></select></label></div>
             <label class="sr-only" for="map-search">Search map places</label>
             <input id="map-search" class="map-search" type="search" placeholder="Search a place, neighborhood, or borough">
+            <button id="map-reset" class="filter" type="button">Reset map</button>
         </div>
 
         <div class="container map-layout">
@@ -76,12 +77,12 @@
                     <p class="map-fallback">Loading the map…</p>
                 </div>
                 <div class="map-legend" aria-label="Map marker key">
-                    <span><i class="map-key" aria-hidden="true"></i>Visit</span>
+                    <span><i class="map-key map-key--visit" aria-hidden="true"></i>Visit</span>
                     <span><i class="map-key map-key--eat" aria-hidden="true"></i>Eat</span>
                     <span><i class="map-key map-key--stay" aria-hidden="true"></i>Stay</span>
                     <span><i class="map-key map-key--shopping" aria-hidden="true"></i>Shopping</span>
                 </div>
-                <p class="map-credit">Map tiles &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Check official place sites for current hours, tickets, and accessibility details.</p>
+                <p class="map-credit">Map tiles &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Pins show approximate locations; check the venue for the exact entrance, hours, tickets, and accessibility details.</p>
             </div>
 
             <aside class="map-sidebar" aria-label="Map location directory">

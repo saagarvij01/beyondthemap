@@ -106,14 +106,21 @@
                     </div>
 
                     <div class="planner-field-row">
-                        <label for="planner-borough">Borough focus</label>
+                        <label for="planner-borough">Stay in a borough</label>
                         <select id="planner-borough" name="borough">
-                            <option value="any" selected>Show me around</option>
+                            <option value="any" selected>Explore multiple boroughs</option>
                             <option value="Manhattan">Manhattan</option>
                             <option value="Brooklyn">Brooklyn</option>
                             <option value="Queens">Queens</option>
                             <option value="The Bronx">The Bronx</option>
                             <option value="Staten Island">Staten Island</option>
+                        </select>
+                    </div>
+                    <div class="planner-field-row">
+                        <label for="planner-borough-mode">If the borough has fewer stops</label>
+                        <select id="planner-borough-mode" name="boroughMode">
+                            <option value="stay" selected>Stay in the borough and tell me what is missing</option>
+                            <option value="prefer">Prefer the borough, then expand to another</option>
                         </select>
                     </div>
 

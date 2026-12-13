@@ -1,4 +1,4 @@
-const mapPlaces = window.NYC_PLACES;
+const mapPlaces = window.NYC_PLACES.filter(place => place.status !== "closed");
 document.getElementById("map-total").textContent = String(mapPlaces.length);
 const mapList = document.getElementById("map-places");
 const mapSearch = document.getElementById("map-search");
@@ -15,6 +15,16 @@ function updateMapAreas() {
 }
 const mapElement = document.getElementById("city-map");
 const query = new URLSearchParams(window.location.search);
+mapSearch.value = query.get("search") || "";
+function shareMapView() {
+    const url = new URL(window.location.href);
+    for (const [key, value] of [["category", activeMapFilter === "all" ? "" : activeMapFilter], ["borough", mapBorough.value], ["area", mapArea.value], ["search", mapSearch.value.trim()]]) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+    }
+    url.searchParams.delete("place");
+    history.replaceState(null, "", url);
+}
 const typeLabels = {visit:"Visit", eat:"Eat", stay:"Stay"};
 const categoryLabels = {
     sights:"Sight",
@@ -93,11 +103,15 @@ function createMapEntry(place) {
         }
     });
 
-    const outbound = makeElement("a", "map-outbound", "Official details / check availability ↗");
+    const outbound = makeElement("a", "map-outbound", place.website.includes("openstreetmap.org/search") ? "Find this area ↗" : place.type === "stay" ? "Hotel website ↗" : "Venue details ↗");
     outbound.href = place.website;
     outbound.target = "_blank";
     outbound.rel = "noopener noreferrer";
-    entry.append(button, outbound);
+    const directions = makeElement("a", "map-outbound", "Directions to pin ↗");
+    directions.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place.lat + "," + place.lng)}`;
+    directions.target = "_blank";
+    directions.rel = "noopener noreferrer";
+    entry.append(button, outbound, directions);
     return entry;
 }
 
@@ -108,13 +122,15 @@ function matchesFilter(place, searchText) {
             : place.type === activeMapFilter && !["shopping", "markets"].includes(place.category));
     const haystack = [
         place.name,
+        place.id,
         place.borough,
         place.neighborhood,
         place.category,
         place.type,
         place.description
     ].join(" ").toLowerCase();
-    return matchesCategory && (!mapBorough.value || place.borough === mapBorough.value) && (!mapArea.value || place.neighborhood === mapArea.value) && haystack.includes(searchText);
+    const normalizedSearch = ({"museum of modern art":"moma", "statue of libery":"statue-of-liberty"})[searchText] || searchText;
+    return matchesCategory && (!mapBorough.value || place.borough === mapBorough.value) && (!mapArea.value || place.neighborhood === mapArea.value) && haystack.includes(normalizedSearch);
 }
 
 function renderMapPlaces() {
@@ -142,14 +158,24 @@ filterButtons.forEach(button => {
     button.addEventListener("click", () => {
         activeMapFilter = button.dataset.mapFilter;
         renderMapPlaces();
+        shareMapView();
     });
 });
 
-mapSearch.addEventListener("input", renderMapPlaces);
-mapBorough.addEventListener("change", () => {updateMapAreas(); renderMapPlaces();});
-mapArea.addEventListener("change", renderMapPlaces);
+mapSearch.addEventListener("input", () => { renderMapPlaces(); shareMapView(); });
+mapBorough.addEventListener("change", () => {updateMapAreas(); renderMapPlaces(); shareMapView();});
+mapArea.addEventListener("change", () => {renderMapPlaces(); shareMapView();});
 updateMapAreas();
 if (["Manhattan", "Brooklyn", "Queens", "The Bronx", "Staten Island"].includes(query.get("borough"))) { mapBorough.value = query.get("borough"); updateMapAreas(); }
+if ([...mapArea.options].some(option => option.value === query.get("area"))) mapArea.value = query.get("area");
+document.getElementById("map-reset").addEventListener("click", () => {
+    activeMapFilter = "all";
+    mapSearch.value = "";
+    mapBorough.value = "";
+    updateMapAreas();
+    renderMapPlaces();
+    shareMapView();
+});
 
 if (typeof L === "undefined") {
     mapElement.replaceChildren(makeElement("p", "map-fallback", "The interactive map needs an internet connection to load. Use the place list and official links on this page in the meantime."));
@@ -175,7 +201,7 @@ if (typeof L === "undefined") {
                 const size = count < 10 ? "small" : count < 30 ? "medium" : "large";
                 return L.divIcon({
                     className: "map-cluster-shell",
-                    html: '<span class="map-cluster map-cluster--' + size + '">' + count + "</span>",
+                    html: '<span class="map-cluster map-cluster--' + size + '" role="img" aria-label="' + count + ' places. Zoom in to explore.">' + count + "</span>",
                     iconSize: [42, 42],
                     iconAnchor: [21, 21]
                 });
@@ -219,7 +245,17 @@ if (typeof L === "undefined") {
         popupLink.target = "_blank";
         popupLink.rel = "noopener noreferrer";
         popup.append(popupLink);
+        const directionsLink = makeElement("a", "", "Directions to pin ↗");
+        directionsLink.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place.lat + "," + place.lng)}`;
+        directionsLink.target = "_blank";
+        directionsLink.rel = "noopener noreferrer";
+        popup.append(directionsLink);
         marker.bindPopup(popup);
+        marker.on("popupopen", () => {
+            const url = new URL(window.location.href);
+            url.searchParams.set("place", place.id);
+            history.replaceState(null, "", url);
+        });
         markerById.set(place.id, marker);
     });
 }

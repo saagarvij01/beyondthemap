@@ -18,6 +18,13 @@ const placeCategoryLabels = {
     stay:"Stay"
 };
 let selectedPlaceType = "all";
+let visiblePlaceCount = 24;
+const loadMorePlaces = document.createElement("button");
+loadMorePlaces.type = "button";
+loadMorePlaces.className = "filter place-index-more";
+loadMorePlaces.textContent = "Load 24 more places";
+placeIndex.after(loadMorePlaces);
+const searchAliases = {"moma":"moma", "museum of modern art":"moma", "statue of libery":"statue-of-liberty"};
 const placeBorough = document.getElementById("place-borough");
 const placeArea = document.getElementById("place-area");
 function updatePlaceAreas() {
@@ -27,7 +34,7 @@ function updatePlaceAreas() {
     placeArea.value = areas.includes(current) ? current : "";
 }
 
-document.getElementById("places-total").textContent = String(window.NYC_PLACES.length);
+document.getElementById("places-total").textContent = String(window.NYC_PLACES.filter(place => place.status !== "closed").length);
 
 function createPlaceCard(place) {
     const card = document.createElement("article");
@@ -70,7 +77,7 @@ function createPlaceCard(place) {
     const website = document.createElement("a");
     website.className = "learn-more";
     website.href = place.website;
-    const websiteLabel = place.status === "closed" ? "Venue history" : place.status === "shopping-area" ? "Area reference" : place.type === "stay" ? "Hotel details" : "Official details";
+    const websiteLabel = place.website.includes("openstreetmap.org/search") ? "Find this area" : place.status === "shopping-area" ? "Area reference" : place.type === "stay" ? "Hotel website" : "Venue details";
     website.setAttribute("aria-label", `${websiteLabel} for ${place.name}`);
     website.textContent = websiteLabel + " →";
 
@@ -92,10 +99,13 @@ function createPlaceCard(place) {
 
 function renderPlaceIndex() {
     const query = placeSearch.value.trim().toLowerCase();
+    const resolvedQuery = searchAliases[query] || query;
     const filteredPlaces = window.NYC_PLACES.filter(place => {
+        if (place.status === "closed") return false;
         const typeMatches = selectedPlaceType === "all" || (selectedPlaceType === "shop" ? ["shopping", "markets"].includes(place.category) : place.type === selectedPlaceType && !["shopping", "markets"].includes(place.category));
         const searchText = [
             place.name,
+            place.id,
             place.borough,
             place.neighborhood,
             place.type,
@@ -103,22 +113,43 @@ function renderPlaceIndex() {
             place.description,
             ...place.interests
         ].join(" ").toLowerCase();
-        return typeMatches && (!placeBorough.value || place.borough === placeBorough.value) && (!placeArea.value || place.neighborhood === placeArea.value) && searchText.includes(query);
+        return typeMatches && (!placeBorough.value || place.borough === placeBorough.value) && (!placeArea.value || place.neighborhood === placeArea.value) && searchText.includes(resolvedQuery);
     });
 
-    placeIndex.replaceChildren(...filteredPlaces.map(createPlaceCard));
-    placeCount.textContent = `Showing ${filteredPlaces.length} of ${window.NYC_PLACES.length} places`;
+    placeIndex.replaceChildren(...filteredPlaces.slice(0, visiblePlaceCount).map(createPlaceCard));
+    loadMorePlaces.hidden = filteredPlaces.length <= visiblePlaceCount;
+    placeCount.textContent = `Showing ${Math.min(visiblePlaceCount, filteredPlaces.length)} of ${filteredPlaces.length} matching places`;
     placesEmpty.hidden = filteredPlaces.length > 0;
+    document.getElementById("places-clear").hidden = filteredPlaces.length > 0;
+    placesEmpty.textContent = query === "free museums"
+        ? "Free admission varies by day and eligibility. Search museums, then check each venue’s current admission policy."
+        : "No places match. Clear the search or choose Everything for borough and area.";
 }
+
+loadMorePlaces.addEventListener("click", () => { visiblePlaceCount += 24; renderPlaceIndex(); });
+document.getElementById("places-clear").addEventListener("click", () => {
+    placeSearch.value = "";
+    placeBorough.value = "";
+    updatePlaceAreas();
+    selectedPlaceType = "all";
+    visiblePlaceCount = 24;
+    placeFilters.forEach(button => {
+        const active = button.dataset.placeFilter === "all";
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+    });
+    renderPlaceIndex();
+});
 
 placeFilters.forEach(button => {
     const type = button.dataset.placeFilter;
     const count = type === "all"
-        ? window.NYC_PLACES.length
-        : window.NYC_PLACES.filter(place => type === "shop" ? ["shopping", "markets"].includes(place.category) : place.type === type && !["shopping", "markets"].includes(place.category)).length;
+        ? window.NYC_PLACES.filter(place => place.status !== "closed").length
+        : window.NYC_PLACES.filter(place => place.status !== "closed" && (type === "shop" ? ["shopping", "markets"].includes(place.category) : place.type === type && !["shopping", "markets"].includes(place.category))).length;
     button.textContent = `${placeTypeLabels[type] || "All"} (${count})`;
 
     button.addEventListener("click", () => {
+        visiblePlaceCount = 24;
         selectedPlaceType = type;
         placeFilters.forEach(filter => {
             const isSelected = filter === button;
@@ -129,8 +160,8 @@ placeFilters.forEach(button => {
     });
 });
 
-placeSearch.addEventListener("input", renderPlaceIndex);
-placeBorough.addEventListener("change", () => {updatePlaceAreas(); renderPlaceIndex();});
-placeArea.addEventListener("change", renderPlaceIndex);
+placeSearch.addEventListener("input", () => { visiblePlaceCount = 24; renderPlaceIndex(); });
+placeBorough.addEventListener("change", () => { visiblePlaceCount = 24; updatePlaceAreas(); renderPlaceIndex(); });
+placeArea.addEventListener("change", () => { visiblePlaceCount = 24; renderPlaceIndex(); });
 updatePlaceAreas();
 renderPlaceIndex();

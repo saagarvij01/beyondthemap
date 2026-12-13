@@ -93,13 +93,15 @@ function createCityEvent(row) {
     kind.textContent = row.event_type;
     const actions = document.createElement("div");
     actions.className = "event-links";
-    actions.append(tripEventLink({
-        name: row.event_name, start, end, borough,
-        location: place.textContent,
-        source: "https://nyceventpermits.nyc.gov/cems/findevents",
-        permitted: true
-    }));
-    card.append(label, title, place, kind, actions);
+    const permitLink = document.createElement("a");
+    permitLink.className = "learn-more";
+    permitLink.href = "https://nyceventpermits.nyc.gov/cems/findevents";
+    permitLink.textContent = "Search city permits →";
+    actions.append(permitLink);
+    const caution = document.createElement("p");
+    caution.className = "event-access";
+    caution.textContent = "Permit window may include setup and breakdown. Confirm public dates with the organizer.";
+    card.append(label, title, place, kind, caution, actions);
     return card;
 }
 
@@ -109,10 +111,10 @@ function renderCityEvents() {
         (!boroughFilter.value || row.event_borough === boroughFilter.value));
     liveCalendar.replaceChildren(...matching.slice(0, shownEvents).map(createCityEvent));
     moreEvents.hidden = matching.length <= shownEvents;
-    moreEvents.textContent = boroughFilter.value ? `Show all ${matching.length} events in ${boroughFilter.options[boroughFilter.selectedIndex].text}` : "Show more events";
+    moreEvents.textContent = boroughFilter.value ? `Show all ${matching.length} permit groups in ${boroughFilter.options[boroughFilter.selectedIndex].text}` : "Show more permit groups";
     const checked = checkedAt ? " Checked " + checkedTimeLabel.format(checkedAt) + " ET." : "";
     const total = matching.length ? "Showing " + Math.min(shownEvents, matching.length) + " of " +
-        matching.length + " city listings." : "No upcoming city listings match this view.";
+        matching.length + " permit groups." : "No upcoming permit groups match this view.";
     liveStatus.textContent = calendarFailed
         ? "The city feed is temporarily unavailable. " +
             (checkedAt ? "Showing results from the last successful check." + checked : "Featured events remain available above.")
@@ -134,16 +136,20 @@ async function loadCityEvents() {
         if (!response.ok) throw new Error("City event feed unavailable");
         const rows = await response.json();
         if (!Array.isArray(rows)) throw new Error("Unexpected city event data");
-        const seen = new Set();
-        cityEvents = rows.filter(row => {
+        const grouped = new Map();
+        rows.forEach(row => {
             if (!row?.event_name || !row.event_borough || !row.event_type ||
                 !/^\d{4}-\d{2}-\d{2}T/.test(row.start_date_time) ||
-                !/^\d{4}-\d{2}-\d{2}T/.test(row.end_date_time)) return false;
-            const key = [row.event_name, row.event_borough, row.start_date_time, row.end_date_time].join("|");
-            if (seen.has(key)) return false;
-            seen.add(key);
-            return true;
+                !/^\d{4}-\d{2}-\d{2}T/.test(row.end_date_time)) return;
+            const key = [row.event_name.trim().toLowerCase(), row.event_borough, (row.event_location || "").trim().toLowerCase()].join("|");
+            const existing = grouped.get(key);
+            if (!existing) grouped.set(key, {...row});
+            else {
+                if (row.start_date_time < existing.start_date_time) existing.start_date_time = row.start_date_time;
+                if (row.end_date_time > existing.end_date_time) existing.end_date_time = row.end_date_time;
+            }
         });
+        cityEvents = [...grouped.values()].sort((a, b) => a.start_date_time.localeCompare(b.start_date_time));
         checkedAt = new Date();
         calendarFailed = false;
     } catch {

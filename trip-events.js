@@ -23,7 +23,7 @@ function readTripEvent(search, today = newYorkDay(new Date())) {
         const event = JSON.parse(new URLSearchParams(search).get("event"));
         if (!event || typeof event.name !== "string" || !event.name.trim() ||
             !Number.isFinite(tripDateValue(event.start)) || !Number.isFinite(tripDateValue(event.end)) ||
-            event.end < event.start || event.end < today) return null;
+            event.end < event.start || event.end < today || event.permitted === true) return null;
         const source = new URL(event.source);
         if (source.protocol !== "https:") return null;
         return {

@@ -10,7 +10,7 @@ function renderGuidePlaces(type, containerId) {
     const area = document.getElementById("guide-area");
     const cuisine = document.getElementById("guide-cuisine");
     const menu = document.getElementById("guide-menu");
-    const guidePlaces = window.NYC_PLACES.filter(place => place.type === type &&
+    const guidePlaces = window.NYC_PLACES.filter(place => place.type === type && place.status !== "closed" &&
         (!borough.value || place.borough === borough.value) &&
         (!area.value || place.neighborhood === area.value) &&
         (!cuisine || !cuisine.value || foodCuisine(place) === cuisine.value) &&
@@ -50,7 +50,7 @@ function renderGuidePlaces(type, containerId) {
         const website = document.createElement("a");
         website.className = "learn-more";
         website.href = place.website;
-        const websiteLabel = place.status === "closed" ? "Venue history" : "Official details";
+        const websiteLabel = place.website.includes("openstreetmap.org/search") ? "Find this area" : "Venue details";
         website.setAttribute("aria-label", `${websiteLabel} for ${place.name}`);
         website.textContent = websiteLabel + " →";
 
@@ -90,7 +90,7 @@ function setupGuide(type, id) {
     const area = document.getElementById("guide-area");
     function updateAreas() {
         const current = area.value;
-        const areas = [...new Set(window.NYC_PLACES.filter(p => p.type === type && (!borough.value || p.borough === borough.value)).map(p => p.neighborhood))].sort();
+        const areas = [...new Set(window.NYC_PLACES.filter(p => p.type === type && p.status !== "closed" && (!borough.value || p.borough === borough.value)).map(p => p.neighborhood))].sort();
         area.replaceChildren(new Option("Every area", ""), ...areas.map(a => new Option(a, a)));
         area.value = areas.includes(current) ? current : "";
     }
@@ -101,3 +101,5 @@ function setupGuide(type, id) {
 }
 setupGuide("eat", "food-places");
 setupGuide("stay", "stay-places");
+const guideTotal = document.getElementById("guide-total");
+if (guideTotal) guideTotal.textContent = window.NYC_PLACES.filter(place => place.status !== "closed" && place.type === (document.getElementById("food-places") ? "eat" : "stay")).length;

@@ -75,9 +75,9 @@ function scorePlace(place, interests, maxCost, preferredBorough) {
     return interestScore + costScore + boroughScore;
 }
 
-function getDailyBorough(visits, usedVisits, interests, maxCost, preferredBorough, recentBoroughs) {
+function getDailyBorough(visits, usedVisits, interests, maxCost, preferredBorough, recentBoroughs, boroughMode) {
     const available = visits.filter(place => !usedVisits.has(place.id));
-    if (preferredBorough !== "any" && available.some(place => place.borough === preferredBorough)) {
+    if (preferredBorough !== "any" && (boroughMode === "stay" || available.some(place => place.borough === preferredBorough))) {
         return preferredBorough;
     }
 
@@ -199,6 +199,7 @@ function createDayCard(plan, index, stopCount, meal) {
         makeElement("p", "", plan.date ? tripEventDateLabel.format(plan.date) :
             "A loose route through " + plan.borough + ". Leave time for the in-between.")
     );
+    if (plan.expanded) heading.append(makeElement("p", "planner-area-note", "Expanded beyond your preferred borough to fill this day."));
 
     const body = makeElement("div", "planner-day-body");
     if (plan.event) {
@@ -252,10 +253,11 @@ function buildTrip(formData, tripEvent = null) {
     const eventDay = tripDateValue(formData.get("eventDate") || "");
     const eventIndex = tripEvent ? (eventDay - firstDay) / millisecondsPerDay : -1;
     const eventAnchor = tripEvent ? plannerPlaces.find(place => place.id === tripEvent.anchorId) : null;
-    const visits = eligiblePlaces.filter(place => place.type === "visit" && place.id !== eventAnchor?.id);
+    const visits = eligiblePlaces.filter(place => place.type === "visit" && !["shopping", "markets"].includes(place.category) && place.id !== eventAnchor?.id);
     const meals = eligiblePlaces.filter(place => place.type === "eat");
     const hotels = eligiblePlaces.filter(place => place.type === "stay");
     const preferredBorough = formData.get("borough");
+    const boroughMode = formData.get("boroughMode") === "prefer" ? "prefer" : "stay";
     const pace = formData.get("pace");
     const stopCount = pace === "easy" ? 2 : pace === "full" ? 4 : 3;
     const interests = formData.getAll("interest");
@@ -273,24 +275,21 @@ function buildTrip(formData, tripEvent = null) {
             interests,
             maxCost,
             preferredBorough,
-            recentBoroughs
+            recentBoroughs,
+            boroughMode
         );
         let candidates = visits.filter(place =>
             place.borough === borough && !usedVisits.has(place.id)
         );
 
-        if (candidates.length === 0) {
-            usedVisits.clear();
-            candidates = visits.filter(place => place.borough === borough);
-        }
-
         const stops = chooseStops(candidates, pinnedEvent ? stopCount - 1 : stopCount, interests, maxCost, preferredBorough, anchor);
         stops.forEach(place => usedVisits.add(place.id));
-        const dayMeals = pinnedEvent?.borough ? meals.filter(place => place.borough === borough) : meals;
+        const dayMeals = meals.filter(place => place.borough === borough);
         const meal = chooseMeal(dayMeals, stops, usedMeals, anchor);
         if (meal) usedMeals.add(meal.id);
         plans.push({
             borough, stops, meal, event: pinnedEvent,
+            expanded: preferredBorough !== "any" && borough !== preferredBorough,
             date: Number.isFinite(firstDay) ? firstDay + day * millisecondsPerDay : null
         });
         recentBoroughs.push(borough);
@@ -307,7 +306,7 @@ function buildTrip(formData, tripEvent = null) {
         })
         .slice(0, 3);
 
-    return {plans, stayOptions, interests, days, pace};
+    return {plans, stayOptions, interests, days, pace, requestedStops: stopCount, preferredBorough};
 }
 
 plannerForm.addEventListener("submit", event => {
@@ -339,8 +338,16 @@ plannerForm.addEventListener("submit", event => {
     const eventSummary = selectedTripEvent
         ? " Your event is included. The other stops are flexible, so fit them around its confirmed hours."
         : "";
+    const shortDays = trip.plans.map((plan, index) => ({plan, day: index + 1}))
+        .filter(({plan}) => plan.stops.length + Number(Boolean(plan.event)) < trip.requestedStops)
+        .map(({plan, day}) => `Day ${day}: ${plan.stops.length + Number(Boolean(plan.event))} of ${trip.requestedStops} stops`);
+    const expandedDays = trip.plans.filter(plan => trip.preferredBorough !== "any" && plan.borough !== trip.preferredBorough);
+    const areaNote = trip.preferredBorough !== "any"
+        ? expandedDays.length ? ` The labeled days expand beyond ${trip.preferredBorough} to ${[...new Set(expandedDays.map(plan => plan.borough))].join(", ")}.` : ` The plan stays in ${trip.preferredBorough}.`
+        : "";
+    const capacityNote = shortDays.length ? ` This guide has fewer matching stops at your chosen pace (${shortDays.join("; ")}). Try fewer days, a slower pace, a higher budget, or Everything for borough.` : "";
     document.getElementById("planner-summary").textContent =
-        trip.days + (trip.days === 1 ? " day" : " days") + " at " + paceSummary + ". " + interestSummary + eventSummary;
+        trip.days + (trip.days === 1 ? " day" : " days") + " at " + paceSummary + ". " + interestSummary + eventSummary + areaNote + capacityNote;
     plannerResults.hidden = false;
     plannerResults.focus();
     plannerResults.scrollIntoView({
