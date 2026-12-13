@@ -3044,3 +3044,63 @@ footer .footer-links a:hover {
     .planner-capacity-actions{display:grid}
     .planner-capacity-actions button{text-align:left}
 }
+
+.hero{background-image:linear-gradient(90deg,rgba(8,20,44,.95) 0%,rgba(8,20,44,.78) 48%,rgba(8,20,44,.45) 100%),url('images/history-staten-ferry.jpg');background-position:center 52%}
+.hero-image-credit{position:absolute;right:2%;bottom:8px;margin:0!important;padding:.15rem .4rem;background:rgba(8,20,44,.72);color:#e1e8f0;font-size:.7rem!important;line-height:1.4}
+.hero-image-credit a{color:#ffe17a;text-decoration:underline;text-underline-offset:2px}
+.hero-actions .hero-secondary{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.home-connection{padding:clamp(2.5rem,6vw,5rem) 0;background:#111f37;border-block:1px solid var(--border)}
+.home-connection-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.home-connection-copy .section-heading{max-width:16ch}
+.home-connection-copy>p{max-width:68ch;margin:.8rem 0;color:var(--text-muted);line-height:1.7}
+.home-connection-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:1.25rem}
+.home-connection-actions>a:not(.primary-button){color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.home-connection-photo{margin:0;padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.home-connection-photo img{display:block;width:100%;height:clamp(280px,38vw,460px);object-fit:cover;object-position:center 46%;border-radius:6px}
+.home-connection-photo figcaption{margin-top:.65rem;color:var(--text-muted);font-size:.78rem;line-height:1.5}
+.home-connection-photo a{color:#ffe17a}
+
+.walks-grid--detail{grid-template-columns:minmax(0,1fr)}
+.walk-card{min-width:0}
+.walk-summary{max-width:75ch}
+.walk-route-layout--detail{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);align-items:start;gap:1.25rem;margin-top:1rem}
+.walk-route-layout--detail .walk-stops{grid-column:1;grid-row:1;margin:0}
+.walk-route-layout--detail .walk-map-panel{grid-column:2;grid-row:1;position:sticky;top:100px;height:min(62vh,460px);min-height:320px;margin:0}
+.walk-route-layout--detail .walk-map-panel .walk-map{width:100%;height:100%;min-height:0;margin:0}
+.walk-stop-focus{display:flex;align-items:center;gap:.7rem;width:100%;min-height:44px;padding:.3rem .4rem;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--text);font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.walk-stop-focus:hover,.walk-stop-focus[aria-pressed="true"]{border-color:#6b819d;background:#203956}
+.walk-stop-number{display:grid;flex:0 0 2rem;width:2rem;height:2rem;place-items:center;border:1px solid #6b819d;border-radius:50%;color:#ffe17a;font-size:.78rem}
+.walk-stop-focus[aria-pressed="true"] .walk-stop-number{border-color:var(--gold);background:var(--gold);color:var(--navy)}
+.walk-stop-static{display:block}
+.walk-stop-tip{margin:.35rem 0}
+.walk-map-number--active{background:#f2c94c;color:#0c1930;border-color:#fff;transform:scale(1.13)}
+.walk-time-budget{margin:1.25rem 0;padding:1rem 1.15rem;border:1px solid var(--border);border-radius:9px;background:#111f37}
+.walk-time-budget h3{margin:0 0 .65rem;font-size:1.15rem}
+.walk-time-budget ul,.planner-walk-budget{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem 1.2rem;list-style:none}
+.walk-time-budget li,.planner-walk-budget li{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;padding:.4rem 0;border-bottom:1px solid #38506e;color:var(--text-muted);font-size:.9rem}
+.walk-time-budget li strong,.planner-walk-budget li strong{flex:0 0 auto;color:var(--text)}
+.walk-time-budget>p{margin:.8rem 0 0;color:var(--text-muted);font-size:.87rem}
+
+.planner-pinned-walk{grid-column:1/-1;padding:1rem;border:1px solid #6b819d;border-left:4px solid var(--gold);border-radius:8px;background:#111f37}
+.planner-pinned-walk h4{margin:.2rem 0 .55rem;font-size:1.2rem}
+.planner-pinned-walk>p{margin:.35rem 0;color:var(--text-muted);line-height:1.55}
+.planner-walk-legs{display:grid;gap:.4rem;margin:.75rem 0;padding-left:1.4rem}
+.planner-walk-legs li{padding:.35rem 0 .55rem .2rem;border-bottom:1px solid #38506e}
+.planner-walk-legs li p{margin:.2rem 0;color:var(--text-muted);font-size:.9rem;line-height:1.5}
+.planner-pinned-walk h5{margin:.8rem 0 .35rem;font-size:.95rem}
+.planner-walk-budget{grid-template-columns:repeat(2,minmax(0,1fr))}
+.planner-pinned-walk .planner-walk-return{padding:.65rem;border-left:3px solid var(--gold);background:#203956}
+.planner-walk-links{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.8rem}
+.planner-walk-links a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .7rem;border:1px solid var(--border);border-radius:6px;color:#ffe17a}
+
+@media(max-width:760px){
+    .hero{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end}
+    .hero-image-credit{position:static;align-self:flex-end;max-width:100%;margin-top:8px!important;font-size:.64rem!important}
+    .home-connection-grid{grid-template-columns:1fr}
+    .home-connection-photo{max-width:560px}
+    .walk-route-layout--detail{grid-template-columns:minmax(0,1fr);grid-template-areas:"map" "stops"}
+    .walk-route-layout--detail .walk-map-panel{grid-area:map;position:static;top:auto;height:300px;min-height:250px}
+    .walk-route-layout--detail .walk-map-panel .walk-map{height:100%;min-height:250px}
+    .walk-route-layout--detail .walk-stops{grid-area:stops}
+    .walk-time-budget ul,.planner-walk-budget{grid-template-columns:1fr}
+}

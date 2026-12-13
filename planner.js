@@ -63,6 +63,55 @@ function makeElement(tag, className, text) {
     return element;
 }
 
+function getWalkRoute(id) {
+    return window.NYC_WALKS?.find(walk => walk.id === id) || null;
+}
+
+function createWalkRouteReference(walk) {
+    const section = makeElement("section", "planner-pinned-walk");
+    section.append(
+        makeElement("p", "planner-card-kicker", "Original outing · kept as a route reference"),
+        makeElement("h4", "", walk.title),
+        makeElement("p", "", `${walk.routeLabel} · ${walk.duration}`),
+        makeElement("p", "", `Start: ${walk.start}`),
+        makeElement("p", "", `Getting around: ${walk.transit}`)
+    );
+    const legs = makeElement("ol", "planner-walk-legs");
+    walk.steps.forEach(step => {
+        const place = plannerPlaces.find(item => item.id === step.id);
+        const item = document.createElement("li");
+        item.append(
+            makeElement("strong", "", place?.name || step.id),
+            makeElement("p", "", `${step.leg.from} → ${place?.name || step.id} · ${step.leg.mode} · ${step.leg.time}`),
+            makeElement("p", "", step.leg.instruction)
+        );
+        legs.append(item);
+    });
+    section.append(legs);
+    if (walk.timeBudget?.length) {
+        section.append(makeElement("h5", "", "Estimated time budget"));
+        const budget = makeElement("ul", "planner-walk-budget");
+        walk.timeBudget.forEach(segment => {
+            const item = document.createElement("li");
+            item.append(makeElement("span", "", segment.label), makeElement("strong", "", segment.time));
+            budget.append(item);
+        });
+        section.append(budget, makeElement("p", "", walk.durationScope));
+    }
+    if (walk.returnPlan) section.append(makeElement("p", "planner-walk-return", `Return: ${walk.returnPlan}`));
+    const links = makeElement("div", "planner-walk-links");
+    const fullRoute = makeElement("a", "", "Open full route and directions →");
+    fullRoute.href = `walk-${encodeURIComponent(walk.id)}.html`;
+    const map = makeElement("a", "", "Map original outing →");
+    const mapUrl = new URL("map.html", location.href);
+    mapUrl.searchParams.set("ids", walk.steps.map(step => step.id).join(","));
+    mapUrl.searchParams.set("start", walk.startPoint?.label || walk.start);
+    map.href = mapUrl.href;
+    links.append(fullRoute, map);
+    section.append(links);
+    return section;
+}
+
 function distanceBetween(first, second) {
     const radians = value => value * Math.PI / 180;
     const latitudeDelta = radians(second.lat - first.lat);
@@ -227,6 +276,8 @@ function createDayCard(plan, index, stopCount, meal) {
         );
         body.append(pinned);
     }
+    const walk = getWalkRoute(plan.walkId);
+    if (walk) body.append(createWalkRouteReference(walk));
     const stopList = makeElement("ol", "planner-stops");
     plan.stops.forEach((place, stopIndex) => {
         stopList.append(createStop(place, stopIndex, stopCount, Boolean(plan.event)));
@@ -461,9 +512,20 @@ function decorateEditableDays() {
         const plan=currentTrip.plans[dayIndex];
         const links=makeElement('div','planner-day-links');
         if (plan.stops.length) {
-            const map=makeElement('a','','Map day →');
+            const map=makeElement('a','',plan.walkId ? 'Map my edited day →' : 'Map day →');
             map.href='map.html?ids='+plan.stops.map(place=>encodeURIComponent(place.id)).join(',');
             links.append(map);
+        }
+        if (plan.walkId) {
+            const walk = getWalkRoute(plan.walkId);
+            if (walk) {
+                const originalMap = makeElement("a", "", "Map original outing →");
+                const url = new URL("map.html", location.href);
+                url.searchParams.set("ids", walk.steps.map(step => step.id).join(","));
+                url.searchParams.set("start", walk.startPoint?.label || walk.start);
+                originalMap.href = url.href;
+                links.append(originalMap);
+            }
         }
         if (plan.custom) {
             const boroughChoice=makeElement('select','');
@@ -535,7 +597,7 @@ function decorateEditableDays() {
     });
 }
 function planPayload() {
-    return {v:1,plans:currentTrip.plans.map(day=>({borough:day.borough,stops:day.stops.map(p=>p.id),meal:day.meal?.id||null,date:day.date,event:day.event||null,expanded:day.expanded,custom:day.custom})),stays:currentTrip.stayOptions.map(p=>p.id),requestedStops:currentTrip.requestedStops,customDays:currentTrip.customDays===true};
+    return {v:1,plans:currentTrip.plans.map(day=>({borough:day.borough,stops:day.stops.map(p=>p.id),meal:day.meal?.id||null,date:day.date,event:day.event||null,expanded:day.expanded,custom:day.custom,walkId:getWalkRoute(day.walkId)?.id||null})),stays:currentTrip.stayOptions.map(p=>p.id),requestedStops:currentTrip.requestedStops,customDays:currentTrip.customDays===true};
 }
 function sharedPlanUrl() {
     const url=new URL(location.href);url.search='';url.searchParams.set('plan',JSON.stringify(planPayload()));return url.href;
@@ -550,7 +612,7 @@ const incomingWalk=window.NYC_WALKS?.find(w=>w.id===incomingParams.get('walk'));
 if (incomingWalk) {
     const entries=incomingWalk.steps.map(step=>plannerPlaces.find(p=>p.id===step.id)).filter(Boolean);
     const stops=entries.filter(p=>p.type==='visit');
-    currentTrip={plans:[{borough:incomingWalk.borough,stops,meal:entries.find(p=>p.type==='eat')||null,date:null,event:null,expanded:false}],stayOptions:[],requestedStops:stops.length};
+    currentTrip={plans:[{borough:incomingWalk.borough,stops,meal:entries.find(p=>p.type==='eat')||null,date:null,event:null,expanded:false,walkId:incomingWalk.id}],stayOptions:[],requestedStops:stops.length};
     document.getElementById('planner-summary').textContent=`${incomingWalk.title}: ${incomingWalk.transit}`;
     renderCurrentTrip();plannerResults.scrollIntoView({block:'start'});
 } else if (incomingParams.has('place')) {
@@ -561,7 +623,7 @@ if (incomingWalk) {
         const saved=JSON.parse(incomingParams.get('plan'));
         if(saved.v!==1||!Array.isArray(saved.plans)||saved.plans.length>14) throw Error('Invalid plan');
         const lookup=id=>plannerPlaces.find(p=>p.id===id&&p.status!=='closed');
-        currentTrip={plans:saved.plans.map(day=>({borough:String(day.borough),stops:day.stops.slice(0,8).map(lookup).filter(Boolean),meal:lookup(day.meal),date:day.date,event:day.event && /^https:\/\//.test(day.event.source||'') ? day.event : null,expanded:day.expanded,custom:day.custom===true})),stayOptions:(saved.stays||[]).map(lookup).filter(Boolean),requestedStops:saved.requestedStops||3,customDays:saved.customDays===true,summaryBase:"Shared trip outline. Edit any stop, then copy a new link."};
+        currentTrip={plans:saved.plans.map(day=>({borough:String(day.borough),stops:day.stops.slice(0,8).map(lookup).filter(Boolean),meal:lookup(day.meal),date:day.date,event:day.event && /^https:\/\//.test(day.event.source||'') ? day.event : null,expanded:day.expanded,custom:day.custom===true,walkId:getWalkRoute(day.walkId)?.id||null})),stayOptions:(saved.stays||[]).map(lookup).filter(Boolean),requestedStops:saved.requestedStops||3,customDays:saved.customDays===true,summaryBase:"Shared trip outline. Edit any stop, then copy a new link."};
         document.getElementById('planner-summary').textContent=currentTrip.summaryBase;
         renderCurrentTrip();
     } catch {document.getElementById('planner-summary').textContent='This shared plan could not be opened.';plannerResults.hidden=false;}

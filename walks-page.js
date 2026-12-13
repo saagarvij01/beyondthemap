@@ -2,6 +2,7 @@ const walkGrid = document.getElementById("walks-grid");
 const selectedWalk = document.body.dataset.walkId || new URLSearchParams(location.search).get("walk");
 const walks = selectedWalk ? window.NYC_WALKS.filter(walk => walk.id === selectedWalk) : window.NYC_WALKS;
 if (!walks.length) walkGrid.textContent = "That walk was not found. Choose a route from the Explore page.";
+walkGrid.classList.toggle("walks-grid--detail", Boolean(selectedWalk));
 
 function textNode(tag, className, value) {
     const element = document.createElement(tag);
@@ -10,34 +11,59 @@ function textNode(tag, className, value) {
     return element;
 }
 
-function drawWalkMap(element, walk) {
+function routeMarkerIcon(index, active) {
+    return L.divIcon({
+        className: "walk-map-number-shell",
+        html: `<span class="walk-map-number${active ? " walk-map-number--active" : ""}">${index + 1}</span>`,
+        iconSize: [30, 30],
+        iconAnchor: [15, 15]
+    });
+}
+
+function drawWalkMap(element, walk, controller) {
     if (typeof L === "undefined") {
-        element.textContent = "The map could not load. Use the stop links and transit notes above.";
+        element.textContent = "The map could not load. Use the stop links and transit notes beside the route.";
         return;
     }
     const points = walk.steps.map(step => window.NYC_PLACES.find(place => place.id === step.id)).filter(Boolean);
     const map = L.map(element, {scrollWheelZoom:false, zoomAnimation:false, fadeAnimation:false});
+    controller.map = map;
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution:"&copy; OpenStreetMap contributors", maxZoom:19
     }).addTo(map);
     const bounds = [];
     if (walk.startPoint) {
         const start = [walk.startPoint.lat, walk.startPoint.lng];
-        L.marker(start).addTo(map).bindPopup(walk.startPoint.label);
+        L.marker(start).addTo(map).bindPopup(`Start: ${walk.startPoint.label}`);
         bounds.push(start);
     }
     points.forEach((place, index) => {
         const coordinates = [place.lat, place.lng];
-        const icon = L.divIcon({
-            className: "walk-map-number-shell",
-            html: `<span class="walk-map-number">${index + 1}</span>`,
-            iconSize: [30, 30],
-            iconAnchor: [15, 15]
-        });
-        L.marker(coordinates, {icon, title: `${index + 1}. ${place.name}`}).addTo(map).bindPopup(`${index + 1}. ${place.name}`);
+        const marker = L.marker(coordinates, {
+            icon: routeMarkerIcon(index, false),
+            title: `${index + 1}. ${place.name}`
+        }).addTo(map).bindPopup(`${index + 1}. ${place.name}`);
+        controller.markers.set(place.id, {marker, index});
         bounds.push(coordinates);
     });
     if (bounds.length) map.fitBounds(bounds, {padding:[32,32], maxZoom:14, animate:false});
+    if (controller.activeId) focusRouteStop(controller, controller.activeId);
+}
+
+function focusRouteStop(controller, placeId) {
+    controller.activeId = placeId;
+    for (const [id, {marker, index}] of controller.markers) {
+        marker.setIcon(routeMarkerIcon(index, id === placeId));
+    }
+    const selected = controller.markers.get(placeId);
+    if (selected && controller.map) {
+        controller.map.setView(selected.marker.getLatLng(), Math.max(controller.map.getZoom(), 15), {animate:false});
+        selected.marker.openPopup();
+    }
+    controller.list.querySelectorAll(".walk-stop-focus").forEach(button => {
+        const active = button.dataset.stopId === placeId;
+        button.setAttribute("aria-pressed", String(active));
+    });
 }
 
 function legDirections(walk, step, index) {
@@ -66,20 +92,62 @@ function routeMapUrl(walk) {
     return url.href;
 }
 
+function createTimeBudget(walk) {
+    const section = document.createElement("section");
+    section.className = "walk-time-budget";
+    const heading = textNode("h3", "", "Time budget");
+    heading.id = `time-budget-${walk.id}`;
+    section.setAttribute("aria-labelledby", heading.id);
+    section.append(heading);
+    const list = document.createElement("ul");
+    for (const segment of walk.timeBudget || []) {
+        const item = document.createElement("li");
+        item.append(textNode("span", "", segment.label), textNode("strong", "", segment.time));
+        list.append(item);
+    }
+    section.append(list, textNode("p", "", walk.durationScope));
+    return section;
+}
+
 for (const walk of walks) {
     const article = document.createElement("article");
     article.className = "walk-card";
     const heading = textNode("h2", "", walk.title);
     const meta = textNode("p", "walk-meta", `${walk.borough} · ${walk.duration}`);
     const mode = textNode("p", "walk-mode", walk.routeLabel);
-    const summary = textNode("p", "", walk.summary);
+    const summary = textNode("p", "walk-summary", walk.summary);
     const start = textNode("p", "walk-start", `Start: ${walk.start}`);
     const list = document.createElement("ol");
     list.className = "walk-stops";
+    const mapPanel = selectedWalk ? document.createElement("div") : null;
+    const map = selectedWalk ? document.createElement("div") : null;
+    const mapId = `walk-map-${walk.id}`;
+    if (map) {
+        mapPanel.className = "walk-map-panel";
+        map.id = mapId;
+        map.className = "walk-map";
+        map.setAttribute("role", "region");
+        map.setAttribute("aria-label", `Map of ${walk.title} stops`);
+        mapPanel.append(map);
+    }
+    const controller = {map:null, markers:new Map(), activeId:null, list};
+
     for (const [index, step] of walk.steps.entries()) {
         const place = window.NYC_PLACES.find(item => item.id === step.id);
         if (!place) continue;
         const item = document.createElement("li");
+        const focus = selectedWalk ? textNode("button", "walk-stop-focus", "") : textNode("strong", "walk-stop-static", place.name);
+        if (selectedWalk) {
+            focus.type = "button";
+            focus.dataset.stopId = place.id;
+            focus.setAttribute("aria-controls", mapId);
+            focus.setAttribute("aria-pressed", "false");
+            focus.append(
+                textNode("span", "walk-stop-number", String(index + 1).padStart(2, "0")),
+                textNode("span", "", place.name)
+            );
+            focus.addEventListener("click", () => focusRouteStop(controller, place.id));
+        }
         const leg = document.createElement("div");
         leg.className = "walk-leg";
         leg.append(
@@ -100,9 +168,15 @@ for (const walk of walks) {
         }
         const link = textNode("a", "", "See stop on map →");
         link.href = `map.html?place=${encodeURIComponent(place.id)}`;
-        item.append(textNode("strong", "", place.name), textNode("p", "", step.tip), leg, link);
+        item.append(focus, textNode("p", "walk-stop-tip", step.tip), leg, link);
         list.append(item);
     }
+
+    const routeLayout = document.createElement("div");
+    routeLayout.className = selectedWalk ? "walk-route-layout walk-route-layout--detail" : "walk-route-layout";
+    routeLayout.append(list);
+    if (mapPanel) routeLayout.append(mapPanel);
+    const budget = createTimeBudget(walk);
     const timing = textNode("p", "walk-timing", `Timing: ${walk.timingFact}`);
     const transit = textNode("p", "", `Getting around: ${walk.transit}`);
     const access = textNode("p", "", `Access: ${walk.access}`);
@@ -114,7 +188,7 @@ for (const walk of walks) {
         route.href = `walk-${encodeURIComponent(walk.id)}.html`;
         actions.append(route);
     }
-    const mapLink = textNode("a", "", "Map the stops →");
+    const mapLink = textNode("a", "", "Open numbered route map →");
     mapLink.href = routeMapUrl(walk);
     const plan = textNode("a", "", "Add to trip →");
     plan.href = `planner.html?walk=${encodeURIComponent(walk.id)}`;
@@ -129,7 +203,7 @@ for (const walk of walks) {
         returnUrl.searchParams.set("destination", walk.startPoint
             ? `${walk.startPoint.lat},${walk.startPoint.lng}`
             : walk.start);
-        returnUrl.searchParams.set("travelmode", walk.routeType === "ferry-bus" ? "transit" : "transit");
+        returnUrl.searchParams.set("travelmode", "transit");
         returnLink.href = returnUrl.href;
         returnLink.target = "_blank";
         returnLink.rel = "noopener noreferrer";
@@ -146,15 +220,7 @@ for (const walk of walks) {
         link.rel = "noopener noreferrer";
         sources.append(link);
     });
-    article.append(meta, mode, heading, summary, start, list, timing, transit, access, fallback);
-    if (selectedWalk) {
-        const map = document.createElement("div");
-        map.className = "walk-map";
-        map.setAttribute("role", "region");
-        map.setAttribute("aria-label", `Map of ${walk.title} stops`);
-        article.append(map);
-        walkGrid.append(article);
-        requestAnimationFrame(() => drawWalkMap(map, walk));
-    } else walkGrid.append(article);
-    article.append(actions, sources);
+    article.append(meta, mode, heading, summary, start, routeLayout, budget, timing, transit, access, fallback, actions, sources);
+    walkGrid.append(article);
+    if (map) requestAnimationFrame(() => drawWalkMap(map, walk, controller));
 }
