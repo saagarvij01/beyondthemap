@@ -54,16 +54,19 @@
 
     <main id="main" class="planner-page">
         <section class="container planner-intro">
-            <h1 class="section-heading">Plan your New York trip.</h1>
-            <p>Set your pace and pick a few interests. We’ll shape a flexible day-by-day outline with sights, a nearby place to eat, and hotel ideas to look into.</p>
+            <h1 class="section-heading">Build a flexible New York itinerary.</h1>
+            <p>Choose curated places, set a pace, and make the plan your own.</p>
         </section>
 
-        <section class="planner-builder" aria-labelledby="planner-form-title">
-            <div class="container planner-layout">
+        <section class="planner-builder">
+            <div class="container">
+                <details class="planner-settings" id="planner-settings" open>
+                    <summary>Trip settings <span>Adjust days, pace, budget, and borough</span></summary>
+                    <div class="planner-layout">
                 <div class="planner-side-note">
                     <h2 id="planner-form-title">Choose your trip details.</h2>
                     <p>Choose what matters most. You can change any stop later, and the map links make it easy to explore each neighborhood.</p>
-                    <p class="planner-disclaimer">This is a local recommendation tool, not a connected AI service. It doesn’t check live hours, hotel rates, reservations, or availability, and it doesn’t save your answers.</p>
+                    <p class="planner-disclaimer">Before you go, verify venue hours, transit, prices, and availability with official sources.</p>
                 </div>
 
                 <form id="planner-form" class="planner-form">
@@ -148,6 +151,8 @@
 
                     <button class="primary-button planner-submit" type="submit">Build my trip outline <span aria-hidden="true">&rarr;</span></button>
                 </form>
+                    </div>
+                </details>
             </div>
         </section>
 
@@ -175,14 +180,17 @@
 
             <div id="planner-days-output" class="planner-days-output"></div>
 
-            <section class="planner-stays" aria-labelledby="planner-stays-title">
+            <details class="planner-stays">
+                <summary id="planner-stays-title">Compare places to stay</summary>
                 <div class="section-label">A few bases to compare</div>
-                <h3 id="planner-stays-title">Places to stay.</h3>
                 <p>These hotels match your selected budget tier. Check current prices, location, accessibility, and cancellation terms before booking.</p>
                 <div id="planner-stays-output" class="planner-stays-grid"></div>
-            </section>
+            </details>
 
-            <p class="planner-footnote">Suggestions are drawn from this site’s place directory. Travel times, schedules, ticket costs, menus, and room availability can change; confirm details with the linked official sites.</p>
+            <details class="planner-before-go">
+                <summary>Before you go</summary>
+                <p>Suggestions are drawn from this site’s place directory. Travel times, schedules, ticket costs, menus, and room availability can change; confirm details with the linked official sites.</p>
+            </details>
         </section>
     </main>
 

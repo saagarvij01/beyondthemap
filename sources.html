@@ -53,6 +53,15 @@
                 <a class="learn-more" href="#research">Research</a>
                 <a class="learn-more" href="#photo-credits">Photo credits and venue references</a>
             </div>
+            <nav class="source-toc" aria-label="Sources page contents">
+                <a href="#research">Research links</a>
+                <a href="#photo-credits">Photo credits</a>
+                <a href="#credits-manhattan">Manhattan</a>
+                <a href="#credits-brooklyn">Brooklyn</a>
+                <a href="#credits-queens">Queens</a>
+                <a href="#credits-the-bronx">The Bronx</a>
+                <a href="#credits-staten-island">Staten Island</a>
+            </nav>
         </div>
         <section class="research-section" id="research" aria-labelledby="research-title">
             <h2 id="research-title">Research</h2>
@@ -119,7 +128,7 @@
         <section class="research-section" id="photo-credits" aria-labelledby="photo-credits-title">
             <h2 id="photo-credits-title">Photo credits and venue references</h2>
             <p>Place photographs come from Wikimedia Commons files with a named creator and a reuse license or public-domain statement. Nearby views and menu photos are labeled when they stand in for a photograph of the exact location. Each place also links to a venue or area reference.</p>
-            <p>Each photo entry links directly to its original file and license. Photos may be cropped to fit cards; the original source page gives full attribution and reuse conditions. Venue links support place information, while organizers and public agencies support event and travel details.</p>
+            <p>Open a place entry for its source, license, venue reference, and last-checked note. Photos may be cropped for cards; the linked original gives full attribution and reuse conditions.</p>
             <div class="source-filters">
                 <label class="source-search" for="source-search">Find a place or creator
                     <input type="search" id="source-search" class="map-search" placeholder="Place, creator, or publisher">
@@ -133,7 +142,7 @@
                 </label>
             </div>
             <p id="source-count" role="status"></p>
-            <ul class="credit-list" id="source-list"></ul>
+            <div class="source-groups" id="source-list"></div>
             <noscript><p>Enable JavaScript to browse the individual photo credits and venue links.</p></noscript>
         </section>
     </main>

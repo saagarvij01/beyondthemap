@@ -20,6 +20,8 @@ function updateMapAreas() {
     mapArea.value = areas.includes(current) ? current : "";
 }
 const mapElement = document.getElementById("city-map");
+const mapPage = document.querySelector(".map-page");
+const mobileMap = window.matchMedia("(max-width: 760px)");
 const selectedPanel = document.getElementById("map-selected");
 const query = new URLSearchParams(window.location.search);
 const focusedIds = new Set((query.get("ids") || "").split(",").filter(Boolean));
@@ -83,24 +85,47 @@ function selectPlace(place, focusPanel = false) {
     const checked = makeElement("p", "map-selected-checked", place.checkedAt
         ? `Visitor details checked ${place.checkedAt}. Recheck before traveling.`
         : "Current hours and operating status have not been independently checked.");
+    const close = makeElement("button", "map-selected-close", "Close details");
+    close.type = "button";
+    close.addEventListener("click", () => {
+        cityMap?.closePopup();
+        selectedPanel.hidden = true;
+        mapPage.classList.remove("map-has-selection");
+        const url = new URL(window.location.href);
+        url.searchParams.delete("place");
+        history.replaceState(null, "", url);
+    });
+    const directions = makeElement("a", "map-selected-primary", "Directions ↗");
+    directions.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place.lat + "," + place.lng)}`;
+    directions.target = "_blank";
+    directions.rel = "noopener noreferrer";
+    const moreActions = makeElement("details", "map-selected-more");
+    moreActions.append(makeElement("summary", "", "More actions"));
     const actions = makeElement("div", "map-selected-actions");
     const reference = makeElement("a", "", place.website.includes("openstreetmap.org/search") ? "Area map reference ↗" : "Operator details ↗");
     reference.href = place.website;
-    const directions = makeElement("a", "", "Directions ↗");
-    directions.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place.lat + "," + place.lng)}`;
     const plan = makeElement("a", "", "Start a plan here →");
     plan.href = `planner.html?place=${encodeURIComponent(place.id)}`;
     const source = makeElement("a", "", "Source & photo credit →");
     source.href = `sources.html#${encodeURIComponent(place.id)}`;
-    actions.append(reference, directions, plan, source);
-    for (const link of [reference, directions]) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
-    selectedPanel.replaceChildren(title, area, description, where, tip, checked, actions);
+    actions.append(reference, plan, source);
+    reference.target = "_blank";
+    reference.rel = "noopener noreferrer";
+    moreActions.append(actions);
+    const information = makeElement("details", "map-selected-information");
+    information.append(makeElement("summary", "", "Place details and visitor notes"), description, where, tip, checked);
+    information.open = !mobileMap.matches;
+    selectedPanel.replaceChildren(title, area, close, directions, moreActions, information);
     if (window.NYC_HAS_DOCUMENTED_PHOTO?.(place)) {
         const credit = window.NYC_PHOTO_CREDITS[place.id];
-        selectedPanel.append(makeElement("p", "map-selected-credit", `Photo: ${credit.credit} · ${credit.license}`));
+        information.append(makeElement("p", "map-selected-credit", `Photo: ${credit.credit} · ${credit.license}`));
     }
     selectedPanel.hidden = false;
-    if (focusPanel) { selectedPanel.scrollIntoView({block: "nearest"}); selectedPanel.focus(); }
+    mapPage.classList.add("map-has-selection");
+    if (focusPanel) {
+        if (!mobileMap.matches) selectedPanel.scrollIntoView({block: "nearest"});
+        selectedPanel.focus();
+    }
 }
 
 function createMapEntry(place) {
@@ -132,6 +157,7 @@ function createMapEntry(place) {
     );
     button.addEventListener("click", () => {
         selectPlace(place, true);
+        if (mobileMap.matches) setMapView("map");
         const marker = markerById.get(place.id);
         if (!cityMap || !marker) return;
 
@@ -139,10 +165,12 @@ function createMapEntry(place) {
             markerLayer.zoomToShowLayer(marker, () => {
                 cityMap.setView(marker.getLatLng(), 16);
                 marker.openPopup();
+                if (mobileMap.matches) mapElement.scrollIntoView({block: "start"});
             });
         } else {
             cityMap.setView(marker.getLatLng(), 16);
             marker.openPopup();
+            if (mobileMap.matches) mapElement.scrollIntoView({block: "start"});
         }
     });
 
@@ -317,6 +345,7 @@ if (typeof L === "undefined") {
             const url = new URL(window.location.href);
             url.searchParams.set("place", place.id);
             history.replaceState(null, "", url);
+            if (mobileMap.matches) cityMap.closePopup();
         });
         markerById.set(place.id, marker);
     });
@@ -345,10 +374,12 @@ if (targetPlace && cityMap) {
             markerLayer.zoomToShowLayer(marker, () => {
                 cityMap.setView(marker.getLatLng(), 16);
                 marker.openPopup();
+                if (mobileMap.matches) mapElement.scrollIntoView({block: "start"});
             });
         } else {
             cityMap.setView(marker.getLatLng(), 16);
             marker.openPopup();
+            if (mobileMap.matches) mapElement.scrollIntoView({block: "start"});
         }
     }
 }
@@ -373,16 +404,25 @@ if (orderedIds.length) {
         button.type = "button";
         button.addEventListener("click", () => {
             selectPlace(place, true);
+            if (mobileMap.matches) {
+                setMapView("map");
+                mapElement.scrollIntoView({
+                    block: "start",
+                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+                });
+            }
             const marker = markerById.get(place.id);
             if (!cityMap || !marker) return;
             if (markerLayer.zoomToShowLayer) {
                 markerLayer.zoomToShowLayer(marker, () => {
                     cityMap.setView(marker.getLatLng(), 16);
                     marker.openPopup();
+                    if (mobileMap.matches) mapElement.scrollIntoView({block: "start"});
                 });
             } else {
                 cityMap.setView(marker.getLatLng(), 16);
                 marker.openPopup();
+                if (mobileMap.matches) mapElement.scrollIntoView({block: "start"});
             }
         });
         item.append(button);
@@ -390,7 +430,6 @@ if (orderedIds.length) {
     });
 }
 
-const mapPage=document.querySelector('.map-page');
 const mapViewMap=document.getElementById('map-view-map');
 const mapViewList=document.getElementById('map-view-list');
 if (typeof L !== 'undefined') mapPage.classList.add('map-mobile-enhanced');

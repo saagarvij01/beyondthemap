@@ -2,6 +2,30 @@ const sourceList = document.getElementById("source-list");
 const sourceSearch = document.getElementById("source-search");
 const sourceRights = document.getElementById("source-rights");
 const sourceCount = document.getElementById("source-count");
+const boroughGroups = new Map();
+
+function boroughKey(borough) {
+    return ({
+        Manhattan: "manhattan",
+        Brooklyn: "brooklyn",
+        Queens: "queens",
+        "The Bronx": "the-bronx",
+        "Staten Island": "staten-island"
+    })[borough] || borough.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+for (const borough of ["Manhattan", "Brooklyn", "Queens", "The Bronx", "Staten Island"]) {
+    const section = document.createElement("section");
+    section.className = "source-group";
+    section.id = `credits-${boroughKey(borough)}`;
+    const heading = document.createElement("h3");
+    heading.textContent = borough;
+    const list = document.createElement("ul");
+    list.className = "credit-list";
+    section.append(heading, list);
+    sourceList.append(section);
+    boroughGroups.set(borough, {section, list, entries: []});
+}
 
 function sourceLink(url, label) {
     const link = document.createElement("a");
@@ -17,17 +41,14 @@ const sourceEntries = [...window.NYC_PLACES]
         const details = window.NYC_PHOTO_CREDITS[place.id] || {};
         const documented = window.NYC_HAS_DOCUMENTED_PHOTO(place);
         const entry = document.createElement("li");
+        entry.className = "source-entry";
         entry.id = place.id;
-
-        const title = document.createElement("h3");
-        title.textContent = place.name;
-        const byline = document.createElement("p");
+        const byline = document.createElement("span");
+        byline.className = "source-entry-summary";
         if (documented) {
             if (image.representative) byline.append(window.NYC_PHOTO_LABEL(place) + " · ");
             byline.append("Photo by " + details.credit + " · ");
-            byline.append(details.licenseUrl
-                ? sourceLink(details.licenseUrl, details.license)
-                : details.license);
+            byline.append(details.license);
             byline.append(" · Cropped for card display when needed");
         } else {
             byline.textContent = "Original site illustration; no place photograph is shown because reuse rights were not documented.";
@@ -35,23 +56,51 @@ const sourceEntries = [...window.NYC_PLACES]
 
         const links = document.createElement("div");
         links.className = "credit-links";
-        if (documented) links.append(sourceLink(image.source, "Original photo and attribution"));
+        if (documented) {
+            links.append(sourceLink(image.source, "Original photo and attribution"));
+            if (details.licenseUrl) links.append(sourceLink(details.licenseUrl, "License details"));
+        }
         links.append(sourceLink(place.website, place.status === "closed" ? "Venue history" : place.website.includes("openstreetmap.org/search") ? "Area map reference" : "Venue or operator source"));
         const checked = document.createElement("p");
         checked.className = "source-check-date";
         checked.textContent = place.checkedAt
             ? `Visitor details last checked ${place.checkedAt}. Hours, menus, and access can change.`
             : "Current hours and operating status have not been independently checked; use the linked source before traveling.";
-        entry.append(title, byline, checked, links);
+        const disclosure = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.append(document.createTextNode(place.name), byline);
+        const content = document.createElement("div");
+        content.className = "source-entry-content";
+        content.append(checked, links);
+        disclosure.append(summary, content);
+        entry.append(disclosure);
         return {
             entry,
+            borough: place.borough,
             documented,
             representative: Boolean(image?.representative),
             searchText: [place.name, place.borough, place.neighborhood, details.credit, details.license].join(" ").toLowerCase()
         };
     });
 
-sourceList.replaceChildren(...sourceEntries.map(({entry}) => entry));
+for (const item of sourceEntries) {
+    let group = boroughGroups.get(item.borough);
+    if (!group) {
+        const section = document.createElement("section");
+        section.className = "source-group";
+        section.id = `credits-${boroughKey(item.borough)}`;
+        const heading = document.createElement("h3");
+        heading.textContent = item.borough || "Other";
+        const list = document.createElement("ul");
+        list.className = "credit-list";
+        section.append(heading, list);
+        sourceList.append(section);
+        group = {section, list, entries: []};
+        boroughGroups.set(item.borough, group);
+    }
+    group.list.append(item.entry);
+    group.entries.push(item);
+}
 
 function filterSources() {
     const query = sourceSearch.value.trim().toLowerCase();
@@ -60,6 +109,9 @@ function filterSources() {
         const matchesRights = !sourceRights.value || representative === (sourceRights.value === "area");
         entry.hidden = !searchText.includes(query) || !matchesRights;
         if (!entry.hidden) shown += 1;
+    }
+    for (const {section, entries} of boroughGroups.values()) {
+        section.hidden = !entries.some(({entry}) => !entry.hidden);
     }
     const credited = sourceEntries.filter(({documented}) => documented).length;
     sourceCount.textContent = `Showing ${shown} of ${sourceEntries.length} place entries. ${credited} photographs with creator and license details; ${sourceEntries.length - credited} illustrated listings. Representative photos are labeled by what they show.`;

@@ -1,6 +1,7 @@
 const plannerPlaces = window.NYC_PLACES;
 const plannerForm = document.getElementById("planner-form");
 const plannerResults = document.getElementById("planner-results");
+const plannerSettings = document.getElementById("planner-settings");
 const dayOutput = document.getElementById("planner-days-output");
 const stayOutput = document.getElementById("planner-stays-output");
 const selectedTripEvent = readTripEvent(window.location.search);
@@ -67,10 +68,13 @@ function getWalkRoute(id) {
     return window.NYC_WALKS?.find(walk => walk.id === id) || null;
 }
 
-function createWalkRouteReference(walk) {
+function createWalkRouteReference(walk, edited = false) {
+    const disclosure = makeElement("details", "planner-original-route");
+    const routeLabel = walk.routeType === "ferry-bus" ? "Original ferry and bus route" : "Original walking route";
+    disclosure.append(makeElement("summary", "", `${routeLabel} · route notes and time budget`));
     const section = makeElement("section", "planner-pinned-walk");
     section.append(
-        makeElement("p", "planner-card-kicker", "Original outing · kept as a route reference"),
+        makeElement("p", "planner-card-kicker", edited ? "Saved route reference · edited plan differs" : "Saved route reference"),
         makeElement("h4", "", walk.title),
         makeElement("p", "", `${walk.routeLabel} · Time on outing: ${walk.duration}. Return travel: ${walk.returnTravel}.`),
         makeElement("p", "", `Start: ${walk.start}`),
@@ -100,7 +104,7 @@ function createWalkRouteReference(walk) {
     }
     if (walk.returnPlan) section.append(makeElement("p", "planner-walk-return", `Return: ${walk.returnPlan}`));
     const links = makeElement("div", "planner-walk-links");
-    const fullRoute = makeElement("a", "", "Open full route and directions →");
+    const fullRoute = makeElement("a", "", routeLabel + " →");
     fullRoute.href = `walk-${encodeURIComponent(walk.id)}.html`;
     const map = makeElement("a", "", "Map original outing →");
     const mapUrl = new URL("map.html", location.href);
@@ -109,7 +113,8 @@ function createWalkRouteReference(walk) {
     map.href = mapUrl.href;
     links.append(fullRoute, map);
     section.append(links);
-    return section;
+    disclosure.append(section);
+    return disclosure;
 }
 
 function distanceBetween(first, second) {
@@ -247,6 +252,143 @@ function createMealCard(place) {
     return card;
 }
 
+function dayPlaces(plan) {
+    return [...plan.stops, ...(plan.meal ? [plan.meal] : [])];
+}
+
+function isWalkPlanEdited(plan, walk) {
+    if (!walk) return false;
+    const originalStops = walk.steps
+        .map(step => plannerPlaces.find(place => place.id === step.id))
+        .filter(place => place?.type === "visit");
+    const originalMeal = walk.steps
+        .map(step => plannerPlaces.find(place => place.id === step.id))
+        .find(place => place?.type === "eat") || null;
+    return originalStops.length !== plan.stops.length ||
+        originalStops.some((place, index) => place.id !== plan.stops[index]?.id) ||
+        (originalMeal?.id || null) !== (plan.meal?.id || null);
+}
+
+function directionsToStop(plan, places, index, walk, edited) {
+    const destination = places[index];
+    if (!destination) return null;
+    const url = new URL("https://www.google.com/maps/dir/");
+    url.searchParams.set("api", "1");
+    url.searchParams.set("destination", `${destination.lat},${destination.lng}`);
+
+    const previous = places[index - 1];
+    const originalStep = !edited && walk?.steps.find(step => step.id === destination.id);
+    const routePosition = originalStep ? walk.steps.indexOf(originalStep) : -1;
+    if (previous) {
+        url.searchParams.set("origin", `${previous.lat},${previous.lng}`);
+    } else if (walk?.routeType === "ferry-bus" && walk.startPoint) {
+        url.searchParams.set("origin", `${walk.startPoint.lat},${walk.startPoint.lng}`);
+    } else if (routePosition > 0) {
+        const previousStep = walk.steps[routePosition - 1];
+        const previousPlace = plannerPlaces.find(place => place.id === previousStep.id);
+        if (previousPlace) url.searchParams.set("origin", `${previousPlace.lat},${previousPlace.lng}`);
+    }
+
+    const mode = originalStep?.leg?.travelMode ||
+        (walk?.routeType === "ferry-bus" ? "transit" : "walking");
+    url.searchParams.set("travelmode", mode);
+    return url.href;
+}
+
+function createDayQuickView(plan, index, places, walk, edited) {
+    const quick = makeElement("section", "planner-day-quick");
+    quick.setAttribute("aria-label", `Day ${index + 1} at a glance`);
+    quick.append(makeElement("p", "planner-card-kicker", "At a glance"));
+    const start = walk?.start || places[0]?.name || plan.event?.location || "Choose a start point";
+    quick.append(makeElement("p", "", `Start: ${start}`));
+    if (walk) {
+        quick.append(
+            makeElement("p", "", `${edited ? "Original transport (not recalculated)" : "Getting around"}: ${walk.routeLabel}`),
+            makeElement("p", "", edited
+                ? `Original time budget (${walk.duration}) is provisional. Return travel: ${walk.returnTravel}.`
+                : `Time on outing: ${walk.duration}. Return travel: ${walk.returnTravel}.`)
+        );
+        if (walk.routeType === "ferry-bus" && walk.startPoint?.label) {
+            quick.append(makeElement("p", "", `${edited ? "Original return point (recheck)" : "Return point"}: ${walk.startPoint.label}`));
+        }
+    }
+    if (places.length) {
+        const ordered = makeElement("ol", "planner-quick-stops");
+        places.forEach(place => ordered.append(makeElement("li", "", place.name)));
+        quick.append(ordered);
+    } else {
+        quick.append(makeElement("p", "", "No sightseeing stops yet. Open the day controls to add one."));
+    }
+    if (edited) {
+        quick.append(makeElement("p", "planner-edited-warning", "This is now a custom stop order. Original directions and timing no longer describe the edited itinerary."));
+    }
+    return quick;
+}
+
+function createNextStop(plan, places, walk, edited, dayIndex) {
+    const next = makeElement("section", "planner-next-stop");
+    next.setAttribute("aria-label", "Next stop");
+    next.tabIndex = -1;
+    next.append(makeElement("p", "planner-card-kicker", "Next stop"));
+    const index = Math.max(0, Math.min(Number(plan.nextStopIndex) || 0, places.length));
+    if (!places.length || index >= places.length) {
+        next.append(makeElement("h4", "", places.length ? "You’ve reached the end of this day" : "Add a stop to begin"));
+        if (places.length) {
+            if (walk?.startPoint) {
+                const back = makeElement("a", "planner-next-directions", `Directions back to ${walk.startPoint.label} ↗`);
+                const url = new URL("https://www.google.com/maps/dir/");
+                url.searchParams.set("api", "1");
+                url.searchParams.set("origin", `${places.at(-1).lat},${places.at(-1).lng}`);
+                url.searchParams.set("destination", `${walk.startPoint.lat},${walk.startPoint.lng}`);
+                url.searchParams.set("travelmode", "transit");
+                back.href = url.href;
+                back.target = "_blank";
+                back.rel = "noopener noreferrer";
+                next.append(back);
+                if (walk.returnPlan) {
+                    next.append(makeElement("p", "planner-next-instruction", edited
+                        ? `Original return notes (recheck from your edited final stop): ${walk.returnPlan}`
+                        : walk.returnPlan));
+                }
+            }
+            const restart = makeElement("button", "planner-next-action", "Start this day again");
+            restart.type = "button";
+            restart.addEventListener("click", () => {
+                plan.nextStopIndex = 0;
+                renderCurrentTrip(dayIndex);
+            });
+            next.append(restart);
+        }
+        return next;
+    }
+
+    const place = places[index];
+    next.append(
+        makeElement("p", "planner-next-progress", `${index + 1} of ${places.length}`),
+        makeElement("h4", "", place.name),
+        makeElement("p", "planner-next-location", `${place.neighborhood} · ${place.borough}`)
+    );
+    const originalStep = !edited && walk?.steps.find(step => step.id === place.id);
+    if (originalStep?.leg?.instruction) {
+        next.append(makeElement("p", "planner-next-instruction", originalStep.leg.instruction));
+    } else if (edited && walk) {
+        next.append(makeElement("p", "planner-next-instruction", "The stop order changed; check the directions for this edited leg before setting out."));
+    }
+    const directions = makeElement("a", "planner-next-directions", "Directions to next stop ↗");
+    directions.href = directionsToStop(plan, places, index, walk, edited);
+    directions.target = "_blank";
+    directions.rel = "noopener noreferrer";
+    next.append(directions);
+    const reached = makeElement("button", "planner-next-action", "Mark this stop reached");
+    reached.type = "button";
+    reached.addEventListener("click", () => {
+        plan.nextStopIndex = index + 1;
+        renderCurrentTrip(dayIndex);
+    });
+    next.append(reached);
+    return next;
+}
+
 function createDayCard(plan, index, stopCount, meal) {
     const card = makeElement("article", "planner-day-card");
     const heading = makeElement("div", "planner-day-heading");
@@ -260,6 +402,11 @@ function createDayCard(plan, index, stopCount, meal) {
     if (plan.expanded) heading.append(makeElement("p", "planner-area-note", "Expanded beyond your preferred borough to fill this day."));
 
     const body = makeElement("div", "planner-day-body");
+    const walk = getWalkRoute(plan.walkId);
+    const edited = isWalkPlanEdited(plan, walk);
+    const places = dayPlaces(plan);
+    body.append(createDayQuickView(plan, index, places, walk, edited));
+    body.append(createNextStop(plan, places, walk, edited, index));
     if (plan.event) {
         const event = plan.event;
         const pinned = makeElement("section", "planner-pinned-event");
@@ -276,17 +423,38 @@ function createDayCard(plan, index, stopCount, meal) {
         );
         body.append(pinned);
     }
-    const walk = getWalkRoute(plan.walkId);
-    if (walk) body.append(createWalkRouteReference(walk));
+    if (walk) body.append(createWalkRouteReference(walk, edited));
+    if (plan.undoStop) {
+        const undo = makeElement("div", "planner-undo-banner");
+        undo.append(makeElement("span", "", `Removed ${plan.undoStop.place.name}.`));
+        const undoButton = makeElement("button", "", "Undo");
+        undoButton.type = "button";
+        undoButton.addEventListener("click", () => {
+            const insertionIndex = Math.min(plan.undoStop.index, plan.stops.length);
+            if ((Number(plan.nextStopIndex) || 0) > insertionIndex) plan.nextStopIndex += 1;
+            plan.stops.splice(insertionIndex, 0, plan.undoStop.place);
+            plan.undoStop = null;
+            renderCurrentTrip(index);
+        });
+        undo.append(undoButton);
+        body.append(undo);
+    }
     const stopList = makeElement("ol", "planner-stops");
     plan.stops.forEach((place, stopIndex) => {
         stopList.append(createStop(place, stopIndex, stopCount, Boolean(plan.event)));
     });
-    if (plan.stops.length) body.append(stopList);
+    const stopDetails = makeElement("details", "planner-stop-details");
+    stopDetails.append(makeElement("summary", "", "Stop details and editing"));
+    if (plan.stops.length) stopDetails.append(stopList);
     if (!plan.stops.length && plan.custom) {
-        body.append(makeElement("p", "planner-custom-day-empty", "No stops selected yet. Use the controls below to choose a borough and add a place."));
+        stopDetails.append(makeElement("p", "planner-custom-day-empty", "No stops selected yet. Use the day controls to choose a borough and add a place."));
     }
-    if (!plan.custom || meal) body.append(createMealCard(meal));
+    if (!plan.custom || meal) stopDetails.append(createMealCard(meal));
+    body.append(stopDetails);
+    const tools = makeElement("details", "planner-day-tools");
+    tools.append(makeElement("summary", "", "Directions, map, and day controls"));
+    tools.append(makeElement("div", "planner-day-tools-content"));
+    body.append(tools);
     card.append(heading, body);
     return card;
 }
@@ -395,6 +563,7 @@ function capacityShortfall(formData) {
 function buildAndRender(data, customDays = false) {
     const trip = buildTrip(data, selectedTripEvent, customDays);
     currentTrip = trip;
+    plannerSettings.open = false;
     dayMaps.forEach(map=>map.remove()); dayMaps=[];
     dayOutput.replaceChildren();
     stayOutput.replaceChildren();
@@ -479,23 +648,26 @@ document.getElementById("planner-capacity-custom").addEventListener("click", () 
 
 document.getElementById("planner-print").addEventListener("click", () => window.print());
 
-function directionsFor(stops, mode = 'walking') {
+function directionsFor(stops, mode = "walking") {
     const coordinates = stops.map(place => `${place.lat},${place.lng}`);
     if (coordinates.length < 2) return null;
-    const url = new URL('https://www.google.com/maps/dir/');
-    url.searchParams.set('api','1');
-    url.searchParams.set('origin',coordinates[0]);
-    url.searchParams.set('destination',coordinates.at(-1));
-    url.searchParams.set('travelmode',mode);
-    if (mode === 'walking' && coordinates.length > 2) url.searchParams.set('waypoints',coordinates.slice(1,-1).join('|'));
+    const url = new URL("https://www.google.com/maps/dir/");
+    url.searchParams.set("api", "1");
+    url.searchParams.set("origin", coordinates[0]);
+    url.searchParams.set("destination", coordinates.at(-1));
+    url.searchParams.set("travelmode", mode);
+    if (coordinates.length > 2) url.searchParams.set("waypoints", coordinates.slice(1, -1).join("|"));
     return url.href;
 }
-function renderCurrentTrip() {
+function renderCurrentTrip(focusDayIndex = null) {
     dayMaps.forEach(map=>map.remove()); dayMaps=[];
     dayOutput.replaceChildren();
     stayOutput.replaceChildren();
     currentTrip.plans.forEach((plan,index) => dayOutput.append(createDayCard(plan,index,currentTrip.requestedStops,plan.meal)));
     currentTrip.stayOptions.forEach((place,index) => stayOutput.append(createStayCard(place,index)));
+    if (!currentTrip.stayOptions.length) {
+        stayOutput.append(makeElement("p", "planner-stays-empty", "No hotel suggestions are saved with this plan. Build a new plan to compare options."));
+    }
     if (currentTrip.customDays) {
         const remainingDays=currentTrip.plans.filter(plan=>plan.custom&&!plan.stops.length).length;
         const remainingNote=remainingDays
@@ -505,30 +677,30 @@ function renderCurrentTrip() {
     }
     decorateEditableDays();
     plannerResults.hidden=false;
+    if (focusDayIndex !== null) {
+        requestAnimationFrame(() => dayOutput.children[focusDayIndex]?.querySelector(".planner-next-stop")?.focus());
+    }
 }
 function decorateEditableDays() {
     if (!currentTrip) return;
     [...dayOutput.children].forEach((dayCard,dayIndex) => {
         const plan=currentTrip.plans[dayIndex];
-        const links=makeElement('div','planner-day-links');
-        if (plan.stops.length) {
-            const map=makeElement('a','',plan.walkId ? 'Map my edited day →' : 'Map day →');
-            map.href='map.html?ids='+plan.stops.map(place=>encodeURIComponent(place.id)).join(',');
+        const tools=dayCard.querySelector(".planner-day-tools-content");
+        const links=makeElement("div","planner-day-links");
+        const walk=getWalkRoute(plan.walkId);
+        const edited=isWalkPlanEdited(plan,walk);
+        const places=dayPlaces(plan);
+        if (places.length) {
+            const mapLabel=walk ? edited ? "Map my edited stops →" : "Map original outing stops →" : "Map day stops →";
+            const map=makeElement("a","",mapLabel);
+            const url=new URL("map.html",location.href);
+            url.searchParams.set("ids",places.map(place=>place.id).join(","));
+            if (walk?.startPoint?.label) url.searchParams.set("start",walk.startPoint.label);
+            map.href=url.href;
             links.append(map);
         }
-        if (plan.walkId) {
-            const walk = getWalkRoute(plan.walkId);
-            if (walk) {
-                const originalMap = makeElement("a", "", "Map original outing →");
-                const url = new URL("map.html", location.href);
-                url.searchParams.set("ids", walk.steps.map(step => step.id).join(","));
-                url.searchParams.set("start", walk.startPoint?.label || walk.start);
-                originalMap.href = url.href;
-                links.append(originalMap);
-            }
-        }
         if (plan.custom) {
-            const boroughChoice=makeElement('select','');
+            const boroughChoice=makeElement("select","");
             boroughChoice.setAttribute('aria-label',`Choose a borough for day ${dayIndex+1}`);
             boroughChoice.append(new Option('Choose a borough…',''));
             ["Manhattan","Brooklyn","Queens","The Bronx","Staten Island"].forEach(borough => {
@@ -539,65 +711,123 @@ function decorateEditableDays() {
                 plan.borough=boroughChoice.value;
                 plan.stops=[];
                 plan.meal=null;
+                plan.nextStopIndex=0;
+                plan.undoStop=null;
                 plan.custom=true;
                 plan.expanded=false;
-                renderCurrentTrip();
+                renderCurrentTrip(dayIndex);
             });
             links.append(boroughChoice);
         }
-        for (const [label, mode] of [['Walking route ↗', 'walking'], ['Transit options ↗', 'transit']]) {
-            const directions = directionsFor(plan.stops, mode);
-            if (!directions) continue;
-            const link = makeElement('a', '', label);
-            link.href = directions;
-            link.target = '_blank';
-            link.rel = 'noopener noreferrer';
-            if (mode === 'transit') link.title = 'Compare transit between the first and last stops, then check each leg';
-            links.append(link);
+        if (places.length > 1) {
+            const modes = walk?.routeType === "ferry-bus"
+                ? [["Transit directions between these stops ↗", "transit"]]
+                : [["Walking directions between these stops ↗", "walking"], ["Transit directions between these stops ↗", "transit"]];
+            for (const [label, mode] of modes) {
+                const directions=directionsFor(places,mode);
+                if (!directions) continue;
+                const link=makeElement("a","",label);
+                link.href=directions;
+                link.target="_blank";
+                link.rel="noopener noreferrer";
+                links.append(link);
+            }
         }
-        const addStop=makeElement('select','');
-        addStop.setAttribute('aria-label',`Add a stop to day ${dayIndex+1}`);
-        addStop.append(new Option('Add a stop…',''));
+        const addStop=makeElement("select","");
+        addStop.setAttribute("aria-label",`Add a stop to day ${dayIndex+1}`);
+        addStop.append(new Option("Add a stop…",""));
         const usedIds=new Set(currentTrip.plans.flatMap(day=>day.stops.map(place=>place.id)));
-        plannerPlaces.filter(place=>place.type==='visit'&&place.status!=='closed'&&place.borough===plan.borough&&!usedIds.has(place.id)).forEach(place=>addStop.append(new Option(place.name,place.id)));
-        addStop.onchange=()=>{const place=plannerPlaces.find(p=>p.id===addStop.value);if(place){plan.stops.push(place);renderCurrentTrip();}};
+        plannerPlaces.filter(place=>place.type==="visit"&&place.status!=="closed"&&place.borough===plan.borough&&!usedIds.has(place.id)).forEach(place=>addStop.append(new Option(place.name,place.id)));
+        addStop.onchange=()=>{
+            const place=plannerPlaces.find(item=>item.id===addStop.value);
+            if(place){
+                if ((Number(plan.nextStopIndex)||0) >= dayPlaces(plan).length) plan.nextStopIndex=plan.stops.length;
+                plan.stops.push(place);
+                plan.undoStop=null;
+                renderCurrentTrip(dayIndex);
+            }
+        };
         links.append(addStop);
-        dayCard.querySelector('.planner-day-body').append(links);
-        const routingNote = makeElement('p', 'planner-routing-note', 'Stop order uses straight-line proximity. Check the walking or transit route before traveling, especially across water.');
-        dayCard.querySelector('.planner-day-body').append(routingNote);
-        const mapBox=makeElement('div','planner-mini-map');
-        mapBox.setAttribute('role','region');
-        mapBox.setAttribute('aria-label',`Map of day ${dayIndex+1} stops in order`);
-        dayCard.querySelector('.planner-day-body').append(mapBox);
-        if (typeof L !== 'undefined' && plan.stops.length) {
+        tools.append(links);
+        tools.append(makeElement("p","planner-routing-note","Stop order is editorial, not live navigation. Check the route and service status before traveling."));
+        const mapBox=makeElement("div","planner-mini-map");
+        mapBox.setAttribute("role","region");
+        mapBox.setAttribute("aria-label",`Map of day ${dayIndex+1} stops in order`);
+        tools.append(mapBox);
+        let dayMap=null;
+        dayCard.querySelector(".planner-day-tools").addEventListener("toggle",()=>{
+            if(dayCard.querySelector(".planner-day-tools").open) requestAnimationFrame(()=>dayMap?.invalidateSize());
+        });
+        if (typeof L !== "undefined" && places.length) {
             requestAnimationFrame(()=>{
                 if (!mapBox.isConnected) return;
-                const dayMap=L.map(mapBox,{scrollWheelZoom:false,zoomAnimation:false,fadeAnimation:false}).setView([plan.stops[0].lat,plan.stops[0].lng],13);
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:19}).addTo(dayMap);
-                plan.stops.forEach((place,i)=>L.marker([place.lat,place.lng]).addTo(dayMap).bindPopup(`${i+1}. ${place.name}`));
-                dayMap.fitBounds(L.latLngBounds(plan.stops.map(place=>[place.lat,place.lng])),{padding:[28,28],maxZoom:14,animate:false});
+                dayMap=L.map(mapBox,{scrollWheelZoom:false,zoomAnimation:false,fadeAnimation:false}).setView([places[0].lat,places[0].lng],13);
+                L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"&copy; OpenStreetMap contributors",maxZoom:19}).addTo(dayMap);
+                places.forEach((place,i)=>L.marker([place.lat,place.lng]).addTo(dayMap).bindPopup(`${i+1}. ${place.name}`));
+                dayMap.fitBounds(L.latLngBounds(places.map(place=>[place.lat,place.lng])),{padding:[28,28],maxZoom:14,animate:false});
                 dayMaps.push(dayMap);
+                if(dayCard.querySelector(".planner-day-tools").open) dayMap.invalidateSize();
             });
-        } else mapBox.textContent=plan.stops.length
-            ? 'The map needs an internet connection. Use the stop links and directions above.'
+        } else mapBox.textContent=places.length
+            ? "The map needs an internet connection. Use the stop links and directions above."
             : plan.custom
-                ? 'Choose a borough and add a stop to begin this day.'
-                : 'No stops yet. Use Add a stop above.';
-        [...dayCard.querySelectorAll('.planner-stop')].forEach((stop,stopIndex)=>{
-            const controls=makeElement('div','planner-stop-actions');
-            const remove=makeElement('button','','Remove');remove.type='button';remove.setAttribute('aria-label',`Remove ${plan.stops[stopIndex].name}`);remove.onclick=()=>{plan.stops.splice(stopIndex,1);renderCurrentTrip();};controls.append(remove);
-            for (const [label,shift] of [['Earlier',-1],['Later',1]]) {const next=stopIndex+shift;if(next<0||next>=plan.stops.length) continue;const button=makeElement('button','',label);button.type='button';button.setAttribute('aria-label',`Move ${plan.stops[stopIndex].name} ${label.toLowerCase()}`);button.onclick=()=>{[plan.stops[stopIndex],plan.stops[next]]=[plan.stops[next],plan.stops[stopIndex]];renderCurrentTrip();};controls.append(button);}
-            const select=makeElement('select','','');select.setAttribute('aria-label',`Replace ${plan.stops[stopIndex].name}`);
-            select.append(new Option('Replace with…',''));
+                ? "Choose a borough and add a stop to begin this day."
+                : "No stops yet. Use Add a stop above.";
+
+        [...dayCard.querySelectorAll(".planner-stop")].forEach((stop,stopIndex)=>{
+            const controls=makeElement("div","planner-stop-actions");
+            const edit=makeElement("details","planner-stop-edit");
+            edit.append(makeElement("summary","","Edit stop"));
+            const actions=makeElement("div","planner-stop-edit-actions");
+            const remove=makeElement("button","","Remove");
+            remove.type="button";
+            remove.setAttribute("aria-label",`Remove ${plan.stops[stopIndex].name}`);
+            remove.onclick=()=>{
+                const place=plan.stops[stopIndex];
+                plan.undoStop={place,index:stopIndex};
+                if((Number(plan.nextStopIndex)||0)>stopIndex) plan.nextStopIndex-=1;
+                plan.stops.splice(stopIndex,1);
+                plan.nextStopIndex=Math.min(Number(plan.nextStopIndex)||0,dayPlaces(plan).length);
+                renderCurrentTrip(dayIndex);
+            };
+            actions.append(remove);
+            for (const [label,shift] of [["Move earlier",-1],["Move later",1]]) {
+                const next=stopIndex+shift;
+                if(next<0||next>=plan.stops.length) continue;
+                const button=makeElement("button","",label);
+                button.type="button";
+                button.setAttribute("aria-label",`${label} ${plan.stops[stopIndex].name}`);
+                button.onclick=()=>{
+                    const targetId=dayPlaces(plan)[Number(plan.nextStopIndex)||0]?.id;
+                    [plan.stops[stopIndex],plan.stops[next]]=[plan.stops[next],plan.stops[stopIndex]];
+                    const targetIndex=targetId ? dayPlaces(plan).findIndex(place=>place.id===targetId) : -1;
+                    if(targetIndex>=0) plan.nextStopIndex=targetIndex;
+                    renderCurrentTrip(dayIndex);
+                };
+                actions.append(button);
+            }
+            const select=makeElement("select","");
+            select.setAttribute("aria-label",`Replace ${plan.stops[stopIndex].name}`);
+            select.append(new Option("Replace with…",""));
             const used=new Set(currentTrip.plans.flatMap(day=>day.stops.map(place=>place.id)));
-            plannerPlaces.filter(place=>place.status!=='closed'&&place.type==='visit'&&place.borough===plan.borough&&!used.has(place.id)).forEach(place=>select.append(new Option(place.name,place.id)));
-            select.onchange=()=>{const choice=plannerPlaces.find(place=>place.id===select.value);if(choice){plan.stops[stopIndex]=choice;renderCurrentTrip();}};
-            controls.append(select);stop.querySelector('.planner-stop-copy').append(controls);
+            plannerPlaces.filter(place=>place.status!=="closed"&&place.type==="visit"&&place.borough===plan.borough&&!used.has(place.id)).forEach(place=>select.append(new Option(place.name,place.id)));
+            select.onchange=()=>{
+                const choice=plannerPlaces.find(place=>place.id===select.value);
+                if(choice){
+                    plan.stops[stopIndex]=choice;
+                    plan.undoStop=null;
+                    renderCurrentTrip();
+                }
+            };
+            actions.append(select);
+            edit.append(actions);
+            controls.append(edit);
+            stop.querySelector(".planner-stop-copy").append(controls);
         });
     });
 }
 function planPayload() {
-    return {v:1,plans:currentTrip.plans.map(day=>({borough:day.borough,stops:day.stops.map(p=>p.id),meal:day.meal?.id||null,date:day.date,event:day.event||null,expanded:day.expanded,custom:day.custom,walkId:getWalkRoute(day.walkId)?.id||null})),stays:currentTrip.stayOptions.map(p=>p.id),requestedStops:currentTrip.requestedStops,customDays:currentTrip.customDays===true};
+    return {v:1,plans:currentTrip.plans.map(day=>({borough:day.borough,stops:day.stops.map(p=>p.id),meal:day.meal?.id||null,date:day.date,event:day.event||null,expanded:day.expanded,custom:day.custom,walkId:getWalkRoute(day.walkId)?.id||null,nextStopIndex:Number(day.nextStopIndex)||0})),stays:currentTrip.stayOptions.map(p=>p.id),requestedStops:currentTrip.requestedStops,customDays:currentTrip.customDays===true};
 }
 function sharedPlanUrl() {
     const url=new URL(location.href);url.search='';url.searchParams.set('plan',JSON.stringify(planPayload()));return url.href;
@@ -610,20 +840,23 @@ document.getElementById('planner-share').addEventListener('click',async()=>{
 const incomingParams=new URLSearchParams(location.search);
 const incomingWalk=window.NYC_WALKS?.find(w=>w.id===incomingParams.get('walk'));
 if (incomingWalk) {
+    plannerSettings.open=false;
     const entries=incomingWalk.steps.map(step=>plannerPlaces.find(p=>p.id===step.id)).filter(Boolean);
     const stops=entries.filter(p=>p.type==='visit');
-    currentTrip={plans:[{borough:incomingWalk.borough,stops,meal:entries.find(p=>p.type==='eat')||null,date:null,event:null,expanded:false,walkId:incomingWalk.id}],stayOptions:[],requestedStops:stops.length};
-    document.getElementById('planner-summary').textContent=`${incomingWalk.title}: ${incomingWalk.transit}`;
+    currentTrip={plans:[{borough:incomingWalk.borough,stops,meal:entries.find(p=>p.type==='eat')||null,date:null,event:null,expanded:false,walkId:incomingWalk.id,nextStopIndex:0}],stayOptions:[],requestedStops:stops.length};
+    document.getElementById('planner-summary').textContent=`${incomingWalk.title}. ${incomingWalk.routeLabel}. Time on outing: ${incomingWalk.duration}; return travel: ${incomingWalk.returnTravel}.`;
     renderCurrentTrip();plannerResults.scrollIntoView({block:'start'});
 } else if (incomingParams.has('place')) {
+    plannerSettings.open=false;
     const place=plannerPlaces.find(p=>p.id===incomingParams.get('place')&&p.status!=='closed');
     if(place){currentTrip={plans:[{borough:place.borough,stops:place.type==='visit'?[place]:[],meal:place.type==='eat'?place:null,date:null,event:null,expanded:false}],stayOptions:[],requestedStops:1};document.getElementById('planner-summary').textContent='Start with this place. Add or replace stops using the controls below.';renderCurrentTrip();}
 } else if (incomingParams.has('plan')) {
+    plannerSettings.open=false;
     try {
         const saved=JSON.parse(incomingParams.get('plan'));
         if(saved.v!==1||!Array.isArray(saved.plans)||saved.plans.length>14) throw Error('Invalid plan');
         const lookup=id=>plannerPlaces.find(p=>p.id===id&&p.status!=='closed');
-        currentTrip={plans:saved.plans.map(day=>({borough:String(day.borough),stops:day.stops.slice(0,8).map(lookup).filter(Boolean),meal:lookup(day.meal),date:day.date,event:day.event && /^https:\/\//.test(day.event.source||'') ? day.event : null,expanded:day.expanded,custom:day.custom===true,walkId:getWalkRoute(day.walkId)?.id||null})),stayOptions:(saved.stays||[]).map(lookup).filter(Boolean),requestedStops:saved.requestedStops||3,customDays:saved.customDays===true,summaryBase:"Shared trip outline. Edit any stop, then copy a new link."};
+        currentTrip={plans:saved.plans.map(day=>({borough:String(day.borough),stops:day.stops.slice(0,8).map(lookup).filter(Boolean),meal:lookup(day.meal),date:day.date,event:day.event && /^https:\/\//.test(day.event.source||'') ? day.event : null,expanded:day.expanded,custom:day.custom===true,walkId:getWalkRoute(day.walkId)?.id||null,nextStopIndex:Number.isInteger(day.nextStopIndex)&&day.nextStopIndex>=0?Math.min(day.nextStopIndex,day.stops.length+1):0})),stayOptions:(saved.stays||[]).map(lookup).filter(Boolean),requestedStops:saved.requestedStops||3,customDays:saved.customDays===true,summaryBase:"Shared trip outline. Edit any stop, then copy a new link."};
         document.getElementById('planner-summary').textContent=currentTrip.summaryBase;
         renderCurrentTrip();
     } catch {document.getElementById('planner-summary').textContent='This shared plan could not be opened.';plannerResults.hidden=false;}
