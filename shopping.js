@@ -1,8 +1,36 @@
 const shoppingCards = [...document.querySelectorAll(".shopping-place")];
 const shoppingPlaceById = new Map(window.NYC_PLACES.map(place => [place.id, place]));
+const corridorGuides = {
+    "soho-broadway": "Start on Broadway near Prince Street. Browse the Broadway storefronts, then turn toward the smaller shops on Spring Street.",
+    "williamsburg-bedford": "Start at Bedford Avenue and North 7th Street. Browse the storefronts along Bedford, then compare the side streets near North 6th Street.",
+    "shop-orchard-street": "Start on Orchard Street at Delancey Street. Browse independent shops north toward Rivington Street and stop by the Tenement Museum nearby.",
+    "shop-fifth-avenue-park-slope": "Start at Fifth Avenue and Union Street. Browse the avenue’s independent shops, then continue toward the bookstores and cafes near 7th Street.",
+    "shop-74th-street-jackson-heights": "Start at 74th Street and Roosevelt Avenue. Browse specialty groceries and clothing stores on the way toward 37th Avenue.",
+    "shop-austin-street": "Start at Austin Street and 71st Avenue. Browse the shops near the Forest Hills station, then continue toward Ascan Avenue."
+};
 for (const card of shoppingCards) {
     const place = shoppingPlaceById.get(card.dataset.placeId);
     if (!place) continue;
+    if (!card.querySelector(".shopping-visit-note")) {
+        const note = corridorGuides[place.id] || place.schedule || (place.address ? `Start at ${place.address}. Check individual business hours before visiting.` : "Use the map link to choose a starting point; check individual business hours before visiting.");
+        const practical = document.createElement("p");
+        practical.className = "shopping-visit-note";
+        practical.textContent = note;
+        card.querySelector("h2")?.after(practical);
+    }
+    if (place.checkedAt) {
+        const checked = document.createElement("p");
+        checked.className = "place-photo-byline";
+        checked.textContent = `Visitor details checked ${place.checkedAt}. Recheck before traveling.`;
+        card.append(checked);
+    }
+    if (place.website && !place.website.includes("openstreetmap.org/search") && ![...card.querySelectorAll("a")].some(link => link.href === place.website)) {
+        const official = document.createElement("a");
+        official.className = "learn-more";
+        official.href = place.website;
+        official.textContent = "Visitor information →";
+        card.append(official);
+    }
     const image = document.createElement("img");
     image.className = "shopping-image";
     image.loading = "lazy";
@@ -17,6 +45,11 @@ for (const card of shoppingCards) {
         context.textContent = window.NYC_PHOTO_LABEL(place);
         image.after(context);
     }
+    const credit = window.NYC_PHOTO_CREDITS?.[place.id];
+    const byline = document.createElement("p");
+    byline.className = "place-photo-byline";
+    byline.textContent = window.NYC_HAS_DOCUMENTED_PHOTO(place) ? `Photo: ${credit.credit} · ${credit.license}` : "Original site illustration";
+    card.append(byline);
 }
 
 const shoppingBorough = document.getElementById("shopping-borough");

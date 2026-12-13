@@ -36,8 +36,13 @@ const sourceEntries = [...window.NYC_PLACES]
         const links = document.createElement("div");
         links.className = "credit-links";
         if (documented) links.append(sourceLink(image.source, "Original photo and attribution"));
-        links.append(sourceLink(place.website, place.status === "closed" ? "Venue history" : "Venue reference"));
-        entry.append(title, byline, links);
+        links.append(sourceLink(place.website, place.status === "closed" ? "Venue history" : place.website.includes("openstreetmap.org/search") ? "Area map reference" : "Venue or operator source"));
+        const checked = document.createElement("p");
+        checked.className = "source-check-date";
+        checked.textContent = place.checkedAt
+            ? `Visitor details last checked ${place.checkedAt}. Hours, menus, and access can change.`
+            : "Current hours and operating status have not been independently checked; use the linked source before traveling.";
+        entry.append(title, byline, checked, links);
         return {
             entry,
             documented,

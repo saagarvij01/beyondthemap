@@ -254,3 +254,36 @@ window.loadNYCPlaceImage = function (image, place) {
     window.NYC_PLACE_IMAGE_CACHE.set(place.id, fallback);
     image.src = fallback;
 };
+
+// Visitor details checked against the linked operator pages on 2026-12-13.
+// A missing checkedAt means this guide has not independently checked current hours or status.
+window.NYC_PLACE_FACTS = {
+    "staten-island-ferry": {address:"St. George Terminal, 1 Bay Street, Staten Island", entrance:"Arrive via the Whitehall Terminal at 4 South Street in Manhattan.", visitTip:"The free crossing takes about 25 minutes each way; change to the S40 bus for Snug Harbor.", checkedAt:"2026-12-13", accessUrl:"https://portal.311.nyc.gov/article/?kanumber=KA-02299"},
+    "snug-harbor": {address:"1000 Richmond Terrace, Staten Island, NY 10301", entrance:"For the North Gate, take the S40 bus from St. George Ramp D to Sailor’s Snug Harbor Gate.", visitTip:"Gardens and galleries have different hours. The outdoor grounds are a useful alternative if a building is closed.", checkedAt:"2026-12-13", accessUrl:"https://snug-harbor.org/visit/directions-parking/"},
+    "deninos-staten-island": {address:"524 Port Richmond Avenue, Staten Island, NY 10302", dish:"Thin-crust pizza", bookingNote:"Call the restaurant to confirm seating and current hours.", menuUrl:"https://www.deninos.com/menu?menu=our-menu", checkedAt:"2026-12-13"},
+    "nan-xiang-flushing": {address:"39-16 Prince Street #104, Flushing, NY 11354", dish:"Soup dumplings", bookingNote:"The Flushing location lists walk-in service and a waitlist.", menuUrl:"https://nanxiangxiaolongbao.com/order/", checkedAt:"2026-12-13", website:"https://nanxiangxiaolongbao.com/locations/"},
+    "katzs-delicatessen": {address:"205 East Houston Street at Ludlow Street, New York, NY 10002", dish:"Pastrami sandwich", bookingNote:"Groups over ten can request a reservation; smaller groups should expect a line.", menuUrl:"https://katzsdelicatessen.com/", checkedAt:"2026-12-13", website:"https://katzsdelicatessen.com/location"},
+    "lindustrie-pizzeria": {address:"254 South 2nd Street, Brooklyn, NY 11211", dish:"Burrata pizza", bookingNote:"Check the Williamsburg location for current service and lines.", menuUrl:"https://www.lindustriebk.com/", checkedAt:"2026-12-13", website:"https://www.lindustriebk.com/s/store-locator"},
+    "pugsley-pizza": {address:"590 East 191st Street, Bronx, NY 10458", dish:"Pepperoni pizza", bookingNote:"Check the current menu and hours before visiting.", menuUrl:"https://www.pugsleypizza.com/", checkedAt:"2026-12-13"},
+    "new-york-botanical-garden": {address:"2900 Southern Boulevard, Bronx, NY 10458", entrance:"Main visitor entrance: 2900 Southern Boulevard. Metro-North visitors can use the Mosholu Entrance at 2950 Southern Boulevard.", visitTip:"Allow time for the large grounds; some paths have uneven terrain.", accessUrl:"https://www.nybg.org/visit/access/", ticketsUrl:"https://www.nybg.org/visit/admission/", checkedAt:"2026-12-13"},
+    "queens-museum": {address:"New York City Building, Flushing Meadows Corona Park, Queens, NY 11368", entrance:"From Mets–Willets Point on the 7 train, follow the park boardwalk and path past the Unisphere. The museum has a park-facing entrance.", visitTip:"The museum advises allowing about 15 minutes from the station; check gallery days before traveling.", accessUrl:"https://queensmuseum.org/visit/", checkedAt:"2026-12-13"},
+    "federal-hall": {address:"15 Pine Street, New York, NY 10005", entrance:"Visitor entrance at 15 Pine Street near Nassau Street; check the NPS page for accessible entry.", visitTip:"The NPS lists a self-guided visit of about 30 minutes. The exterior is visible when the interior is closed.", accessUrl:"https://www.nps.gov/feha/planyourvisit/basicinfo.htm", freeAdmission:true, checkedAt:"2026-12-13"},
+    "bronx-museum-of-arts": {address:"1040 Grand Concourse, Bronx, NY 10456", website:"https://bronxmuseum.org/visit/", visitTip:"Admission is free. The North Wing remains open during South Wing renovation; check current gallery access.", freeAdmission:true, checkedAt:"2026-12-13"},
+    "brooklyn-bridge": {entrance:"Manhattan pedestrian entrance at Centre Street and Park Row; Brooklyn approach at Tillary Street and Adams Street.", visitTip:"Cross toward DUMBO and continue to the waterfront instead of turning around at the midpoint.", checkedAt:"2026-12-13"},
+    "brooklyn-bridge-park": {entrance:"Choose a waterfront entrance near Old Fulton Street for the northern piers, or 360 Furman Street for the southern end.", visitTip:"The park spans several piers; choose one section to match your available time.", accessUrl:"https://brooklynbridgepark.org/about/accessibility/", checkedAt:"2026-12-13"},
+    "hilton-garden-inn-staten-island": {address:"1100 South Avenue, Staten Island, NY 10314", website:"https://www.hilton.com/en/hotels/ewrsigi-hilton-garden-inn-new-york-staten-island/", accessUrl:"https://www.hilton.com/en/hotels/ewrsigi-hilton-garden-inn-new-york-staten-island/hotel-info/", checkedAt:"2026-12-13"},
+    "hyatt-place-flushing": {address:"133-42 39th Avenue, Flushing, NY 11354", website:"https://www.hyatt.com/hyatt-place/en-US/nyczf-hyatt-place-flushing-laguardia-airport", accessUrl:"https://www.hyatt.com/hyatt-place/en-US/nyczf-hyatt-place-flushing-laguardia-airport/hotel-info", checkedAt:"2026-12-13"},
+    "aloft-long-island-city": {address:"27-45 Jackson Avenue, Long Island City, NY 11101", website:"https://www.marriott.com/en-us/hotels/ispva-aloft-long-island-city-manhattan-view/overview/", checkedAt:"2026-12-13"},
+    "union-square-greenmarket": {address:"Union Square West near West 17th Street", schedule:"Year-round: Monday, Wednesday, Friday, and Saturday, 8 a.m.–6 p.m.; check holiday changes.", website:"https://grownyc.org/locations/union-square-greenmarket/", checkedAt:"2026-12-13"},
+    "brooklyn-flea-dumbo": {address:"DUMBO Archway, 80 Pearl Street, Brooklyn", schedule:"Organizer currently lists Saturday and Sunday, 10 a.m.–5 p.m.; check seasonal updates.", website:"https://www.brooklynflea.com/dumboflea", checkedAt:"2026-12-13"},
+    "chelsea-market": {address:"75 Ninth Avenue between West 15th and 16th Streets", schedule:"Market lists daily hours of 7 a.m.–10 p.m.; individual vendors set their own hours.", website:"https://www.chelseamarket.com/visit", checkedAt:"2026-12-13"},
+    "shop-industry-city": {address:"238 36th Street, Brooklyn, NY 11232", website:"https://industrycity.com/", checkedAt:"2026-12-13"},
+    "shop-staten-island-mall": {address:"2655 Richmond Avenue, Staten Island, NY 10314", website:"https://www.statenislandmall.com/en/visit/", checkedAt:"2026-12-13"},
+    "shop-the-shops-at-columbus-circle": {address:"10 Columbus Circle, New York, NY 10019", website:"https://www.theshopsatcolumbuscircle.com/directory-and-map/", checkedAt:"2026-12-13"},
+    "queens-night-market": {status:"seasonal", visitTip:"Check the organizer's current season dates before making this your meal stop.", website:"https://queensnightmarket.com/"},
+    "ralphs-famous-ices": {status:"seasonal", visitTip:"Seasonal service varies by location and time of year; confirm before traveling."}
+};
+for (const place of window.NYC_PLACES) {
+    const facts = window.NYC_PLACE_FACTS[place.id];
+    if (facts) Object.assign(place, facts);
+}

@@ -67,6 +67,15 @@ function createPlaceCard(place) {
     description.className = "place-index-description";
     description.textContent = place.description;
 
+    const practical = document.createElement("p");
+    practical.className = "place-index-practical";
+    const tier = place.freeAdmission ? "Free admission (operator confirmed)" : ["Free or public space", "Lower cost tier", "Moderate cost tier", "Higher cost tier"][place.costLevel] || "Check admission";
+    practical.textContent = [place.address || place.neighborhood, tier, place.status === "seasonal" ? "Seasonal · confirm dates" : ""].filter(Boolean).join(" · ");
+
+    const verified = document.createElement("p");
+    verified.className = "place-index-verified";
+    verified.textContent = place.checkedAt ? `Visitor details checked ${place.checkedAt}; confirm current hours.` : "Check current hours and availability with the linked venue.";
+
     const category = document.createElement("span");
     category.className = "place-index-category";
     category.textContent = placeCategoryLabels[place.category] || place.category;
@@ -92,14 +101,23 @@ function createPlaceCard(place) {
     credit.href = `sources.html#${encodeURIComponent(place.id)}`;
     credit.textContent = window.NYC_HAS_DOCUMENTED_PHOTO(place) ? "Photo credit" : "Venue source";
     credit.setAttribute("aria-label", `${window.NYC_HAS_DOCUMENTED_PHOTO(place) ? "Photo credit" : "Venue source"} for ${place.name}`);
+    const photoByline = document.createElement("p");
+    photoByline.className = "place-photo-byline";
+    if (window.NYC_HAS_DOCUMENTED_PHOTO(place)) {
+        const attribution = window.NYC_PHOTO_CREDITS[place.id];
+        photoByline.textContent = `Photo: ${attribution.credit} · ${attribution.license}`;
+    } else {
+        photoByline.textContent = "Original site illustration";
+    }
     actions.append(website, mapLink, credit);
-    card.append(image, areaView, type, location, heading, description, category, actions);
+    card.append(image, areaView, type, location, heading, practical, description, verified, category, actions, photoByline);
     return card;
 }
 
 function renderPlaceIndex() {
     const query = placeSearch.value.trim().toLowerCase();
     const resolvedQuery = searchAliases[query] || query;
+    const freeMuseums = query === "free museums" || query === "free museum";
     const filteredPlaces = window.NYC_PLACES.filter(place => {
         if (place.status === "closed") return false;
         const typeMatches = selectedPlaceType === "all" || (selectedPlaceType === "shop" ? ["shopping", "markets"].includes(place.category) : place.type === selectedPlaceType && !["shopping", "markets"].includes(place.category));
@@ -113,7 +131,7 @@ function renderPlaceIndex() {
             place.description,
             ...place.interests
         ].join(" ").toLowerCase();
-        return typeMatches && (!placeBorough.value || place.borough === placeBorough.value) && (!placeArea.value || place.neighborhood === placeArea.value) && searchText.includes(resolvedQuery);
+        return typeMatches && (!placeBorough.value || place.borough === placeBorough.value) && (!placeArea.value || place.neighborhood === placeArea.value) && (freeMuseums ? place.freeAdmission && place.category === "museums" : searchText.includes(resolvedQuery));
     });
 
     placeIndex.replaceChildren(...filteredPlaces.slice(0, visiblePlaceCount).map(createPlaceCard));
@@ -121,8 +139,8 @@ function renderPlaceIndex() {
     placeCount.textContent = `Showing ${Math.min(visiblePlaceCount, filteredPlaces.length)} of ${filteredPlaces.length} matching places`;
     placesEmpty.hidden = filteredPlaces.length > 0;
     document.getElementById("places-clear").hidden = filteredPlaces.length > 0;
-    placesEmpty.textContent = query === "free museums"
-        ? "Free admission varies by day and eligibility. Search museums, then check each venue’s current admission policy."
+    placesEmpty.textContent = freeMuseums
+        ? "No independently confirmed free-admission sites match these filters. Clear filters or check individual museum admission pages."
         : "No places match. Clear the search or choose Everything for borough and area.";
 }
 

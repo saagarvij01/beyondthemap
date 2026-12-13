@@ -363,14 +363,15 @@ plannerForm.addEventListener("submit", event => {
 
 document.getElementById("planner-print").addEventListener("click", () => window.print());
 
-function directionsFor(stops) {
+function directionsFor(stops, mode = 'walking') {
     const coordinates = stops.map(place => `${place.lat},${place.lng}`);
     if (coordinates.length < 2) return null;
     const url = new URL('https://www.google.com/maps/dir/');
     url.searchParams.set('api','1');
     url.searchParams.set('origin',coordinates[0]);
     url.searchParams.set('destination',coordinates.at(-1));
-    if (coordinates.length > 2) url.searchParams.set('waypoints',coordinates.slice(1,-1).join('|'));
+    url.searchParams.set('travelmode',mode);
+    if (mode === 'walking' && coordinates.length > 2) url.searchParams.set('waypoints',coordinates.slice(1,-1).join('|'));
     return url.href;
 }
 function renderCurrentTrip() {
@@ -387,11 +388,19 @@ function decorateEditableDays() {
     [...dayOutput.children].forEach((dayCard,dayIndex) => {
         const plan=currentTrip.plans[dayIndex];
         const links=makeElement('div','planner-day-links');
-        const map=makeElement('a','','Map this day →');
+        const map=makeElement('a','','Map day →');
         map.href='map.html?ids='+plan.stops.map(place=>encodeURIComponent(place.id)).join(',');
         links.append(map);
-        const directions=directionsFor(plan.stops);
-        if (directions) {const a=makeElement('a','','Directions: choose walking/transit ↗');a.href=directions;a.target='_blank';a.rel='noopener noreferrer';links.append(a);}
+        for (const [label, mode] of [['Walking route ↗', 'walking'], ['Transit options ↗', 'transit']]) {
+            const directions = directionsFor(plan.stops, mode);
+            if (!directions) continue;
+            const link = makeElement('a', '', label);
+            link.href = directions;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            if (mode === 'transit') link.title = 'Compare transit between the first and last stops, then check each leg';
+            links.append(link);
+        }
         const addStop=makeElement('select','');
         addStop.setAttribute('aria-label',`Add a stop to day ${dayIndex+1}`);
         addStop.append(new Option('Add a stop…',''));
@@ -400,6 +409,8 @@ function decorateEditableDays() {
         addStop.onchange=()=>{const place=plannerPlaces.find(p=>p.id===addStop.value);if(place){plan.stops.push(place);renderCurrentTrip();}};
         links.append(addStop);
         dayCard.querySelector('.planner-day-body').append(links);
+        const routingNote = makeElement('p', 'planner-routing-note', 'Stop order uses straight-line proximity. Check the walking or transit route before traveling, especially across water.');
+        dayCard.querySelector('.planner-day-body').append(routingNote);
         const mapBox=makeElement('div','planner-mini-map');
         mapBox.setAttribute('role','region');
         mapBox.setAttribute('aria-label',`Map of day ${dayIndex+1} stops in order`);

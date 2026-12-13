@@ -51,6 +51,34 @@ function renderGuidePlaces(type, containerId) {
         description.className = "place-guide-description";
         description.textContent = place.description;
 
+        const practical = document.createElement("div");
+        practical.className = "place-guide-practical";
+        if (place.address) {
+            const address = document.createElement("p");
+            address.textContent = "Where: " + place.address;
+            practical.append(address);
+        }
+        if (type === "eat" && place.dish) {
+            const dish = document.createElement("p");
+            dish.textContent = "Try: " + place.dish;
+            practical.append(dish);
+        }
+        if (type === "eat" && place.bookingNote) {
+            const booking = document.createElement("p");
+            booking.textContent = "Before you go: " + place.bookingNote;
+            practical.append(booking);
+        }
+        if (place.status === "seasonal") {
+            const seasonal = document.createElement("p");
+            seasonal.textContent = "Seasonal listing. Confirm current dates.";
+            practical.append(seasonal);
+        }
+        if (place.checkedAt) {
+            const verified = document.createElement("p");
+            verified.textContent = "Visitor details checked " + place.checkedAt + ". Recheck hours and availability.";
+            practical.append(verified);
+        }
+
         const actions = document.createElement("div");
         actions.className = "place-guide-actions";
 
@@ -66,13 +94,30 @@ function renderGuidePlaces(type, containerId) {
         mapLink.href = `map.html?place=${encodeURIComponent(place.id)}`;
         mapLink.textContent = "Map →";
 
+        const menu = place.menuUrl && type === "eat" ? document.createElement("a") : null;
+        if (menu) {
+            menu.className = "place-map-link";
+            menu.href = place.menuUrl;
+            menu.textContent = "Menu ↗";
+        }
+
         const credit = document.createElement("a");
         credit.className = "place-map-link";
         credit.href = `sources.html#${encodeURIComponent(place.id)}`;
         credit.textContent = window.NYC_HAS_DOCUMENTED_PHOTO(place) ? "Photo credit" : "Venue source";
         credit.setAttribute("aria-label", `${window.NYC_HAS_DOCUMENTED_PHOTO(place) ? "Photo credit" : "Venue source"} for ${place.name}`);
-        actions.append(website, mapLink, credit);
-        card.append(image, areaView, location, heading, details, description, actions);
+        const photoByline = document.createElement("p");
+        photoByline.className = "place-photo-byline";
+        if (window.NYC_HAS_DOCUMENTED_PHOTO(place)) {
+            const attribution = window.NYC_PHOTO_CREDITS[place.id];
+            photoByline.textContent = `Photo: ${attribution.credit} · ${attribution.license}`;
+        } else {
+            photoByline.textContent = "Original site illustration";
+        }
+        actions.append(website, mapLink);
+        if (menu) actions.append(menu);
+        actions.append(credit);
+        card.append(image, areaView, location, heading, details, description, practical, actions, photoByline);
         return card;
     }));
 }

@@ -1,6 +1,12 @@
 const mapPlaces = window.NYC_PLACES.filter(place => place.status !== "closed");
 document.getElementById("map-total").textContent = String(mapPlaces.length);
 const mapList = document.getElementById("map-places");
+const mapMore = document.createElement("button");
+mapMore.type = "button";
+mapMore.className = "filter place-index-more";
+mapMore.textContent = "Show 24 more places";
+mapList.after(mapMore);
+let visibleMapCount = 24;
 const mapSearch = document.getElementById("map-search");
 const mapCount = document.getElementById("map-count");
 const emptyMessage = document.getElementById("map-empty");
@@ -14,6 +20,7 @@ function updateMapAreas() {
     mapArea.value = areas.includes(current) ? current : "";
 }
 const mapElement = document.getElementById("city-map");
+const selectedPanel = document.getElementById("map-selected");
 const query = new URLSearchParams(window.location.search);
 const focusedIds = new Set((query.get("ids") || "").split(",").filter(Boolean));
 mapSearch.value = query.get("search") || "";
@@ -62,6 +69,35 @@ function mapTypeLabel(place) {
     return typeLabels[place.type];
 }
 
+function selectPlace(place, focusPanel = false) {
+    const title = makeElement("h2", "", place.name);
+    const area = makeElement("p", "map-selected-area", `${place.neighborhood} · ${place.borough}`);
+    const description = makeElement("p", "", place.description);
+    const where = makeElement("p", "", `Where to go: ${place.entrance || place.address || "Pin is approximate; check the venue for its exact entrance."}`);
+    const tip = makeElement("p", "", `Visit tip: ${place.visitTip || (place.status === "seasonal" ? "Confirm current dates before you go." : "Check current hours and admission with the venue.")}`);
+    const checked = makeElement("p", "map-selected-checked", place.checkedAt
+        ? `Visitor details checked ${place.checkedAt}. Recheck before traveling.`
+        : "Current hours and operating status have not been independently checked.");
+    const actions = makeElement("div", "map-selected-actions");
+    const reference = makeElement("a", "", place.website.includes("openstreetmap.org/search") ? "Area map reference ↗" : "Operator details ↗");
+    reference.href = place.website;
+    const directions = makeElement("a", "", "Directions ↗");
+    directions.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place.lat + "," + place.lng)}`;
+    const plan = makeElement("a", "", "Start a plan here →");
+    plan.href = `planner.html?place=${encodeURIComponent(place.id)}`;
+    const source = makeElement("a", "", "Source & photo credit →");
+    source.href = `sources.html#${encodeURIComponent(place.id)}`;
+    actions.append(reference, directions, plan, source);
+    for (const link of [reference, directions]) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
+    selectedPanel.replaceChildren(title, area, description, where, tip, checked, actions);
+    if (window.NYC_HAS_DOCUMENTED_PHOTO?.(place)) {
+        const credit = window.NYC_PHOTO_CREDITS[place.id];
+        selectedPanel.append(makeElement("p", "map-selected-credit", `Photo: ${credit.credit} · ${credit.license}`));
+    }
+    selectedPanel.hidden = false;
+    if (focusPanel) { selectedPanel.scrollIntoView({block: "nearest"}); selectedPanel.focus(); }
+}
+
 function createMapEntry(place) {
     const entry = makeElement("article", "map-place");
     const button = makeElement("button", "map-place-button");
@@ -79,7 +115,7 @@ function createMapEntry(place) {
 
     const topline = makeElement("span", "map-place-topline");
     topline.append(
-        makeElement("span", "map-place-category", mapTypeLabel(place) + " / " + categoryLabels[place.category]),
+        makeElement("span", "map-place-category", mapTypeLabel(place) === categoryLabels[place.category] ? mapTypeLabel(place) : mapTypeLabel(place) + " / " + categoryLabels[place.category]),
         makeElement("span", "map-place-borough", place.borough)
     );
     button.append(
@@ -90,6 +126,7 @@ function createMapEntry(place) {
         makeElement("span", "map-place-description", place.neighborhood + " · " + place.description)
     );
     button.addEventListener("click", () => {
+        selectPlace(place, true);
         const marker = markerById.get(place.id);
         if (!cityMap || !marker) return;
 
@@ -137,8 +174,9 @@ function matchesFilter(place, searchText) {
 function renderMapPlaces() {
     const searchText = mapSearch.value.trim().toLowerCase();
     const visiblePlaces = mapPlaces.filter(place => (!focusedIds.size || focusedIds.has(place.id)) && matchesFilter(place, searchText));
-    mapList.replaceChildren(...visiblePlaces.map(createMapEntry));
-    mapCount.textContent = visiblePlaces.length + (visiblePlaces.length === 1 ? " place" : " places");
+    mapList.replaceChildren(...visiblePlaces.slice(0, visibleMapCount).map(createMapEntry));
+    mapMore.hidden = visiblePlaces.length <= visibleMapCount;
+    mapCount.textContent = `Showing ${Math.min(visibleMapCount, visiblePlaces.length)} of ${visiblePlaces.length} places`;
     emptyMessage.hidden = visiblePlaces.length !== 0;
 
     filterButtons.forEach(button => {
@@ -157,19 +195,23 @@ function renderMapPlaces() {
 
 filterButtons.forEach(button => {
     button.addEventListener("click", () => {
+        visibleMapCount = 24;
         activeMapFilter = button.dataset.mapFilter;
         renderMapPlaces();
         shareMapView();
     });
 });
 
-mapSearch.addEventListener("input", () => { renderMapPlaces(); shareMapView(); });
-mapBorough.addEventListener("change", () => {updateMapAreas(); renderMapPlaces(); shareMapView();});
-mapArea.addEventListener("change", () => {renderMapPlaces(); shareMapView();});
+mapMore.addEventListener("click", () => { visibleMapCount += 24; renderMapPlaces(); });
+mapSearch.addEventListener("input", () => { visibleMapCount = 24; renderMapPlaces(); shareMapView(); });
+mapBorough.addEventListener("change", () => {visibleMapCount = 24; updateMapAreas(); renderMapPlaces(); shareMapView();});
+mapArea.addEventListener("change", () => {visibleMapCount = 24; renderMapPlaces(); shareMapView();});
 updateMapAreas();
 if (["Manhattan", "Brooklyn", "Queens", "The Bronx", "Staten Island"].includes(query.get("borough"))) { mapBorough.value = query.get("borough"); updateMapAreas(); }
 if ([...mapArea.options].some(option => option.value === query.get("area"))) mapArea.value = query.get("area");
 document.getElementById("map-reset").addEventListener("click", () => {
+    visibleMapCount = 24;
+    selectedPanel.hidden = true;
     activeMapFilter = "all";
     focusedIds.clear();
     const resetUrl = new URL(window.location.href); resetUrl.searchParams.delete("ids"); history.replaceState(null, "", resetUrl);
@@ -259,6 +301,7 @@ if (typeof L === "undefined") {
         popup.append(planLink);
         marker.bindPopup(popup);
         marker.on("popupopen", () => {
+            selectPlace(place);
             const url = new URL(window.location.href);
             url.searchParams.set("place", place.id);
             history.replaceState(null, "", url);
@@ -274,6 +317,10 @@ if (!["all", "visit", "eat", "stay", "shopping"].includes(activeMapFilter)) {
 renderMapPlaces();
 
 const targetPlace = query.get("place");
+if (targetPlace) {
+    const place = mapPlaces.find(item => item.name === targetPlace || item.id === targetPlace);
+    if (place) selectPlace(place);
+}
 if (targetPlace && cityMap) {
     const place = mapPlaces.find(item => item.name === targetPlace || item.id === targetPlace);
     if (place) {
