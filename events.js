@@ -166,10 +166,26 @@ async function loadCityEvents() {
 function filterFeaturedEvents() {
     const selected = boroughFilter.value === "Bronx" ? "The Bronx" : boroughFilter.value;
     const cards = [...document.querySelectorAll("#featured-events-title ~ .event-grid .event-card")];
+    const dateView=document.getElementById('featured-date-view').value;
+    const chosen=document.getElementById('featured-date').value;
+    const today=newYorkDay(new Date());
+    const parts=today.split('-').map(Number);
+    const weekday=new Date(Date.UTC(parts[0],parts[1]-1,parts[2])).getUTCDay();
+    const saturdayOffset=(6-weekday+7)%7;
+    const saturday=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]+saturdayOffset));
+    const weekendStart=saturday.toISOString().slice(0,10);
+    const sunday=new Date(saturday.getTime()+86400000).toISOString().slice(0,10);
     let visible = 0;
     cards.forEach(card => {
         const location = card.querySelector(".event-location")?.textContent || "";
-        card.hidden = !!selected && !location.includes(selected) && !location.includes("all five boroughs");
+        const times=[...card.querySelectorAll('time[datetime]')];
+        const start=times[0]?.dateTime?.slice(0,10)||'';
+        const end=card.dataset.eventEnd||start;
+        const matchesDate=dateView==='today' ? start<=today&&end>=today
+            : dateView==='weekend' ? start<=sunday&&end>=weekendStart
+            : dateView==='date' ? !!chosen&&start<=chosen&&end>=chosen
+            : end>=today;
+        card.hidden = !matchesDate || (!!selected && !location.includes(selected) && !location.includes("all five boroughs"));
         if (!card.hidden) visible += 1;
     });
     document.getElementById("featured-event-count").textContent = `${visible} featured ${visible === 1 ? "event" : "events"}${selected ? ` for ${selected}` : " across the city"}`;
@@ -184,6 +200,10 @@ boroughFilter.addEventListener("change", () => {
     filterFeaturedEvents();
     loadCityEvents();
 });
+const dateViewControl=document.getElementById('featured-date-view');
+const chosenDateControl=document.getElementById('featured-date');
+dateViewControl.addEventListener('change',()=>{chosenDateControl.disabled=dateViewControl.value!=='date';filterFeaturedEvents();});
+chosenDateControl.addEventListener('change',filterFeaturedEvents);
 refreshEvents.addEventListener("click", loadCityEvents);
 moreEvents.addEventListener("click", () => {
     const firstNew = shownEvents;

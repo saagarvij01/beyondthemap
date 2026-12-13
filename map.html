@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Explore landmarks, parks, museums, markets, and shopping neighborhoods across all five New York City boroughs.">
     <title>NYC Map | Beyond the Map</title>
+    <link rel="canonical" href="https://saagarvij01.github.io/beyondthemap/map.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="NYC Map | Beyond the Map">
+    <meta property="og:description" content="Explore landmarks, parks, museums, markets, and shopping neighborhoods across all five New York City boroughs.">
     <link rel="stylesheet" href="style.css">
     <script defer src="navigation.js"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -35,6 +39,7 @@
                         <summary>Explore</summary>
                         <ul class="nav-dropdown-links">
                             <li><a href="explore.html">Explore overview</a></li>
+                            <li><a href="walks.html">Walking guides</a></li>
                             <li><a href="eat.html">Eat</a></li>
                             <li><a href="stay.html">Stay</a></li>
                             <li><a href="shopping.html">Shopping</a></li>
@@ -71,6 +76,7 @@
             <button id="map-reset" class="filter" type="button">Reset map</button>
         </div>
 
+        <div class="container map-view-switch" role="group" aria-label="Map display"><button type="button" id="map-view-map" aria-pressed="true">Map</button><button type="button" id="map-view-list" aria-pressed="false">List</button></div>
         <div class="container map-layout">
             <div>
                 <div id="city-map" role="application" aria-label="Interactive map of New York City locations">

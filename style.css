@@ -2909,3 +2909,21 @@ footer .footer-links a:hover {
 .map-page .map-toolbar .map-search{min-height:44px}
 .map-page .map-layout{margin-top:8px}
 .place-index-more{display:block;margin:24px auto 0}
+
+/* Walking guides */
+.home-walks{padding-block:3rem}.home-walk-grid,.walks-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.25rem 0}.home-walk-card,.walk-card{background:#172B49;border:1px solid #38506E;border-radius:14px;padding:1.35rem;color:#F5F1E8}.home-walk-card{display:flex;flex-direction:column;gap:.55rem;text-decoration:none;min-height:10rem}.home-walk-card span,.walk-meta,.walk-sources{color:#B8C7D8}.home-walk-card strong{font-size:1.3rem}.home-walk-card small{font-size:.95rem;color:#B8C7D8}.home-walk-card em{font-style:normal;color:#F2C94C;margin-top:auto}.walks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.walk-card h2{margin:.25rem 0 .5rem}.walk-card p{line-height:1.55}.walk-stops{padding-left:1.5rem}.walk-stops li{padding:.45rem 0}.walk-stops li p{margin:.2rem 0}.walk-card a{color:#F2C94C}.walk-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:1rem 0}.walk-actions a{border:1px solid #F2C94C;border-radius:8px;padding:.55rem .8rem;text-decoration:none}.explore-walk-hub{margin:0 0 2.5rem}.planner-stop-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.55rem}.planner-stop-actions button,.planner-stop-actions select,.planner-day-links a,#planner-share{background:#172B49;color:#F5F1E8;border:1px solid #38506E;border-radius:6px;padding:.45rem .6rem;font:inherit}.planner-day-links{display:flex;gap:.75rem;flex-wrap:wrap;margin:1rem 0}.planner-day-links a{color:#F2C94C;text-decoration:none}
+@media(max-width:760px){.home-walk-grid,.walks-grid{grid-template-columns:1fr}.home-walks{padding-block:2rem}.walk-card{padding:1rem}.walk-actions a{min-height:44px}}
+
+.place-guide-details{color:#B8C7D8;font-size:.9rem;margin:.25rem 0 .65rem}
+
+.planner-mini-map{height:245px;width:100%;border-radius:8px;background:#172B49;margin-top:.75rem}.planner-mini-map:empty{border:1px solid #38506E}
+
+.stay-bases{padding-block:2rem}.stay-bases-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.25rem 0}.stay-bases-grid article{background:#172B49;border:1px solid #38506E;border-radius:10px;padding:1.25rem}.stay-bases-grid a{color:#F2C94C}@media(max-width:700px){.stay-bases-grid{grid-template-columns:1fr}}
+
+.shopping-visit-note{color:#B8C7D8;font-size:.93rem;line-height:1.5}
+
+.map-view-switch{display:none;gap:.5rem;margin-block:1rem}.map-view-switch button{background:#172B49;color:#F5F1E8;border:1px solid #38506E;border-radius:7px;padding:.65rem 1rem;min-width:80px;min-height:44px}.map-view-switch button[aria-pressed="true"]{background:#F2C94C;color:#0C1930;border-color:#F2C94C}@media(max-width:760px){.map-view-switch{display:flex}.map-mobile-enhanced:not(.map-list-view) .map-sidebar{display:none}.map-mobile-enhanced.map-list-view .map-layout>div:first-child{display:none}.map-mobile-enhanced.map-list-view .map-layout{display:block}}
+
+.featured-date-controls{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}.featured-date-controls label{display:flex;flex-direction:column;gap:.25rem;color:#B8C7D8}.featured-date-controls select,.featured-date-controls input{background:#172B49;color:#F5F1E8;border:1px solid #38506E;border-radius:7px;padding:.55rem;min-height:44px}
+
+.planner-day-links select{background:#172B49;color:#F5F1E8;border:1px solid #38506E;border-radius:6px;padding:.45rem .6rem;font:inherit}

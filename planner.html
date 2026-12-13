@@ -5,10 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Build a New York City trip outline with places to visit, eat, and stay, matched to your interests and pace.">
     <title>NYC Trip Planner | Beyond the Map</title>
+    <link rel="canonical" href="https://saagarvij01.github.io/beyondthemap/planner.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="NYC Trip Planner | Beyond the Map">
+    <meta property="og:description" content="Build a New York City trip outline with places to visit, eat, and stay, matched to your interests and pace.">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script defer src="navigation.js"></script>
     <script defer src="places.js"></script>
     <script defer src="trip-events.js"></script>
+    <script defer src="walks.js"></script>
     <script defer src="planner.js"></script>
 </head>
 
@@ -29,6 +36,7 @@
                         <summary>Explore</summary>
                         <ul class="nav-dropdown-links">
                             <li><a href="explore.html">Explore overview</a></li>
+                            <li><a href="walks.html">Walking guides</a></li>
                             <li><a href="eat.html">Eat</a></li>
                             <li><a href="stay.html">Stay</a></li>
                             <li><a href="shopping.html">Shopping</a></li>
@@ -151,6 +159,7 @@
                     <p id="planner-summary"></p>
                 </div>
                 <button class="planner-print" id="planner-print" type="button">Print / save PDF</button>
+                <button id="planner-share" type="button">Copy plan link</button>
             </div>
 
             <div id="planner-days-output" class="planner-days-output"></div>

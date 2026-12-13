@@ -10,11 +10,13 @@ function renderGuidePlaces(type, containerId) {
     const area = document.getElementById("guide-area");
     const cuisine = document.getElementById("guide-cuisine");
     const menu = document.getElementById("guide-menu");
+    const price = document.getElementById("guide-price");
     const guidePlaces = window.NYC_PLACES.filter(place => place.type === type && place.status !== "closed" &&
         (!borough.value || place.borough === borough.value) &&
         (!area.value || place.neighborhood === area.value) &&
         (!cuisine || !cuisine.value || foodCuisine(place) === cuisine.value) &&
-        (!menu || !menu.value || foodMenu(place) === menu.value));
+        (!menu || !menu.value || foodMenu(place) === menu.value) &&
+        (!price || !price.value || place.costLevel === Number(price.value)));
     document.getElementById("guide-count").textContent = `Showing ${guidePlaces.length} ${type === "eat" ? "food stops" : "places to stay"}`;
     document.getElementById("guide-empty").hidden = guidePlaces.length > 0;
     container.replaceChildren(...guidePlaces.map(place => {
@@ -40,6 +42,11 @@ function renderGuidePlaces(type, containerId) {
         const heading = document.createElement("h2");
         heading.textContent = place.name;
 
+        const details = document.createElement("p");
+        details.className = "place-guide-details";
+        details.textContent = type === "eat"
+            ? `${foodCuisine(place)} · ${foodMenu(place)} · ${["Free", "Budget", "Moderate", "Higher"][place.costLevel] || "Price varies"} tier`
+            : `${["Free", "Budget", "Moderate", "Higher"][place.costLevel] || "Price varies"} tier`;
         const description = document.createElement("p");
         description.className = "place-guide-description";
         description.textContent = place.description;
@@ -65,18 +72,24 @@ function renderGuidePlaces(type, containerId) {
         credit.textContent = window.NYC_HAS_DOCUMENTED_PHOTO(place) ? "Photo credit" : "Venue source";
         credit.setAttribute("aria-label", `${window.NYC_HAS_DOCUMENTED_PHOTO(place) ? "Photo credit" : "Venue source"} for ${place.name}`);
         actions.append(website, mapLink, credit);
-        card.append(image, areaView, location, heading, description, actions);
+        card.append(image, areaView, location, heading, details, description, actions);
         return card;
     }));
 }
 
 function foodCuisine(place) {
-    const value = (place.name + " " + place.description).toLowerCase();
-    if (/pizza|pizzeria/.test(value)) return "Pizza";
-    if (/bakery|baker|pastr|bread|bagel/.test(value)) return "Bakery";
-    if (/deli|sandwich/.test(value)) return "Deli";
-    if (/chinese|korean|japanese|dim sum|ramen|noodle|asian/.test(value)) return "Asian";
-    return "Other";
+    const id=place.id;
+    if (/pizza|pizzeria|lucali|robertas|deninos/.test(id)) return "Pizza";
+    if (/bakery|magnolia|levain|ices/.test(id)) return "Bakery";
+    if (/katzs|russ-and-daughters|barney-greengrass/.test(id)) return "Deli";
+    if (/xian|nan-xiang/.test(id)) return "Chinese";
+    if (/sripraphai/.test(id)) return "Thai";
+    if (/jackson-diner/.test(id)) return "Indian";
+    if (/mamouns|halal-guys|cafe-mogador/.test(id)) return "Middle Eastern";
+    if (/arthur-avenue|enoteca-maria|eataly|lilia/.test(id)) return "Italian";
+    if (/tacos|casa-enrique/.test(id)) return "Mexican";
+    if (/market-hall|night-market/.test(id)) return "Markets";
+    return "American & European";
 }
 function foodMenu(place) {
     const value = (place.name + " " + place.description).toLowerCase();

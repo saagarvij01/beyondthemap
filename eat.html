@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Find neighborhood food stops across New York City, from classic delis and bakeries to pizzerias and restaurants.">
     <title>Eat in New York | Beyond the Map</title>
+    <link rel="canonical" href="https://saagarvij01.github.io/beyondthemap/eat.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Eat in New York | Beyond the Map">
+    <meta property="og:description" content="Find neighborhood food stops across New York City, from classic delis and bakeries to pizzerias and restaurants.">
     <link rel="stylesheet" href="style.css">
     <script defer src="navigation.js"></script>
 </head>
@@ -22,6 +26,7 @@
                         <summary class="nav-parent-current">Explore</summary>
                         <ul class="nav-dropdown-links">
                             <li><a href="explore.html">Explore overview</a></li>
+                            <li><a href="walks.html">Walking guides</a></li>
                             <li><a href="eat.html" aria-current="page">Eat</a></li>
                             <li><a href="stay.html">Stay</a></li>
                             <li><a href="shopping.html">Shopping</a></li>
@@ -44,7 +49,7 @@
             <p>From an old-school deli to a quick slice or a long neighborhood dinner, these food stops offer a few ways to taste the city. Check directly with each place for current hours and menus.</p>
             <a class="place-category-map-link" href="map.html?category=eat">Browse food on the map &rarr;</a>
         </section>
-        <section class="place-guide"><div class="container filter-row guide-filter-row"><label class="filter-field" for="guide-borough">Borough<select id="guide-borough"><option value="">Everything</option><option value="Manhattan">Manhattan</option><option value="Brooklyn">Brooklyn</option><option value="Queens">Queens</option><option value="The Bronx">The Bronx</option><option value="Staten Island">Staten Island</option></select></label><label class="filter-field" for="guide-area">Area<select id="guide-area"><option value="">Every area</option></select></label><label class="filter-field" for="guide-cuisine">Cuisine<select id="guide-cuisine"><option value="">All cuisines</option><option value="Pizza">Pizza</option><option value="Bakery">Bakery</option><option value="Deli">Deli</option><option value="Asian">Asian</option><option value="Other">Other</option></select></label><label class="filter-field" for="guide-menu">Menu choice<select id="guide-menu"><option value="">Any menu</option><option value="Quick bite">Quick bite</option><option value="Sit-down meal">Sit-down meal</option><option value="Sweets & coffee">Sweets & coffee</option></select></label></div><p class="container" id="guide-count" aria-live="polite"></p>
+        <section class="place-guide"><div class="container filter-row guide-filter-row"><label class="filter-field" for="guide-borough">Borough<select id="guide-borough"><option value="">Everything</option><option value="Manhattan">Manhattan</option><option value="Brooklyn">Brooklyn</option><option value="Queens">Queens</option><option value="The Bronx">The Bronx</option><option value="Staten Island">Staten Island</option></select></label><label class="filter-field" for="guide-area">Area<select id="guide-area"><option value="">Every area</option></select></label><label class="filter-field" for="guide-cuisine">Cuisine<select id="guide-cuisine"><option value="">All cuisines</option><option value="Pizza">Pizza</option><option value="Bakery">Bakery</option><option value="Deli">Deli</option><option value="Chinese">Chinese</option><option value="Thai">Thai</option><option value="Indian">Indian</option><option value="Middle Eastern">Middle Eastern</option><option value="Italian">Italian</option><option value="Mexican">Mexican</option><option value="American & European">American &amp; European</option><option value="Markets">Markets &amp; food halls</option></select></label><label class="filter-field" for="guide-price">Price tier<select id="guide-price"><option value="">Any price</option><option value="1">Budget</option><option value="2">Moderate</option><option value="3">Higher</option></select></label><label class="filter-field" for="guide-menu">Menu choice<select id="guide-menu"><option value="">Any menu</option><option value="Quick bite">Quick bite</option><option value="Sit-down meal">Sit-down meal</option><option value="Sweets & coffee">Sweets & coffee</option></select></label></div><p class="container" id="guide-count" aria-live="polite"></p>
             <div class="container">
                 <div class="place-guide-grid" id="food-places"></div>
             </div>

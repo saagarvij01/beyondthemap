@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Find NYC events, festivals, and seasonal activities with dates and official organizer links.">
     <title>Events &amp; Festivals | Beyond the Map</title>
+    <link rel="canonical" href="https://saagarvij01.github.io/beyondthemap/events.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Events &amp; Festivals | Beyond the Map">
+    <meta property="og:description" content="Find NYC events, festivals, and seasonal activities with dates and official organizer links.">
     <link rel="stylesheet" href="style.css">
     <script defer src="navigation.js"></script>
     <script defer src="trip-events.js"></script>
@@ -24,6 +28,7 @@
                         <summary>Explore</summary>
                         <ul class="nav-dropdown-links">
                             <li><a href="explore.html">Explore overview</a></li>
+                            <li><a href="walks.html">Walking guides</a></li>
                             <li><a href="eat.html">Eat</a></li>
                             <li><a href="stay.html">Stay</a></li>
                             <li><a href="shopping.html">Shopping</a></li>
@@ -62,8 +67,9 @@
         <section aria-labelledby="featured-events-title">
             <h2 id="featured-events-title" class="featured-events-title">Featured events</h2>
             <p class="event-section-note">Selected festivals, exhibitions, and city experiences. Follow each organizer link for current public hours and tickets.</p>
+            <div class="featured-date-controls"><label for="featured-date-view">When<select id="featured-date-view"><option value="all">All upcoming</option><option value="today">Today</option><option value="weekend">This weekend</option><option value="date">Choose date</option></select></label><label for="featured-date">Date<input id="featured-date" type="date" disabled></label></div>
             <p id="featured-event-count" class="event-result-count" role="status"></p>
-            <p id="featured-event-empty" hidden>No featured events match this borough. Browse the city calendar below or choose another borough.</p>
+            <p id="featured-event-empty" hidden>No featured events match these choices. Browse the city calendar below or choose another borough.</p>
             <div class="event-grid">
                 <article class="event-card" data-event-end="2027-01-10" data-trip-borough="The Bronx" data-trip-anchor="new-york-botanical-garden">
                     <p class="section-label"><time datetime="2026-11-14">Nov 14, 2026</time> – <time datetime="2027-01-10">Jan 10, 2027</time></p>

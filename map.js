@@ -15,6 +15,7 @@ function updateMapAreas() {
 }
 const mapElement = document.getElementById("city-map");
 const query = new URLSearchParams(window.location.search);
+const focusedIds = new Set((query.get("ids") || "").split(",").filter(Boolean));
 mapSearch.value = query.get("search") || "";
 function shareMapView() {
     const url = new URL(window.location.href);
@@ -135,7 +136,7 @@ function matchesFilter(place, searchText) {
 
 function renderMapPlaces() {
     const searchText = mapSearch.value.trim().toLowerCase();
-    const visiblePlaces = mapPlaces.filter(place => matchesFilter(place, searchText));
+    const visiblePlaces = mapPlaces.filter(place => (!focusedIds.size || focusedIds.has(place.id)) && matchesFilter(place, searchText));
     mapList.replaceChildren(...visiblePlaces.map(createMapEntry));
     mapCount.textContent = visiblePlaces.length + (visiblePlaces.length === 1 ? " place" : " places");
     emptyMessage.hidden = visiblePlaces.length !== 0;
@@ -149,7 +150,7 @@ function renderMapPlaces() {
         visiblePlaces.forEach(place => markerById.get(place.id).addTo(markerLayer));
         if (visiblePlaces.length > 0) {
             const bounds = L.latLngBounds(visiblePlaces.map(place => [place.lat, place.lng]));
-            cityMap.fitBounds(bounds, {padding: [28, 28], maxZoom: 11});
+            cityMap.fitBounds(bounds, {padding: [28, 28], maxZoom: focusedIds.size ? 15 : 11});
         }
     }
 }
@@ -170,6 +171,8 @@ if (["Manhattan", "Brooklyn", "Queens", "The Bronx", "Staten Island"].includes(q
 if ([...mapArea.options].some(option => option.value === query.get("area"))) mapArea.value = query.get("area");
 document.getElementById("map-reset").addEventListener("click", () => {
     activeMapFilter = "all";
+    focusedIds.clear();
+    const resetUrl = new URL(window.location.href); resetUrl.searchParams.delete("ids"); history.replaceState(null, "", resetUrl);
     mapSearch.value = "";
     mapBorough.value = "";
     updateMapAreas();
@@ -250,6 +253,9 @@ if (typeof L === "undefined") {
         directionsLink.target = "_blank";
         directionsLink.rel = "noopener noreferrer";
         popup.append(directionsLink);
+        const planLink = makeElement("a", "", "Start a plan here →");
+        planLink.href = "planner.html?place=" + encodeURIComponent(place.id);
+        popup.append(planLink);
         marker.bindPopup(popup);
         marker.on("popupopen", () => {
             const url = new URL(window.location.href);
@@ -290,3 +296,16 @@ if (targetPlace && cityMap) {
 if (cityMap) {
     window.setTimeout(() => cityMap.invalidateSize(), 0);
 }
+
+const mapPage=document.querySelector('.map-page');
+const mapViewMap=document.getElementById('map-view-map');
+const mapViewList=document.getElementById('map-view-list');
+if (typeof L !== 'undefined') mapPage.classList.add('map-mobile-enhanced');
+function setMapView(view) {
+    mapPage.classList.toggle('map-list-view',view==='list');
+    mapViewMap.setAttribute('aria-pressed',String(view==='map'));
+    mapViewList.setAttribute('aria-pressed',String(view==='list'));
+    if (view==='map'&&cityMap) requestAnimationFrame(()=>cityMap.invalidateSize());
+}
+mapViewMap.addEventListener('click',()=>setMapView('map'));
+mapViewList.addEventListener('click',()=>setMapView('list'));
