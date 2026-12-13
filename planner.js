@@ -22,6 +22,7 @@ const interestNames = {
     culture: "culture"
 };
 const budgetLimits = {value:1, moderate:2, premium:3};
+const editedRouteStatusText = "Custom route: verify transit and return. Original route directions and timing are provisional.";
 let currentTrip = null;
 let dayMaps = [];
 
@@ -269,6 +270,17 @@ function isWalkPlanEdited(plan, walk) {
         (originalMeal?.id || null) !== (plan.meal?.id || null);
 }
 
+function syncPlannerRouteStatus() {
+    const status = document.getElementById("planner-route-status");
+    const hasEditedRoute = currentTrip?.plans.some(plan => isWalkPlanEdited(plan, getWalkRoute(plan.walkId)));
+    status.hidden = !hasEditedRoute;
+    status.textContent = hasEditedRoute ? editedRouteStatusText : "";
+}
+
+function createEditedRouteStatus() {
+    return makeElement("p", "planner-route-status", editedRouteStatusText);
+}
+
 function directionsToStop(plan, places, index, walk, edited) {
     const destination = places[index];
     if (!destination) return null;
@@ -319,9 +331,6 @@ function createDayQuickView(plan, index, places, walk, edited) {
     } else {
         quick.append(makeElement("p", "", "No sightseeing stops yet. Open the day controls to add one."));
     }
-    if (edited) {
-        quick.append(makeElement("p", "planner-edited-warning", "This is now a custom stop order. Original directions and timing no longer describe the edited itinerary."));
-    }
     return quick;
 }
 
@@ -357,7 +366,7 @@ function createNextStop(plan, places, walk, edited, dayIndex) {
                 plan.nextStopIndex = 0;
                 renderCurrentTrip(dayIndex);
             });
-            next.append(restart);
+            next.append(restart, makeElement("p", "planner-progress-note", "Progress is temporary on this page. Copy plan link saves your current next stop."));
         }
         return next;
     }
@@ -374,18 +383,23 @@ function createNextStop(plan, places, walk, edited, dayIndex) {
     } else if (edited && walk) {
         next.append(makeElement("p", "planner-next-instruction", "The stop order changed; check the directions for this edited leg before setting out."));
     }
-    const directions = makeElement("a", "planner-next-directions", "Directions to next stop ↗");
+    if (walk?.routeType === "ferry-bus") {
+        next.append(makeElement("p", "planner-directions-note", "Google Maps is a cross-check; follow the named ferry or bus instruction above and confirm service and fares."));
+    }
+    const isFerryLeg = String(originalStep?.leg?.mode || "").toLowerCase().includes("ferry");
+    const directionsLabel = isFerryLeg ? "Staten Island Ferry directions ↗" : "Directions to next stop ↗";
+    const directions = makeElement("a", "planner-next-directions", directionsLabel);
     directions.href = directionsToStop(plan, places, index, walk, edited);
     directions.target = "_blank";
     directions.rel = "noopener noreferrer";
     next.append(directions);
-    const reached = makeElement("button", "planner-next-action", "Mark this stop reached");
-    reached.type = "button";
-    reached.addEventListener("click", () => {
+    const advance = makeElement("button", "planner-next-action", "Continue to next stop");
+    advance.type = "button";
+    advance.addEventListener("click", () => {
         plan.nextStopIndex = index + 1;
         renderCurrentTrip(dayIndex);
     });
-    next.append(reached);
+    next.append(advance, makeElement("p", "planner-progress-note", "Progress is temporary on this page. Copy plan link saves your current next stop."));
     return next;
 }
 
@@ -406,6 +420,7 @@ function createDayCard(plan, index, stopCount, meal) {
     const edited = isWalkPlanEdited(plan, walk);
     const places = dayPlaces(plan);
     body.append(createDayQuickView(plan, index, places, walk, edited));
+    if (edited) body.append(createEditedRouteStatus());
     body.append(createNextStop(plan, places, walk, edited, index));
     if (plan.event) {
         const event = plan.event;
@@ -599,6 +614,7 @@ function buildAndRender(data, customDays = false) {
     plannerResults.hidden = false;
     document.getElementById("planner-capacity-choice").hidden = true;
     decorateEditableDays();
+    syncPlannerRouteStatus();
     plannerResults.focus();
     plannerResults.scrollIntoView({
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
@@ -677,6 +693,7 @@ function renderCurrentTrip(focusDayIndex = null) {
     }
     decorateEditableDays();
     plannerResults.hidden=false;
+    syncPlannerRouteStatus();
     if (focusDayIndex !== null) {
         requestAnimationFrame(() => dayOutput.children[focusDayIndex]?.querySelector(".planner-next-stop")?.focus());
     }
@@ -844,7 +861,7 @@ if (incomingWalk) {
     const entries=incomingWalk.steps.map(step=>plannerPlaces.find(p=>p.id===step.id)).filter(Boolean);
     const stops=entries.filter(p=>p.type==='visit');
     currentTrip={plans:[{borough:incomingWalk.borough,stops,meal:entries.find(p=>p.type==='eat')||null,date:null,event:null,expanded:false,walkId:incomingWalk.id,nextStopIndex:0}],stayOptions:[],requestedStops:stops.length};
-    document.getElementById('planner-summary').textContent=`${incomingWalk.title}. ${incomingWalk.routeLabel}. Time on outing: ${incomingWalk.duration}; return travel: ${incomingWalk.returnTravel}.`;
+    document.getElementById('planner-summary').textContent=`${incomingWalk.title}. ${incomingWalk.routeLabel}.`;
     renderCurrentTrip();plannerResults.scrollIntoView({block:'start'});
 } else if (incomingParams.has('place')) {
     plannerSettings.open=false;

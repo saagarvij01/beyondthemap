@@ -2912,6 +2912,7 @@ footer .footer-links a:hover {
 
 /* Walking guides */
 .home-walks{padding-block:3rem}.home-walk-grid,.walks-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.25rem 0}.home-walk-card,.walk-card{background:#172B49;border:1px solid #38506E;border-radius:14px;padding:1.35rem;color:#F5F1E8}.home-walk-card{display:flex;flex-direction:column;gap:.55rem;text-decoration:none;min-height:10rem}.home-walk-card span,.walk-meta,.walk-sources{color:#B8C7D8}.home-walk-card strong{font-size:1.3rem}.home-walk-card small{font-size:.95rem;color:#B8C7D8}.home-walk-card em{font-style:normal;color:#F2C94C;margin-top:auto}.walks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.walk-card h2{margin:.25rem 0 .5rem}.walk-card p{line-height:1.55}.walk-stops{padding-left:1.5rem}.walk-stops li{padding:.45rem 0}.walk-stops li p{margin:.2rem 0}.walk-card a{color:#F2C94C}.walk-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:1rem 0}.walk-actions a{border:1px solid #F2C94C;border-radius:8px;padding:.55rem .8rem;text-decoration:none}.explore-walk-hub{margin:0 0 2.5rem}.planner-stop-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.55rem}.planner-stop-actions button,.planner-stop-actions select,.planner-day-links a,#planner-share{background:#172B49;color:#F5F1E8;border:1px solid #38506E;border-radius:6px;padding:.45rem .6rem;font:inherit}.planner-day-links{display:flex;gap:.75rem;flex-wrap:wrap;margin:1rem 0}.planner-day-links a{color:#F2C94C;text-decoration:none}
+.home-walk-card .home-walk-meta{color:#F2C94C;font-size:.78rem;font-weight:700;letter-spacing:.015em}
 @media(max-width:760px){.home-walk-grid,.walks-grid{grid-template-columns:1fr}.home-walks{padding-block:2rem}.walk-card{padding:1rem}.walk-actions a{min-height:44px}}
 
 .place-guide-details{color:#B8C7D8;font-size:.9rem;margin:.25rem 0 .65rem}
@@ -3129,17 +3130,18 @@ footer .footer-links a:hover {
 .planner-settings .planner-layout{margin-inline:0}
 .planner-side-note .planner-disclaimer{color:var(--text-muted);font-size:12px}
 .planner-results-heading{scroll-margin-top:24px}
-.planner-day-quick,.planner-next-stop,.planner-original-route,.planner-stop-details,.planner-day-tools,.planner-undo-banner{grid-column:1/-1}
+.planner-day-quick,.planner-next-stop,.planner-route-status,.planner-original-route,.planner-stop-details,.planner-day-tools,.planner-undo-banner{grid-column:1/-1}
 .planner-day-quick{padding:16px 18px;border-left:3px solid var(--gold);background:var(--surface-raised)}
 .planner-day-quick>p{margin:5px 0;color:var(--text-muted);font-size:14px;line-height:1.5}
 .planner-day-quick .planner-card-kicker{margin:0 0 8px;color:var(--gold)}
 .planner-quick-stops{display:flex;flex-wrap:wrap;gap:5px 25px;margin:10px 0 0;padding-left:22px;color:var(--text);font-size:13px}
 .planner-quick-stops li{padding-left:2px}
-.planner-day-quick .planner-edited-warning{margin-top:10px;color:#ffe17a;font-weight:700}
+.planner-route-status{margin:10px 0;padding:12px 14px;border:1px solid #F2C94C;border-left:4px solid #F2C94C;background:#302a1d;color:#FFE17A;font-size:14px;font-weight:700;line-height:1.45}
 .planner-next-stop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;align-items:center;padding:18px;border:1px solid var(--border);border-top:3px solid var(--teal);background:var(--surface)}
 .planner-next-stop .planner-card-kicker,.planner-next-stop .planner-next-progress{grid-column:1/-1;margin:0;color:var(--teal);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .planner-next-stop h4{margin:0;font:600 23px/1.2 'Playfair Display',Georgia,serif}
 .planner-next-location,.planner-next-instruction{grid-column:1/-1;margin:0;color:var(--text-muted);font-size:13px;line-height:1.5}
+.planner-directions-note,.planner-progress-note{grid-column:1/-1;margin:0;color:var(--text-muted);font-size:12px;line-height:1.45}
 .planner-next-directions,.planner-next-action{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:10px 14px;border:1px solid var(--gold);border-radius:5px;background:var(--surface-highlight);color:var(--text);font:inherit;font-weight:700;text-decoration:none}
 .planner-next-action{cursor:pointer}
 .planner-original-route>summary,.planner-stop-details>summary,.planner-day-tools>summary{font-size:14px}
