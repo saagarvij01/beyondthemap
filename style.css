@@ -3001,6 +3001,7 @@ footer .footer-links a:hover {
 .home-broader-index .featured-places-all{display:inline;margin:0}
 
 .walk-meta{font-size:.82rem;margin-bottom:.3rem}
+.walk-duration{max-width:76ch;margin:.4rem 0;color:#e0e8f0;font-weight:600;line-height:1.5}
 .walk-mode{display:inline-flex;width:fit-content;margin:0 0 .5rem;padding:.3rem .55rem;border:1px solid #6b819d;border-radius:999px;color:#f5f1e8;font-size:.78rem;font-weight:700}
 .walk-start{font-weight:700}
 .walk-stops{margin:1rem 0}

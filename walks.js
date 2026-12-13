@@ -6,7 +6,8 @@ window.NYC_WALKS = [
         startPoint: {lat: 40.7019, lng: -74.0122, label: "Whitehall Terminal"},
         title: "Harbor to gardens",
         borough: "Staten Island",
-        duration: "Allow about 4–5½ hours, including the return to Manhattan",
+        duration: "about 4–5½ hours",
+        returnTravel: "included to Whitehall Terminal",
         start: "Whitehall Terminal, 4 South Street, Manhattan",
         summary: "Cross the harbor, explore Snug Harbor’s historic grounds, then finish with a Staten Island pizza stop.",
         timeBudget: [
@@ -17,7 +18,7 @@ window.NYC_WALKS = [
             {label: "Meal stop", time: "45–60 min"},
             {label: "Return to Whitehall by bus and ferry", time: "60–75 min"}
         ],
-        durationScope: "The estimate includes the full return to Whitehall. Segment times are planning ranges; ferry and bus waits vary.",
+        durationScope: "Includes ferry and bus waits, stops, meal, and return to Whitehall; segment times are planning ranges and waits vary.",
         steps: [
             {
                 id: "staten-island-ferry",
@@ -52,7 +53,8 @@ window.NYC_WALKS = [
         startPoint: {lat: 40.7505, lng: -73.845, label: "Mets–Willets Point station"},
         title: "World’s Fair to Flushing food",
         borough: "Queens",
-        duration: "About 4–5½ hours on site, including a meal; return transit extra",
+        duration: "about 4–5½ hours",
+        returnTravel: "extra; transit to/from the route is not included",
         start: "Mets–Willets Point station on the 7 train",
         summary: "See the Unisphere and the city in miniature, then continue toward Flushing for soup dumplings.",
         timeBudget: [
@@ -62,7 +64,7 @@ window.NYC_WALKS = [
             {label: "Walking between the stops", time: "60–90 min"},
             {label: "Meal in downtown Flushing", time: "45–60 min"}
         ],
-        durationScope: "On-site estimate includes the walk through the park and a meal; the 7 train or other return trip is extra.",
+        durationScope: "Includes the walk through the park and a meal; 7 train travel to and from the outing is extra.",
         steps: [
             {id: "flushing-meadows", tip: "Enter from the Mets–Willets Point boardwalk and find the Unisphere.", leg: {from: "Mets–Willets Point station", mode: "Walk", time: "About 10–15 minutes", instruction: "Follow park signs from the station toward the Unisphere."}},
             {id: "queens-museum", tip: "See the Panorama of the City of New York; check museum hours first.", leg: {from: "The Unisphere", mode: "Walk", time: "About 5–10 minutes", instruction: "Follow the signed paths west to the Queens Museum entrance."}},
@@ -86,7 +88,8 @@ window.NYC_WALKS = [
         startPoint: {lat: 40.8683, lng: -73.882, label: "Botanical Garden Station"},
         title: "Garden and Arthur Avenue",
         borough: "The Bronx",
-        duration: "About 4–5½ hours from Grand Central through the meal; return extra",
+        duration: "about 4–5½ hours",
+        returnTravel: "extra; the inbound Metro-North trip from Grand Central is included",
         start: "Botanical Garden Station, Metro-North",
         summary: "Give the garden time, then head toward Belmont’s food shops and market.",
         timeBudget: [
@@ -96,7 +99,7 @@ window.NYC_WALKS = [
             {label: "Arthur Avenue market and nearby shops", time: "30–45 min"},
             {label: "Meal stop", time: "45–60 min"}
         ],
-        durationScope: "The estimate starts at Grand Central and ends after the meal; the return trip is extra.",
+        durationScope: "Includes the inbound Metro-North trip from Grand Central, garden, meal, and walks between stops; return travel is extra.",
         steps: [
             {id: "new-york-botanical-garden", tip: "Start at the main visitor entrance and check admission and timed programs.", leg: {from: "Botanical Garden Station", mode: "Walk", time: "About 10–15 minutes", instruction: "Follow the garden’s current station-to-entrance directions."}},
             {id: "arthur-avenue-market", tip: "Browse the indoor market in Belmont; confirm vendor hours.", leg: {from: "New York Botanical Garden", mode: "Walk", time: "About 25–35 minutes", instruction: "Walk west toward Belmont using the garden’s recommended exit; a local bus can shorten this leg.", travelMode: "transit"}},
@@ -119,7 +122,8 @@ window.NYC_WALKS = [
         startPoint: {lat: 40.7133, lng: -74.0046, label: "Manhattan bridge entrance"},
         title: "Bridge to the waterfront",
         borough: "Brooklyn",
-        duration: "About 2–3 hours without a museum or meal stop; transit extra",
+        duration: "about 2–3 hours on foot, without a museum or meal stop",
+        returnTravel: "extra; subway travel to/from the route is not included",
         start: "Manhattan bridge entrance at Centre Street and Park Row, by City Hall Park",
         summary: "Cross the bridge from Manhattan, then explore DUMBO and the Brooklyn waterfront.",
         timeBudget: [
@@ -127,7 +131,7 @@ window.NYC_WALKS = [
             {label: "Brooklyn Bridge Park piers and paths", time: "45–75 min"},
             {label: "DUMBO streets and viewpoints", time: "30–45 min"}
         ],
-        durationScope: "Walking estimate from the Manhattan bridge entrance; subway travel to and from the route is extra.",
+        durationScope: "Includes walking from the Manhattan bridge entrance, park, and DUMBO; subway travel to and from the route is extra.",
         steps: [
             {id: "brooklyn-bridge", tip: "Cross from Manhattan to Brooklyn on the pedestrian promenade; use the signed Centre Street entrance.", leg: {from: "City Hall Park", mode: "Walk", time: "About 30–40 minutes", instruction: "Follow signs to the Centre Street entrance, then cross the bridge on its pedestrian promenade."}},
             {id: "brooklyn-bridge-park", tip: "Explore the waterfront paths and piers; choose a manageable section.", leg: {from: "Brooklyn Bridge", mode: "Walk", time: "About 10–15 minutes", instruction: "Walk downhill into DUMBO and follow signs to the waterfront park."}},
@@ -150,7 +154,8 @@ window.NYC_WALKS = [
         startPoint: {lat: 40.7033, lng: -74.017, label: "The Battery"},
         title: "Lower Manhattan stories",
         borough: "Manhattan",
-        duration: "About 3–4½ hours including a museum tour and meal",
+        duration: "about 3–4½ hours",
+        returnTravel: "extra; subway travel to/from the route is not included",
         start: "The Battery, near Battery Place and State Street",
         summary: "Follow the city’s shoreline and civic beginnings toward immigrant stories on the Lower East Side.",
         timeBudget: [
@@ -160,7 +165,7 @@ window.NYC_WALKS = [
             {label: "Tenement Museum guided tour", time: "60–90 min"},
             {label: "Katz’s meal and likely queue", time: "45–75 min"}
         ],
-        durationScope: "Estimate includes the stops and walking between them; subway travel to or from the route is extra.",
+        durationScope: "Includes Battery, Federal Hall, walking, museum tour, and meal; subway travel to and from the route is extra.",
         steps: [
             {id: "the-battery", tip: "Begin with the harbor view; this is also close to the Staten Island Ferry terminal.", leg: {from: "Battery Place and State Street", mode: "Walk", time: "About 5 minutes", instruction: "Enter The Battery from Battery Place or State Street."}},
             {id: "federal-hall", tip: "Head northeast to Wall Street and check the National Park Service opening schedule.", leg: {from: "The Battery", mode: "Walk", time: "About 15–20 minutes", instruction: "Walk north through the Financial District to Federal Hall on Wall Street."}},

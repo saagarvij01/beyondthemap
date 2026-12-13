@@ -69,17 +69,17 @@ function focusRouteStop(controller, placeId) {
 function legDirections(walk, step, index) {
     const place = window.NYC_PLACES.find(item => item.id === step.id);
     if (!place) return null;
-    const previous = index
-        ? window.NYC_PLACES.find(item => item.id === walk.steps[index - 1].id)
-        : null;
-    const origin = previous
-        ? `${previous.lat},${previous.lng}`
-        : walk.startPoint
-            ? `${walk.startPoint.lat},${walk.startPoint.lng}`
-            : walk.start;
     const url = new URL("https://www.google.com/maps/dir/");
     url.searchParams.set("api", "1");
-    url.searchParams.set("origin", origin);
+    if (index > 0) {
+        const previous = window.NYC_PLACES.find(item => item.id === walk.steps[index - 1].id);
+        const origin = previous
+            ? `${previous.lat},${previous.lng}`
+            : walk.startPoint
+                ? `${walk.startPoint.lat},${walk.startPoint.lng}`
+                : walk.start;
+        url.searchParams.set("origin", origin);
+    }
     url.searchParams.set("destination", `${place.lat},${place.lng}`);
     url.searchParams.set("travelmode", step.leg?.travelMode || "walking");
     return url.href;
@@ -113,8 +113,9 @@ for (const walk of walks) {
     const article = document.createElement("article");
     article.className = "walk-card";
     const heading = textNode("h2", "", walk.title);
-    const meta = textNode("p", "walk-meta", `${walk.borough} · ${walk.duration}`);
+    const meta = textNode("p", "walk-meta", walk.borough);
     const mode = textNode("p", "walk-mode", walk.routeLabel);
+    const duration = textNode("p", "walk-duration", `Time on outing: ${walk.duration}. Return travel: ${walk.returnTravel}.`);
     const summary = textNode("p", "walk-summary", walk.summary);
     const start = textNode("p", "walk-start", `Start: ${walk.start}`);
     const list = document.createElement("ol");
@@ -154,7 +155,7 @@ for (const walk of walks) {
             textNode("strong", "", `Getting there · ${step.leg.mode} · ${step.leg.time}`),
             textNode("p", "", step.leg.instruction)
         );
-        const directions = textNode("a", "walk-leg-link", "Open directions ↗");
+        const directions = textNode("a", "walk-leg-link", index === 0 ? `Directions to ${place.name} ↗` : "Open directions ↗");
         directions.href = legDirections(walk, step, index);
         directions.target = "_blank";
         directions.rel = "noopener noreferrer";
@@ -220,7 +221,7 @@ for (const walk of walks) {
         link.rel = "noopener noreferrer";
         sources.append(link);
     });
-    article.append(meta, mode, heading, summary, start, routeLayout, budget, timing, transit, access, fallback, actions, sources);
+    article.append(meta, mode, heading, duration, summary, start, routeLayout, budget, timing, transit, access, fallback, actions, sources);
     walkGrid.append(article);
     if (map) requestAnimationFrame(() => drawWalkMap(map, walk, controller));
 }

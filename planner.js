@@ -72,7 +72,7 @@ function createWalkRouteReference(walk) {
     section.append(
         makeElement("p", "planner-card-kicker", "Original outing · kept as a route reference"),
         makeElement("h4", "", walk.title),
-        makeElement("p", "", `${walk.routeLabel} · ${walk.duration}`),
+        makeElement("p", "", `${walk.routeLabel} · Time on outing: ${walk.duration}. Return travel: ${walk.returnTravel}.`),
         makeElement("p", "", `Start: ${walk.start}`),
         makeElement("p", "", `Getting around: ${walk.transit}`)
     );
