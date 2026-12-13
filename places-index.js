@@ -18,6 +18,14 @@ const placeCategoryLabels = {
     stay:"Stay"
 };
 let selectedPlaceType = "all";
+const placeBorough = document.getElementById("place-borough");
+const placeArea = document.getElementById("place-area");
+function updatePlaceAreas() {
+    const current = placeArea.value;
+    const areas = [...new Set(window.NYC_PLACES.filter(p => !placeBorough.value || p.borough === placeBorough.value).map(p => p.neighborhood))].sort();
+    placeArea.replaceChildren(new Option("Every area", ""), ...areas.map(a => new Option(a, a)));
+    placeArea.value = areas.includes(current) ? current : "";
+}
 
 document.getElementById("places-total").textContent = String(window.NYC_PLACES.length);
 
@@ -71,8 +79,8 @@ function createPlaceCard(place) {
     const credit = document.createElement("a");
     credit.className = "place-map-link";
     credit.href = `sources.html#${encodeURIComponent(place.id)}`;
-    credit.textContent = "Photo credit";
-    credit.setAttribute("aria-label", `Photo credit for ${place.name}`);
+    credit.textContent = window.NYC_HAS_DOCUMENTED_PHOTO(place) ? "Photo credit" : "Venue source";
+    credit.setAttribute("aria-label", `${window.NYC_HAS_DOCUMENTED_PHOTO(place) ? "Photo credit" : "Venue source"} for ${place.name}`);
     actions.append(website, mapLink, credit);
     card.append(image, type, location, heading, description, category, actions);
     return card;
@@ -91,7 +99,7 @@ function renderPlaceIndex() {
             place.description,
             ...place.interests
         ].join(" ").toLowerCase();
-        return typeMatches && searchText.includes(query);
+        return typeMatches && (!placeBorough.value || place.borough === placeBorough.value) && (!placeArea.value || place.neighborhood === placeArea.value) && searchText.includes(query);
     });
 
     placeIndex.replaceChildren(...filteredPlaces.map(createPlaceCard));
@@ -118,4 +126,7 @@ placeFilters.forEach(button => {
 });
 
 placeSearch.addEventListener("input", renderPlaceIndex);
+placeBorough.addEventListener("change", () => {updatePlaceAreas(); renderPlaceIndex();});
+placeArea.addEventListener("change", renderPlaceIndex);
+updatePlaceAreas();
 renderPlaceIndex();

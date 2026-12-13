@@ -4,6 +4,14 @@ const mapSearch = document.getElementById("map-search");
 const mapCount = document.getElementById("map-count");
 const emptyMessage = document.getElementById("map-empty");
 const filterButtons = document.querySelectorAll(".map-filter");
+const mapBorough = document.getElementById("map-borough");
+const mapArea = document.getElementById("map-area");
+function updateMapAreas() {
+    const current = mapArea.value;
+    const areas = [...new Set(mapPlaces.filter(p => !mapBorough.value || p.borough === mapBorough.value).map(p => p.neighborhood))].sort();
+    mapArea.replaceChildren(new Option("Every area", ""), ...areas.map(a => new Option(a, a)));
+    mapArea.value = areas.includes(current) ? current : "";
+}
 const mapElement = document.getElementById("city-map");
 const query = new URLSearchParams(window.location.search);
 const typeLabels = {visit:"Visit", eat:"Eat", stay:"Stay"};
@@ -102,7 +110,7 @@ function matchesFilter(place, searchText) {
         place.type,
         place.description
     ].join(" ").toLowerCase();
-    return matchesCategory && haystack.includes(searchText);
+    return matchesCategory && (!mapBorough.value || place.borough === mapBorough.value) && (!mapArea.value || place.neighborhood === mapArea.value) && haystack.includes(searchText);
 }
 
 function renderMapPlaces() {
@@ -134,6 +142,10 @@ filterButtons.forEach(button => {
 });
 
 mapSearch.addEventListener("input", renderMapPlaces);
+mapBorough.addEventListener("change", () => {updateMapAreas(); renderMapPlaces();});
+mapArea.addEventListener("change", renderMapPlaces);
+updateMapAreas();
+if (["Manhattan", "Brooklyn", "Queens", "The Bronx", "Staten Island"].includes(query.get("borough"))) { mapBorough.value = query.get("borough"); updateMapAreas(); }
 
 if (typeof L === "undefined") {
     mapElement.replaceChildren(makeElement("p", "map-fallback", "The interactive map needs an internet connection to load. Use the place list and official links on this page in the meantime."));
@@ -217,6 +229,7 @@ if (targetPlace && cityMap) {
     const place = mapPlaces.find(item => item.name === targetPlace || item.id === targetPlace);
     if (place) {
         activeMapFilter = "all";
+        mapBorough.value = ""; updateMapAreas();
         mapSearch.value = "";
         renderMapPlaces();
         const marker = markerById.get(place.id);

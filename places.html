@@ -13,6 +13,7 @@
     <header>
         <nav aria-label="Main navigation">
             <a href="index.html" class="logo">beyond<span>the</span>map.</a>
+            <button class="nav-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="nav-toggle-text">Menu</span></button>
             <ul class="nav-links" id="navigation">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="places.html" aria-current="page">Places</a></li>
@@ -24,10 +25,9 @@
                             <li><a href="eat.html">Eat</a></li>
                             <li><a href="stay.html">Stay</a></li>
                             <li><a href="shopping.html">Shopping</a></li>
-                            <li><a href="boroughs.html">Boroughs</a></li>
+                            <li><a href="boroughs.html">Borough histories</a></li>
+                            <li><a href="features.html">Featured Places</a></li>
                             <li><a href="history.html">City History</a></li>
-                            <li><a href="visit.html">Visitor Resources</a></li>
-                            <li><a href="shortlist.html">Shortlist</a></li>
                         </ul>
                     </details>
                 </li>
@@ -54,6 +54,7 @@
                     </div>
                     <input type="search" class="search" id="place-search" placeholder="Search places..." aria-label="Search places">
                 </div>
+                <div class="filter-row"><label class="filter-field" for="place-borough">Borough<select id="place-borough"><option value="">Everything</option><option value="Manhattan">Manhattan</option><option value="Brooklyn">Brooklyn</option><option value="Queens">Queens</option><option value="The Bronx">The Bronx</option><option value="Staten Island">Staten Island</option></select></label><label class="filter-field" for="place-area">Area<select id="place-area"><option value="">Every area</option></select></label></div>
                 <p id="place-count" aria-live="polite"></p>
                 <div class="place-index-grid" id="places-index"></div>
                 <p id="places-empty" hidden>No places match that search. Try another name, neighborhood, or type.</p>
@@ -69,14 +70,13 @@
                 <a href="events.html">Events &amp; Festivals</a>
                 <a href="map.html">Map</a>
                 <a href="planner.html">Trip Planner</a>
-                <a href="shortlist.html">Shortlist</a>
-                <a href="visit.html">Visitor resources</a>
                 <a href="sources.html">Sources &amp; Photo Credits</a>
             </div>
         </div>
         <p class="copyright">&copy; <span id="year"></span> Beyond the Map. A student project. Created by Arhaan Shah, Vinish Mudaliar, and Saagar Vij.</p>
     </footer>
     <script src="place-images.js"></script>
+    <script src="photo-credits.js"></script>
     <script src="places.js"></script>
     <script src="places-index.js"></script>
     <script src="site.js"></script>

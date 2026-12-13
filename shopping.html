@@ -13,6 +13,7 @@
     <header>
         <nav aria-label="Main navigation">
             <a href="index.html" class="logo">beyond<span>the</span>map.</a>
+            <button class="nav-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="nav-toggle-text">Menu</span></button>
             <ul class="nav-links" id="navigation">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="places.html">Places</a></li>
@@ -24,10 +25,9 @@
                             <li><a href="eat.html">Eat</a></li>
                             <li><a href="stay.html">Stay</a></li>
                             <li><a href="shopping.html" aria-current="page">Shopping</a></li>
-                            <li><a href="boroughs.html">Boroughs</a></li>
+                            <li><a href="boroughs.html">Borough histories</a></li>
+                            <li><a href="features.html">Featured Places</a></li>
                             <li><a href="history.html">City History</a></li>
-                            <li><a href="visit.html">Visitor Resources</a></li>
-                            <li><a href="shortlist.html">Shortlist</a></li>
                         </ul>
                     </details>
                 </li>
@@ -46,38 +46,151 @@
                         <div class="section-label">Shop the city / neighborhood by neighborhood</div>
                         <h1 class="section-heading">Come for one thing.<br>Find three more.</h1>
                     </div>
-                    <p>New York shopping is less one big mall and more a set of distinct little worlds. Pick the one that sounds like you.</p>
+                    <p>Find 24 shopping areas across all five boroughs. Choose a borough, neighborhood, or shopping style to narrow the list. Check individual shops and market schedules before you go.</p>
                 </div>
-                <div class="shopping-grid">
-                    <article class="shopping-place">
+                <div class="filter-row shopping-filter-row"><label class="filter-field" for="shopping-borough">Borough<select id="shopping-borough"><option value="">Everything</option><option value="Manhattan">Manhattan</option><option value="Brooklyn">Brooklyn</option><option value="Queens">Queens</option><option value="The Bronx">The Bronx</option><option value="Staten Island">Staten Island</option></select></label><label class="filter-field" for="shopping-area">Area<select id="shopping-area"><option value="">Every area</option></select></label><label class="filter-field" for="shopping-style">What to shop<select id="shopping-style"><option value="">Any style</option><option value="fashion">Fashion</option><option value="vintage">Vintage</option><option value="market">Markets</option><option value="essentials">Essentials</option></select></label></div><p id="shopping-count" aria-live="polite"></p><div class="shopping-grid">
+                    <article class="shopping-place" data-borough="Manhattan" data-area="Midtown" data-style="fashion">
                         <span class="shopping-index">01 / MANHATTAN</span>
                         <h2>Fifth Avenue</h2>
                         <p>Big-name flagships, department stores, and window-shopping that turns into a whole afternoon.</p>
                         <p class="shopping-detail">Look for: Bergdorf Goodman, Tiffany &amp; Co., Apple, Nike</p>
                         <a class="learn-more" href="https://fifthavenue.nyc/">Explore Fifth Avenue &rarr;</a>
                     </article>
-                    <article class="shopping-place">
+                    <article class="shopping-place" data-borough="Manhattan" data-area="SoHo" data-style="fashion">
                         <span class="shopping-index">02 / LOWER MANHATTAN</span>
                         <h2>SoHo</h2>
                         <p>Designer storefronts and smaller labels tucked among cast-iron buildings and cobbled side streets.</p>
                         <p class="shopping-detail">Look for: independent fashion, design shops, streetwear</p>
                         <a class="learn-more" href="https://www.sohobroadway.org/">Explore SoHo Broadway &rarr;</a>
                     </article>
-                    <article class="shopping-place">
+                    <article class="shopping-place" data-borough="Brooklyn" data-area="Williamsburg" data-style="vintage">
                         <span class="shopping-index">03 / BROOKLYN</span>
                         <h2>Williamsburg</h2>
                         <p>Vintage and resale shops, local makers, and a more relaxed browse along Bedford Avenue.</p>
                         <p class="shopping-detail">Look for: secondhand finds, records, small-run goods</p>
                         <a class="learn-more" href="map.html?place=williamsburg-bedford">Find Bedford Avenue on the map &rarr;</a>
                     </article>
-                    <article class="shopping-place">
+                    <article class="shopping-place" data-borough="Manhattan" data-area="Herald Square" data-style="essentials">
                         <span class="shopping-index">04 / HERALD SQUARE</span>
                         <h2>Herald Square</h2>
                         <p>A classic department-store stop, right by the subway lines and the Empire State Building.</p>
                         <p class="shopping-detail">Look for: Macy’s Herald Square and everyday essentials</p>
                         <a class="learn-more" href="https://www.macys.com/stores/ny/new-york/heraldsquare_3.html">Visit Macy’s &rarr;</a>
                     </article>
-                </div>
+<article class="shopping-place" data-borough="Queens" data-area="Flushing" data-style="market"><span class="shopping-index">05 / QUEENS</span><h2>Flushing</h2><p>Food markets, beauty shops, and specialty stores make this a lively stop after a meal.</p><p class="shopping-detail">Look for: Asian groceries, local boutiques, tea shops</p><a class="learn-more" href="map.html?category=shopping">Explore this area &rarr;</a></article><article class="shopping-place" data-borough="Brooklyn" data-area="DUMBO" data-style="market"><span class="shopping-index">06 / BROOKLYN</span><h2>DUMBO</h2><p>Browse independent makers around the waterfront and check the Brooklyn Flea schedule.</p><p class="shopping-detail">Look for: Design goods, vintage, craft stalls</p><a class="learn-more" href="https://www.brooklynflea.com/dumboflea">Explore this area &rarr;</a></article><article class="shopping-place" data-borough="Manhattan" data-area="Chelsea" data-style="vintage"><span class="shopping-index">07 / MANHATTAN</span><h2>Chelsea Flea</h2><p>A weekend browse for vintage objects, jewelry, and unexpected finds.</p><p class="shopping-detail">Look for: Vintage furniture, collectibles, accessories</p><a class="learn-more" href="https://www.brooklynflea.com/chelseaflea">Explore this area &rarr;</a></article><article class="shopping-place" data-borough="Queens" data-area="Astoria" data-style="fashion"><span class="shopping-index">08 / QUEENS</span><h2>Astoria</h2><p>A neighborhood shopping walk with small businesses and local storefronts.</p><p class="shopping-detail">Look for: Local boutiques and everyday goods</p><a class="learn-more" href="map.html?borough=Queens">Explore this area &rarr;</a></article>                    <article class="shopping-place" data-borough="Manhattan" data-area="Union Square" data-style="market">
+                        <span class="shopping-index">09 / MANHATTAN</span>
+                        <h2>Union Square Greenmarket</h2>
+                        <p>Regional growers and food vendors gather at Union Square on scheduled market days.</p>
+                        <p class="shopping-detail">Look for: Produce, flowers, baked goods</p>
+                        <a class="learn-more" href="https://www.openstreetmap.org/search?query=Union%20Square%20Greenmarket%20New%20York">Find this area &rarr;</a>
+                    </article>
+                    <article class="shopping-place" data-borough="Manhattan" data-area="Chelsea" data-style="market">
+                        <span class="shopping-index">10 / MANHATTAN</span>
+                        <h2>Chelsea Market</h2>
+                        <p>An indoor food hall in a former factory with shops and counters to browse.</p>
+                        <p class="shopping-detail">Look for: Food gifts, specialty ingredients, design goods</p>
+                        <a class="learn-more" href="https://www.openstreetmap.org/search?query=Chelsea%20Market%20New%20York">Find this area &rarr;</a>
+                    </article>
+                    <article class="shopping-place" data-borough="Manhattan" data-area="Lower East Side" data-style="vintage">
+                        <span class="shopping-index">11 / MANHATTAN</span>
+                        <h2>Orchard Street</h2>
+                        <p>A compact walk of small stores where fashion, vintage, and neighborhood history meet.</p>
+                        <p class="shopping-detail">Look for: Independent clothing, vintage, accessories</p>
+                        <a class="learn-more" href="https://www.openstreetmap.org/search?query=Orchard%20Street%20Lower%20East%20Side%20New%20York">Find this area &rarr;</a>
+                    </article>
+                    <article class="shopping-place" data-borough="Manhattan" data-area="Columbus Circle" data-style="fashion">
+                        <span class="shopping-index">12 / MANHATTAN</span>
+                        <h2>The Shops at Columbus Circle</h2>
+                        <p>An indoor stop near Central Park with fashion and specialty retail.</p>
+                        <p class="shopping-detail">Look for: Fashion, gifts, specialty food</p>
+                        <a class="learn-more" href="https://www.openstreetmap.org/search?query=The%20Shops%20at%20Columbus%20Circle%20New%20York">Find this area &rarr;</a>
+                    </article>
+                    <article class="shopping-place" data-borough="Brooklyn" data-area="Park Slope" data-style="fashion">
+                        <span class="shopping-index">13 / BROOKLYN</span>
+                        <h2>Fifth Avenue, Park Slope</h2>
+                        <p>A neighborhood avenue of independent stores and places to pause for a meal.</p>
+                        <p class="shopping-detail">Look for: Books, gifts, local boutiques</p>
+                        <a class="learn-more" href="https://www.openstreetmap.org/search?query=5th%20Avenue%20Park%20Slope%20Brooklyn">Find this area &rarr;</a>
+                    </article>
+                    <article class="shopping-place" data-borough="Brooklyn" data-area="Boerum Hill" data-style="fashion">
+                        <span class="shopping-index">14 / BROOKLYN</span>
+                        <h2>Atlantic Avenue</h2>
+                        <p>Browse a long commercial corridor known for independent shops and home goods.</p>
+                        <p class="shopping-detail">Look for: Homewares, antiques, independent labels</p>
+                        <a class="learn-more" href="https://www.openstreetmap.org/search?query=Atlantic%20Avenue%20Boerum%20Hill%20Brooklyn">Find this area &rarr;</a>
+                    </article>
+                    <article class="shopping-place" data-borough="Brooklyn" data-area="Sunset Park" data-style="market">
+                        <span class="shopping-index">15 / BROOKLYN</span>
+                        <h2>Industry City</h2>
+                        <p>A former industrial complex with maker shops, food, and rotating events.</p>
+                        <p class="shopping-detail">Look for: Design goods, crafts, food</p>
+                        <a class="learn-more" href="https://www.openstreetmap.org/search?query=Industry%20City%20Brooklyn">Find this area &rarr;</a>
+                    </article>
+                    <article class="shopping-place" data-borough="Brooklyn" data-area="Greenpoint" data-style="vintage">
+                        <span class="shopping-index">16 / BROOKLYN</span>
+                        <h2>Manhattan Avenue, Greenpoint</h2>
+                        <p>A walkable street of neighborhood shops with vintage and small independent stores nearby.</p>
+                        <p class="shopping-detail">Look for: Vintage, records, local gifts</p>
+                        <a class="learn-more" href="https://www.openstreetmap.org/search?query=Manhattan%20Avenue%20Greenpoint%20Brooklyn">Find this area &rarr;</a>
+                    </article>
+                    <article class="shopping-place" data-borough="Queens" data-area="Elmhurst" data-style="essentials">
+                        <span class="shopping-index">17 / QUEENS</span>
+                        <h2>Queens Center</h2>
+                        <p>A large indoor center for a broad range of everyday retailers.</p>
+                        <p class="shopping-detail">Look for: Fashion, essentials, family shopping</p>
+                        <a class="learn-more" href="https://www.openstreetmap.org/search?query=Queens%20Center%20Elmhurst%20New%20York">Find this area &rarr;</a>
+                    </article>
+                    <article class="shopping-place" data-borough="Queens" data-area="Jackson Heights" data-style="market">
+                        <span class="shopping-index">18 / QUEENS</span>
+                        <h2>74th Street, Jackson Heights</h2>
+                        <p>A busy shopping walk with groceries, clothing, and specialty stores.</p>
+                        <p class="shopping-detail">Look for: South Asian groceries, textiles, jewelry</p>
+                        <a class="learn-more" href="https://www.openstreetmap.org/search?query=74th%20Street%20Jackson%20Heights%20Queens">Find this area &rarr;</a>
+                    </article>
+                    <article class="shopping-place" data-borough="Queens" data-area="Forest Hills" data-style="fashion">
+                        <span class="shopping-index">19 / QUEENS</span>
+                        <h2>Austin Street</h2>
+                        <p>A compact main street for boutiques, books, and everyday shopping.</p>
+                        <p class="shopping-detail">Look for: Boutiques, gifts, cafes</p>
+                        <a class="learn-more" href="https://www.openstreetmap.org/search?query=Austin%20Street%20Forest%20Hills%20Queens">Find this area &rarr;</a>
+                    </article>
+                    <article class="shopping-place" data-borough="Queens" data-area="Long Island City" data-style="fashion">
+                        <span class="shopping-index">20 / QUEENS</span>
+                        <h2>Vernon Boulevard</h2>
+                        <p>A neighborhood corridor with small shops and restaurants near the waterfront.</p>
+                        <p class="shopping-detail">Look for: Independent gifts, local shops</p>
+                        <a class="learn-more" href="https://www.openstreetmap.org/search?query=Vernon%20Boulevard%20Long%20Island%20City%20Queens">Find this area &rarr;</a>
+                    </article>
+                    <article class="shopping-place" data-borough="The Bronx" data-area="Belmont" data-style="market">
+                        <span class="shopping-index">21 / THE BRONX</span>
+                        <h2>Arthur Avenue Retail Market</h2>
+                        <p>An indoor market and surrounding blocks known for specialty food shops.</p>
+                        <p class="shopping-detail">Look for: Italian groceries, bread, cheese</p>
+                        <a class="learn-more" href="https://www.openstreetmap.org/search?query=Arthur%20Avenue%20Retail%20Market%20Bronx">Find this area &rarr;</a>
+                    </article>
+                    <article class="shopping-place" data-borough="The Bronx" data-area="Fordham" data-style="essentials">
+                        <span class="shopping-index">22 / THE BRONX</span>
+                        <h2>Fordham Road</h2>
+                        <p>A major Bronx shopping corridor with a wide mix of everyday retailers.</p>
+                        <p class="shopping-detail">Look for: Clothing, shoes, essentials</p>
+                        <a class="learn-more" href="https://www.openstreetmap.org/search?query=Fordham%20Road%20Bronx%20New%20York">Find this area &rarr;</a>
+                    </article>
+                    <article class="shopping-place" data-borough="Staten Island" data-area="New Springville" data-style="essentials">
+                        <span class="shopping-index">23 / STATEN ISLAND</span>
+                        <h2>Staten Island Mall</h2>
+                        <p>An indoor shopping center for broad retail choices on the island.</p>
+                        <p class="shopping-detail">Look for: Fashion, essentials, family shopping</p>
+                        <a class="learn-more" href="https://www.openstreetmap.org/search?query=Staten%20Island%20Mall%20New%20York">Find this area &rarr;</a>
+                    </article>
+                    <article class="shopping-place" data-borough="Staten Island" data-area="New Dorp" data-style="fashion">
+                        <span class="shopping-index">24 / STATEN ISLAND</span>
+                        <h2>New Dorp Lane</h2>
+                        <p>A neighborhood shopping street with local storefronts and places to eat.</p>
+                        <p class="shopping-detail">Look for: Local boutiques, gifts, everyday shops</p>
+                        <a class="learn-more" href="https://www.openstreetmap.org/search?query=New%20Dorp%20Lane%20Staten%20Island">Find this area &rarr;</a>
+                    </article>
+                </div><p id="shopping-empty" hidden>No shopping areas match these filters.</p><button class="filter shopping-more" id="shopping-more" type="button">Show all 24 shopping areas</button>
+                <p class="shopping-source">For more on neighborhood commercial corridors, see <a href="https://www.nyc.gov/site/sbs/neighborhoods/commercial-district-needs-assessments.page">NYC Small Business Services</a>.</p>
                 <div class="shopping-notes">
                     <div><div class="section-label">What you’ll find around town</div><h2>A few styles to look for.</h2></div>
                     <ul class="trend-list">
@@ -100,13 +213,11 @@
                 <a href="events.html">Events &amp; Festivals</a>
                 <a href="map.html">Map</a>
                 <a href="planner.html">Trip Planner</a>
-                <a href="shortlist.html">Shortlist</a>
-                <a href="visit.html">Visitor resources</a>
                 <a href="sources.html">Sources &amp; Photo Credits</a>
             </div>
         </div>
         <p class="copyright">&copy; <span id="year"></span> Beyond the Map. A student project. Created by Arhaan Shah, Vinish Mudaliar, and Saagar Vij.</p>
     </footer>
-    <script src="site.js"></script>
+    <script src="site.js"></script><script src="shopping.js"></script>
 </body>
 </html>

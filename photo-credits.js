@@ -80,7 +80,7 @@ window.NYC_PHOTO_CREDITS = {
     "pelham-bay-park": {"credit": "No machine-readable author provided. Pacific Coast Highway assumed (based on copyright claims).", "license": "Public domain"},
     "peter-luger-steak-house": {"credit": "Leonard J. DeFrancisci", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"},
     "prince-street-pizza": {"credit": "Rachel Kramer Bussel", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0"},
-    "prospect-park": {"license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"},
+    "prospect-park": {"credit": "Omegatron", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"},
     "queens-botanical-garden": {"credit": "Epicgenius", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"},
     "queens-center": {"credit": "Kidfly182", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0"},
     "queens-museum": {"credit": "Schapsis", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"},
@@ -113,5 +113,5 @@ window.NYC_PHOTO_CREDITS = {
     "william-vale": {"credit": "Mikeyfrecks", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"},
     "williamsburg-bedford": {"credit": "Andre Carrotflower", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"},
     "xian-famous-foods": {"publisher": "Xi'an Famous Foods on DoorDash"},
-    "yankee-stadium": {"license": "CC BY-SA 3.0", "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"}
+    "yankee-stadium": {"credit": "BuickCenturyDriver", "license": "Public domain"}
 };

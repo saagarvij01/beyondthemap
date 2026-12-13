@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore featured places and experiences across New York City’s five boroughs.">
+    <title>Featured Places | Beyond the Map</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="navigation.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header>
+        <nav aria-label="Main navigation">
+            <a href="index.html" class="logo">beyond<span>the</span>map.</a>
+            <button class="nav-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="nav-toggle-text">Menu</span></button>
+            <ul class="nav-links" id="navigation">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="places.html">Places</a></li>
+                <li class="nav-explore">
+                    <details class="nav-dropdown">
+                        <summary class="nav-parent-current">Explore</summary>
+                        <ul class="nav-dropdown-links">
+                            <li><a href="explore.html">Explore overview</a></li>
+                            <li><a href="eat.html">Eat</a></li>
+                            <li><a href="stay.html">Stay</a></li>
+                            <li><a href="shopping.html">Shopping</a></li>
+                            <li><a href="boroughs.html">Borough histories</a></li>
+                            <li><a href="features.html" aria-current="page">Featured Places</a></li>
+                            <li><a href="history.html">City History</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li><a href="events.html">Events &amp; Festivals</a></li>
+                <li><a href="map.html">Map</a></li>
+                <li><a href="planner.html">Trip Planner</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main" class="container guide-page city-features-page">
+        <div class="guide-page-heading">
+            <div class="section-label">Explore / standouts across the city</div>
+            <h1 class="section-heading">Featured in New York City.</h1>
+            <p>Discover memorable landmarks, parks, museums, and local stops in all five boroughs. Pick a borough or a kind of place to start browsing.</p>
+        </div>
+        <div class="filter-row city-feature-filters">
+            <label class="filter-field" for="features-borough">Borough<select id="features-borough"><option value="">Every borough</option><option value="Manhattan">Manhattan</option><option value="Brooklyn">Brooklyn</option><option value="Queens">Queens</option><option value="The Bronx">The Bronx</option><option value="Staten Island">Staten Island</option></select></label>
+            <label class="filter-field" for="features-kind">Type<select id="features-kind"><option value="">Everything</option><option value="sights">Landmarks</option><option value="parks">Parks &amp; gardens</option><option value="museums">Museums &amp; culture</option><option value="food">Food &amp; markets</option></select></label>
+        </div>
+        <p id="features-count" aria-live="polite"></p>
+        <div class="city-feature-grid" id="features-grid"></div>
+        <p id="features-empty" hidden>No featured places match these filters. Try another borough or type.</p>
+        <a class="map-callout" href="places.html">Browse the full place index <span aria-hidden="true">&rarr;</span></a>
+    </main>
+    <footer>
+        <div class="footer-top">
+            <div><a href="index.html" class="logo">beyond<span>the</span>map.</a><p>A small guide to a very big city. Start anywhere.</p></div>
+            <div class="footer-links">
+                <a href="places.html">Places</a>
+                <a href="explore.html">Explore</a>
+                <a href="events.html">Events &amp; Festivals</a>
+                <a href="map.html">Map</a>
+                <a href="planner.html">Trip Planner</a>
+                <a href="sources.html">Sources &amp; Photo Credits</a>
+            </div>
+        </div>
+        <p class="copyright">&copy; <span id="year"></span> Beyond the Map. A student project. Created by Arhaan Shah, Vinish Mudaliar, and Saagar Vij.</p>
+    </footer>
+    <script src="place-images.js"></script><script src="photo-credits.js"></script><script src="places.js"></script><script src="site.js"></script><script src="features.js"></script>
+</body>
+</html>
+

@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Get to know Manhattan, Brooklyn, Queens, the Bronx, and Staten Island.">
-    <title>The Boroughs | Beyond the Map</title>
+    <meta name="description" content="Explore the history and landmarks of New York City’s five boroughs.">
+    <title>Borough Histories | Beyond the Map</title>
     <link rel="stylesheet" href="style.css">
     <script defer src="navigation.js"></script>
 </head>
@@ -13,6 +13,7 @@
     <header>
         <nav aria-label="Main navigation">
             <a href="index.html" class="logo">beyond<span>the</span>map.</a>
+            <button class="nav-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="nav-toggle-text">Menu</span></button>
             <ul class="nav-links" id="navigation">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="places.html">Places</a></li>
@@ -25,9 +26,8 @@
                             <li><a href="stay.html">Stay</a></li>
                             <li><a href="shopping.html">Shopping</a></li>
                             <li><a href="boroughs.html" aria-current="page">Boroughs</a></li>
+                            <li><a href="features.html">Featured Places</a></li>
                             <li><a href="history.html">City History</a></li>
-                            <li><a href="visit.html">Visitor Resources</a></li>
-                            <li><a href="shortlist.html">Shortlist</a></li>
                         </ul>
                     </details>
                 </li>
@@ -40,17 +40,57 @@
     <main id="main">
         <section class="boroughs" id="boroughs">
             <div class="container">
-                <div class="section-label">Five boroughs / one city</div>
-                <h1 class="section-heading">There’s more than one New York.</h1>
-                <p>Manhattan gets the postcards. The rest of the city gets under your skin.</p>
-                <div class="borough-list">
-                    <article class="borough"><span class="borough-number manhattan">1</span><h2>Manhattan</h2><p>Iconic skyscrapers, Broadway theaters, world-famous museums and Central Park.</p></article>
-                    <article class="borough"><span class="borough-number brooklyn">2</span><h2>Brooklyn</h2><p>Waterfront views, historic brownstones, independent shops and creative communities.</p></article>
-                    <article class="borough"><span class="borough-number queens">3</span><h2>Queens</h2><p>Global cuisines, Flushing Meadows, diverse neighborhoods and cultural institutions.</p></article>
-                    <article class="borough"><span class="borough-number bronx">4</span><h2>The Bronx</h2><p>The birthplace of hip-hop, home to Yankee Stadium and the New York Botanical Garden.</p></article>
-                    <article class="borough"><span class="borough-number staten">5</span><h2>Staten Island</h2><p>Historic villages, peaceful green spaces and scenic views across New York Harbor.</p></article>
+                <div class="section-label">Five boroughs / five histories</div>
+                <h1 class="section-heading">The boroughs have stories to tell.</h1>
+                <p class="borough-intro">New York’s five boroughs became one city in 1898, but each kept a distinct past. Choose a borough to follow its history and find a place to start exploring. <a class="learn-more" href="https://www.nyc.gov/site/dcas/about/green-book-important-nyc-dates.page">NYC historical dates</a></p>
+                <div class="filter-row"><label class="filter-field" for="borough-filter">Borough<select id="borough-filter"><option value="">Everything</option><option value="Manhattan">Manhattan</option><option value="Brooklyn">Brooklyn</option><option value="Queens">Queens</option><option value="The Bronx">The Bronx</option><option value="Staten Island">Staten Island</option></select></label></div>
+                <div class="borough-list borough-history-list">
+                    <article class="borough borough-history" id="manhattan">
+                        <span class="borough-number manhattan">1</span>
+                        <div><div class="section-label">The island at the center of the early city</div><h2>Manhattan</h2></div>
+                        <div class="borough-story"><p>Manhattan is part of Lenapehoking, the homeland of the Lenape. Dutch colonists established New Amsterdam at the island’s southern end; after English control began in 1664, it became New York. Its harbor, commercial streets, and later subway lines shaped the city’s growth.</p><p><strong>Where to begin:</strong> Start in Lower Manhattan to see streets from the early city, then compare them with the skyline and cultural landmarks farther north.</p><div class="borough-links"><a class="learn-more" href="https://www.nyc.gov/site/cchr/about/cchr-land-acknowledgment.page">History source &rarr;</a><a class="learn-more" href="map.html?borough=Manhattan">Explore the map &rarr;</a></div></div>
+                    </article>
+                    <article class="borough borough-history" id="brooklyn">
+                        <span class="borough-number brooklyn">2</span>
+                        <div><div class="section-label">An independent city before 1898</div><h2>Brooklyn</h2></div>
+                        <div class="borough-story"><p>Brooklyn grew as a city in its own right. Its waterfront supported trade and industry, while the Brooklyn Bridge, opened in 1883, created a lasting connection to Manhattan. Brooklyn joined the consolidated city in 1898; its former City Hall is now Borough Hall.</p><p><strong>Where to begin:</strong> Explore Brooklyn Heights, the waterfront, and Downtown Brooklyn to see layers of civic and industrial history.</p><div class="borough-links"><a class="learn-more" href="https://www.nyc.gov/site/dcas/business/dcasmanagedbuildings/brooklyn-borough-hall.page">History source &rarr;</a><a class="learn-more" href="map.html?borough=Brooklyn">Explore the map &rarr;</a></div></div>
+                    </article>
+                    <article class="borough borough-history" id="queens">
+                        <span class="borough-number queens">3</span>
+                        <div><div class="section-label">Many towns, one borough</div><h2>Queens</h2></div>
+                        <div class="borough-story"><p>Queens grew from separate towns and villages into a borough of New York City in 1898. Rail and subway connections later supported new neighborhoods, while successive waves of immigration shaped its food, languages, and cultural life.</p><p><strong>Where to begin:</strong> Compare Long Island City, Flushing, and Jamaica: each tells a different part of the borough’s story.</p><div class="borough-links"><a class="learn-more" href="https://www.nyc.gov/assets/em/downloads/pdf/gis_day_2014.pdf">History source &rarr;</a><a class="learn-more" href="map.html?borough=Queens">Explore the map &rarr;</a></div></div>
+                    </article>
+                    <article class="borough borough-history" id="bronx">
+                        <span class="borough-number bronx">4</span>
+                        <div><div class="section-label">From rural land to a cultural birthplace</div><h2>The Bronx</h2></div>
+                        <div class="borough-story"><p>Parts of today’s Bronx were annexed to New York City before the five-borough consolidation. Rapid growth followed new transit connections. In the 1970s, young people in the Bronx helped create hip-hop, a culture that spread around the world.</p><p><strong>Where to begin:</strong> Visit the Grand Concourse, the Bronx Museum, or the New York Botanical Garden to see different chapters of the borough.</p><div class="borough-links"><a class="learn-more" href="https://www.nypl.org/blog/2023/08/07/hip-hop-beginnings-bronx">History source &rarr;</a><a class="learn-more" href="map.html?borough=The%20Bronx">Explore the map &rarr;</a></div></div>
+                    </article>
+                    <article class="borough borough-history" id="staten">
+                        <span class="borough-number staten">5</span>
+                        <div><div class="section-label">A harbor connection and a changing civic center</div><h2>Staten Island</h2></div>
+                        <div class="borough-story"><p>Staten Island joined the consolidated city in 1898. Its civic center shifted from Richmondtown to St. George, the ferry terminus. The city took over the ferry in 1905, strengthening the island’s connection with Lower Manhattan.</p><p><strong>Where to begin:</strong> Take the ferry to St. George, then explore Historic Richmond Town for another view of the island’s past.</p><div class="borough-links"><a class="learn-more" href="https://s-media.nyc.gov/agencies/lpc/lp/2057.pdf">History source &rarr;</a><a class="learn-more" href="map.html?borough=Staten%20Island">Explore the map &rarr;</a></div></div>
+                    </article>
                 </div>
-                <a class="map-callout" href="map.html">Explore all five boroughs on the map <span aria-hidden="true">&rarr;</span></a>
+                <a class="map-callout" href="#borough-timeline">Continue to the city timeline <span aria-hidden="true">&darr;</span></a>
+            </div>
+        </section>
+        <section class="borough-timeline" id="borough-timeline" aria-labelledby="borough-timeline-title">
+            <div class="container">
+                <div class="section-label">Continue the story</div>
+                <h2 class="section-heading" id="borough-timeline-title">The city keeps its layers.</h2>
+                <p>After exploring each borough, follow a few moments that shaped New York City as a whole.</p>
+                <div class="filter-row"><label class="filter-field" for="history-era">Explore an era<select id="history-era"><option value="">All eras</option><option value="early">Early city</option><option value="growth">Growth and change</option><option value="modern">Modern New York</option></select></label></div><div class="timeline">
+                        <article data-era="early"><strong>1624</strong><p>Settlers arriving under the Dutch West India Company establish a base on what is now Governors Island. <a class="learn-more" href="https://www.govisland.com/history">Trust for Governors Island</a></p></article>
+                        <article data-era="early"><strong>1664</strong><p>English forces take control of New Amsterdam and rename it New York. <a class="learn-more" href="https://archaeology.cityofnewyork.us/collection/nyc-timeline">NYC Landmarks Preservation Commission</a></p></article>
+                        <article data-era="growth"><strong>1886</strong><p>The Statue of Liberty is dedicated on October 28 in New York Harbor. <a class="learn-more" href="https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm">National Park Service</a></p></article>
+                        <article data-era="growth"><strong>1898</strong><p>The five boroughs consolidate into Greater New York City. <a class="learn-more" href="https://archaeology.cityofnewyork.us/collection/nyc-timeline">NYC Landmarks Preservation Commission</a></p></article>
+                        <article data-era="growth"><strong>1904</strong><p>The city’s first underground rapid transit network opens under the Interborough Rapid Transit Company. <a class="learn-more" href="https://www.nytransitmuseum.org/subway-day/">New York Transit Museum</a></p></article>
+                        <article data-era="modern"><strong>1965</strong><p>The Immigration and Nationality Act changes who can immigrate to the United States, helping shape the city’s global communities. <a class="learn-more" href="https://www.nps.gov/articles/000/immigration-and-nationality-act-of-1965.htm">National Park Service</a></p></article>
+                        <article data-era="modern"><strong>1970s</strong><p>Hip-hop takes shape at block parties in the Bronx and grows into a global culture. <a class="learn-more" href="https://www.nypl.org/blog/2023/08/07/hip-hop-beginnings-bronx">New York Public Library</a></p></article>
+                        <article data-era="modern"><strong>2001</strong><p>The September 11 attacks profoundly change Lower Manhattan and the city. The memorial and museum preserve stories of those affected. <a class="learn-more" href="https://www.911memorial.org/">9/11 Memorial &amp; Museum</a></p></article>
+                    </div>
+
+                <a class="learn-more" href="https://www.mcny.org/">Discover more NYC history &rarr;</a>
             </div>
         </section>
     </main>
@@ -63,13 +103,11 @@
                 <a href="events.html">Events &amp; Festivals</a>
                 <a href="map.html">Map</a>
                 <a href="planner.html">Trip Planner</a>
-                <a href="shortlist.html">Shortlist</a>
-                <a href="visit.html">Visitor resources</a>
                 <a href="sources.html">Sources &amp; Photo Credits</a>
             </div>
         </div>
         <p class="copyright">&copy; <span id="year"></span> Beyond the Map. A student project. Created by Arhaan Shah, Vinish Mudaliar, and Saagar Vij.</p>
     </footer>
-    <script src="site.js"></script>
+    <script src="site.js"></script><script src="explore-filters.js"></script>
 </body>
 </html>

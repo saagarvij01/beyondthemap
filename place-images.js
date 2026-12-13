@@ -140,9 +140,9 @@ window.NYC_VERIFIED_PLACE_IMAGES = {
         "source": "https://commons.wikimedia.org/wiki/File:Coney%20Island%20Boardwalk%201.jpg"
     },
     "yankee-stadium": {
-        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Yankee%20stadium.jpg?width=800",
-        "title": "Yankee stadium.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Yankee%20stadium.jpg"
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/New%20Yankee%20Stadium.JPG?width=800",
+        "title": "New Yankee Stadium exterior",
+        "source": "https://commons.wikimedia.org/wiki/File:New_Yankee_Stadium.JPG"
     },
     "apollo-theater": {
         "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Apollo_Theater_Sign.jpg",

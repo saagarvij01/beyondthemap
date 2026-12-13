@@ -176,10 +176,24 @@ window.NYC_PLACE_IMAGE = function (place) {
     return verifiedImage ? verifiedImage.url : curatedImages[place.id] || "";
 };
 
+window.NYC_HAS_DOCUMENTED_PHOTO = function (place) {
+    const image = window.NYC_VERIFIED_PLACE_IMAGES?.[place.id];
+    const credit = window.NYC_PHOTO_CREDITS?.[place.id];
+    return Boolean(image?.source?.startsWith("https://commons.wikimedia.org/") && credit?.credit && credit?.license);
+};
+
+const NYC_ILLUSTRATION = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Illustrated New York skyline"><rect width="800" height="450" fill="#152c4e"/><circle cx="655" cy="105" r="54" fill="#f3cc54" opacity=".9"/><path d="M0 305h72V175h53v130h35V230h68v75h35V120h63v185h42V205h48v100h38V155h73v150h34V218h77v87h57V182h59v123h51V245h50v60h58v145H0z" fill="#314d70"/><path d="M0 340h800v110H0z" fill="#0e203b"/><path d="M0 340h800" stroke="#f3cc54" stroke-width="5"/><text x="44" y="401" fill="#ffe36e" font-family="Georgia,serif" font-size="32">Beyond the Map · NYC</text></svg>`);
+
 window.NYC_PLACE_IMAGE_CACHE = window.NYC_PLACE_IMAGE_CACHE || new Map();
 window.NYC_PLACE_IMAGE_USED = window.NYC_PLACE_IMAGE_USED || new Set();
 
 window.loadNYCPlaceImage = function (image, place) {
+    if (!window.NYC_HAS_DOCUMENTED_PHOTO(place)) {
+        image.hidden = false;
+        image.src = NYC_ILLUSTRATION;
+        image.alt = `Illustration for ${place.name}; no place photograph is shown`;
+        return;
+    }
     const localImages = {
         "times-square": "images/times-square.jpg",
         "central-park": "images/central-park.jpg",

@@ -49,19 +49,20 @@ let checkedAt;
 let calendarLoading = false;
 let calendarFailed = false;
 
-function eventFeedUrl(today) {
+function eventFeedUrl(today, borough) {
     const endDay = new Date(today + "T00:00:00Z");
     endDay.setUTCDate(endDay.getUTCDate() + 30);
     const allowedTypes = publicEventTypes.map(type => "'" + type + "'").join(",");
     const nameChecks = featuredEventWords.map(word => "lower(event_name) like '%" + word + "%'").join(" or ");
     const url = new URL(eventsFeed);
+    const boroughClause = borough ? " and event_borough = '" + borough.replace(/'/g, "''") + "'" : "";
     url.search = new URLSearchParams({
         $select: "event_id,event_name,event_type,event_borough,event_location,start_date_time,end_date_time",
         $where: "end_date_time >= '" + today + "T00:00:00' and start_date_time < '" +
-            endDay.toISOString().slice(0, 19) + "' and (event_type in (" + allowedTypes +
+            endDay.toISOString().slice(0, 19) + "'" + boroughClause + " and (event_type in (" + allowedTypes +
             ") or (event_type in ('Special Event','Street Event') and (" + nameChecks + ")))",
         $order: "start_date_time,event_id",
-        $limit: "500"
+        $limit: "5000"
     });
     return url;
 }
@@ -108,12 +109,13 @@ function renderCityEvents() {
         (!boroughFilter.value || row.event_borough === boroughFilter.value));
     liveCalendar.replaceChildren(...matching.slice(0, shownEvents).map(createCityEvent));
     moreEvents.hidden = matching.length <= shownEvents;
+    moreEvents.textContent = boroughFilter.value ? `Show all ${matching.length} events in ${boroughFilter.options[boroughFilter.selectedIndex].text}` : "Show more events";
     const checked = checkedAt ? " Checked " + checkedTimeLabel.format(checkedAt) + " ET." : "";
     const total = matching.length ? "Showing " + Math.min(shownEvents, matching.length) + " of " +
         matching.length + " city listings." : "No upcoming city listings match this view.";
     liveStatus.textContent = calendarFailed
         ? "The city feed is temporarily unavailable. " +
-            (checkedAt ? "Showing results from the last successful check." + checked : "See featured events below.")
+            (checkedAt ? "Showing results from the last successful check." + checked : "Featured events remain available above.")
         : total + checked;
 }
 
@@ -124,10 +126,11 @@ async function loadCityEvents() {
     liveStatus.textContent = "Checking the city calendar…";
     const today = newYorkDay(new Date());
     markPastFeaturedEvents(today);
+    const requestedBorough = boroughFilter.value;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 9000);
     try {
-        const response = await fetch(eventFeedUrl(today), {signal: controller.signal, cache: "no-cache"});
+        const response = await fetch(eventFeedUrl(today, requestedBorough), {signal: controller.signal, cache: "no-cache"});
         if (!response.ok) throw new Error("City event feed unavailable");
         const rows = await response.json();
         if (!Array.isArray(rows)) throw new Error("Unexpected city event data");
@@ -149,20 +152,36 @@ async function loadCityEvents() {
         clearTimeout(timeout);
         calendarLoading = false;
         refreshEvents.disabled = false;
-        renderCityEvents();
+        if (requestedBorough !== boroughFilter.value) loadCityEvents();
+        else renderCityEvents();
     }
+}
+
+function filterFeaturedEvents() {
+    const selected = boroughFilter.value === "Bronx" ? "The Bronx" : boroughFilter.value;
+    const cards = [...document.querySelectorAll("#featured-events-title ~ .event-grid .event-card")];
+    let visible = 0;
+    cards.forEach(card => {
+        const location = card.querySelector(".event-location")?.textContent || "";
+        card.hidden = !!selected && !location.includes(selected) && !location.includes("all five boroughs");
+        if (!card.hidden) visible += 1;
+    });
+    document.getElementById("featured-event-count").textContent = `${visible} featured ${visible === 1 ? "event" : "events"}${selected ? ` for ${selected}` : " across the city"}`;
+    document.getElementById("featured-event-empty").hidden = visible > 0;
 }
 
 document.getElementById("live-event-controls").hidden = false;
 addFeaturedTripLinks(newYorkDay(new Date()));
+filterFeaturedEvents();
 boroughFilter.addEventListener("change", () => {
     shownEvents = calendarPageSize;
-    renderCityEvents();
+    filterFeaturedEvents();
+    loadCityEvents();
 });
 refreshEvents.addEventListener("click", loadCityEvents);
 moreEvents.addEventListener("click", () => {
     const firstNew = shownEvents;
-    shownEvents += calendarPageSize;
+    shownEvents = boroughFilter.value ? cityEvents.length : shownEvents + calendarPageSize;
     renderCityEvents();
     const title = liveCalendar.children[firstNew]?.querySelector("h3");
     if (title) {

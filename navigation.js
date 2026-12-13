@@ -12,7 +12,7 @@ if (siteHeader) {
 
         siteHeader.classList.toggle(
             "nav-hidden",
-            hasScrolled && movingDown && !navigationHasFocus
+            hasScrolled && movingDown && !navigationHasFocus && !siteHeader.classList.contains("menu-open")
         );
         previousScrollY = currentScrollY;
         scrollUpdateScheduled = false;
@@ -57,4 +57,47 @@ if (exploreDropdown) {
             exploreTrigger.focus();
         }
     });
+}
+
+const menuButton = document.querySelector(".nav-toggle");
+const menuList = document.getElementById("navigation");
+
+if (siteHeader && menuButton && menuList) {
+    const mobileWidth = window.matchMedia("(max-width: 760px)");
+    siteHeader.classList.add("js-nav-ready");
+
+    function closeMobileMenu(returnFocus = false) {
+        siteHeader.classList.remove("menu-open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open menu");
+        menuButton.querySelector(".nav-toggle-text").textContent = "Menu";
+        exploreDropdown && (exploreDropdown.open = false);
+        if (returnFocus) menuButton.focus();
+    }
+
+    menuButton.addEventListener("click", () => {
+        if (siteHeader.classList.contains("menu-open")) {
+            closeMobileMenu();
+        } else {
+            siteHeader.classList.remove("nav-hidden");
+            siteHeader.classList.add("menu-open");
+            menuButton.setAttribute("aria-expanded", "true");
+            menuButton.setAttribute("aria-label", "Close menu");
+            menuButton.querySelector(".nav-toggle-text").textContent = "Close";
+        }
+    });
+
+    menuList.addEventListener("click", event => {
+        if (event.target.closest("a") && mobileWidth.matches) closeMobileMenu();
+    });
+    document.addEventListener("click", event => {
+        if (mobileWidth.matches && siteHeader.classList.contains("menu-open") && !siteHeader.contains(event.target)) closeMobileMenu();
+    });
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && siteHeader.classList.contains("menu-open")) {
+            event.preventDefault();
+            closeMobileMenu(true);
+        }
+    });
+    mobileWidth.addEventListener("change", () => closeMobileMenu());
 }

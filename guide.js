@@ -6,7 +6,17 @@ function renderGuidePlaces(type, containerId) {
     const container = document.getElementById(containerId);
     if (!container) return;
 
-    const guidePlaces = window.NYC_PLACES.filter(place => place.type === type);
+    const borough = document.getElementById("guide-borough");
+    const area = document.getElementById("guide-area");
+    const cuisine = document.getElementById("guide-cuisine");
+    const menu = document.getElementById("guide-menu");
+    const guidePlaces = window.NYC_PLACES.filter(place => place.type === type &&
+        (!borough.value || place.borough === borough.value) &&
+        (!area.value || place.neighborhood === area.value) &&
+        (!cuisine || !cuisine.value || foodCuisine(place) === cuisine.value) &&
+        (!menu || !menu.value || foodMenu(place) === menu.value));
+    document.getElementById("guide-count").textContent = `Showing ${guidePlaces.length} ${type === "eat" ? "food stops" : "places to stay"}`;
+    document.getElementById("guide-empty").hidden = guidePlaces.length > 0;
     container.replaceChildren(...guidePlaces.map(place => {
         const card = document.createElement("article");
         card.className = "place-guide-card";
@@ -48,13 +58,42 @@ function renderGuidePlaces(type, containerId) {
         const credit = document.createElement("a");
         credit.className = "place-map-link";
         credit.href = `sources.html#${encodeURIComponent(place.id)}`;
-        credit.textContent = "Photo credit";
-        credit.setAttribute("aria-label", `Photo credit for ${place.name}`);
+        credit.textContent = window.NYC_HAS_DOCUMENTED_PHOTO(place) ? "Photo credit" : "Venue source";
+        credit.setAttribute("aria-label", `${window.NYC_HAS_DOCUMENTED_PHOTO(place) ? "Photo credit" : "Venue source"} for ${place.name}`);
         actions.append(website, mapLink, credit);
         card.append(image, location, heading, description, actions);
         return card;
     }));
 }
 
-renderGuidePlaces("eat", "food-places");
-renderGuidePlaces("stay", "stay-places");
+function foodCuisine(place) {
+    const value = (place.name + " " + place.description).toLowerCase();
+    if (/pizza|pizzeria/.test(value)) return "Pizza";
+    if (/bakery|baker|pastr|bread|bagel/.test(value)) return "Bakery";
+    if (/deli|sandwich/.test(value)) return "Deli";
+    if (/chinese|korean|japanese|dim sum|ramen|noodle|asian/.test(value)) return "Asian";
+    return "Other";
+}
+function foodMenu(place) {
+    const value = (place.name + " " + place.description).toLowerCase();
+    if (/bakery|baker|coffee|dessert|pastr|cafe/.test(value)) return "Sweets & coffee";
+    if (/pizza|slice|bagel|deli|sandwich|quick/.test(value)) return "Quick bite";
+    return "Sit-down meal";
+}
+function setupGuide(type, id) {
+    const borough = document.getElementById("guide-borough");
+    if (!borough) return;
+    const area = document.getElementById("guide-area");
+    function updateAreas() {
+        const current = area.value;
+        const areas = [...new Set(window.NYC_PLACES.filter(p => p.type === type && (!borough.value || p.borough === borough.value)).map(p => p.neighborhood))].sort();
+        area.replaceChildren(new Option("Every area", ""), ...areas.map(a => new Option(a, a)));
+        area.value = areas.includes(current) ? current : "";
+    }
+    borough.addEventListener("change", () => { updateAreas(); renderGuidePlaces(type, id); });
+    for (const control of document.querySelectorAll(".guide-filter-row select:not(#guide-borough)")) control.addEventListener("change", () => renderGuidePlaces(type, id));
+    updateAreas();
+    renderGuidePlaces(type, id);
+}
+setupGuide("eat", "food-places");
+setupGuide("stay", "stay-places");

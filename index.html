@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A New York City field guide for finding places to visit, eat, and stay, plus a map, shortlist, and trip planner.">
+    <meta name="description" content="A New York City field guide for finding places to visit, eat, and stay, plus a map and trip planner.">
     <title>Beyond the Map | New York City Field Guide</title>
     <link rel="stylesheet" href="style.css">
     <script defer src="navigation.js"></script>
@@ -13,6 +13,7 @@
     <header>
         <nav aria-label="Main navigation">
             <a href="index.html" class="logo">beyond<span>the</span>map.</a>
+            <button class="nav-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="nav-toggle-text">Menu</span></button>
             <ul class="nav-links" id="navigation">
                 <li><a href="index.html" aria-current="page">Home</a></li>
                 <li><a href="places.html">Places</a></li>
@@ -24,10 +25,9 @@
                             <li><a href="eat.html">Eat</a></li>
                             <li><a href="stay.html">Stay</a></li>
                             <li><a href="shopping.html">Shopping</a></li>
-                            <li><a href="boroughs.html">Boroughs</a></li>
+                            <li><a href="boroughs.html">Borough histories</a></li>
+                            <li><a href="features.html">Featured Places</a></li>
                             <li><a href="history.html">City History</a></li>
-                            <li><a href="visit.html">Visitor Resources</a></li>
-                            <li><a href="shortlist.html">Shortlist</a></li>
                         </ul>
                     </details>
                 </li>
@@ -43,17 +43,14 @@
                 <div class="eyebrow">New York City</div>
                 <h1>The city is<br>better on foot.</h1>
                 <p>Find places to visit, upcoming events, and ways to plan your trip across New York City’s five boroughs.</p>
-                <a href="places.html" class="primary-button">Explore the city &darr;</a>
-                <a href="events.html" class="hero-secondary">See upcoming events &rarr;</a>
-                <a href="shortlist.html" class="hero-secondary">Not sure where to start? Build a shortlist.</a>
-                <a href="planner.html" class="hero-secondary">Planning a few days? Make a trip outline &rarr;</a>
+                <div class="hero-actions"><a href="places.html" class="primary-button">Explore the city &rarr;</a><a href="events.html" class="hero-secondary">See upcoming events &rarr;</a><a href="planner.html" class="hero-secondary">Plan a few days &rarr;</a></div>
             </div>
         </section>
         <section class="intro">
             <div class="container intro-layout">
                 <div>
                     <div class="section-label">No checklist required</div>
-                    <h2 class="section-heading">Take the<br>long way.</h2>
+                    <h2 class="section-heading">Take the long way.</h2>
                 </div>
                 <p>New York can feel like a hundred different trips packed into one. This guide keeps things simple: places worth your time, useful details before you go, and a nudge to explore beyond the obvious.</p>
             </div>
@@ -63,7 +60,7 @@
                 <div class="featured-places-heading">
                     <div class="section-label">A few city favorites</div>
                     <h2 class="section-heading" id="featured-places-title">Start with the icons.</h2>
-                    <p>Some of New York’s best-known places make a good first stop. Pick one and explore the neighborhood around it.</p>
+                    <p>Some of New York’s best-known places make a good first stop. Pick one and explore the neighborhood around it.</p><a class="learn-more" href="features.html">See more featured places &rarr;</a>
                 </div>
                 <div class="featured-places-grid">
                     <article class="featured-place-card">
@@ -127,15 +124,36 @@
                 </div>
                 <div class="feature-grid">
                     <a class="feature-card" href="places.html"><span class="feature-card-number">01 / Explore</span><h3>Places to visit</h3><p>Search a handpicked index of landmarks, parks, museums, and cultural stops.</p><strong>Browse places &rarr;</strong></a>
-                    <a class="feature-card" href="shortlist.html"><span class="feature-card-number">02 / Find your day</span><h3>Make a shortlist</h3><p>Get a few suggestions based on your interests, available time, and budget.</p><strong>Build my shortlist &rarr;</strong></a>
                     <a class="feature-card" href="explore.html"><h3>Eat, stay, and shop</h3><p>Find neighborhood restaurants, hotels, and shopping areas.</p><strong>Explore NYC &rarr;</strong></a>
                     <a class="feature-card" href="events.html"><h3>Events &amp; Festivals</h3><p>Plan around seasonal exhibitions, live music, markets, and citywide events.</p><strong>See what’s on &rarr;</strong></a>
-                    <a class="feature-card" href="boroughs.html"><span class="feature-card-number">06 / Neighborhoods</span><h3>The boroughs</h3><p>Get a quick feel for all five boroughs and what makes each one distinct.</p><strong>Meet the boroughs &rarr;</strong></a>
+                    <a class="feature-card" href="boroughs.html"><span class="feature-card-number">06 / Neighborhoods</span><h3>Borough histories</h3><p>See how each borough developed and where its history is visible today.</p><strong>Explore borough history &rarr;</strong></a>
                     <a class="feature-card" href="history.html"><span class="feature-card-number">07 / Context</span><h3>City history</h3><p>Follow a short timeline of the people and events that shaped New York.</p><strong>Read the timeline &rarr;</strong></a>
-                    <a class="feature-card" href="visit.html"><span class="feature-card-number">08 / Practical guide</span><h3>Plan your visit</h3><p>Find transit and accessibility resources before heading out.</p><strong>Get ready &rarr;</strong></a>
                     <a class="feature-card" href="map.html"><span class="feature-card-number">09 / Find your way</span><h3>City map</h3><p>Explore 150 places to visit, eat, and stay across the five boroughs.</p><strong>Open the map &rarr;</strong></a>
                     <a class="feature-card" href="planner.html"><span class="feature-card-number">10 / Make a plan</span><h3>Trip planner</h3><p>Build a flexible itinerary with local places and a pace that suits you.</p><strong>Plan a few days &rarr;</strong></a>
                 </div>
+            </div>
+        </section>
+        <section class="visitor-essentials" id="visitor-essentials" aria-labelledby="visitor-essentials-title">
+            <div class="container">
+                <div class="section-label">A few things before you go</div>
+                <h2 class="section-heading" id="visitor-essentials-title">Visitor essentials.</h2>
+                <p class="visitor-essentials-intro">Use these official resources while planning. Hours, fares, access, and tickets can change, so check again on the day you travel.</p>
+                <div class="visitor-essentials-grid">
+                    <article><span class="visitor-essentials-number">01 / Getting around</span><h3>Check your route.</h3><p>Use the MTA trip planner and service alerts before taking the subway or bus.</p><a class="learn-more" href="https://www.mta.info/">MTA travel information &rarr;</a></article>
+                    <article><span class="visitor-essentials-number">02 / Accessibility</span><h3>Plan an accessible trip.</h3><p>Check station access, elevator status, and accessible travel options for your route.</p><a class="learn-more" href="https://www.mta.info/accessibility">MTA accessibility &rarr;</a></article>
+                    <article><span class="visitor-essentials-number">03 / Tickets &amp; hours</span><h3>Confirm before you leave.</h3><p>Open a place’s official details from its listing for current opening hours, admission, and reservations.</p><a class="learn-more" href="places.html">Browse place listings &rarr;</a></article>
+                    <article><span class="visitor-essentials-number">04 / Island visits</span><h3>Use the official ferry.</h3><p>For the Statue of Liberty and Ellis Island, check departure points and ticket instructions from the National Park Service.</p><a class="learn-more" href="https://www.nps.gov/stli/planyourvisit/directions.htm">NPS ferry directions &rarr;</a></article>
+                </div>
+            </div>
+        </section>
+        <section class="home-credits" aria-labelledby="home-credits-title">
+            <div class="container home-credits-inner">
+                <div>
+                    <div class="section-label">Behind the guide</div>
+                    <h2 class="section-heading" id="home-credits-title">Sources &amp; Photo Credits</h2>
+                    <p>See the official resources behind this guide and who made the photographs featured across the site.</p>
+                </div>
+                <a class="primary-button" href="sources.html">View sources and photo credits <span aria-hidden="true">&rarr;</span></a>
             </div>
         </section>
     </main>
@@ -151,9 +169,8 @@
                 <a href="events.html">Events &amp; Festivals</a>
                 <a href="map.html">Map</a>
                 <a href="planner.html">Trip Planner</a>
-                <a href="shortlist.html">Shortlist</a>
-                <a href="visit.html">Visitor resources</a>
-                <a href="sources.html">Sources &amp; Photo Credits</a>
+                <a href="#visitor-essentials">Visitor Essentials</a>
+                <a class="footer-credits-link" href="sources.html">Sources &amp; Photo Credits &rarr;</a>
             </div>
         </div>
         <p class="copyright">&copy; <span id="year"></span> Beyond the Map. A student project. Created by Arhaan Shah, Vinish Mudaliar, and Saagar Vij.</p>

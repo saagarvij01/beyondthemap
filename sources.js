@@ -15,37 +15,32 @@ const sourceEntries = [...window.NYC_PLACES]
     .map(place => {
         const image = window.NYC_VERIFIED_PLACE_IMAGES[place.id];
         const details = window.NYC_PHOTO_CREDITS[place.id] || {};
+        const documented = window.NYC_HAS_DOCUMENTED_PHOTO(place);
         const entry = document.createElement("li");
         entry.id = place.id;
 
         const title = document.createElement("h3");
         title.textContent = place.name;
         const byline = document.createElement("p");
-        const source = details.source || image.source;
-        const publisher = details.publisher || new URL(source).hostname.replace(/^www\./, "");
-        byline.textContent = details.credit ? "Photo by " + details.credit : "Photo source " + publisher;
-        if (details.license) {
-            byline.append(" · ");
+        if (documented) {
+            byline.append("Photo by " + details.credit + " · ");
             byline.append(details.licenseUrl
                 ? sourceLink(details.licenseUrl, details.license)
                 : details.license);
-        }
-        const documented = Boolean(details.credit && details.license);
-        if (!documented) {
-            byline.append(" · Check the source for reuse terms");
+            byline.append(" · Cropped for card display when needed");
+        } else {
+            byline.textContent = "Original site illustration; no place photograph is shown because reuse rights were not documented.";
         }
 
         const links = document.createElement("div");
         links.className = "credit-links";
-        links.append(
-            sourceLink(source, "Photo source and credits"),
-            sourceLink(place.website, place.status === "closed" ? "Venue history" : "Venue reference")
-        );
+        if (documented) links.append(sourceLink(image.source, "Original photo and attribution"));
+        links.append(sourceLink(place.website, place.status === "closed" ? "Venue history" : "Venue reference"));
         entry.append(title, byline, links);
         return {
             entry,
             documented,
-            searchText: [place.name, place.borough, image.title, details.credit, publisher, details.license].join(" ").toLowerCase()
+            searchText: [place.name, place.borough, place.neighborhood, details.credit, details.license].join(" ").toLowerCase()
         };
     });
 
@@ -59,9 +54,8 @@ function filterSources() {
         entry.hidden = !searchText.includes(query) || !matchesRights;
         if (!entry.hidden) shown += 1;
     }
-    sourceCount.textContent = shown === 0
-        ? "No sources match this search."
-        : `Showing ${shown} of ${sourceEntries.length} place entries.`;
+    const credited = sourceEntries.filter(({documented}) => documented).length;
+    sourceCount.textContent = `Showing ${shown} of ${sourceEntries.length} place entries. ${credited} photographs with creator and license details; ${sourceEntries.length - credited} illustrated listings.`;
 }
 
 sourceSearch.addEventListener("input", filterSources);

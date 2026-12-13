@@ -13,6 +13,7 @@
     <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script defer src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
     <script defer src="place-images.js"></script>
+    <script defer src="photo-credits.js"></script>
     <script defer src="places.js"></script>
     <script defer src="map.js"></script>
 </head>
@@ -25,6 +26,7 @@
             <a href="index.html" class="logo">
                 beyond<span>the</span>map.
             </a>
+            <button class="nav-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="nav-toggle-text">Menu</span></button>
             <ul class="nav-links" id="navigation">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="places.html">Places</a></li>
@@ -36,10 +38,9 @@
                             <li><a href="eat.html">Eat</a></li>
                             <li><a href="stay.html">Stay</a></li>
                             <li><a href="shopping.html">Shopping</a></li>
-                            <li><a href="boroughs.html">Boroughs</a></li>
+                            <li><a href="boroughs.html">Borough histories</a></li>
+                            <li><a href="features.html">Featured Places</a></li>
                             <li><a href="history.html">City History</a></li>
-                            <li><a href="visit.html">Visitor Resources</a></li>
-                            <li><a href="shortlist.html">Shortlist</a></li>
                         </ul>
                     </details>
                 </li>
@@ -65,6 +66,7 @@
                 <button class="map-filter" type="button" data-map-filter="stay" aria-pressed="false">Stay</button>
                 <button class="map-filter" type="button" data-map-filter="shopping" aria-pressed="false">Shopping</button>
             </div>
+            <div class="filter-row"><label class="filter-field" for="map-borough">Borough<select id="map-borough"><option value="">Everything</option><option value="Manhattan">Manhattan</option><option value="Brooklyn">Brooklyn</option><option value="Queens">Queens</option><option value="The Bronx">The Bronx</option><option value="Staten Island">Staten Island</option></select></label><label class="filter-field" for="map-area">Area<select id="map-area"><option value="">Every area</option></select></label></div>
             <label class="sr-only" for="map-search">Search map places</label>
             <input id="map-search" class="map-search" type="search" placeholder="Search a place, neighborhood, or borough">
         </div>
@@ -105,8 +107,6 @@
                 <a href="events.html">Events &amp; Festivals</a>
                 <a href="map.html">Map</a>
                 <a href="planner.html">Trip Planner</a>
-                <a href="shortlist.html">Shortlist</a>
-                <a href="visit.html">Visitor resources</a>
                 <a href="sources.html">Sources &amp; Photo Credits</a>
             </div>
         </div>
