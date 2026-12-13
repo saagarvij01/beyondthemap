@@ -2927,3 +2927,5 @@ footer .footer-links a:hover {
 .featured-date-controls{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}.featured-date-controls label{display:flex;flex-direction:column;gap:.25rem;color:#B8C7D8}.featured-date-controls select,.featured-date-controls input{background:#172B49;color:#F5F1E8;border:1px solid #38506E;border-radius:7px;padding:.55rem;min-height:44px}
 
 .planner-day-links select{background:#172B49;color:#F5F1E8;border:1px solid #38506E;border-radius:6px;padding:.45rem .6rem;font:inherit}
+
+.city-feature-reason{color:#F5F1E8}.city-feature-pair{display:inline-block;color:#F2C94C;margin:.25rem 0 .75rem}

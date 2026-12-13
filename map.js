@@ -241,7 +241,8 @@ if (typeof L === "undefined") {
                 ? [makeElement("small", "area-view-label", window.NYC_PHOTO_LABEL(place))]
                 : []),
             makeElement("strong", "", place.name),
-            makeElement("span", "", place.neighborhood + " · " + place.borough)
+            makeElement("span", "", place.neighborhood + " · " + place.borough),
+            makeElement("p", "", place.description)
         );
         const popupLink = makeElement("a", "", "Details ↗");
         popupLink.href = place.website;
