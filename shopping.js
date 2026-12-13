@@ -1,4 +1,24 @@
 const shoppingCards = [...document.querySelectorAll(".shopping-place")];
+const shoppingPlaceById = new Map(window.NYC_PLACES.map(place => [place.id, place]));
+for (const card of shoppingCards) {
+    const place = shoppingPlaceById.get(card.dataset.placeId);
+    if (!place) continue;
+    const image = document.createElement("img");
+    image.className = "shopping-image";
+    image.loading = "lazy";
+    image.width = 800;
+    image.height = 450;
+    window.loadNYCPlaceImage(image, place);
+    card.prepend(image);
+    const imageInfo = window.NYC_VERIFIED_PLACE_IMAGES[place.id];
+    if (imageInfo?.representative) {
+        const context = document.createElement("span");
+        context.className = "image-context";
+        context.textContent = window.NYC_PHOTO_LABEL(place);
+        image.after(context);
+    }
+}
+
 const shoppingBorough = document.getElementById("shopping-borough");
 const shoppingArea = document.getElementById("shopping-area");
 const shoppingStyle = document.getElementById("shopping-style");

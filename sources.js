@@ -23,6 +23,7 @@ const sourceEntries = [...window.NYC_PLACES]
         title.textContent = place.name;
         const byline = document.createElement("p");
         if (documented) {
+            if (image.representative) byline.append(window.NYC_PHOTO_LABEL(place) + " · ");
             byline.append("Photo by " + details.credit + " · ");
             byline.append(details.licenseUrl
                 ? sourceLink(details.licenseUrl, details.license)
@@ -40,6 +41,7 @@ const sourceEntries = [...window.NYC_PLACES]
         return {
             entry,
             documented,
+            representative: Boolean(image?.representative),
             searchText: [place.name, place.borough, place.neighborhood, details.credit, details.license].join(" ").toLowerCase()
         };
     });
@@ -49,13 +51,13 @@ sourceList.replaceChildren(...sourceEntries.map(({entry}) => entry));
 function filterSources() {
     const query = sourceSearch.value.trim().toLowerCase();
     let shown = 0;
-    for (const {entry, searchText, documented} of sourceEntries) {
-        const matchesRights = !sourceRights.value || documented === (sourceRights.value === "documented");
+    for (const {entry, searchText, representative} of sourceEntries) {
+        const matchesRights = !sourceRights.value || representative === (sourceRights.value === "area");
         entry.hidden = !searchText.includes(query) || !matchesRights;
         if (!entry.hidden) shown += 1;
     }
     const credited = sourceEntries.filter(({documented}) => documented).length;
-    sourceCount.textContent = `Showing ${shown} of ${sourceEntries.length} place entries. ${credited} photographs with creator and license details; ${sourceEntries.length - credited} illustrated listings.`;
+    sourceCount.textContent = `Showing ${shown} of ${sourceEntries.length} place entries. ${credited} photographs with creator and license details; ${sourceEntries.length - credited} illustrated listings. Representative photos are labeled by what they show.`;
 }
 
 sourceSearch.addEventListener("input", filterSources);

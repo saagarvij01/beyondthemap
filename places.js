@@ -154,6 +154,22 @@ window.NYC_PLACES = [
     {id:"hyatt-place-long-island-city", name:"Hyatt Place Long Island City / New York City", borough:"Queens", neighborhood:"Long Island City", type:"stay", category:"stay", lat:40.74816924, lng:-73.94127056, description:"A hotel in Long Island City with subway connections into Manhattan.", interests:["family","architecture"], costLevel:2, website:"https://www.hyatt.com/hyatt-place/en-US/lgazl-hyatt-place-long-island-city-new-york-city/hotel-info"},
     {id:"hyatt-place-flushing", name:"Hyatt Place Flushing / LaGuardia Airport", borough:"Queens", neighborhood:"Flushing", type:"stay", category:"stay", lat:40.7591, lng:-73.8304, description:"A Flushing hotel near restaurants and transit; check current airport transfer details directly.", interests:["food","family"], costLevel:2, website:"https://www.hyatt.com/"},
     {id:"aloft-long-island-city", name:"Aloft Long Island City - Manhattan View", borough:"Queens", neighborhood:"Long Island City", type:"stay", category:"stay", lat:40.7473, lng:-73.9483, description:"A Long Island City hotel near Queens Plaza and subway links to Manhattan.", interests:["views","nightlife"], costLevel:2, website:"https://www.marriott.com/"},
+    // Shopping corridors and markets from the Explore shopping guide.
+    {"id":"shop-flushing","name":"Flushing","borough":"Queens","neighborhood":"Flushing","type":"visit","category":"shopping","lat":40.7654301,"lng":-73.8174291,"description":"Food markets, beauty shops, and specialty stores make this a lively stop after a meal.","interests":["shopping","food"],"costLevel":1,"website":"https://www.openstreetmap.org/search?query=Flushing%20Queens%20New%20York","status":"shopping-area"},
+    {"id":"shop-astoria","name":"Astoria","borough":"Queens","neighborhood":"Astoria","type":"visit","category":"shopping","lat":40.7720145,"lng":-73.9302673,"description":"A neighborhood shopping walk with small businesses and local storefronts.","interests":["shopping"],"costLevel":1,"website":"https://www.openstreetmap.org/search?query=Astoria%20Queens%20New%20York","status":"shopping-area"},
+    {"id":"shop-orchard-street","name":"Orchard Street","borough":"Manhattan","neighborhood":"Lower East Side","type":"visit","category":"shopping","lat":40.7176663,"lng":-73.9904673,"description":"A compact walk of small stores where fashion, vintage, and neighborhood history meet.","interests":["shopping"],"costLevel":1,"website":"https://www.openstreetmap.org/search?query=Orchard%20Street%20Manhattan%20New%20York","status":"shopping-area"},
+    {"id":"shop-the-shops-at-columbus-circle","name":"The Shops at Columbus Circle","borough":"Manhattan","neighborhood":"Columbus Circle","type":"visit","category":"shopping","lat":40.7684026,"lng":-73.9828296,"description":"An indoor stop near Central Park with fashion and specialty retail.","interests":["shopping"],"costLevel":1,"website":"https://www.openstreetmap.org/search?query=The%20Shops%20at%20Columbus%20Circle%20Manhattan%20New%20York","status":"shopping-area"},
+    {"id":"shop-fifth-avenue-park-slope","name":"Fifth Avenue, Park Slope","borough":"Brooklyn","neighborhood":"Park Slope","type":"visit","category":"shopping","lat":40.6696,"lng":-73.9865,"description":"A neighborhood avenue of independent stores and places to pause for a meal.","interests":["shopping"],"costLevel":1,"website":"https://www.openstreetmap.org/search?query=Fifth%20Avenue%2C%20Park%20Slope%20Brooklyn%20New%20York","status":"shopping-area"},
+    {"id":"shop-atlantic-avenue","name":"Atlantic Avenue","borough":"Brooklyn","neighborhood":"Boerum Hill","type":"visit","category":"shopping","lat":40.6882443,"lng":-73.9882136,"description":"Browse a long commercial corridor known for independent shops and home goods.","interests":["shopping"],"costLevel":1,"website":"https://www.openstreetmap.org/search?query=Atlantic%20Avenue%20Brooklyn%20New%20York","status":"shopping-area"},
+    {"id":"shop-industry-city","name":"Industry City","borough":"Brooklyn","neighborhood":"Sunset Park","type":"visit","category":"shopping","lat":40.6566834,"lng":-74.0072654,"description":"A former industrial complex with maker shops, food, and rotating events.","interests":["shopping","food"],"costLevel":1,"website":"https://www.openstreetmap.org/search?query=Industry%20City%20Brooklyn%20New%20York","status":"shopping-area"},
+    {"id":"shop-manhattan-avenue-greenpoint","name":"Manhattan Avenue, Greenpoint","borough":"Brooklyn","neighborhood":"Greenpoint","type":"visit","category":"shopping","lat":40.728,"lng":-73.953,"description":"A walkable street of neighborhood shops with vintage and small independent stores nearby.","interests":["shopping"],"costLevel":1,"website":"https://www.openstreetmap.org/search?query=Manhattan%20Avenue%2C%20Greenpoint%20Brooklyn%20New%20York","status":"shopping-area"},
+    {"id":"shop-74th-street-jackson-heights","name":"74th Street, Jackson Heights","borough":"Queens","neighborhood":"Jackson Heights","type":"visit","category":"shopping","lat":40.7528028,"lng":-73.8923623,"description":"A busy shopping walk with groceries, clothing, and specialty stores.","interests":["shopping","food"],"costLevel":1,"website":"https://www.openstreetmap.org/search?query=74th%20Street%2C%20Jackson%20Heights%20Queens%20New%20York","status":"shopping-area"},
+    {"id":"shop-austin-street","name":"Austin Street","borough":"Queens","neighborhood":"Forest Hills","type":"visit","category":"shopping","lat":40.7188,"lng":-73.8416,"description":"A compact main street for boutiques, books, and everyday shopping.","interests":["shopping"],"costLevel":1,"website":"https://www.openstreetmap.org/search?query=Austin%20Street%20Queens%20New%20York","status":"shopping-area"},
+    {"id":"shop-vernon-boulevard","name":"Vernon Boulevard","borough":"Queens","neighborhood":"Long Island City","type":"visit","category":"shopping","lat":40.7430832,"lng":-73.9539844,"description":"A neighborhood corridor with small shops and restaurants near the waterfront.","interests":["shopping"],"costLevel":1,"website":"https://www.openstreetmap.org/search?query=Vernon%20Boulevard%20Queens%20New%20York","status":"shopping-area"},
+    {"id":"shop-fordham-road","name":"Fordham Road","borough":"The Bronx","neighborhood":"Fordham","type":"visit","category":"shopping","lat":40.8628436,"lng":-73.9010086,"description":"A major Bronx shopping corridor with a wide mix of everyday retailers.","interests":["shopping"],"costLevel":1,"website":"https://www.openstreetmap.org/search?query=Fordham%20Road%20The%20Bronx%20New%20York","status":"shopping-area"},
+    {"id":"shop-staten-island-mall","name":"Staten Island Mall","borough":"Staten Island","neighborhood":"New Springville","type":"visit","category":"shopping","lat":40.5817875,"lng":-74.165803,"description":"An indoor shopping center for broad retail choices on the island.","interests":["shopping"],"costLevel":1,"website":"https://www.openstreetmap.org/search?query=Staten%20Island%20Mall%20Staten%20Island%20New%20York","status":"shopping-area"},
+    {"id":"shop-new-dorp-lane","name":"New Dorp Lane","borough":"Staten Island","neighborhood":"New Dorp","type":"visit","category":"shopping","lat":40.5716127,"lng":-74.1118835,"description":"A neighborhood shopping street with local storefronts and places to eat.","interests":["shopping"],"costLevel":1,"website":"https://www.openstreetmap.org/search?query=New%20Dorp%20Lane%20Staten%20Island%20New%20York","status":"shopping-area"},
+
 ];
 
 window.NYC_PLACE_IMAGE = function (place) {
@@ -182,12 +198,18 @@ window.NYC_HAS_DOCUMENTED_PHOTO = function (place) {
     return Boolean(image?.source?.startsWith("https://commons.wikimedia.org/") && credit?.credit && credit?.license);
 };
 
+window.NYC_PHOTO_LABEL = function (place) {
+    const image = window.NYC_VERIFIED_PLACE_IMAGES?.[place.id];
+    return image?.representative ? image.label || "Area view" : "";
+};
+
 const NYC_ILLUSTRATION = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Illustrated New York skyline"><rect width="800" height="450" fill="#152c4e"/><circle cx="655" cy="105" r="54" fill="#f3cc54" opacity=".9"/><path d="M0 305h72V175h53v130h35V230h68v75h35V120h63v185h42V205h48v100h38V155h73v150h34V218h77v87h57V182h59v123h51V245h50v60h58v145H0z" fill="#314d70"/><path d="M0 340h800v110H0z" fill="#0e203b"/><path d="M0 340h800" stroke="#f3cc54" stroke-width="5"/><text x="44" y="401" fill="#ffe36e" font-family="Georgia,serif" font-size="32">Beyond the Map · NYC</text></svg>`);
 
 window.NYC_PLACE_IMAGE_CACHE = window.NYC_PLACE_IMAGE_CACHE || new Map();
 window.NYC_PLACE_IMAGE_USED = window.NYC_PLACE_IMAGE_USED || new Set();
 
 window.loadNYCPlaceImage = function (image, place) {
+    image.decoding = "async";
     if (!window.NYC_HAS_DOCUMENTED_PHOTO(place)) {
         image.hidden = false;
         image.src = NYC_ILLUSTRATION;
@@ -206,8 +228,18 @@ window.loadNYCPlaceImage = function (image, place) {
     }
 
     image.hidden = false;
+    const imageInfo = window.NYC_VERIFIED_PLACE_IMAGES?.[place.id];
+    image.classList.toggle("place-image--contain", imageInfo?.fit === "contain");
+    image.style.objectPosition = imageInfo?.position || "";
+    image.alt = imageInfo?.representative
+        ? `${window.NYC_PHOTO_LABEL(place)} for ${place.name}: ${imageInfo.title}`
+        : `${place.name}: ${imageInfo?.title || place.name}`;
     image.onerror = function () {
-        image.hidden = true;
+        image.onerror = null;
+        image.classList.remove("place-image--contain");
+        image.style.objectPosition = "";
+        image.src = NYC_ILLUSTRATION;
+        image.alt = `Illustration for ${place.name}; photograph could not be loaded`;
     };
     if (localImages[place.id]) {
         image.src = fallback;

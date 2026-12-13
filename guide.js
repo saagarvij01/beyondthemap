@@ -28,6 +28,10 @@ function renderGuidePlaces(type, containerId) {
         image.width = 800;
         image.height = 450;
         window.loadNYCPlaceImage(image, place);
+        const areaView = document.createElement("span");
+        areaView.className = "area-view-label";
+        areaView.textContent = window.NYC_PHOTO_LABEL(place);
+        areaView.hidden = !window.NYC_VERIFIED_PLACE_IMAGES?.[place.id]?.representative;
 
         const location = document.createElement("p");
         location.className = "place-guide-location";
@@ -61,7 +65,7 @@ function renderGuidePlaces(type, containerId) {
         credit.textContent = window.NYC_HAS_DOCUMENTED_PHOTO(place) ? "Photo credit" : "Venue source";
         credit.setAttribute("aria-label", `${window.NYC_HAS_DOCUMENTED_PHOTO(place) ? "Photo credit" : "Venue source"} for ${place.name}`);
         actions.append(website, mapLink, credit);
-        card.append(image, location, heading, description, actions);
+        card.append(image, areaView, location, heading, description, actions);
         return card;
     }));
 }

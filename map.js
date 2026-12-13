@@ -1,4 +1,5 @@
 const mapPlaces = window.NYC_PLACES;
+document.getElementById("map-total").textContent = String(mapPlaces.length);
 const mapList = document.getElementById("map-places");
 const mapSearch = document.getElementById("map-search");
 const mapCount = document.getElementById("map-count");
@@ -62,6 +63,8 @@ function createMapEntry(place) {
     image.width = 800;
     image.height = 450;
     window.loadNYCPlaceImage(image, place);
+    const areaView = makeElement("span", "area-view-label", window.NYC_PHOTO_LABEL(place));
+    areaView.hidden = !window.NYC_VERIFIED_PLACE_IMAGES?.[place.id]?.representative;
 
     const topline = makeElement("span", "map-place-topline");
     topline.append(
@@ -70,6 +73,7 @@ function createMapEntry(place) {
     );
     button.append(
         image,
+        areaView,
         topline,
         makeElement("span", "map-place-name", place.name),
         makeElement("span", "map-place-description", place.neighborhood + " · " + place.description)
@@ -101,7 +105,7 @@ function matchesFilter(place, searchText) {
     const matchesCategory = activeMapFilter === "all" ||
         (activeMapFilter === "shopping"
             ? place.category === "shopping" || place.category === "markets"
-            : place.type === activeMapFilter);
+            : place.type === activeMapFilter && !["shopping", "markets"].includes(place.category));
     const haystack = [
         place.name,
         place.borough,
@@ -199,12 +203,14 @@ if (typeof L === "undefined") {
         popup.className = "map-popup";
         const popupImage = makeElement("img", "map-popup-image");
         window.loadNYCPlaceImage(popupImage, place);
-        popupImage.alt = place.name;
         popupImage.loading = "lazy";
         popupImage.width = 800;
         popupImage.height = 450;
         popup.append(
             popupImage,
+            ...(window.NYC_VERIFIED_PLACE_IMAGES?.[place.id]?.representative
+                ? [makeElement("small", "area-view-label", window.NYC_PHOTO_LABEL(place))]
+                : []),
             makeElement("strong", "", place.name),
             makeElement("span", "", place.neighborhood + " · " + place.borough)
         );

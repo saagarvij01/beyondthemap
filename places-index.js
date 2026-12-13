@@ -7,7 +7,7 @@ const placeSearch = document.getElementById("place-search");
 const placeCount = document.getElementById("place-count");
 const placesEmpty = document.getElementById("places-empty");
 const placeFilters = document.querySelectorAll("[data-place-filter]");
-const placeTypeLabels = {visit:"Visit", eat:"Eat & drink", stay:"Stay"};
+const placeTypeLabels = {visit:"Visit", eat:"Eat & drink", stay:"Stay", shop:"Shop"};
 const placeCategoryLabels = {
     sights:"Sight",
     parks:"Park",
@@ -40,10 +40,14 @@ function createPlaceCard(place) {
     image.width = 800;
     image.height = 450;
     window.loadNYCPlaceImage(image, place);
+    const areaView = document.createElement("span");
+    areaView.className = "area-view-label";
+    areaView.textContent = window.NYC_PHOTO_LABEL(place);
+    areaView.hidden = !window.NYC_VERIFIED_PLACE_IMAGES?.[place.id]?.representative;
 
     const type = document.createElement("span");
     type.className = "place-index-type";
-    type.textContent = placeTypeLabels[place.type];
+    type.textContent = ["shopping", "markets"].includes(place.category) ? "Shop" : placeTypeLabels[place.type];
 
     const location = document.createElement("p");
     location.className = "place-index-location";
@@ -66,7 +70,7 @@ function createPlaceCard(place) {
     const website = document.createElement("a");
     website.className = "learn-more";
     website.href = place.website;
-    const websiteLabel = place.status === "closed" ? "Venue history" : place.type === "stay" ? "Hotel details" : "Official details";
+    const websiteLabel = place.status === "closed" ? "Venue history" : place.status === "shopping-area" ? "Area reference" : place.type === "stay" ? "Hotel details" : "Official details";
     website.setAttribute("aria-label", `${websiteLabel} for ${place.name}`);
     website.textContent = websiteLabel + " →";
 
@@ -82,14 +86,14 @@ function createPlaceCard(place) {
     credit.textContent = window.NYC_HAS_DOCUMENTED_PHOTO(place) ? "Photo credit" : "Venue source";
     credit.setAttribute("aria-label", `${window.NYC_HAS_DOCUMENTED_PHOTO(place) ? "Photo credit" : "Venue source"} for ${place.name}`);
     actions.append(website, mapLink, credit);
-    card.append(image, type, location, heading, description, category, actions);
+    card.append(image, areaView, type, location, heading, description, category, actions);
     return card;
 }
 
 function renderPlaceIndex() {
     const query = placeSearch.value.trim().toLowerCase();
     const filteredPlaces = window.NYC_PLACES.filter(place => {
-        const typeMatches = selectedPlaceType === "all" || place.type === selectedPlaceType;
+        const typeMatches = selectedPlaceType === "all" || (selectedPlaceType === "shop" ? ["shopping", "markets"].includes(place.category) : place.type === selectedPlaceType && !["shopping", "markets"].includes(place.category));
         const searchText = [
             place.name,
             place.borough,
@@ -111,7 +115,7 @@ placeFilters.forEach(button => {
     const type = button.dataset.placeFilter;
     const count = type === "all"
         ? window.NYC_PLACES.length
-        : window.NYC_PLACES.filter(place => place.type === type).length;
+        : window.NYC_PLACES.filter(place => type === "shop" ? ["shopping", "markets"].includes(place.category) : place.type === type && !["shopping", "markets"].includes(place.category)).length;
     button.textContent = `${placeTypeLabels[type] || "All"} (${count})`;
 
     button.addEventListener("click", () => {

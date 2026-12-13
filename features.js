@@ -19,6 +19,10 @@ function createFeatureCard(place) {
     image.width = 800;
     image.height = 450;
     window.loadNYCPlaceImage(image, place);
+    const areaView = document.createElement("span");
+    areaView.className = "area-view-label";
+    areaView.textContent = window.NYC_PHOTO_LABEL(place);
+    areaView.hidden = !window.NYC_VERIFIED_PLACE_IMAGES?.[place.id]?.representative;
     const label = document.createElement("span");
     label.className = "section-label";
     label.textContent = `${featureKindNames[place.category] || "City favorite"} / ${place.borough}`;
@@ -44,7 +48,7 @@ function createFeatureCard(place) {
     credit.href = `sources.html#${encodeURIComponent(place.id)}`;
     credit.textContent = window.NYC_HAS_DOCUMENTED_PHOTO(place) ? "Photo credit" : "Venue source";
     actions.append(map, details, credit);
-    card.append(image, label, title, location, description, actions);
+    card.append(image, areaView, label, title, location, description, actions);
     return card;
 }
 function renderFeatures() {

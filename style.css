@@ -2215,18 +2215,6 @@ footer .footer-links a:hover {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .shopping-place:nth-child(3) {
-        border-left: 0;
-        padding-left: 0;
-        border-top: 1px solid var(--border);
-    }
-
-    .shopping-place:nth-child(4) {
-        border-top: 1px solid var(--border);
-    }
-
-
-
     .map-layout {
         grid-template-columns: 1fr;
     }
@@ -2851,3 +2839,57 @@ footer .footer-links a:hover {
 #featured-event-empty{margin:0 0 20px;padding:15px 18px;background:var(--surface-raised);border:1px solid var(--border)}
 .live-events{margin-top:clamp(48px,7vw,80px);padding-top:28px;border-top:1px solid var(--border)}
 @media(max-width:760px){.event-filter-panel .live-event-controls{margin-left:0;width:100%}.event-filter-panel select{width:100%}}
+
+/* Balanced browse controls and card spacing on phones and tablets. */
+.filter-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:14px;align-items:end;width:100%;margin:22px 0;padding:18px;background:var(--surface-raised);border:1px solid var(--border);border-radius:10px}
+.filter-field{min-width:0;width:100%}
+.filter-field select{width:100%;min-width:0;font-size:14px}
+.guide-filter-row{width:88%;max-width:1280px;margin:0 auto 18px;background:var(--surface-soft)}
+.boroughs .filter-row,.borough-timeline .filter-row{max-width:320px}
+.map-toolbar .filter-row{margin:0;background:var(--surface-soft)}
+.map-toolbar{margin:22px auto}
+.map-filters{gap:8px}
+.shopping{padding-top:22px}
+.shopping .explore-breadcrumb{padding:0 0 28px}
+.shopping-grid .shopping-place{padding:24px;border:1px solid var(--border);border-radius:10px;background:var(--surface);min-width:0}
+.shopping-grid .shopping-place+.shopping-place{padding-left:24px}
+.shopping-heading{align-items:center}
+@media(max-width:760px){
+    .container{width:calc(100% - 36px)}
+    .guide-filter-row{width:calc(100% - 36px)}
+    .hero{min-height:min(68svh,560px);padding:58px 18px 46px}
+    .hero h1{font-size:clamp(48px,13vw,72px)}
+    .hero p{font-size:16px}
+    .feature-directory,.featured-places,.place-guide,.attractions{padding-block:48px}
+    .shopping-heading{grid-template-columns:1fr;gap:14px}
+    .shopping-heading>p{font-size:15px}
+    .shopping-grid{grid-template-columns:1fr}
+    .shopping-grid .shopping-place+.shopping-place{padding-left:24px}
+    .shopping-notes{grid-template-columns:1fr;gap:22px}
+    .map-toolbar{gap:14px}
+    .map-filters{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+    .map-filter{flex:0 0 auto}
+    .map-layout{grid-template-columns:1fr}
+    .map-sidebar{max-height:none}
+    #city-map{min-height:360px;height:52svh}
+    .toolbar{display:grid;gap:14px}
+    .filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}
+    .filters .filter{flex:0 0 auto}
+    .search{width:100%}
+}
+@media(max-width:600px){
+    .filter-row{grid-template-columns:1fr;padding:16px}
+    .visitor-essentials-grid{grid-template-columns:1fr}
+    .shopping-grid .shopping-place{padding:20px}
+    .shopping-grid .shopping-place+.shopping-place{padding-left:20px}
+}
+
+.shopping-image{display:block;width:calc(100% + 48px);max-width:none;height:190px;object-fit:cover;margin:-24px -24px 18px;border-radius:9px 9px 0 0}
+.shopping-map-link{margin-top:12px!important}
+.image-context{display:block;margin:-8px 0 12px;color:var(--text-muted);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+@media(max-width:600px){.shopping-image{width:calc(100% + 40px);margin:-20px -20px 16px}}
+
+.area-view-label{display:block;margin:8px 14px 0;color:var(--text-muted);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.area-view-label[hidden]{display:none}
+.place-image--contain{object-fit:contain!important;background:var(--surface-soft)}
+.featured-place-image[src$="statue-of-liberty.jpg"]{object-position:center 8%}
