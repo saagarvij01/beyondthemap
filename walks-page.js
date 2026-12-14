@@ -288,6 +288,11 @@ function createTimeBudget(walk) {
 for (const walk of walks) {
     const article = document.createElement("article");
     article.className = "walk-card";
+    if (selectedWalk) {
+        const highlightsLink = textNode("a", "walk-local-life-link", "Back to neighborhood highlights");
+        highlightsLink.href = "index.html#home-local-life";
+        article.append(highlightsLink);
+    }
     const heading = textNode("h2", "", walk.title);
     const meta = textNode("p", "walk-meta", walk.borough);
     const mode = textNode("p", "walk-mode", walk.routeLabel);
