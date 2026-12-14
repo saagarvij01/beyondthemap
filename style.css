@@ -3052,6 +3052,15 @@ footer .footer-links a:hover {
 .hero-image-credit a{color:#ffe17a;text-decoration:underline;text-underline-offset:2px}
 .hero-actions .hero-secondary{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .home-connection{padding:clamp(2.5rem,6vw,5rem) 0;background:#111f37;border-block:1px solid var(--border)}
+.home-local-life{padding:clamp(2rem,5vw,3.5rem) 0;background:#111f37;border-block:1px solid var(--border)}
+.home-local-life-intro{max-width:76ch;color:var(--text-muted);line-height:1.6}
+.home-local-life-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem;margin-top:1.25rem}
+.home-local-life-card{min-width:0;padding:1.15rem;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.home-local-life-card h3{margin:.25rem 0 .55rem}
+.home-local-life-card p:not(.home-local-life-label){color:var(--text-muted);line-height:1.55}
+.home-local-life-card .home-local-life-label{margin:0;color:#ffe17a;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.home-local-life-card a{display:inline-flex;align-items:center;gap:.3rem;min-height:44px;max-width:100%;color:#ffe17a;font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.home-local-life-card a+a{margin-left:.5rem}
 .home-connection-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:clamp(1.5rem,5vw,4rem);align-items:center}
 .home-connection-copy .section-heading{max-width:16ch}
 .home-connection-copy>p{max-width:68ch;margin:.8rem 0;color:var(--text-muted);line-height:1.7}
