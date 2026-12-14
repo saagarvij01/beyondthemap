@@ -444,12 +444,15 @@ function createDayCard(plan, index, stopCount, meal) {
         undo.append(makeElement("span", "", `Removed ${plan.undoStop.place.name}.`));
         const undoButton = makeElement("button", "", "Undo");
         undoButton.type = "button";
+        undoButton.id = `planner-undo-${index}`;
+        undoButton.setAttribute("aria-label", `Undo removing ${plan.undoStop.place.name}`);
         undoButton.addEventListener("click", () => {
             const insertionIndex = Math.min(plan.undoStop.index, plan.stops.length);
+            const restoredPlace = plan.undoStop.place;
             if ((Number(plan.nextStopIndex) || 0) > insertionIndex) plan.nextStopIndex += 1;
-            plan.stops.splice(insertionIndex, 0, plan.undoStop.place);
+            plan.stops.splice(insertionIndex, 0, restoredPlace);
             plan.undoStop = null;
-            renderCurrentTrip(index);
+            renderCurrentTrip(index, `planner-stop-edit-${index}-${restoredPlace.id}`);
         });
         undo.append(undoButton);
         body.append(undo);
@@ -675,7 +678,7 @@ function directionsFor(stops, mode = "walking") {
     if (coordinates.length > 2) url.searchParams.set("waypoints", coordinates.slice(1, -1).join("|"));
     return url.href;
 }
-function renderCurrentTrip(focusDayIndex = null) {
+function renderCurrentTrip(focusDayIndex = null, focusTargetId = null) {
     dayMaps.forEach(map=>map.remove()); dayMaps=[];
     dayOutput.replaceChildren();
     stayOutput.replaceChildren();
@@ -694,7 +697,15 @@ function renderCurrentTrip(focusDayIndex = null) {
     decorateEditableDays();
     plannerResults.hidden=false;
     syncPlannerRouteStatus();
-    if (Number.isInteger(focusDayIndex)) {
+    const focusTarget = focusTargetId ? document.getElementById(focusTargetId) : null;
+    if (focusTarget) {
+        let disclosure = focusTarget.closest("details");
+        while (disclosure) {
+            disclosure.open = true;
+            disclosure = disclosure.parentElement?.closest("details") || null;
+        }
+        focusTarget.focus();
+    } else if (Number.isInteger(focusDayIndex)) {
         dayOutput.querySelectorAll(".planner-next-stop")[focusDayIndex]?.focus();
     }
 }
@@ -732,7 +743,7 @@ function decorateEditableDays() {
                 plan.undoStop=null;
                 plan.custom=true;
                 plan.expanded=false;
-                renderCurrentTrip(dayIndex);
+                renderCurrentTrip(dayIndex, `planner-add-stop-${dayIndex}`);
             });
             links.append(boroughChoice);
         }
@@ -751,6 +762,7 @@ function decorateEditableDays() {
             }
         }
         const addStop=makeElement("select","");
+        addStop.id=`planner-add-stop-${dayIndex}`;
         addStop.setAttribute("aria-label",`Add a stop to day ${dayIndex+1}`);
         addStop.append(new Option("Add a stop…",""));
         const usedIds=new Set(currentTrip.plans.flatMap(day=>day.stops.map(place=>place.id)));
@@ -761,7 +773,7 @@ function decorateEditableDays() {
                 if ((Number(plan.nextStopIndex)||0) >= dayPlaces(plan).length) plan.nextStopIndex=plan.stops.length;
                 plan.stops.push(place);
                 plan.undoStop=null;
-                renderCurrentTrip(dayIndex);
+                renderCurrentTrip(dayIndex, `planner-stop-edit-${dayIndex}-${place.id}`);
             }
         };
         links.append(addStop);
@@ -773,7 +785,9 @@ function decorateEditableDays() {
         tools.append(mapBox);
         let dayMap=null;
         dayCard.querySelector(".planner-day-tools").addEventListener("toggle",()=>{
-            if(dayCard.querySelector(".planner-day-tools").open) requestAnimationFrame(()=>dayMap?.invalidateSize());
+            if(dayCard.querySelector(".planner-day-tools").open) requestAnimationFrame(()=>{
+                if(mapBox.isConnected) dayMap?.invalidateSize();
+            });
         });
         if (typeof L !== "undefined" && places.length) {
             requestAnimationFrame(()=>{
@@ -794,7 +808,10 @@ function decorateEditableDays() {
         [...dayCard.querySelectorAll(".planner-stop")].forEach((stop,stopIndex)=>{
             const controls=makeElement("div","planner-stop-actions");
             const edit=makeElement("details","planner-stop-edit");
-            edit.append(makeElement("summary","","Edit stop"));
+            const editSummary=makeElement("summary","","Edit stop");
+            editSummary.id=`planner-stop-edit-${dayIndex}-${plan.stops[stopIndex].id}`;
+            editSummary.setAttribute("aria-label",`Edit stop at ${plan.stops[stopIndex].name}`);
+            edit.append(editSummary);
             const actions=makeElement("div","planner-stop-edit-actions");
             const remove=makeElement("button","","Remove");
             remove.type="button";
@@ -805,7 +822,7 @@ function decorateEditableDays() {
                 if((Number(plan.nextStopIndex)||0)>stopIndex) plan.nextStopIndex-=1;
                 plan.stops.splice(stopIndex,1);
                 plan.nextStopIndex=Math.min(Number(plan.nextStopIndex)||0,dayPlaces(plan).length);
-                renderCurrentTrip(dayIndex);
+                renderCurrentTrip(dayIndex, `planner-undo-${dayIndex}`);
             };
             actions.append(remove);
             for (const [label,shift] of [["Move earlier",-1],["Move later",1]]) {
@@ -816,10 +833,11 @@ function decorateEditableDays() {
                 button.setAttribute("aria-label",`${label} ${plan.stops[stopIndex].name}`);
                 button.onclick=()=>{
                     const targetId=dayPlaces(plan)[Number(plan.nextStopIndex)||0]?.id;
+                    const movedPlace=plan.stops[stopIndex];
                     [plan.stops[stopIndex],plan.stops[next]]=[plan.stops[next],plan.stops[stopIndex]];
                     const targetIndex=targetId ? dayPlaces(plan).findIndex(place=>place.id===targetId) : -1;
                     if(targetIndex>=0) plan.nextStopIndex=targetIndex;
-                    renderCurrentTrip(dayIndex);
+                    renderCurrentTrip(dayIndex, `planner-stop-edit-${dayIndex}-${movedPlace.id}`);
                 };
                 actions.append(button);
             }
@@ -833,7 +851,7 @@ function decorateEditableDays() {
                 if(choice){
                     plan.stops[stopIndex]=choice;
                     plan.undoStop=null;
-                    renderCurrentTrip();
+                    renderCurrentTrip(dayIndex, `planner-stop-edit-${dayIndex}-${choice.id}`);
                 }
             };
             actions.append(select);
@@ -862,7 +880,7 @@ if (incomingWalk) {
     const stops=entries.filter(p=>p.type==='visit');
     currentTrip={plans:[{borough:incomingWalk.borough,stops,meal:entries.find(p=>p.type==='eat')||null,date:null,event:null,expanded:false,walkId:incomingWalk.id,nextStopIndex:0}],stayOptions:[],requestedStops:stops.length};
     document.getElementById('planner-summary').textContent=`${incomingWalk.title}. ${incomingWalk.routeLabel}.`;
-    renderCurrentTrip();plannerResults.scrollIntoView({block:'start'});
+    renderCurrentTrip();plannerResults.focus();plannerResults.scrollIntoView({block:'start'});
 } else if (incomingParams.has('place')) {
     plannerSettings.open=false;
     const place=plannerPlaces.find(p=>p.id===incomingParams.get('place')&&p.status!=='closed');

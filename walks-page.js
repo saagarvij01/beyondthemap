@@ -34,16 +34,25 @@ function drawWalkMap(element, walk, controller) {
     const bounds = [];
     if (walk.startPoint) {
         const start = [walk.startPoint.lat, walk.startPoint.lng];
-        L.marker(start).addTo(map).bindPopup(`Start: ${walk.startPoint.label}`);
+        const label = `Route start: ${walk.startPoint.label}`;
+        const marker = L.marker(start, {title:label, alt:label});
+        marker.on("add", () => marker.getElement()?.setAttribute("aria-label", label));
+        marker.addTo(map);
+        marker.bindPopup(`Start: ${walk.startPoint.label}`);
         bounds.push(start);
     }
     points.forEach((place, index) => {
         const coordinates = [place.lat, place.lng];
+        const label = `Stop ${index + 1}: ${place.name}`;
         const marker = L.marker(coordinates, {
             icon: routeMarkerIcon(index, false),
-            title: `${index + 1}. ${place.name}`
-        }).addTo(map).bindPopup(`${index + 1}. ${place.name}`);
-        controller.markers.set(place.id, {marker, index});
+            title: label,
+            alt: label
+        });
+        marker.on("add", () => marker.getElement()?.setAttribute("aria-label", label));
+        marker.addTo(map).bindPopup(`${index + 1}. ${place.name}`);
+        marker.getElement()?.setAttribute("aria-label", label);
+        controller.markers.set(place.id, {marker, index, label});
         bounds.push(coordinates);
     });
     if (bounds.length) map.fitBounds(bounds, {padding:[32,32], maxZoom:14, animate:false});
@@ -52,8 +61,9 @@ function drawWalkMap(element, walk, controller) {
 
 function focusRouteStop(controller, placeId) {
     controller.activeId = placeId;
-    for (const [id, {marker, index}] of controller.markers) {
+    for (const [id, {marker, index, label}] of controller.markers) {
         marker.setIcon(routeMarkerIcon(index, id === placeId));
+        marker.getElement()?.setAttribute("aria-label", label);
     }
     const selected = controller.markers.get(placeId);
     if (selected && controller.map) {

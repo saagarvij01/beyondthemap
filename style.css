@@ -2799,7 +2799,7 @@ footer .footer-links a:hover {
 @media (max-width:760px){
     nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0;padding:13px 6%}
     nav>.logo{flex:0 1 auto;text-align:left;font-size:23px}
-    .js-nav-ready .nav-toggle{display:inline-flex;align-items:center;gap:10px;padding:9px 12px;color:var(--text);background:var(--surface-raised);border:1px solid var(--border);border-radius:6px;font-size:14px;font-weight:700}
+    .js-nav-ready .nav-toggle{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:9px 12px;color:var(--text);background:var(--surface-raised);border:1px solid var(--border);border-radius:6px;font-size:14px;font-weight:700}
     .nav-toggle-icon{display:grid;gap:4px;width:18px}
     .nav-toggle-icon span{display:block;width:18px;height:2px;background:currentColor;border-radius:2px}
     .menu-open .nav-toggle-icon span:first-child{transform:translateY(6px) rotate(45deg)}

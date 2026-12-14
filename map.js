@@ -351,11 +351,13 @@ if (typeof L === "undefined") {
             iconSize: [28, 28],
             iconAnchor: [14, 14]
         });
+        const markerLabel = `Show ${place.name} on the map`;
         const marker = L.marker([place.lat, place.lng], {
             icon,
-            title: place.name,
-            alt: place.name
+            title: markerLabel,
+            alt: markerLabel
         });
+        marker.on("add", () => marker.getElement()?.setAttribute("aria-label", markerLabel));
         const popup = document.createElement("div");
         popup.className = "map-popup";
         const popupImage = makeElement("img", "map-popup-image");
