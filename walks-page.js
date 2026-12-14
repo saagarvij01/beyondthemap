@@ -288,9 +288,13 @@ function createTimeBudget(walk) {
 for (const walk of walks) {
     const article = document.createElement("article");
     article.className = "walk-card";
-    if (selectedWalk) {
-        const highlightsLink = textNode("a", "walk-local-life-link", "Back to neighborhood highlights");
-        highlightsLink.href = "index.html#home-local-life";
+    const localHighlight = {
+        bronx: ["index.html#arthur-avenue-highlight", "See the Arthur Avenue highlight"],
+        queens: ["index.html#queens-night-market-highlight", "See the Queens Night Market highlight"]
+    }[walk.id];
+    if (selectedWalk && localHighlight) {
+        const highlightsLink = textNode("a", "walk-local-life-link", localHighlight[1]);
+        highlightsLink.href = localHighlight[0];
         article.append(highlightsLink);
     }
     const heading = textNode("h2", "", walk.title);

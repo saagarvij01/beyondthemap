@@ -3053,6 +3053,7 @@ footer .footer-links a:hover {
 .hero-actions .hero-secondary{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .home-connection{padding:clamp(2.5rem,6vw,5rem) 0;background:#111f37;border-block:1px solid var(--border)}
 .home-local-life{padding:clamp(2rem,5vw,3.5rem) 0;background:#111f37;border-block:1px solid var(--border);scroll-margin-top:100px}
+.home-local-life .section-heading,.home-local-life-card h3{scroll-margin-top:100px}
 .home-local-life-jump{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;margin:0 0 .4rem;color:#ffe17a;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .home-local-life-intro{max-width:76ch;color:var(--text-muted);line-height:1.6}
 .home-local-life-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem;margin-top:1.25rem}
