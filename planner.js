@@ -694,8 +694,8 @@ function renderCurrentTrip(focusDayIndex = null) {
     decorateEditableDays();
     plannerResults.hidden=false;
     syncPlannerRouteStatus();
-    if (focusDayIndex !== null) {
-        requestAnimationFrame(() => dayOutput.children[focusDayIndex]?.querySelector(".planner-next-stop")?.focus());
+    if (Number.isInteger(focusDayIndex)) {
+        dayOutput.querySelectorAll(".planner-next-stop")[focusDayIndex]?.focus();
     }
 }
 function decorateEditableDays() {

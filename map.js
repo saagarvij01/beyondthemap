@@ -53,6 +53,10 @@ const categoryLabels = {
 let activeMapFilter = query.get("category") || "all";
 let cityMap = null;
 let markerLayer = null;
+let currentMapView = "map";
+let selectedPlaceId = null;
+let selectionReturnView = "map";
+let selectionReturnFocus = null;
 const markerById = new Map();
 
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -76,7 +80,14 @@ function mapTypeLabel(place) {
     return typeLabels[place.type];
 }
 
-function selectPlace(place, focusPanel = false) {
+function selectPlace(place, focusPanel = false, returnFocus = document.activeElement) {
+    if (selectedPanel.hidden || selectedPlaceId !== place.id) {
+        selectedPlaceId = place.id;
+        selectionReturnView = currentMapView;
+        selectionReturnFocus = returnFocus instanceof HTMLElement && returnFocus !== document.body
+            ? returnFocus
+            : null;
+    }
     const title = makeElement("h2", "", place.name);
     const area = makeElement("p", "map-selected-area", `${place.neighborhood} · ${place.borough}`);
     const description = makeElement("p", "", place.description);
@@ -91,9 +102,21 @@ function selectPlace(place, focusPanel = false) {
         cityMap?.closePopup();
         selectedPanel.hidden = true;
         mapPage.classList.remove("map-has-selection");
+        selectedPlaceId = null;
         const url = new URL(window.location.href);
         url.searchParams.delete("place");
         history.replaceState(null, "", url);
+        const returnView = selectionReturnView;
+        const returnFocusTarget = selectionReturnFocus;
+        selectionReturnFocus = null;
+        setMapView(returnView);
+        requestAnimationFrame(() => {
+            const fallback = returnView === "list" ? mapViewList : mapViewMap;
+            const focusTarget = returnFocusTarget?.isConnected && returnFocusTarget.getClientRects().length
+                ? returnFocusTarget
+                : fallback.getClientRects().length ? fallback : mapSearch;
+            focusTarget.focus({preventScroll: true});
+        });
     });
     const directions = makeElement("a", "map-selected-primary", "Directions ↗");
     directions.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place.lat + "," + place.lng)}`;
@@ -124,7 +147,7 @@ function selectPlace(place, focusPanel = false) {
     mapPage.classList.add("map-has-selection");
     if (focusPanel) {
         if (!mobileMap.matches) selectedPanel.scrollIntoView({block: "nearest"});
-        selectedPanel.focus();
+        selectedPanel.focus({preventScroll: true});
     }
 }
 
@@ -156,8 +179,16 @@ function createMapEntry(place) {
         makeElement("span", "map-place-description", place.neighborhood + " · " + place.description)
     );
     button.addEventListener("click", () => {
-        selectPlace(place, true);
-        if (mobileMap.matches) setMapView("map");
+        selectPlace(place, true, button);
+        if (mobileMap.matches) {
+            setMapView("map");
+            if (cityMap) {
+                mapElement.scrollIntoView({
+                    block: "start",
+                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+                });
+            }
+        }
         const marker = markerById.get(place.id);
         if (!cityMap || !marker) return;
 
@@ -165,12 +196,10 @@ function createMapEntry(place) {
             markerLayer.zoomToShowLayer(marker, () => {
                 cityMap.setView(marker.getLatLng(), 16);
                 marker.openPopup();
-                if (mobileMap.matches) mapElement.scrollIntoView({block: "start"});
             });
         } else {
             cityMap.setView(marker.getLatLng(), 16);
             marker.openPopup();
-            if (mobileMap.matches) mapElement.scrollIntoView({block: "start"});
         }
     });
 
@@ -249,6 +278,9 @@ if ([...mapArea.options].some(option => option.value === query.get("area"))) map
 document.getElementById("map-reset").addEventListener("click", () => {
     visibleMapCount = 24;
     selectedPanel.hidden = true;
+    mapPage.classList.remove("map-has-selection");
+    selectedPlaceId = null;
+    selectionReturnFocus = null;
     activeMapFilter = "all";
     focusedIds.clear();
     const resetUrl = new URL(window.location.href); resetUrl.searchParams.delete("ids"); resetUrl.searchParams.delete("start"); history.replaceState(null, "", resetUrl);
@@ -341,7 +373,7 @@ if (typeof L === "undefined") {
         popup.append(planLink);
         marker.bindPopup(popup);
         marker.on("popupopen", () => {
-            selectPlace(place);
+            selectPlace(place, true, marker.getElement());
             const url = new URL(window.location.href);
             url.searchParams.set("place", place.id);
             history.replaceState(null, "", url);
@@ -403,7 +435,7 @@ if (orderedIds.length) {
         const button = makeElement("button", "map-route-stop", `${String(index + 1).padStart(2, "0")} · ${place.name}`);
         button.type = "button";
         button.addEventListener("click", () => {
-            selectPlace(place, true);
+            selectPlace(place, true, button);
             if (mobileMap.matches) {
                 setMapView("map");
                 mapElement.scrollIntoView({
@@ -434,6 +466,7 @@ const mapViewMap=document.getElementById('map-view-map');
 const mapViewList=document.getElementById('map-view-list');
 if (typeof L !== 'undefined') mapPage.classList.add('map-mobile-enhanced');
 function setMapView(view) {
+    currentMapView = view;
     mapPage.classList.toggle('map-list-view',view==='list');
     mapViewMap.setAttribute('aria-pressed',String(view==='map'));
     mapViewList.setAttribute('aria-pressed',String(view==='list'));
