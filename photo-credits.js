@@ -83,9 +83,9 @@ window.NYC_PHOTO_CREDITS = {
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
     },
     "brooklyn-botanic-garden": {
-        "credit": "No machine-readable author provided. Stavenn assumed (based on copyright claims).",
-        "license": "CC BY 2.5",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+        "credit": "Stavenn (attribution inferred by Wikimedia Commons)",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     "brooklyn-bridge": {
         "credit": "Carlos Delgado",
@@ -217,7 +217,7 @@ window.NYC_PHOTO_CREDITS = {
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     },
     "fifth-avenue": {
-        "credit": "Unknown authorUnknown author",
+        "credit": "Creator not identified",
         "license": "Public domain"
     },
     "flushing-meadows": {
@@ -488,7 +488,7 @@ window.NYC_PHOTO_CREDITS = {
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
     },
     "pelham-bay-park": {
-        "credit": "No machine-readable author provided. Pacific Coast Highway assumed (based on copyright claims).",
+        "credit": "Pacific Coast Highway (attribution inferred by Wikimedia Commons)",
         "license": "Public domain"
     },
     "peter-luger-steak-house": {

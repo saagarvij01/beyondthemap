@@ -40,12 +40,12 @@ const calendarRefreshInterval = 15 * 60 * 1000;
 const eventDateLabel = new Intl.DateTimeFormat("en-US", {
     timeZone: "UTC", weekday: "short", month: "short", day: "numeric"
 });
-const checkedTimeLabel = new Intl.DateTimeFormat("en-US", {
+const feedUpdatedLabel = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit"
 });
 let cityEvents = [];
 let shownEvents = calendarPageSize;
-let checkedAt;
+let feedUpdatedAt;
 let calendarLoading = false;
 let calendarFailed = false;
 
@@ -112,20 +112,20 @@ function renderCityEvents() {
     liveCalendar.replaceChildren(...matching.slice(0, shownEvents).map(createCityEvent));
     moreEvents.hidden = matching.length <= shownEvents;
     moreEvents.textContent = boroughFilter.value ? `Show all ${matching.length} permit groups in ${boroughFilter.options[boroughFilter.selectedIndex].text}` : "Show more permit groups";
-    const checked = checkedAt ? " Checked " + checkedTimeLabel.format(checkedAt) + " ET." : "";
+    const updated = feedUpdatedAt ? " Feed updated " + feedUpdatedLabel.format(feedUpdatedAt) + " ET." : "";
     const total = matching.length ? "Showing " + Math.min(shownEvents, matching.length) + " of " +
         matching.length + " permit groups." : "No upcoming permit groups match this view.";
     liveStatus.textContent = calendarFailed
         ? "The city feed is temporarily unavailable. " +
-            (checkedAt ? "Showing results from the last successful check." + checked : "Featured events remain available above.")
-        : total + checked;
+            (feedUpdatedAt ? "Showing results from the last successful feed update." + updated : "Featured events remain available above.")
+        : total + updated;
 }
 
 async function loadCityEvents() {
     if (calendarLoading) return;
     calendarLoading = true;
     refreshEvents.disabled = true;
-    liveStatus.textContent = "Checking the city calendar…";
+    liveStatus.textContent = "Updating the city permit feed…";
     const today = newYorkDay(new Date());
     markPastFeaturedEvents(today);
     const requestedBorough = boroughFilter.value;
@@ -150,7 +150,7 @@ async function loadCityEvents() {
             }
         });
         cityEvents = [...grouped.values()].sort((a, b) => a.start_date_time.localeCompare(b.start_date_time));
-        checkedAt = new Date();
+        feedUpdatedAt = new Date();
         calendarFailed = false;
     } catch {
         calendarFailed = true;
@@ -219,7 +219,7 @@ setInterval(() => {
     if (!document.hidden) loadCityEvents();
 }, calendarRefreshInterval);
 document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && (!checkedAt || Date.now() - checkedAt.getTime() >= calendarRefreshInterval)) {
+    if (!document.hidden && (!feedUpdatedAt || Date.now() - feedUpdatedAt.getTime() >= calendarRefreshInterval)) {
         loadCityEvents();
     }
 });

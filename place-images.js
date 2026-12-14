@@ -233,7 +233,9 @@ window.NYC_VERIFIED_PLACE_IMAGES = {
     "fifth-avenue": {
         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fifth%20Avenue%201908.jpg?width=800",
         "title": "Fifth Avenue 1908.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Fifth%20Avenue%201908.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Fifth%20Avenue%201908.jpg",
+        "representative": true,
+        "label": "Historic Fifth Avenue, 1908"
     },
     "flushing-meadows": {
         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Flushing%20Meadows%20Corona%20Park%20Unisphere.jpg?width=800",
@@ -523,7 +525,9 @@ window.NYC_VERIFIED_PLACE_IMAGES = {
     "pelham-bay-park": {
         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pelham%20Bay%20Park.jpg?width=800",
         "title": "Pelham Bay Park.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Pelham%20Bay%20Park.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Pelham%20Bay%20Park.jpg",
+        "representative": true,
+        "label": "Pelham Bay Park subway station"
     },
     "peter-luger-steak-house": {
         "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Peter%20Luger%20Steak%20House%20%28Brooklyn%2C%20New%20York%29%20001.jpg?width=800",

@@ -101,6 +101,21 @@ function createPlaceCard(place) {
     credit.href = `sources.html#${encodeURIComponent(place.id)}`;
     credit.textContent = window.NYC_HAS_DOCUMENTED_PHOTO(place) ? "Photo credit" : "Venue source";
     credit.setAttribute("aria-label", `${window.NYC_HAS_DOCUMENTED_PHOTO(place) ? "Photo credit" : "Venue source"} for ${place.name}`);
+    const visitorSources = new Set([place.website]);
+    const sourceLinks = [];
+    for (const [url, label] of [
+        [place.accessUrl, "Visitor access"],
+        [place.ticketsUrl, "Tickets & admission"],
+        [place.menuUrl, "Menu"]
+    ]) {
+        if (!url || visitorSources.has(url)) continue;
+        const link = document.createElement("a");
+        link.className = "place-map-link";
+        link.href = url;
+        link.textContent = label + " ↗";
+        sourceLinks.push(link);
+        visitorSources.add(url);
+    }
     const photoByline = document.createElement("p");
     photoByline.className = "place-photo-byline";
     if (window.NYC_HAS_DOCUMENTED_PHOTO(place)) {
@@ -109,7 +124,7 @@ function createPlaceCard(place) {
     } else {
         photoByline.textContent = "Original site illustration";
     }
-    actions.append(website, mapLink, credit);
+    actions.append(website, mapLink, ...sourceLinks, credit);
     card.append(image, areaView, type, location, heading, practical, description, verified, category, actions, photoByline);
     return card;
 }

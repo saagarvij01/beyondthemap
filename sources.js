@@ -47,7 +47,8 @@ const sourceEntries = [...window.NYC_PLACES]
         byline.className = "source-entry-summary";
         if (documented) {
             if (image.representative) byline.append(window.NYC_PHOTO_LABEL(place) + " · ");
-            byline.append("Photo by " + details.credit + " · ");
+            byline.append(details.credit === "Creator not identified" ? details.credit : "Photo by " + details.credit);
+            byline.append(" · ");
             byline.append(details.license);
             byline.append(" · Cropped for card display when needed");
         } else {
@@ -60,7 +61,19 @@ const sourceEntries = [...window.NYC_PLACES]
             links.append(sourceLink(image.source, "Original photo and attribution"));
             if (details.licenseUrl) links.append(sourceLink(details.licenseUrl, "License details"));
         }
-        links.append(sourceLink(place.website, place.status === "closed" ? "Venue history" : place.website.includes("openstreetmap.org/search") ? "Area map reference" : "Venue or operator source"));
+        const sourceUrls = new Set();
+        const venueLabel = place.status === "closed" ? "Venue history" : place.website.includes("openstreetmap.org/search") ? "Area map reference" : "Venue or operator source";
+        links.append(sourceLink(place.website, venueLabel));
+        sourceUrls.add(place.website);
+        for (const [url, label] of [
+            [place.accessUrl, "Visitor access information"],
+            [place.ticketsUrl, "Tickets and admission"],
+            [place.menuUrl, "Menu and ordering"]
+        ]) {
+            if (!url || sourceUrls.has(url)) continue;
+            links.append(sourceLink(url, label));
+            sourceUrls.add(url);
+        }
         const checked = document.createElement("p");
         checked.className = "source-check-date";
         checked.textContent = place.checkedAt
@@ -114,7 +127,7 @@ function filterSources() {
         section.hidden = !entries.some(({entry}) => !entry.hidden);
     }
     const credited = sourceEntries.filter(({documented}) => documented).length;
-    sourceCount.textContent = `Showing ${shown} of ${sourceEntries.length} place entries. ${credited} photographs with creator and license details; ${sourceEntries.length - credited} illustrated listings. Representative photos are labeled by what they show.`;
+    sourceCount.textContent = `Showing ${shown} of ${sourceEntries.length} place entries. ${credited} photographs with source and reuse-rights information; creator names are included when identified. Representative photos are labeled by what they show.`;
 }
 
 sourceSearch.addEventListener("input", filterSources);

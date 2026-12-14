@@ -8,7 +8,7 @@ window.NYC_WALKS = [
         borough: "Staten Island",
         duration: "about 4–5½ hours",
         returnTravel: "included to Whitehall Terminal",
-        start: "Whitehall Terminal, 4 South Street, Manhattan",
+        start: "Whitehall Terminal, 1 Whitehall Street at South Street, Manhattan",
         summary: "Cross the harbor, explore Snug Harbor’s historic grounds, then finish with a Staten Island pizza stop.",
         timeBudget: [
             {label: "Whitehall to St. George ferry, boarding and wait", time: "35–45 min"},
@@ -22,8 +22,8 @@ window.NYC_WALKS = [
         steps: [
             {
                 id: "staten-island-ferry",
-                tip: "Ride the free ferry to St. George. The crossing takes about 25 minutes each way.",
-                leg: {from: "Whitehall Terminal", mode: "Ferry", time: "About 25 minutes", instruction: "Board the Staten Island Ferry at Whitehall and get off at St. George.", travelMode: "transit"}
+                tip: "Ride the free ferry to St. George. Check current service and allow time for boarding.",
+                leg: {from: "Whitehall Terminal", mode: "Ferry", time: "Check current schedule", instruction: "Board the Staten Island Ferry at Whitehall and get off at St. George.", travelMode: "transit"}
             },
             {
                 id: "snug-harbor",
@@ -37,7 +37,7 @@ window.NYC_WALKS = [
             }
         ],
         returnPlan: "Return from Port Richmond toward St. George by local bus, then take the ferry back to Whitehall. Check live bus and ferry service before leaving the restaurant.",
-        timingFact: "NYC DOT lists the ferry crossing at about 25 minutes; Snug Harbor lists the S40 ride from St. George at about 10 minutes. Waiting and the full outing time are estimates.",
+        timingFact: "NYC DOT provides current ferry information, and Snug Harbor lists the S40 ride from St. George at about 10 minutes. Ferry, bus, waiting, and full-outing times are planning estimates; check live service before traveling.",
         fallback: "If a Snug Harbor gallery is closed, explore the open campus gardens. If the food stop is closed, return toward St. George and choose a currently open restaurant there.",
         transit: "The ferry is free; the S40 bus has a separate fare. Check the return bus and ferry schedules. This is a ferry-and-bus outing, not a continuous walking route.",
         access: "Ferry boarding is accessible; confirm the bus and individual Snug Harbor buildings or gardens before traveling.",
@@ -173,7 +173,7 @@ window.NYC_WALKS = [
             {id: "katzs-delicatessen", tip: "Finish with a deli stop; expect a queue at peak times.", leg: {from: "Tenement Museum", mode: "Walk", time: "About 5–10 minutes", instruction: "Walk north to Katz’s; check opening hours and queue conditions."}}
         ],
         returnPlan: "Use the nearby Delancey St–Essex St subway stations or walk to a route that suits your destination.",
-        timingFact: "The National Park Service suggests about 30 minutes for a self-guided Federal Hall visit. Leg and full outing times are planning estimates.",
+        timingFact: "The National Park Service lists free weekday visitor access and self-guided exploration at Federal Hall. Leg and full-outing times are planning estimates.",
         fallback: "If Federal Hall is closed, see the exterior, then continue toward the Lower East Side. Book a Tenement Museum tour before relying on that interior stop.",
         transit: "This is a longer downtown walk. Subway options can shorten the stretch between Wall Street and the Lower East Side.",
         access: "Tenement Museum tours differ in stairs and accessibility; select a suitable tour before booking.",

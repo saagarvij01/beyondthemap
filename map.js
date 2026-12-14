@@ -132,6 +132,20 @@ function selectPlace(place, focusPanel = false, returnFocus = document.activeEle
     const source = makeElement("a", "", "Source & photo credit →");
     source.href = `sources.html#${encodeURIComponent(place.id)}`;
     actions.append(reference, plan, source);
+    const visitorSources = new Set([place.website]);
+    for (const [url, label] of [
+        [place.accessUrl, "Visitor access information ↗"],
+        [place.ticketsUrl, "Tickets and admission ↗"],
+        [place.menuUrl, "Menu and ordering ↗"]
+    ]) {
+        if (!url || visitorSources.has(url)) continue;
+        const link = makeElement("a", "", label);
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        actions.append(link);
+        visitorSources.add(url);
+    }
     reference.target = "_blank";
     reference.rel = "noopener noreferrer";
     moreActions.append(actions);

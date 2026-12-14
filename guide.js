@@ -102,6 +102,19 @@ function renderGuidePlaces(type, containerId) {
             menu.textContent = "Menu ↗";
         }
 
+        const visitorSources = [];
+        for (const [url, label] of [
+            [place.accessUrl, "Visitor access ↗"],
+            [place.ticketsUrl, "Tickets & admission ↗"]
+        ]) {
+            if (!url || url === place.website) continue;
+            const link = document.createElement("a");
+            link.className = "place-map-link";
+            link.href = url;
+            link.textContent = label;
+            visitorSources.push(link);
+        }
+
         const credit = document.createElement("a");
         credit.className = "place-map-link";
         credit.href = `sources.html#${encodeURIComponent(place.id)}`;
@@ -117,6 +130,7 @@ function renderGuidePlaces(type, containerId) {
         }
         actions.append(website, mapLink);
         if (menu) actions.append(menu);
+        actions.append(...visitorSources);
         actions.append(credit);
         card.append(image, areaView, location, heading, details, description, practical, actions, photoByline);
         return card;
