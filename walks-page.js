@@ -92,6 +92,182 @@ function routeMapUrl(walk) {
     return url.href;
 }
 
+function estimatedDurationCeiling(walk) {
+    const range = walk.duration.match(/–\s*(\d+)(½)?\s*hours?/);
+    return range ? Number(range[1]) + (range[2] ? 0.5 : 0) : null;
+}
+
+function createOutingPicker() {
+    const section = document.createElement("section");
+    section.className = "outing-picker";
+    section.id = "day-picker";
+    section.setAttribute("aria-labelledby", "outing-picker-title");
+
+    const heading = textNode("h2", "", "Plan a day that fits you");
+    heading.id = "outing-picker-title";
+    section.append(
+        textNode("div", "section-label", "Find a curated route"),
+        heading,
+        textNode("p", "outing-picker-intro", "Choose your available time, borough, and interests to compare these five outings. Time matching uses the high end of each displayed estimate; return travel is noted separately where it is not included.")
+    );
+
+    const form = document.createElement("form");
+    form.className = "outing-picker-form";
+    const fields = document.createElement("div");
+    fields.className = "outing-picker-fields";
+
+    const addSelect = (labelText, name, options) => {
+        const label = document.createElement("label");
+        label.textContent = labelText;
+        const select = document.createElement("select");
+        select.name = name;
+        select.id = `outing-picker-${name}`;
+        for (const [value, text] of options) {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = text;
+            select.append(option);
+        }
+        label.append(select);
+        fields.append(label);
+    };
+
+    addSelect("Available outing time", "time", [
+        ["", "Any duration"],
+        ["3", "Up to about 3 hours"],
+        ["4.5", "Up to about 4½ hours"],
+        ["5.5", "Up to about 5½ hours"]
+    ]);
+    addSelect("Borough", "borough", [
+        ["", "Any borough"],
+        ["Manhattan", "Manhattan"],
+        ["Brooklyn", "Brooklyn"],
+        ["Queens", "Queens"],
+        ["The Bronx", "The Bronx"],
+        ["Staten Island", "Staten Island"]
+    ]);
+    form.append(fields);
+
+    const interestTags = [
+        ["art-culture", "Art & culture", ["art", "culture"]],
+        ["history", "History", ["history"]],
+        ["outdoors", "Parks & outdoors", ["outdoors"]],
+        ["food", "Food", ["food"]],
+        ["shopping", "Shopping", ["shopping"]],
+        ["views", "Views", ["views"]],
+        ["family", "Family-friendly", ["family"]],
+        ["architecture", "Architecture", ["architecture"]]
+    ];
+    const interestFieldset = document.createElement("fieldset");
+    interestFieldset.className = "outing-picker-interests";
+    interestFieldset.append(textNode("legend", "", "What interests you?"));
+    const interestOptions = document.createElement("div");
+    interestOptions.className = "outing-picker-interest-options";
+    for (const [value, labelText] of interestTags) {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.name = "interest";
+        input.value = value;
+        label.append(input, textNode("span", "", labelText));
+        interestOptions.append(label);
+    }
+    interestFieldset.append(
+        interestOptions,
+        textNode("p", "outing-picker-help", "Interest matches use the tags on the places already included in each route.")
+    );
+    form.append(interestFieldset);
+
+    const formActions = document.createElement("div");
+    formActions.className = "outing-picker-actions";
+    const submit = textNode("button", "primary-button", "Find matching outings");
+    submit.type = "submit";
+    const reset = textNode("button", "filter", "Clear choices");
+    reset.type = "reset";
+    formActions.append(submit, reset);
+    form.append(formActions);
+    section.append(form);
+
+    const status = textNode("p", "outing-picker-status", "Choose your preferences, then find matching outings.");
+    status.setAttribute("role", "status");
+    const results = document.createElement("div");
+    results.className = "outing-picker-results";
+    section.append(status, results);
+
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const maxHours = Number(data.get("time")) || Infinity;
+        const borough = data.get("borough");
+        const selectedTags = new Set(
+            interestTags
+                .filter(([value]) => data.getAll("interest").includes(value))
+                .flatMap(([, , tags]) => tags)
+        );
+        if (!data.get("time") && !borough && !selectedTags.size) {
+            results.replaceChildren();
+            status.textContent = "Choose at least one preference to narrow the five curated outings.";
+            return;
+        }
+        const matches = walks
+            .map(walk => {
+                const routePlaces = walk.steps
+                    .map(step => window.NYC_PLACES.find(place => place.id === step.id))
+                    .filter(Boolean);
+                const placeInterests = routePlaces.flatMap(place => place.interests || []);
+                const matchingStops = selectedTags.size
+                    ? routePlaces.filter(place => place.interests?.some(tag => selectedTags.has(tag))).length
+                    : 0;
+                return {walk, placeInterests, matchingStops};
+            })
+            .filter(({walk, placeInterests}) => {
+                const duration = estimatedDurationCeiling(walk);
+                return (!borough || walk.borough === borough) &&
+                    (maxHours === Infinity || (duration !== null && duration <= maxHours)) &&
+                    (!selectedTags.size || placeInterests.some(tag => selectedTags.has(tag)));
+            });
+
+        results.replaceChildren();
+        if (!matches.length) {
+            status.textContent = "No outings match those choices. Clear a filter to compare more routes.";
+            return;
+        }
+        const resultHeading = textNode("h3", "outing-picker-results-title", "Outings matching your choices");
+        const cards = matches.map(({walk, matchingStops}) => {
+            const card = document.createElement("article");
+            card.className = "outing-match-card";
+            const interestSummary = matchingStops
+                ? `${matchingStops} listed ${matchingStops === 1 ? "stop matches" : "stops match"} your selected interests. `
+                : "";
+            card.append(
+                textNode("p", "outing-match-meta", `${walk.borough} · ${walk.routeLabel}`),
+                textNode("h4", "", walk.title),
+                textNode("p", "", `${interestSummary}Estimated time on outing: ${walk.duration}. Return travel: ${walk.returnTravel}.`),
+                textNode("p", "", walk.summary)
+            );
+            const actions = document.createElement("div");
+            actions.className = "outing-match-actions";
+            const route = textNode("a", "", "See stops and visitor details →");
+            route.href = `walk-${encodeURIComponent(walk.id)}.html`;
+            const map = textNode("a", "", "Map this outing →");
+            map.href = routeMapUrl(walk);
+            const plan = textNode("a", "", "Add to trip planner →");
+            plan.href = `planner.html?walk=${encodeURIComponent(walk.id)}`;
+            actions.append(route, map, plan);
+            card.append(actions);
+            return card;
+        });
+        results.append(resultHeading, ...cards);
+        status.textContent = `${matches.length} ${matches.length === 1 ? "outing" : "outings"} match your choices.`;
+    });
+
+    form.addEventListener("reset", () => {
+        results.replaceChildren();
+        status.textContent = "Choose your preferences, then find matching outings.";
+    });
+    return section;
+}
+
 function createTimeBudget(walk) {
     const section = document.createElement("section");
     section.className = "walk-time-budget";
@@ -131,6 +307,7 @@ for (const walk of walks) {
         map.setAttribute("aria-label", `Map of ${walk.title} stops`);
         mapPanel.append(map);
     }
+
     const controller = {map:null, markers:new Map(), activeId:null, list};
 
     for (const [index, step] of walk.steps.entries()) {
@@ -225,3 +402,5 @@ for (const walk of walks) {
     walkGrid.append(article);
     if (map) requestAnimationFrame(() => drawWalkMap(map, walk, controller));
 }
+
+if (!selectedWalk) walkGrid.before(createOutingPicker());
