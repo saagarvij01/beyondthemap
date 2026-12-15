@@ -387,7 +387,7 @@ for (const walk of walks) {
     }
     const mapLink = textNode("a", "", "Open numbered route map →");
     mapLink.href = routeMapUrl(walk);
-    const plan = textNode("a", "", "Add to trip →");
+    const plan = textNode("a", "", "Build this outing into a trip →");
     plan.href = `planner.html?walk=${encodeURIComponent(walk.id)}`;
     actions.append(mapLink, plan);
     if (selectedWalk && walk.returnPlan) {

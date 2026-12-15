@@ -3302,5 +3302,6 @@ footer .footer-links a:hover {
 .budget-path-grid a{display:block;min-height:44px;padding:.55rem 0;color:var(--gold);font-size:.82rem;font-weight:700;line-height:1.4;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .budget-path-grid a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:3px}
 .budget-path-note{margin-top:.9rem;font-size:.82rem;line-height:1.45}
+@media(max-width:1200px){.budget-path-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.budget-path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:500px){.budget-path{margin-block:1rem 2rem}.budget-path-grid{grid-template-columns:1fr}.budget-path-grid article{padding:.9rem}}
