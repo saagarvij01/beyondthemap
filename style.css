@@ -3277,3 +3277,16 @@ footer .footer-links a:hover {
 .outing-match-actions a{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .65rem;border:1px solid #526985;border-radius:7px;color:#FFE17A;text-decoration:none}
 .outing-match-actions a:hover,.outing-match-actions a:focus-visible{border-color:#F2C94C}
 @media(max-width:600px){.outing-match-actions a{width:100%}}
+/* Compact transit quick-start shown before visitors choose a borough outing. */
+.getting-around{margin:1.5rem 0 2.5rem;padding:clamp(1rem,2.6vw,1.6rem);background:var(--surface);border:1px solid var(--border);border-radius:14px}
+.getting-around-heading h2{font:600 clamp(1.55rem,3vw,2.15rem)/1.15 'Playfair Display',Georgia,serif;margin:0 0 .4rem}
+.getting-around-heading p,.getting-around-grid p,.getting-around-note{color:var(--text-muted)}
+.getting-around-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:1rem}
+.getting-around-grid article{min-width:0;padding:1rem;background:#0C1930;border:1px solid var(--border);border-radius:10px}
+.getting-around-grid h3{font-size:1rem;margin-bottom:.35rem}
+.getting-around-grid p{font-size:.9rem;line-height:1.5;margin-bottom:.7rem}
+.getting-around-link,.getting-around-links a{display:block;width:fit-content;max-width:100%;min-height:44px;padding:.55rem 0;color:var(--gold);font-size:.9rem;font-weight:700;line-height:1.4;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.getting-around-links{display:grid;gap:.15rem}
+.getting-around-link:focus-visible,.getting-around-links a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:3px}
+.getting-around-note{margin-top:.9rem;font-size:.82rem;line-height:1.45}
+@media(max-width:760px){.getting-around-grid{grid-template-columns:1fr}.getting-around{margin-block:1rem 2rem}.getting-around-grid article{padding:.9rem}}
