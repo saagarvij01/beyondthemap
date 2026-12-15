@@ -170,6 +170,70 @@ window.NYC_PLACES = [
     {"id":"shop-staten-island-mall","name":"Staten Island Mall","borough":"Staten Island","neighborhood":"New Springville","type":"visit","category":"shopping","lat":40.5817875,"lng":-74.165803,"description":"An indoor shopping center for broad retail choices on the island.","interests":["shopping"],"costLevel":1,"website":"https://www.openstreetmap.org/search?query=Staten%20Island%20Mall%20Staten%20Island%20New%20York","status":"shopping-area"},
     {"id":"shop-new-dorp-lane","name":"New Dorp Lane","borough":"Staten Island","neighborhood":"New Dorp","type":"visit","category":"shopping","lat":40.5716127,"lng":-74.1118835,"description":"A neighborhood shopping street with local storefronts and places to eat.","interests":["shopping"],"costLevel":1,"website":"https://www.openstreetmap.org/search?query=New%20Dorp%20Lane%20Staten%20Island%20New%20York","status":"shopping-area"},
 
+    {
+        id:"fort-wadsworth", name:"Fort Wadsworth", borough:"Staten Island", neighborhood:"Fort Wadsworth",
+        type:"visit", category:"sights", lat:40.6068, lng:-74.0559, costLevel:0,
+        description:"Harbor overlooks, coastal-defense history, and walking paths near the Verrazzano-Narrows Bridge.",
+        interests:["history","outdoors","views"], website:"https://www.nps.gov/gate/learn/historyculture/fort-wadsworth.htm",
+        address:"Fort Wadsworth, Bay Street entrance, Staten Island", checkedAt:"2026-12-15",
+        visitTip:"Plan around the outdoor grounds. Indoor buildings and ranger programs have separate schedules; check NPS before traveling.",
+        research:[{claim:"The grounds include harbor overlooks and walking paths; the S51 serves the Bay Street entrance.", publisher:"National Park Service", url:"https://www.nps.gov/gate/learn/historyculture/fort-wadsworth.htm"}]
+    },
+    {
+        id:"conference-house-park", name:"Conference House Park", borough:"Staten Island", neighborhood:"Tottenville",
+        type:"visit", category:"parks", lat:40.5025, lng:-74.2534, costLevel:0,
+        description:"A waterfront park with Raritan Bay views, trails, and historic buildings at the southern end of Staten Island.",
+        interests:["history","outdoors","views","family"], website:"https://nycgovparks.org/parks/conference-house-park",
+        address:"Hylan Boulevard and Satterlee Street, Staten Island", checkedAt:"2026-12-15",
+        visitTip:"The park grounds and historic-house tours are different visits. Confirm building access and allow for the trip to Tottenville.",
+        research:[{claim:"NYC Parks identifies four historic buildings, waterfront views, and hiking and biking trails in this park.", publisher:"NYC Parks", url:"https://nycgovparks.org/parks/conference-house-park"}]
+    },
+    {
+        id:"staten-island-museum", name:"Staten Island Museum", borough:"Staten Island", neighborhood:"Livingston",
+        type:"visit", category:"museums", lat:40.6433, lng:-74.1015, costLevel:1,
+        description:"Art, natural science, and local history exhibitions at Snug Harbor's Building A.",
+        interests:["art","history","family"], website:"https://www.statenislandmuseum.org/visit/",
+        address:"1000 Richmond Terrace, Building A, Staten Island, NY 10301", checkedAt:"2026-12-15",
+        visitTip:"Museum admission and opening days are separate from access to the Snug Harbor grounds. Check the museum's current visitor page.",
+        research:[{claim:"The museum explores art, natural science, and history.", publisher:"Staten Island Museum", url:"https://www.statenislandmuseum.org/about/"},
+            {claim:"The visitor page gives the Building A address, admission information, and opening schedule.", publisher:"Staten Island Museum", url:"https://www.statenislandmuseum.org/visit/"}]
+    },
+    {
+        id:"crotona-park", name:"Crotona Park", borough:"The Bronx", neighborhood:"Crotona Park East",
+        type:"visit", category:"parks", lat:40.8396, lng:-73.8955, costLevel:0,
+        description:"A Bronx neighborhood park with a lake, mature trees, playgrounds, and recreation areas.",
+        interests:["outdoors","family"], website:"https://nycgovparks.org/parks/crotona-park",
+        address:"Crotona Park North to South, between Fulton Avenue and Southern Boulevard, Bronx", checkedAt:"2026-12-15",
+        visitTip:"Pool service and organized recreation are seasonal or scheduled; use the park's linked facility pages before planning an activity.",
+        research:[{claim:"NYC Parks documents the lake, tree collection, playgrounds, and recreation facilities.", publisher:"NYC Parks", url:"https://nycgovparks.org/parks/crotona-park"}]
+    },
+    {
+        id:"bartow-pell-mansion", name:"Bartow-Pell Mansion Museum", borough:"The Bronx", neighborhood:"Pelham Bay Park",
+        type:"visit", category:"museums", lat:40.8715, lng:-73.8056, costLevel:1,
+        description:"A historic country house with period interiors and a terraced garden within Pelham Bay Park.",
+        interests:["history","architecture","outdoors"], website:"https://www.bartowpellmansionmuseum.org/visit/",
+        address:"895 Shore Road, Bronx, NY 10464", checkedAt:"2026-12-15",
+        visitTip:"Confirm tour availability, admission, and garden access directly with the museum before visiting.",
+        research:[{claim:"The museum describes its Federal-style exterior, Greek Revival rooms, terraced garden, and Shore Road address.", publisher:"Bartow-Pell Mansion Museum", url:"https://www.bartowpellmansionmuseum.org/visit/"}]
+    },
+    {
+        id:"gantry-plaza-state-park", name:"Gantry Plaza State Park", borough:"Queens", neighborhood:"Long Island City",
+        type:"visit", category:"parks", lat:40.74545807, lng:-73.95868387, costLevel:0,
+        description:"An East River waterfront park with skyline views, piers, and restored industrial gantries.",
+        interests:["outdoors","views","history","family"], website:"https://parks.ny.gov/visit/state-parks/gantry-plaza-state-park",
+        address:"4-44 47th Road, Long Island City, NY 11101", checkedAt:"2026-12-15",
+        visitTip:"Use the state park's current entrance and amenities information; waterfront conditions and individual facilities can vary.",
+        research:[{claim:"The state park page identifies the waterfront setting, skyline views, restored gantries, and current 47th Road address.", publisher:"New York State Parks", url:"https://parks.ny.gov/visit/state-parks/gantry-plaza-state-park"}]
+    },
+    {
+        id:"fort-greene-park", name:"Fort Greene Park", borough:"Brooklyn", neighborhood:"Fort Greene",
+        type:"visit", category:"parks", lat:40.6915, lng:-73.9755, costLevel:0,
+        description:"A hilly neighborhood park with mature trees and the Prison Ship Martyrs Monument.",
+        interests:["outdoors","history","family"], website:"https://nycgovparks.org/parks/fort-greene-park",
+        address:"Between Myrtle and DeKalb avenues, Fort Greene, Brooklyn", checkedAt:"2026-12-15",
+        visitTip:"Expect slopes and steps around the monument. Check NYC Parks for facility conditions and current access.",
+        research:[{claim:"NYC Parks locates the Prison Ship Martyrs Monument in Fort Greene Park between Myrtle and DeKalb avenues.", publisher:"NYC Parks", url:"https://nycgovparks.org/parks/fort-greene-park/monuments/1222"}]
+    }
 ];
 
 window.NYC_PLACE_IMAGE = function (place) {

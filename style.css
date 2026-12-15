@@ -517,6 +517,10 @@ section {
     line-height: 1.7;
 }
 
+.page-intro + .attractions {
+    padding-top: 12px;
+}
+
 .feature-directory {
     padding: clamp(55px, 8vw, 95px) 0;
     background: var(--surface-raised);
@@ -2455,6 +2459,13 @@ footer .footer-links a:hover {
         color: #12213a;
     }
 
+    body[data-walk-id] :is(.walk-leg, .walk-stop-focus, .walk-stop-number) {
+        background: white !important;
+        color: #12213a !important;
+        box-shadow: none;
+        animation: none !important;
+    }
+
     body[data-walk-id] .walk-stops li,
     body[data-walk-id] .walk-time-budget {
         break-inside: avoid;
@@ -3298,7 +3309,7 @@ footer .footer-links a:hover {
 .source-groups{display:grid;gap:24px;margin-top:18px}
 .source-group>h3{margin:0 0 12px;font:600 23px/1.2 'Playfair Display',Georgia,serif}
 .source-group .credit-list{margin:0}
-.source-entry{align-self:start;padding:0!important}
+.source-entry{align-self:start;padding:0!important;scroll-margin-top:110px}
 .source-entry>details>summary{padding:16px 18px;color:var(--text);font-weight:700;cursor:pointer;list-style:none}
 .source-entry>details>summary::-webkit-details-marker{display:none}
 .source-entry>details>summary::after{float:right;color:var(--gold);content:"+"}
@@ -3308,6 +3319,10 @@ footer .footer-links a:hover {
 .source-entry-content p{color:var(--text-muted);font-size:13px;line-height:1.5}
 .source-entry-content .credit-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px}
 .source-entry-content .credit-links a{font-size:13px}
+.source-entry-content h4{margin:16px 0 8px;font-size:14px}
+.source-research-claims{padding-left:20px;color:var(--text-muted);font-size:13px;line-height:1.6}
+.source-research-claims li+li{margin-top:10px}
+.source-research-claims a{color:var(--gold);text-underline-offset:3px}
 .source-empty[hidden],.source-group[hidden]{display:none}
 .source-toc{scroll-margin-top:80px}
 

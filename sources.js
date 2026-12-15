@@ -85,6 +85,18 @@ const sourceEntries = [...window.NYC_PLACES]
         const content = document.createElement("div");
         content.className = "source-entry-content";
         content.append(checked, links);
+        if (place.research?.length) {
+            const heading = document.createElement("h4");
+            heading.textContent = "Evidence behind this listing";
+            const claims = document.createElement("ul");
+            claims.className = "source-research-claims";
+            for (const reference of place.research) {
+                const claim = document.createElement("li");
+                claim.append(reference.claim + " ", sourceLink(reference.url, reference.publisher));
+                claims.append(claim);
+            }
+            content.append(heading, claims);
+        }
         disclosure.append(summary, content);
         entry.append(disclosure);
         return {
@@ -93,7 +105,8 @@ const sourceEntries = [...window.NYC_PLACES]
             documented,
             representative: Boolean(image?.representative),
             searchText: [place.name, place.borough, place.neighborhood, details.credit, details.license,
-                details.publisher, image?.title, image?.source].join(" ").toLowerCase()
+                details.publisher, image?.title, image?.source,
+                ...(place.research || []).flatMap(reference => [reference.claim, reference.publisher])].join(" ").toLowerCase()
         };
     });
 
