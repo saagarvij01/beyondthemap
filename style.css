@@ -3254,6 +3254,73 @@ footer .footer-links a:hover {
 
 .hero-actions .primary-button{display:inline-flex;min-height:48px;align-items:center;justify-content:center}
 .hero-actions .hero-secondary{display:inline-flex;min-height:44px;align-items:center}
+
+/* A short underline draws attention to the first step in the guide. */
+.hero-actions .primary-button {
+    position: relative;
+}
+
+.hero-actions .primary-button::after {
+    content: "";
+    position: absolute;
+    inset: auto 16px 6px;
+    height: 2px;
+    background: currentColor;
+    opacity: .45;
+    pointer-events: none;
+    transform-origin: left center;
+}
+
+.home-walk-card em span {
+    display: inline-block;
+    margin-inline-end: 6px;
+    color: inherit;
+    font-size: inherit;
+}
+
+.home-walk-card:is(:focus-visible, :active) {
+    border-color: var(--gold);
+}
+
+.home-walk-card:active {
+    background: var(--surface-highlight);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .home-walk-card:hover {
+        border-color: var(--gold);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-actions .primary-button::after {
+        animation: hero-action-underline 480ms ease-out;
+    }
+
+    @keyframes hero-action-underline {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+    }
+
+    .home-walk-card {
+        transition: border-color 160ms ease-out, background-color 160ms ease-out;
+    }
+
+    .home-walk-card em span {
+        transition: transform 160ms ease-out;
+    }
+
+    .home-walk-card:is(:focus-visible, :active) em span {
+        transform: translateX(5px);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .home-walk-card:hover em span {
+            transform: translateX(5px);
+        }
+    }
+}
+
 .home-walk-card .home-walk-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .45rem;line-height:1.45}
 .home-walk-card .home-walk-meta span{display:inline-flex;min-height:28px;align-items:center;padding:.15rem .45rem;border:1px solid #526985;border-radius:999px;color:inherit;font-size:inherit}
 @media(min-width:761px) and (max-width:900px){.home-walk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
