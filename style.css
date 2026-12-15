@@ -3065,6 +3065,12 @@ footer .footer-links a:hover {
 .home-local-life-card a+a{margin-left:.5rem}
 .walk-local-life-link{display:inline-flex;align-items:center;min-height:44px;margin:0 0 .75rem;padding:.45rem .7rem;border:1px solid #6b819d;border-radius:7px;color:#ffe17a;text-decoration:none}
 .walk-local-life-link:hover,.walk-local-life-link:focus-visible{border-color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.walk-nearby{margin:1.25rem 0;padding:1rem clamp(.9rem,2vw,1.25rem);background:#111f37;border:1px solid var(--border);border-radius:12px}
+.walk-nearby .section-label{margin-bottom:.15rem}
+.walk-nearby h3{font:600 clamp(1.25rem,2.4vw,1.6rem)/1.2 'Playfair Display',Georgia,serif;margin:.15rem 0 .45rem}
+.walk-nearby p:not(.section-label){max-width:72ch;color:var(--text-muted);line-height:1.55}
+.walk-nearby-links{display:flex;flex-wrap:wrap;gap:.15rem 1rem;margin-top:.55rem}
+.walk-nearby-links a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;color:#ffe17a;font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .home-connection-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:clamp(1.5rem,5vw,4rem);align-items:center}
 .home-connection-copy .section-heading{max-width:16ch}
 .home-connection-copy>p{max-width:68ch;margin:.8rem 0;color:var(--text-muted);line-height:1.7}

@@ -295,6 +295,37 @@ function createTimeBudget(walk) {
     return section;
 }
 
+function createNearbyHandoff(walk) {
+    if (walk.id !== "brooklyn") return null;
+
+    const section = document.createElement("section");
+    section.className = "walk-nearby";
+    const heading = textNode("h3", "", "Explore nearby");
+    heading.id = "walk-nearby-brooklyn-title";
+    section.setAttribute("aria-labelledby", heading.id);
+    section.append(
+        textNode("div", "section-label", "Off the route · DUMBO"),
+        heading,
+        textNode("p", "", "After the route’s DUMBO waterfront finish, Brooklyn Flea is a nearby way to browse vintage and handmade goods at the DUMBO Archway when the market is open. It is an optional stop, not part of the mapped route; check current dates before adding it to your day.")
+    );
+
+    const links = document.createElement("div");
+    links.className = "walk-nearby-links";
+    const directory = textNode("a", "", "Find Brooklyn Flea in the shopping guide →");
+    directory.href = "shopping.html#brooklyn-flea-dumbo";
+    const market = textNode("a", "", "Check current market dates and details ↗");
+    market.href = "https://www.brooklynflea.com/dumboflea";
+    market.target = "_blank";
+    market.rel = "noopener noreferrer";
+    const guide = textNode("a", "", "Read NYC Tourism’s DUMBO guide ↗");
+    guide.href = "https://www.nyctourism.com/neighborhoods/dumbo/";
+    guide.target = "_blank";
+    guide.rel = "noopener noreferrer";
+    links.append(directory, market, guide);
+    section.append(links);
+    return section;
+}
+
 for (const walk of walks) {
     const article = document.createElement("article");
     article.className = "walk-card";
@@ -373,6 +404,7 @@ for (const walk of walks) {
     routeLayout.className = selectedWalk ? "walk-route-layout walk-route-layout--detail" : "walk-route-layout";
     routeLayout.append(list);
     if (mapPanel) routeLayout.append(mapPanel);
+    const nearby = selectedWalk ? createNearbyHandoff(walk) : null;
     const budget = createTimeBudget(walk);
     const timing = textNode("p", "walk-timing", `Timing: ${walk.timingFact}`);
     const transit = textNode("p", "", `Getting around: ${walk.transit}`);
@@ -417,7 +449,9 @@ for (const walk of walks) {
         link.rel = "noopener noreferrer";
         sources.append(link);
     });
-    article.append(meta, mode, heading, duration, summary, start, routeLayout, budget, timing, transit, access, fallback, actions, sources);
+    article.append(meta, mode, heading, duration, summary, start, routeLayout);
+    if (nearby) article.append(nearby);
+    article.append(budget, timing, transit, access, fallback, actions, sources);
     walkGrid.append(article);
     if (map) requestAnimationFrame(() => drawWalkMap(map, walk, controller));
 }
