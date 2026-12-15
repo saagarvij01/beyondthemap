@@ -2402,6 +2402,65 @@ footer .footer-links a:hover {
     font-size: 12px;
 }
 
+.planner-seasonal-choice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.planner-seasonal-choice input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--gold);
+}
+
+.walk-print {
+    min-height: 44px;
+    padding: .55rem .8rem;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--gold);
+    font: inherit;
+    cursor: pointer;
+}
+
+@media print {
+    body[data-walk-id] {
+        background: white;
+        color: #12213a;
+    }
+
+    body[data-walk-id] .walk-map-panel,
+    body[data-walk-id] .walk-actions,
+    body[data-walk-id] .walk-local-life-link,
+    body[data-walk-id] .explore-breadcrumb {
+        display: none !important;
+    }
+
+    body[data-walk-id] .walk-card {
+        border: 0;
+        padding: 0;
+        background: white;
+        color: #12213a;
+    }
+
+    body[data-walk-id] .walk-route-layout--detail {
+        display: block;
+    }
+
+    body[data-walk-id] .walk-card :is(p, span, strong, a, button) {
+        color: #12213a;
+    }
+
+    body[data-walk-id] .walk-stops li,
+    body[data-walk-id] .walk-time-budget {
+        break-inside: avoid;
+    }
+}
+
 .planner-interest-fieldset {
     margin: 6px 0 24px;
     padding: 20px 0 0;
@@ -3293,6 +3352,45 @@ footer .footer-links a:hover {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    .nav-dropdown[open] .nav-dropdown-links {
+        animation: dropdown-arrive 180ms ease-out;
+    }
+
+    .walk-stop-focus[aria-pressed="true"] .walk-stop-number {
+        animation: selected-stop 260ms ease-out;
+    }
+
+    @keyframes selected-stop {
+        0% { scale: .85; }
+        65% { scale: 1.1; }
+        100% { scale: 1; }
+    }
+
+    @keyframes dropdown-arrive {
+        from {
+            opacity: .25;
+            translate: 0 -6px;
+        }
+        to {
+            opacity: 1;
+            translate: 0 0;
+        }
+    }
+
+    .event-card,
+    .city-feature-card {
+        transition: translate 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .event-card:hover,
+        .city-feature-card:hover {
+            translate: 0 -3px;
+            border-color: var(--gold);
+            box-shadow: 0 8px 22px rgb(0 0 0 / 16%);
+        }
+    }
+
     .scroll-reveal {
         animation: scroll-reveal 420ms ease-out;
     }

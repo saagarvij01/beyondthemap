@@ -153,7 +153,8 @@ function renderPlaceIndex() {
     loadMorePlaces.hidden = filteredPlaces.length <= visiblePlaceCount;
     placeCount.textContent = `Showing ${Math.min(visiblePlaceCount, filteredPlaces.length)} of ${filteredPlaces.length} matching places`;
     placesEmpty.hidden = filteredPlaces.length > 0;
-    document.getElementById("places-clear").hidden = filteredPlaces.length > 0;
+    document.getElementById("places-clear").hidden =
+        !placeSearch.value.trim() && !placeBorough.value && !placeArea.value && selectedPlaceType === "all";
     placesEmpty.textContent = freeMuseums
         ? "No independently confirmed free-admission sites match these filters. Clear filters or check individual museum admission pages."
         : "No places match. Clear the search or choose Everything for borough and area.";
@@ -163,6 +164,7 @@ loadMorePlaces.addEventListener("click", () => { visiblePlaceCount += 24; render
 document.getElementById("places-clear").addEventListener("click", () => {
     placeSearch.value = "";
     placeBorough.value = "";
+    placeArea.value = "";
     updatePlaceAreas();
     selectedPlaceType = "all";
     visiblePlaceCount = 24;
@@ -172,6 +174,7 @@ document.getElementById("places-clear").addEventListener("click", () => {
         button.setAttribute("aria-pressed", String(active));
     });
     renderPlaceIndex();
+    placeSearch.focus();
 });
 
 placeFilters.forEach(button => {

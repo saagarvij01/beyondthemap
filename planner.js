@@ -250,6 +250,9 @@ function createMealCard(place) {
         makeElement("p", "", place.neighborhood + " · " + place.description),
         getLink(place, "Find it on the map →")
     );
+    if (place.status === "seasonal") {
+        card.append(makeElement("p", "planner-progress-note", place.visitTip || "Seasonal service. Confirm the schedule before visiting."));
+    }
     return card;
 }
 
@@ -497,7 +500,9 @@ function buildTrip(formData, tripEvent = null, customDays = false) {
     const days = Number(formData.get("days"));
     const budget = formData.get("budget");
     const maxCost = budgetLimits[budget] || budgetLimits.moderate;
-    const eligiblePlaces = plannerPlaces.filter(place => place.status !== "closed" && place.costLevel <= maxCost);
+    const includeSeasonal = formData.get("includeSeasonal") === "yes";
+    const eligiblePlaces = plannerPlaces.filter(place => place.status !== "closed" &&
+        (includeSeasonal || place.status !== "seasonal") && place.costLevel <= maxCost);
     const firstDay = tripDateValue(formData.get("tripStart") || "");
     const eventDay = tripDateValue(formData.get("eventDate") || "");
     const eventIndex = tripEvent ? (eventDay - firstDay) / millisecondsPerDay : -1;
@@ -865,7 +870,47 @@ function planPayload() {
     return {v:1,plans:currentTrip.plans.map(day=>({borough:day.borough,stops:day.stops.map(p=>p.id),meal:day.meal?.id||null,date:day.date,event:day.event||null,expanded:day.expanded,custom:day.custom,walkId:getWalkRoute(day.walkId)?.id||null,nextStopIndex:Number(day.nextStopIndex)||0})),stays:currentTrip.stayOptions.map(p=>p.id),requestedStops:currentTrip.requestedStops,customDays:currentTrip.customDays===true};
 }
 function sharedPlanUrl() {
-    const url=new URL(location.href);url.search='';url.searchParams.set('plan',JSON.stringify(planPayload()));return url.href;
+    const url = new URL(location.href);
+    url.search = "";
+    url.hash = "planner-results";
+    url.searchParams.set("plan", JSON.stringify(planPayload()));
+    return url.href;
+}
+
+function readSharedTrip(saved) {
+    if (saved?.v !== 1 || !Array.isArray(saved.plans) || !saved.plans.length ||
+        saved.plans.length > 14 || (saved.stays !== undefined && !Array.isArray(saved.stays))) throw Error("Invalid plan");
+    const lookup = id => plannerPlaces.find(place => place.id === id && place.status !== "closed");
+    const plans = saved.plans.map(day => {
+        if (!day || !tripEventBoroughs.includes(day.borough) || !Array.isArray(day.stops)) {
+            throw Error("Invalid day");
+        }
+        const stops = [...new Set(day.stops)].slice(0, 8).map(lookup).filter(place => place?.type === "visit");
+        const meal = lookup(day.meal);
+        const date = typeof day.date === "number" && Number.isFinite(day.date) &&
+            !Number.isNaN(new Date(day.date).getTime()) ? day.date : null;
+        const event = readTripEvent(new URLSearchParams({event: JSON.stringify(day.event)}), "0001-01-01");
+        return {
+            borough: day.borough,
+            stops,
+            meal: meal?.type === "eat" ? meal : null,
+            date,
+            event,
+            expanded: day.expanded === true,
+            custom: day.custom === true,
+            walkId: getWalkRoute(day.walkId)?.id || null,
+            nextStopIndex: Number.isInteger(day.nextStopIndex) && day.nextStopIndex >= 0
+                ? Math.min(day.nextStopIndex, stops.length + 1) : 0
+        };
+    });
+    return {
+        plans,
+        stayOptions: [...new Set(saved.stays || [])].map(lookup).filter(place => place?.type === "stay").slice(0, 3),
+        requestedStops: Number.isInteger(saved.requestedStops) && saved.requestedStops >= 1 && saved.requestedStops <= 8
+            ? saved.requestedStops : 3,
+        customDays: saved.customDays === true,
+        summaryBase: "Shared trip outline. Edit any stop, then copy a new link."
+    };
 }
 document.getElementById('planner-share').addEventListener('click',async()=>{
     const button=document.getElementById('planner-share');
@@ -889,9 +934,7 @@ if (incomingWalk) {
     plannerSettings.open=false;
     try {
         const saved=JSON.parse(incomingParams.get('plan'));
-        if(saved.v!==1||!Array.isArray(saved.plans)||saved.plans.length>14) throw Error('Invalid plan');
-        const lookup=id=>plannerPlaces.find(p=>p.id===id&&p.status!=='closed');
-        currentTrip={plans:saved.plans.map(day=>({borough:String(day.borough),stops:day.stops.slice(0,8).map(lookup).filter(Boolean),meal:lookup(day.meal),date:day.date,event:day.event && /^https:\/\//.test(day.event.source||'') ? day.event : null,expanded:day.expanded,custom:day.custom===true,walkId:getWalkRoute(day.walkId)?.id||null,nextStopIndex:Number.isInteger(day.nextStopIndex)&&day.nextStopIndex>=0?Math.min(day.nextStopIndex,day.stops.length+1):0})),stayOptions:(saved.stays||[]).map(lookup).filter(Boolean),requestedStops:saved.requestedStops||3,customDays:saved.customDays===true,summaryBase:"Shared trip outline. Edit any stop, then copy a new link."};
+        currentTrip = readSharedTrip(saved);
         document.getElementById('planner-summary').textContent=currentTrip.summaryBase;
         renderCurrentTrip();
     } catch {document.getElementById('planner-summary').textContent='This shared plan could not be opened.';plannerResults.hidden=false;}

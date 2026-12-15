@@ -412,6 +412,12 @@ for (const walk of walks) {
     const fallback = textNode("p", "walk-fallback", `If a stop is closed: ${walk.fallback}`);
     const actions = document.createElement("div");
     actions.className = "walk-actions";
+    if (selectedWalk) {
+        const print = textNode("button", "walk-print", "Print / save outing");
+        print.type = "button";
+        print.addEventListener("click", () => window.print());
+        actions.append(print);
+    }
     if (!selectedWalk) {
         const route = textNode("a", "", "Open walk →");
         route.href = `walk-${encodeURIComponent(walk.id)}.html`;

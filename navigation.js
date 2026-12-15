@@ -94,7 +94,7 @@ if (siteHeader && menuButton && menuList) {
         if (mobileWidth.matches && siteHeader.classList.contains("menu-open") && !siteHeader.contains(event.target)) closeMobileMenu();
     });
     document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && siteHeader.classList.contains("menu-open")) {
+        if (event.key === "Escape" && !event.defaultPrevented && siteHeader.classList.contains("menu-open")) {
             event.preventDefault();
             closeMobileMenu(true);
         }

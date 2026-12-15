@@ -92,7 +92,8 @@ const sourceEntries = [...window.NYC_PLACES]
             borough: place.borough,
             documented,
             representative: Boolean(image?.representative),
-            searchText: [place.name, place.borough, place.neighborhood, details.credit, details.license].join(" ").toLowerCase()
+            searchText: [place.name, place.borough, place.neighborhood, details.credit, details.license,
+                details.publisher, image?.title, image?.source].join(" ").toLowerCase()
         };
     });
 
@@ -134,7 +135,18 @@ sourceSearch.addEventListener("input", filterSources);
 sourceRights.addEventListener("change", filterSources);
 filterSources();
 
-if (window.location.hash) {
+function revealSourceFromHash() {
     const target = document.getElementById(window.location.hash.slice(1));
-    target?.scrollIntoView();
+    if (!target) return;
+    const source = sourceEntries.find(({entry}) => entry === target);
+    if (source) {
+        sourceSearch.value = "";
+        sourceRights.value = "";
+        filterSources();
+        target.querySelector("details").open = true;
+    }
+    target.scrollIntoView({block: "start"});
 }
+
+window.addEventListener("hashchange", revealSourceFromHash);
+revealSourceFromHash();
