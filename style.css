@@ -3293,6 +3293,26 @@ footer .footer-links a:hover {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    .scroll-reveal {
+        animation: scroll-reveal 420ms ease-out;
+    }
+
+    .scroll-reveal:focus-within {
+        opacity: 1 !important;
+        translate: none !important;
+    }
+
+    @keyframes scroll-reveal {
+        from {
+            opacity: .86;
+            translate: 0 16px;
+        }
+        to {
+            opacity: 1;
+            translate: 0 0;
+        }
+    }
+
     .hero-actions .primary-button::after {
         animation: hero-action-underline 480ms ease-out;
     }
