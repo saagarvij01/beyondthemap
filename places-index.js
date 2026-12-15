@@ -23,6 +23,7 @@ const loadMorePlaces = document.createElement("button");
 loadMorePlaces.type = "button";
 loadMorePlaces.className = "filter place-index-more";
 loadMorePlaces.textContent = "Load 24 more places";
+loadMorePlaces.setAttribute("aria-controls", "places-index");
 placeIndex.after(loadMorePlaces);
 const searchAliases = {"moma":"moma", "museum of modern art":"moma", "statue of libery":"statue-of-liberty"};
 const placeBorough = document.getElementById("place-borough");
@@ -151,6 +152,7 @@ function renderPlaceIndex() {
 
     placeIndex.replaceChildren(...filteredPlaces.slice(0, visiblePlaceCount).map(createPlaceCard));
     loadMorePlaces.hidden = filteredPlaces.length <= visiblePlaceCount;
+    loadMorePlaces.textContent = `Load ${Math.min(24, Math.max(0, filteredPlaces.length - visiblePlaceCount))} more places`;
     placeCount.textContent = `Showing ${Math.min(visiblePlaceCount, filteredPlaces.length)} of ${filteredPlaces.length} matching places`;
     placesEmpty.hidden = filteredPlaces.length > 0;
     document.getElementById("places-clear").hidden =
@@ -160,7 +162,16 @@ function renderPlaceIndex() {
         : "No places match. Clear the search or choose Everything for borough and area.";
 }
 
-loadMorePlaces.addEventListener("click", () => { visiblePlaceCount += 24; renderPlaceIndex(); });
+loadMorePlaces.addEventListener("click", () => {
+    const firstNew = visiblePlaceCount;
+    visiblePlaceCount += 24;
+    renderPlaceIndex();
+    const heading = placeIndex.children[firstNew]?.querySelector("h2");
+    if (heading) {
+        heading.tabIndex = -1;
+        heading.focus();
+    }
+});
 document.getElementById("places-clear").addEventListener("click", () => {
     placeSearch.value = "";
     placeBorough.value = "";

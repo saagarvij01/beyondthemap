@@ -5,6 +5,7 @@ const mapMore = document.createElement("button");
 mapMore.type = "button";
 mapMore.className = "filter place-index-more";
 mapMore.textContent = "Show 24 more places";
+mapMore.setAttribute("aria-controls", "map-places");
 mapList.after(mapMore);
 let visibleMapCount = 24;
 const mapSearch = document.getElementById("map-search");
@@ -275,6 +276,7 @@ function renderMapPlaces() {
     mapList.replaceChildren(...visiblePlaces.slice(0, visibleMapCount).map(createMapEntry));
     mapList.querySelectorAll("img[data-place-image-id]").forEach(image => mapImageObserver?.observe(image));
     mapMore.hidden = visiblePlaces.length <= visibleMapCount;
+    mapMore.textContent = `Show ${Math.min(24, Math.max(0, visiblePlaces.length - visibleMapCount))} more places`;
     mapCount.textContent = `Showing ${Math.min(visibleMapCount, visiblePlaces.length)} of ${visiblePlaces.length} places`;
     emptyMessage.hidden = visiblePlaces.length !== 0;
 
@@ -301,7 +303,12 @@ filterButtons.forEach(button => {
     });
 });
 
-mapMore.addEventListener("click", () => { visibleMapCount += 24; renderMapPlaces(); });
+mapMore.addEventListener("click", () => {
+    const firstNew = visibleMapCount;
+    visibleMapCount += 24;
+    renderMapPlaces();
+    mapList.children[firstNew]?.querySelector(".map-place-button")?.focus();
+});
 mapSearch.addEventListener("input", () => { visibleMapCount = 24; renderMapPlaces(); shareMapView(); });
 mapBorough.addEventListener("change", () => {visibleMapCount = 24; updateMapAreas(); renderMapPlaces(); shareMapView();});
 mapArea.addEventListener("change", () => {visibleMapCount = 24; renderMapPlaces(); shareMapView();});
