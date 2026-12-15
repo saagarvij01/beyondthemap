@@ -3289,4 +3289,18 @@ footer .footer-links a:hover {
 .getting-around-links{display:grid;gap:.15rem}
 .getting-around-link:focus-visible,.getting-around-links a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:3px}
 .getting-around-note{margin-top:.9rem;font-size:.82rem;line-height:1.45}
-@media(max-width:760px){.getting-around-grid{grid-template-columns:1fr}.getting-around{margin-block:1rem 2rem}.getting-around-grid article{padding:.9rem}}
+@media(max-width:850px){.getting-around-grid{grid-template-columns:1fr}.getting-around{margin-block:1rem 2rem}.getting-around-grid article{padding:.9rem}}
+.budget-path{margin:1.5rem 0 2.5rem;padding:clamp(1rem,2.6vw,1.6rem);background:var(--surface);border:1px solid var(--border);border-radius:14px}
+.budget-path-heading h2{font:600 clamp(1.55rem,3vw,2.15rem)/1.15 'Playfair Display',Georgia,serif;margin:0 0 .4rem}
+.budget-path-heading p,.budget-path-grid p,.budget-path-note{color:var(--text-muted)}
+.budget-path-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem;margin-top:1rem}
+.budget-path-grid article{display:flex;min-width:0;flex-direction:column;padding:.9rem;background:#0C1930;border:1px solid var(--border);border-radius:10px}
+.budget-path-grid article>span{color:var(--text-muted);font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.budget-path-grid h3{font-size:1rem;line-height:1.25;margin:.45rem 0}
+.budget-path-grid p{font-size:.84rem;line-height:1.5;flex:1}
+.budget-path-grid article>div{display:grid;gap:.2rem;margin-top:.6rem}
+.budget-path-grid a{display:block;min-height:44px;padding:.55rem 0;color:var(--gold);font-size:.82rem;font-weight:700;line-height:1.4;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.budget-path-grid a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:3px}
+.budget-path-note{margin-top:.9rem;font-size:.82rem;line-height:1.45}
+@media(max-width:900px){.budget-path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.budget-path{margin-block:1rem 2rem}.budget-path-grid{grid-template-columns:1fr}.budget-path-grid article{padding:.9rem}}
