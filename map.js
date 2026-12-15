@@ -58,6 +58,19 @@ let selectedPlaceId = null;
 let selectionReturnView = "map";
 let selectionReturnFocus = null;
 const markerById = new Map();
+let mapImageObserver = null;
+if ("IntersectionObserver" in window) {
+    mapImageObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const image = entry.target;
+            const place = mapPlaces.find(item => item.id === image.dataset.placeImageId);
+            mapImageObserver.unobserve(image);
+            delete image.dataset.placeImageId;
+            if (place) window.loadNYCPlaceImage(image, place);
+        });
+    });
+}
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -176,7 +189,7 @@ function createMapEntry(place) {
     image.loading = "lazy";
     image.width = 800;
     image.height = 450;
-    if (mobileMap.matches && typeof L !== "undefined") {
+    if (mapImageObserver) {
         image.dataset.placeImageId = place.id;
     } else {
         window.loadNYCPlaceImage(image, place);
@@ -258,8 +271,9 @@ function renderMapPlaces() {
         const order = new Map(orderedIds.map((id, index) => [id, index]));
         visiblePlaces.sort((a, b) => (order.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (order.get(b.id) ?? Number.MAX_SAFE_INTEGER));
     }
+    mapImageObserver?.disconnect();
     mapList.replaceChildren(...visiblePlaces.slice(0, visibleMapCount).map(createMapEntry));
-    if (currentMapView === "list") loadDeferredMapPlaceImages();
+    mapList.querySelectorAll("img[data-place-image-id]").forEach(image => mapImageObserver?.observe(image));
     mapMore.hidden = visiblePlaces.length <= visibleMapCount;
     mapCount.textContent = `Showing ${Math.min(visibleMapCount, visiblePlaces.length)} of ${visiblePlaces.length} places`;
     emptyMessage.hidden = visiblePlaces.length !== 0;
@@ -486,23 +500,11 @@ if (orderedIds.length) {
 const mapViewMap=document.getElementById('map-view-map');
 const mapViewList=document.getElementById('map-view-list');
 if (typeof L !== 'undefined') mapPage.classList.add('map-mobile-enhanced');
-function loadDeferredMapPlaceImages() {
-    mapList.querySelectorAll("img[data-place-image-id]").forEach(image => {
-        const place = mapPlaces.find(item => item.id === image.dataset.placeImageId);
-        if (!place) return;
-        delete image.dataset.placeImageId;
-        window.loadNYCPlaceImage(image, place);
-    });
-}
-mobileMap.addEventListener("change", event => {
-    if (!event.matches) loadDeferredMapPlaceImages();
-});
 function setMapView(view) {
     currentMapView = view;
     mapPage.classList.toggle('map-list-view',view==='list');
     mapViewMap.setAttribute('aria-pressed',String(view==='map'));
     mapViewList.setAttribute('aria-pressed',String(view==='list'));
-    if (view === 'list') loadDeferredMapPlaceImages();
     if (view==='map'&&cityMap) requestAnimationFrame(()=>cityMap.invalidateSize());
 }
 mapViewMap.addEventListener('click',()=>setMapView('map'));
