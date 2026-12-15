@@ -176,7 +176,11 @@ function createMapEntry(place) {
     image.loading = "lazy";
     image.width = 800;
     image.height = 450;
-    window.loadNYCPlaceImage(image, place);
+    if (mobileMap.matches && typeof L !== "undefined") {
+        image.dataset.placeImageId = place.id;
+    } else {
+        window.loadNYCPlaceImage(image, place);
+    }
     const areaView = makeElement("span", "area-view-label", window.NYC_PHOTO_LABEL(place));
     areaView.hidden = !window.NYC_VERIFIED_PLACE_IMAGES?.[place.id]?.representative;
 
@@ -255,6 +259,7 @@ function renderMapPlaces() {
         visiblePlaces.sort((a, b) => (order.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (order.get(b.id) ?? Number.MAX_SAFE_INTEGER));
     }
     mapList.replaceChildren(...visiblePlaces.slice(0, visibleMapCount).map(createMapEntry));
+    if (currentMapView === "list") loadDeferredMapPlaceImages();
     mapMore.hidden = visiblePlaces.length <= visibleMapCount;
     mapCount.textContent = `Showing ${Math.min(visibleMapCount, visiblePlaces.length)} of ${visiblePlaces.length} places`;
     emptyMessage.hidden = visiblePlaces.length !== 0;
@@ -481,11 +486,23 @@ if (orderedIds.length) {
 const mapViewMap=document.getElementById('map-view-map');
 const mapViewList=document.getElementById('map-view-list');
 if (typeof L !== 'undefined') mapPage.classList.add('map-mobile-enhanced');
+function loadDeferredMapPlaceImages() {
+    mapList.querySelectorAll("img[data-place-image-id]").forEach(image => {
+        const place = mapPlaces.find(item => item.id === image.dataset.placeImageId);
+        if (!place) return;
+        delete image.dataset.placeImageId;
+        window.loadNYCPlaceImage(image, place);
+    });
+}
+mobileMap.addEventListener("change", event => {
+    if (!event.matches) loadDeferredMapPlaceImages();
+});
 function setMapView(view) {
     currentMapView = view;
     mapPage.classList.toggle('map-list-view',view==='list');
     mapViewMap.setAttribute('aria-pressed',String(view==='map'));
     mapViewList.setAttribute('aria-pressed',String(view==='list'));
+    if (view === 'list') loadDeferredMapPlaceImages();
     if (view==='map'&&cityMap) requestAnimationFrame(()=>cityMap.invalidateSize());
 }
 mapViewMap.addEventListener('click',()=>setMapView('map'));
