@@ -91,7 +91,7 @@ window.NYC_WALKS = [
         duration: "about 4–5½ hours",
         returnTravel: "extra; the inbound Metro-North trip from Grand Central is included",
         start: "Botanical Garden Station, Metro-North",
-        summary: "Give the garden time, then head toward Belmont’s food shops and market.",
+        summary: "Visit the garden, then head to Belmont’s market and food shops.",
         timeBudget: [
             {label: "Metro-North and walk to the garden entrance", time: "30–40 min"},
             {label: "New York Botanical Garden", time: "90–150 min"},

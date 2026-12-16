@@ -5,18 +5,18 @@ const featuredIds = [
     "staten-island-ferry"
 ];
 const featureNotes = {
-    "times-square": ["The theater lights are an unmistakable first-night scene; the side streets feel different from the plaza.", "bryant-park", "Bryant Park"],
-    "central-park": ["The park gives you a slower counterpoint to Midtown; choose one section instead of trying to see it all.", "metropolitan-museum", "The Met"],
-    "brooklyn-bridge": ["The bridge is best used as a crossing into a neighborhood, not a stop-and-return photo spot.", "dumbo-waterfront", "DUMBO waterfront", "brooklyn"],
-    "metropolitan-museum": ["A single gallery or collection can anchor an entire museum visit.", "central-park", "Central Park"],
-    "flushing-meadows": ["World’s Fair landmarks make this park an easy starting point for a Queens afternoon.", "queens-museum", "Queens Museum", "queens"],
-    "new-york-botanical-garden": ["A garden visit pairs naturally with a food stop in nearby Belmont.", "arthur-avenue-market", "Arthur Avenue market", "bronx"],
-    "historic-richmond-town": ["Preserved buildings turn Staten Island’s borough history into a place you can walk through.", "staten-island-ferry", "Staten Island Ferry"],
-    "brooklyn-museum": ["The museum works well with a second stop around Prospect Park.", "prospect-park", "Prospect Park"],
-    "high-line": ["The elevated path connects several west-side stops without needing a strict itinerary.", "little-island", "Little Island"],
-    "bronx-zoo": ["Set aside substantial time for the grounds instead of treating it as a quick detour.", "new-york-botanical-garden", "New York Botanical Garden"],
-    "queens-night-market": ["A seasonal market makes the borough’s food choices the main event; check its schedule first.", "flushing-meadows", "Flushing Meadows Corona Park"],
-    "staten-island-ferry": ["The free crossing can become the start of a real island outing.", "snug-harbor", "Snug Harbor", "staten-island"]
+    "times-square": ["See the Broadway marquees, then head toward Bryant Park for a quieter stop.", "bryant-park", "Bryant Park"],
+    "central-park": ["Choose one section of the park to walk, then visit the Met on the east side.", "metropolitan-museum", "The Met"],
+    "brooklyn-bridge": ["Cross toward Brooklyn to reach the DUMBO waterfront.", "dumbo-waterfront", "DUMBO waterfront", "brooklyn"],
+    "metropolitan-museum": ["Pick a gallery or collection to focus on. Central Park is right next door.", "central-park", "Central Park"],
+    "flushing-meadows": ["See the Unisphere and other World’s Fair landmarks, then visit the Queens Museum.", "queens-museum", "Queens Museum", "queens"],
+    "new-york-botanical-garden": ["After the garden, walk to the Arthur Avenue market and food shops in Belmont.", "arthur-avenue-market", "Arthur Avenue market", "bronx"],
+    "historic-richmond-town": ["Walk through the preserved buildings to see Staten Island’s history. The ferry is a separate harbor outing.", "staten-island-ferry", "Staten Island Ferry"],
+    "brooklyn-museum": ["Prospect Park is next to the museum if you’d like a walk afterward.", "prospect-park", "Prospect Park"],
+    "high-line": ["Walk a section of the High Line, then head toward Little Island.", "little-island", "Little Island"],
+    "bronx-zoo": ["Allow time for the zoo grounds. The New York Botanical Garden is another Bronx stop to consider.", "new-york-botanical-garden", "New York Botanical Garden"],
+    "queens-night-market": ["Check the market’s dates before pairing it with a walk through Flushing Meadows.", "flushing-meadows", "Flushing Meadows Corona Park"],
+    "staten-island-ferry": ["After the crossing, take the S40 from St. George to Snug Harbor.", "snug-harbor", "Snug Harbor", "staten-island"]
 };
 const featuredPlaces = featuredIds.map(id => window.NYC_PLACES.find(place => place.id === id)).filter(Boolean);
 const featureGrid = document.getElementById("features-grid");
@@ -50,7 +50,7 @@ function createFeatureCard(place) {
     const note=featureNotes[place.id];
     const reason=document.createElement("p");
     reason.className="city-feature-reason";
-    reason.textContent=`Why it’s featured: ${note[0]}`;
+    reason.textContent=note[0];
     const pair=document.createElement("a");
     pair.className="city-feature-pair";
     pair.href=`map.html?place=${encodeURIComponent(note[1])}`;

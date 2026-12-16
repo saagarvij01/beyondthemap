@@ -87,7 +87,7 @@ const sourceEntries = [...window.NYC_PLACES]
         content.append(checked, links);
         if (place.research?.length) {
             const heading = document.createElement("h4");
-            heading.textContent = "Evidence behind this listing";
+            heading.textContent = "Sources for this listing";
             const claims = document.createElement("ul");
             claims.className = "source-research-claims";
             for (const reference of place.research) {

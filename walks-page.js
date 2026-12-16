@@ -116,9 +116,9 @@ function createOutingPicker() {
     const heading = textNode("h2", "", "Plan a day that fits you");
     heading.id = "outing-picker-title";
     section.append(
-        textNode("div", "section-label", "Find a curated route"),
+        textNode("div", "section-label", "Find a route"),
         heading,
-        textNode("p", "outing-picker-intro", "Choose your available time, borough, and interests to compare these five outings. Time matching uses the high end of each displayed estimate; return travel is noted separately where it is not included.")
+        textNode("p", "outing-picker-intro", "Choose a time limit, borough, or interest. Time matches use the longer estimate shown for each outing. Return travel is listed separately when it is not included.")
     );
 
     const form = document.createElement("form");
@@ -216,7 +216,7 @@ function createOutingPicker() {
         );
         if (!data.get("time") && !borough && !selectedTags.size) {
             results.replaceChildren();
-            status.textContent = "Choose at least one preference to narrow the five curated outings.";
+            status.textContent = "Choose at least one preference to narrow the outings.";
             return;
         }
         const matches = walks
@@ -306,7 +306,7 @@ function createNearbyHandoff(walk) {
     section.append(
         textNode("div", "section-label", "Off the route · DUMBO"),
         heading,
-        textNode("p", "", "After the route’s DUMBO waterfront finish, Brooklyn Flea is a nearby way to browse vintage and handmade goods at the DUMBO Archway when the market is open. It is an optional stop, not part of the mapped route; check current dates before adding it to your day.")
+        textNode("p", "", "The route ends at DUMBO Waterfront. If Brooklyn Flea is open, you can also browse vintage and handmade goods at the DUMBO Archway. The market is a separate stop; check its dates before going.")
     );
 
     const links = document.createElement("div");

@@ -22,7 +22,7 @@ const interestNames = {
     culture: "culture"
 };
 const budgetLimits = {value:1, moderate:2, premium:3};
-const editedRouteStatusText = "Custom route: verify transit and return. Original route directions and timing are provisional.";
+const editedRouteStatusText = "You’ve changed this route. The original directions and times haven’t been recalculated; check each leg and your return trip.";
 let currentTrip = null;
 let dayMaps = [];
 
@@ -217,7 +217,7 @@ function createStop(place, index, stopCount, flexibleTime) {
     );
     const copy = item.querySelector(".planner-stop-copy");
     const timeLabel = stopCount === 2
-        ? (index === 0 ? "Start here" : "Then wander")
+        ? (index === 0 ? "Start here" : "Next stop")
         : stopCount === 3
             ? ["Morning", "Midday", "Afternoon"][index]
             : ["Morning", "Late morning", "Afternoon", "Later"][index];
@@ -599,8 +599,8 @@ function buildAndRender(data, customDays = false) {
     }
 
     const interestSummary = trip.interests.length
-        ? "It’s tuned for " + trip.interests.map(interest => interestNames[interest] || interest).join(", ") + "."
-        : "No interests selected, so the outline leans on a mix of well-known stops and easy-to-reach neighborhoods.";
+        ? "Interests: " + trip.interests.map(interest => interestNames[interest] || interest).join(", ") + "."
+        : "No interests selected. The outline includes a mix of well-known stops.";
     const paceSummary = trip.pace === "easy" ? "an easygoing pace" : trip.pace === "full" ? "a full-day pace" : "a balanced pace";
     const eventSummary = selectedTripEvent
         ? " Your event is included. The other stops are flexible, so fit them around its confirmed hours."
@@ -783,7 +783,7 @@ function decorateEditableDays() {
         };
         links.append(addStop);
         tools.append(links);
-        tools.append(makeElement("p","planner-routing-note","Stop order is editorial, not live navigation. Check the route and service status before traveling."));
+        tools.append(makeElement("p","planner-routing-note","This is a suggested stop order. Check directions and current service before traveling."));
         const mapBox=makeElement("div","planner-mini-map");
         mapBox.setAttribute("role","region");
         mapBox.setAttribute("aria-label",`Map of day ${dayIndex+1} stops in order`);
