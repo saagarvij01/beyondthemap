@@ -370,6 +370,24 @@ section {
     object-fit: cover;
 }
 
+.place-index-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+    margin-bottom: 10px;
+}
+
+.place-index-meta .area-view-label {
+    margin: 0;
+    padding-left: 10px;
+    border-left: 1px solid var(--border);
+}
+
+.place-index-meta + .place-index-location {
+    margin-top: 0;
+}
+
 .place-index-card--eat {
     border-top-color: var(--teal);
 }

@@ -72,6 +72,10 @@ function createPlaceCard(place) {
     type.className = "place-index-type";
     type.textContent = ["shopping", "markets"].includes(place.category) ? "Shop" : placeTypeLabels[place.type];
 
+    const metadata = document.createElement("div");
+    metadata.className = "place-index-meta";
+    metadata.append(type, areaView);
+
     const location = document.createElement("p");
     location.className = "place-index-location";
     location.textContent = `${place.neighborhood} · ${place.borough}`;
@@ -92,9 +96,11 @@ function createPlaceCard(place) {
     const tier = place.freeAdmission ? "Free admission (operator confirmed)" : ["Free or public space", "Lower cost tier", "Moderate cost tier", "Higher cost tier"][place.costLevel] || "Check admission";
     practical.textContent = [place.address || place.neighborhood, tier, place.status === "seasonal" ? "Seasonal · confirm dates" : ""].filter(Boolean).join(" · ");
 
-    const verified = document.createElement("p");
-    verified.className = "place-index-verified";
-    verified.textContent = place.checkedAt ? `Visitor details checked ${place.checkedAt}; confirm current hours.` : "Check current hours and availability with the linked venue.";
+    const verified = place.checkedAt ? document.createElement("p") : null;
+    if (verified) {
+        verified.className = "place-index-verified";
+        verified.textContent = `Visitor details checked ${place.checkedAt}.`;
+    }
 
     const category = document.createElement("span");
     category.className = "place-index-category";
@@ -145,7 +151,10 @@ function createPlaceCard(place) {
         photoByline.textContent = "Original site illustration";
     }
     actions.append(website, mapLink, ...sourceLinks, credit);
-    card.append(image, areaView, type, location, heading, practical, description, visitTip, verified, category, actions, photoByline);
+    card.append(image, metadata, location, heading, practical, description, visitTip);
+    if (verified) card.append(verified);
+    if (category.textContent.toLowerCase() !== type.textContent.toLowerCase()) card.append(category);
+    card.append(actions, photoByline);
     return card;
 }
 
