@@ -2419,6 +2419,13 @@ footer .footer-links a:hover {
     margin-top: 6px;
 }
 
+.planner-pinned-event a {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 44px;
+}
+
 .planner-field-row small {
     color: var(--text-muted);
     font-size: 12px;

@@ -103,8 +103,7 @@ function routeMapUrl(walk) {
 }
 
 function estimatedDurationCeiling(walk) {
-    const range = walk.duration.match(/–\s*(\d+)(½)?\s*hours?/);
-    return range ? Number(range[1]) + (range[2] ? 0.5 : 0) : null;
+    return walk.timing.maxMinutes / 60;
 }
 
 function createOutingPicker() {

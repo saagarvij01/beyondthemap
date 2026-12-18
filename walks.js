@@ -6,7 +6,7 @@ window.NYC_WALKS = [
         startPoint: {lat: 40.7019, lng: -74.0122, label: "Whitehall Terminal"},
         title: "Harbor to gardens",
         borough: "Staten Island",
-        duration: "about 4–5½ hours",
+        timing: {minMinutes: 240, maxMinutes: 330, cardTravel: "Return to Whitehall included"},
         returnTravel: "included to Whitehall Terminal",
         start: "Whitehall Terminal, 1 Whitehall Street at South Street, Manhattan",
         summary: "Cross the harbor, explore Snug Harbor’s historic grounds, then finish with a Staten Island pizza stop.",
@@ -53,7 +53,7 @@ window.NYC_WALKS = [
         startPoint: {lat: 40.7505, lng: -73.845, label: "Mets–Willets Point station"},
         title: "World’s Fair to Flushing food",
         borough: "Queens",
-        duration: "about 4–5½ hours",
+        timing: {minMinutes: 240, maxMinutes: 330, cardTravel: "7 train to and from outing extra"},
         returnTravel: "extra; transit to/from the route is not included",
         start: "Mets–Willets Point station on the 7 train",
         summary: "See the Unisphere and the city in miniature, then continue toward Flushing for soup dumplings.",
@@ -88,7 +88,7 @@ window.NYC_WALKS = [
         startPoint: {lat: 40.8683, lng: -73.882, label: "Botanical Garden Station"},
         title: "Garden and Arthur Avenue",
         borough: "The Bronx",
-        duration: "about 4–5½ hours",
+        timing: {minMinutes: 240, maxMinutes: 330, cardTravel: "Inbound Metro-North included; return extra"},
         returnTravel: "extra; the inbound Metro-North trip from Grand Central is included",
         start: "Botanical Garden Station, Metro-North",
         summary: "Visit the garden, then head to Belmont’s market and food shops.",
@@ -122,7 +122,7 @@ window.NYC_WALKS = [
         startPoint: {lat: 40.7133, lng: -74.0046, label: "Manhattan bridge entrance"},
         title: "Bridge to the waterfront",
         borough: "Brooklyn",
-        duration: "about 2–3 hours on foot, without a museum or meal stop",
+        timing: {minMinutes: 120, maxMinutes: 180, qualifier: "on foot, without a museum or meal stop", cardTravel: "Subway to and from outing extra"},
         returnTravel: "extra; subway travel to/from the route is not included",
         start: "Manhattan bridge entrance at Centre Street and Park Row, by City Hall Park",
         summary: "Cross the bridge from Manhattan, then explore DUMBO and the Brooklyn waterfront.",
@@ -154,7 +154,7 @@ window.NYC_WALKS = [
         startPoint: {lat: 40.7033, lng: -74.017, label: "The Battery"},
         title: "Lower Manhattan stories",
         borough: "Manhattan",
-        duration: "about 3–4½ hours",
+        timing: {minMinutes: 180, maxMinutes: 270, cardTravel: "Subway to and from outing extra"},
         returnTravel: "extra; subway travel to/from the route is not included",
         start: "The Battery, near Battery Place and State Street",
         summary: "Follow the city’s shoreline and civic beginnings toward immigrant stories on the Lower East Side.",
@@ -183,3 +183,13 @@ window.NYC_WALKS = [
         ]
     }
 ];
+
+// All cards, route details and time filters use these same planning ranges.
+function outingHours(minutes) {
+    return String(minutes / 60).replace(".5", "½");
+}
+
+window.NYC_WALKS.forEach(walk => {
+    const {minMinutes, maxMinutes, qualifier} = walk.timing;
+    walk.duration = `about ${outingHours(minMinutes)}–${outingHours(maxMinutes)} hours${qualifier ? " " + qualifier : ""}`;
+});
