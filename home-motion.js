@@ -1,21 +1,46 @@
-if ("IntersectionObserver" in window) {
-    const sections = document.querySelectorAll(
-        ".home-walk-card, .home-local-life-card, .home-connection-grid, .featured-place-card, " +
-        ".feature-grid > *, .visitor-essentials-grid > article, .home-credits-inner"
-    );
-    const observer = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
+// Motion is an enhancement: the index and every outing link work without it.
+const motionAllowed = window.matchMedia("(prefers-reduced-motion: no-preference)");
+const indexLabel = document.querySelector(".home-walks .section-label");
 
-            observer.unobserve(entry.target);
-            entry.target.classList.add("scroll-reveal");
-        }
-    }, { rootMargin: "0px 0px -16px 0px" });
+if (indexLabel && "IntersectionObserver" in window && motionAllowed.matches) {
+    const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-index-visible");
+        observer.disconnect();
+    });
+    observer.observe(indexLabel);
+}
 
-    // Leave the opening view and restored scroll positions undisturbed.
-    for (const section of sections) {
-        if (section.getBoundingClientRect().top >= window.innerHeight) {
-            observer.observe(section);
+// Mark only the visible card title immediately before the browser captures it.
+// Other navigation, unsupported browsers, and reduced motion stay static.
+window.addEventListener("pageswap", event => {
+    if (!event.viewTransition) return;
+    const connection = navigator.connection;
+    if (connection?.saveData || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType || "")) {
+        event.viewTransition.skipTransition();
+        return;
+    }
+    const destination = event.activation?.entry?.url;
+    let title;
+    if (motionAllowed.matches && destination && indexLabel) {
+        const url = new URL(destination, location.href);
+        const match = url.pathname.match(/\/walk-(manhattan|brooklyn|queens|bronx|staten-island)\.html$/);
+        if (url.origin === location.origin && match &&
+            url.pathname === new URL(`walk-${match[1]}.html`, location.href).pathname) {
+            title = document.querySelector(`.home-walk-card[href="walk-${match[1]}.html"] strong`);
         }
     }
-}
+    const rect = title?.getBoundingClientRect();
+    if (!rect || rect.bottom <= 0 || rect.top >= window.innerHeight) {
+        event.viewTransition.skipTransition();
+        return;
+    }
+    title.classList.add("outing-handoff-source");
+});
+
+// A page restored from the back/forward cache must not retain the temporary name.
+window.addEventListener("pageshow", () => {
+    document.querySelectorAll(".outing-handoff-source").forEach(title => {
+        title.classList.remove("outing-handoff-source");
+    });
+});

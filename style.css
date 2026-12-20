@@ -3211,6 +3211,7 @@ footer .footer-links a:hover {
 
 @media(max-width:760px){
     .hero{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end}
+    .hero{background-image:linear-gradient(90deg,rgba(8,20,44,.95) 0%,rgba(8,20,44,.90) 48%,rgba(8,20,44,.82) 100%),url('images/history-staten-ferry.jpg')}
     .hero-image-credit{position:static;align-self:flex-end;max-width:100%;margin-top:8px!important;font-size:.64rem!important}
     .home-connection-grid{grid-template-columns:1fr}
     .home-connection-photo{max-width:560px}
@@ -3429,35 +3430,6 @@ footer .footer-links a:hover {
             border-color: var(--gold);
             box-shadow: 0 8px 22px rgb(0 0 0 / 16%);
         }
-    }
-
-    .scroll-reveal {
-        animation: scroll-reveal 420ms ease-out;
-    }
-
-    .scroll-reveal:focus-within {
-        opacity: 1 !important;
-        translate: none !important;
-    }
-
-    @keyframes scroll-reveal {
-        from {
-            opacity: .86;
-            translate: 0 16px;
-        }
-        to {
-            opacity: 1;
-            translate: 0 0;
-        }
-    }
-
-    .hero-actions .primary-button::after {
-        animation: hero-action-underline 480ms ease-out;
-    }
-
-    @keyframes hero-action-underline {
-        from { transform: scaleX(0); }
-        to { transform: scaleX(1); }
     }
 
     .home-walk-card {
