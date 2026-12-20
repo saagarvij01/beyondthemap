@@ -3,6 +3,28 @@ const selectedWalk = document.body.dataset.walkId || new URLSearchParams(locatio
 const walks = selectedWalk ? window.NYC_WALKS.filter(walk => walk.id === selectedWalk) : window.NYC_WALKS;
 if (!walks.length) walkGrid.textContent = "That walk was not found. Choose a route from the Explore page.";
 walkGrid.classList.toggle("walks-grid--detail", Boolean(selectedWalk));
+const outingSummary = document.querySelector(".outing-summary");
+if (outingSummary && walks.length) outingSummary.textContent = walks[0].summary;
+
+// Load the map independently so the outing text and photo never wait for the CDN.
+let walkMapLibrary;
+function loadWalkMapLibrary() {
+    if (walkMapLibrary) return walkMapLibrary;
+    const load = (element, url, property) => new Promise((resolve, reject) => {
+        element.addEventListener("load", resolve, {once: true});
+        element.addEventListener("error", reject, {once: true});
+        element[property] = url;
+        document.head.append(element);
+    });
+    const stylesheet = document.createElement("link");
+    stylesheet.rel = "stylesheet";
+    const script = document.createElement("script");
+    walkMapLibrary = Promise.all([
+        load(stylesheet, "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "href"),
+        load(script, "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", "src")
+    ]);
+    return walkMapLibrary;
+}
 
 function textNode(tag, className, value) {
     const element = document.createElement(tag);
@@ -280,6 +302,10 @@ function createOutingPicker() {
 function createTimeBudget(walk) {
     const section = document.createElement("section");
     section.className = "walk-time-budget";
+    if (selectedWalk) {
+        section.id = "outing-time-budget";
+        section.tabIndex = -1;
+    }
     const heading = textNode("h3", "", "Time budget");
     heading.id = `time-budget-${walk.id}`;
     section.setAttribute("aria-labelledby", heading.id);
@@ -337,7 +363,7 @@ for (const walk of walks) {
         highlightsLink.href = localHighlight[0];
         article.append(highlightsLink);
     }
-    const heading = textNode("h2", "", walk.title);
+    const heading = textNode("h2", "", outingSummary ? "Stops and directions" : walk.title);
     const meta = textNode("p", "walk-meta", walk.borough);
     const mode = textNode("p", "walk-mode", walk.routeLabel);
     const duration = textNode("p", "walk-duration", `Time on outing: ${walk.duration}. Return travel: ${walk.returnTravel}.`);
@@ -345,11 +371,21 @@ for (const walk of walks) {
     const start = textNode("p", "walk-start", `Start: ${walk.start}`);
     const list = document.createElement("ol");
     list.className = "walk-stops";
+    if (selectedWalk) {
+        list.id = "outing-stops";
+        list.tabIndex = -1;
+        list.setAttribute("role", "list");
+        list.setAttribute("aria-label", "Outing stops and directions");
+    }
     const mapPanel = selectedWalk ? document.createElement("div") : null;
     const map = selectedWalk ? document.createElement("div") : null;
     const mapId = `walk-map-${walk.id}`;
     if (map) {
         mapPanel.className = "walk-map-panel";
+        mapPanel.id = "outing-map";
+        mapPanel.tabIndex = -1;
+        mapPanel.setAttribute("role", "region");
+        mapPanel.setAttribute("aria-label", "Route map");
         map.id = mapId;
         map.className = "walk-map";
         map.setAttribute("role", "region");
@@ -454,11 +490,23 @@ for (const walk of walks) {
         link.rel = "noopener noreferrer";
         sources.append(link);
     });
-    article.append(meta, mode, heading, duration, summary, start, routeLayout);
+    article.append(meta, mode, heading, duration);
+    if (!outingSummary) article.append(summary);
+    article.append(start, routeLayout);
     if (nearby) article.append(nearby);
     article.append(budget, timing, transit, access, fallback, actions, sources);
     walkGrid.append(article);
-    if (map) requestAnimationFrame(() => drawWalkMap(map, walk, controller));
+    if (map) {
+        map.textContent = "Loading the route map…";
+        loadWalkMapLibrary()
+            .then(() => requestAnimationFrame(() => {
+                map.textContent = "";
+                drawWalkMap(map, walk, controller);
+            }))
+            .catch(() => {
+                map.textContent = "The map could not load. Use the stop links and transit notes beside the route.";
+            });
+    }
 }
 
 if (!selectedWalk) walkGrid.before(createOutingPicker());
