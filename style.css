@@ -3107,6 +3107,7 @@ footer .footer-links a:hover {
 .walk-leg p{margin:0;color:#d0dbe7}
 .walk-card .walk-leg-link{width:fit-content;margin:.2rem 0;color:#ffe17a;font-size:.86rem}
 .walk-return{margin:.75rem 0;color:#d0dbe7}
+#outing-return{scroll-margin-top:100px}
 .walk-sources{font-size:.84rem;line-height:1.6}
 .walk-map-number-shell{background:transparent;border:0}
 .walk-map-number{display:grid;width:30px;height:30px;place-items:center;border:2px solid #fff;border-radius:50%;background:#102541;color:#fff;font-weight:800;box-shadow:0 1px 5px #0008}
@@ -3311,14 +3312,14 @@ footer .footer-links a:hover {
 
 @media(max-width:760px){
     .map-page.map-has-selection .map-selected:not([hidden]){
-        position:fixed;z-index:1100;right:0;bottom:0;left:0;max-height:min(48dvh,430px);overflow-y:auto;
+        position:fixed;z-index:1100;right:0;bottom:0;left:0;width:100%;max-width:none;max-height:min(55dvh,430px);overflow-y:auto;
         margin:0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));border:1px solid var(--border);
         border-bottom:0;border-radius:16px 16px 0 0;background:var(--navy-deep);box-shadow:0 -12px 36px rgb(0 0 0 / 42%)
     }
     .map-page.map-mobile-enhanced #city-map{scroll-margin-top:84px}
     .map-page.map-mobile-enhanced .leaflet-popup{display:none!important}
     .map-selected{position:relative}
-    .map-selected h2{padding-right:100px}
+    .map-selected h2{padding-right:92px}
     .map-selected-close{position:absolute;top:12px;right:14px;min-height:44px;padding:8px 11px;border:1px solid var(--border);border-radius:5px;background:var(--surface);color:var(--text);font:inherit;font-size:13px;font-weight:700}
     .map-selected-primary{display:flex;justify-content:center;align-items:center;min-height:48px;margin:12px 0;padding:10px;border:1px solid var(--gold);border-radius:6px;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none}
     .map-selected-more>summary,.map-selected-information>summary{min-height:44px;padding:12px;border:1px solid var(--border);background:var(--surface-raised);color:var(--text);font-size:14px;font-weight:700;list-style:none}

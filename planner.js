@@ -42,9 +42,9 @@ if (selectedTripEvent) {
         : "Pick a date during the event and confirm tickets or registration with the organizer.";
     eventDateInput.min = selectedTripEvent.start;
     eventDateInput.max = selectedTripEvent.end;
-    eventDateInput.value = selectedTripEvent.start;
+    eventDateInput.value = selectedTripEvent.selectedDate || selectedTripEvent.start;
     tripStartInput.min = newYorkDay(new Date());
-    tripStartInput.value = selectedTripEvent.start;
+    tripStartInput.value = eventDateInput.value;
     let previousEventDate = eventDateInput.value;
     eventDateInput.addEventListener("change", () => {
         if (tripStartInput.value === previousEventDate) tripStartInput.value = eventDateInput.value;

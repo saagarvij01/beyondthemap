@@ -54,7 +54,7 @@ function overlaps(start, end, range) {
     return !range.invalid && end >= range.start && (!range.end || start <= range.end);
 }
 
-function addFeaturedTripLinks(today) {
+function addFeaturedTripLinks(today, selectedDate) {
     for (const card of datedCards) {
         const start = card.querySelector("time[datetime]")?.dateTime;
         const end = card.dataset.eventEnd;
@@ -63,14 +63,18 @@ function addFeaturedTripLinks(today) {
         const links = card.querySelector(".event-links");
         const source = links.querySelector("a");
         if (!source) continue;
-        links.append(tripEventLink({
+        const tripLink = tripEventLink({
             name: card.querySelector("h3").textContent,
             start, end,
+            selectedDate: selectedDate && selectedDate >= start && selectedDate <= end ? selectedDate : "",
             location: card.querySelector(".event-location").textContent,
             borough: card.dataset.tripBorough,
             anchorId: card.dataset.tripAnchor,
             source: source.href
-        }));
+        });
+        const existingLink = links.querySelector(".event-trip-link");
+        if (existingLink) existingLink.href = tripLink.href;
+        else links.append(tripLink);
     }
 }
 
@@ -253,6 +257,7 @@ function updateFilters() {
     dateInput.closest("label").hidden = dateInput.disabled;
     if (!dateInput.disabled && !dateInput.value) dateInput.value = today;
     const range = selectedDateRange(today);
+    addFeaturedTripLinks(today, dateView.value === "date" && !range.invalid ? dateInput.value : "");
     renderCurated(today, range);
     shownPermits = permitPageSize;
     if (permitDisclosure.open || permitGroups) renderPermits(today, range);
@@ -266,7 +271,6 @@ function ensurePermits() {
 }
 
 document.getElementById("live-event-controls").hidden = false;
-addFeaturedTripLinks(newYorkDay(new Date()));
 updateFilters();
 boroughFilter.addEventListener("change", updateFilters);
 dateView.addEventListener("change", updateFilters);

@@ -26,10 +26,14 @@ function readTripEvent(search, today = newYorkDay(new Date())) {
             event.end < event.start || event.end < today || event.permitted === true) return null;
         const source = new URL(event.source);
         if (source.protocol !== "https:") return null;
+        const start = event.start < today ? today : event.start;
+        const selectedDate = Number.isFinite(tripDateValue(event.selectedDate)) &&
+            event.selectedDate >= start && event.selectedDate <= event.end ? event.selectedDate : "";
         return {
             name: event.name.trim().slice(0, 160),
-            start: event.start < today ? today : event.start,
+            start,
             end: event.end,
+            selectedDate,
             location: typeof event.location === "string" ? event.location.slice(0, 420) : "",
             borough: tripEventBoroughs.includes(event.borough) ? event.borough : "",
             anchorId: typeof event.anchorId === "string" ? event.anchorId.slice(0, 80) : "",

@@ -103,7 +103,9 @@ function legDirections(walk, step, index) {
     if (!place) return null;
     const url = new URL("https://www.google.com/maps/dir/");
     url.searchParams.set("api", "1");
-    if (index > 0) {
+    if (index === 0 && walk.routeType === "ferry-bus" && walk.startPoint) {
+        url.searchParams.set("origin", `${walk.startPoint.lat},${walk.startPoint.lng}`);
+    } else if (index > 0) {
         const previous = window.NYC_PLACES.find(item => item.id === walk.steps[index - 1].id);
         const origin = previous
             ? `${previous.lat},${previous.lng}`
@@ -417,13 +419,16 @@ for (const walk of walks) {
             textNode("strong", "", `Getting there · ${step.leg.mode} · ${step.leg.time}`),
             textNode("p", "", step.leg.instruction)
         );
-        const directions = textNode("a", "walk-leg-link", index === 0 ? `Directions to ${place.name} ↗` : "Open directions ↗");
+        const directionLabel = walk.routeType === "ferry-bus" && index === 0
+            ? "Transit directions: Whitehall to St. George ↗"
+            : index === 0 ? `Directions to ${place.name} ↗` : "Open directions ↗";
+        const directions = textNode("a", "walk-leg-link", directionLabel);
         directions.href = legDirections(walk, step, index);
         directions.target = "_blank";
         directions.rel = "noopener noreferrer";
         leg.append(directions);
         if (walk.id === "staten-island" && index === 0) {
-            const ferry = textNode("a", "walk-leg-link", "Ferry service ↗");
+            const ferry = textNode("a", "walk-leg-link", "NYC DOT ferry service ↗");
             ferry.href = walk.sources[0][1];
             ferry.target = "_blank";
             ferry.rel = "noopener noreferrer";
@@ -464,9 +469,13 @@ for (const walk of walks) {
     plan.href = `planner.html?walk=${encodeURIComponent(walk.id)}`;
     actions.append(mapLink, plan);
     if (selectedWalk && walk.returnPlan) {
-        const returnPlan = textNode("p", "walk-return", `Return: ${walk.returnPlan}`);
+        const returnPlan = textNode("p", "walk-return", walk.routeType === "ferry-bus"
+            ? walk.returnPlan : `Return: ${walk.returnPlan}`);
+        returnPlan.id = "outing-return";
+        returnPlan.tabIndex = -1;
         const lastPlace = window.NYC_PLACES.find(item => item.id === walk.steps.at(-1).id);
-        const returnLink = textNode("a", "walk-leg-link", "Directions back to the start ↗");
+        const returnLink = textNode("a", "walk-leg-link", walk.routeType === "ferry-bus"
+            ? "Transit directions to Whitehall ↗" : "Directions back to the start ↗");
         const returnUrl = new URL("https://www.google.com/maps/dir/");
         returnUrl.searchParams.set("api", "1");
         returnUrl.searchParams.set("origin", lastPlace ? `${lastPlace.lat},${lastPlace.lng}` : walk.steps.at(-1).id);

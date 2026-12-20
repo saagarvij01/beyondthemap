@@ -165,8 +165,8 @@ function selectPlace(place, focusPanel = false, returnFocus = document.activeEle
     moreActions.append(actions);
     const information = makeElement("details", "map-selected-information");
     information.append(makeElement("summary", "", "Place details and visitor notes"), description, where, tip, checked);
-    information.open = !mobileMap.matches;
-    selectedPanel.replaceChildren(title, area, close, directions, moreActions, information);
+    information.open = true;
+    selectedPanel.replaceChildren(title, area, close, directions, information, moreActions);
     if (window.NYC_HAS_DOCUMENTED_PHOTO?.(place)) {
         const credit = window.NYC_PHOTO_CREDITS[place.id];
         information.append(makeElement("p", "map-selected-credit", `Photo: ${credit.credit} · ${credit.license}`));
@@ -309,7 +309,12 @@ mapMore.addEventListener("click", () => {
     renderMapPlaces();
     mapList.children[firstNew]?.querySelector(".map-place-button")?.focus();
 });
-mapSearch.addEventListener("input", () => { visibleMapCount = 24; renderMapPlaces(); shareMapView(); });
+mapSearch.addEventListener("input", () => {
+    visibleMapCount = 24;
+    if (mobileMap.matches && mapPage.classList.contains("map-mobile-enhanced") && mapSearch.value.trim()) setMapView("list");
+    renderMapPlaces();
+    shareMapView();
+});
 mapBorough.addEventListener("change", () => {visibleMapCount = 24; updateMapAreas(); renderMapPlaces(); shareMapView();});
 mapArea.addEventListener("change", () => {visibleMapCount = 24; renderMapPlaces(); shareMapView();});
 updateMapAreas();
@@ -516,3 +521,5 @@ function setMapView(view) {
 }
 mapViewMap.addEventListener('click',()=>setMapView('map'));
 mapViewList.addEventListener('click',()=>setMapView('list'));
+if (mobileMap.matches && mapPage.classList.contains("map-mobile-enhanced") && mapSearch.value.trim() &&
+    !query.get("place") && !query.get("ids")) setMapView("list");
