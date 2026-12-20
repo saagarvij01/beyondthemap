@@ -29,6 +29,13 @@ Safari’s WebDriver and JavaScript-from-Apple-Events settings were disabled:
 these were direct page-load checks, not a full click-through. Safari local
 file and offline behavior remain unverified. Firefox was not installed.
 
+VS Code 1.151.0's integrated browser also displayed the published homepage,
+Brooklyn stops and map, prefilled planner and Times Square details. The local
+backup rendered over loopback HTTP. Opening the extracted file directly was
+blocked because it was outside a trusted folder; use the loopback option in
+`START-HERE.txt` if that happens. Offline network simulation was not repeated
+in VS Code.
+
 | Situation | Verified behavior / limit |
 | --- | --- |
 | Live site loses internet after loading | Already rendered content can remain visible, but uncached page navigation failed in Chrome. Open the extracted local copy. Cached pages are not a dependable backup. |

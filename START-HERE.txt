@@ -2,7 +2,7 @@ BEYOND THE MAP — LOCAL COPY
 
 1. Extract the entire ZIP to a folder on your device. Keep the files and
    folders together.
-2. Open index.html in Chrome or another browser. No account or internet is
+2. Open index.html in your browser. No account or internet is
    needed for the local guide and trip planner.
 3. Check the outing photos, stop lists, filters and planner on the device
    before relying on the copy.
@@ -16,7 +16,8 @@ Offline limits
   illustration when a photo cannot load. The five outing photos are local.
 - Shared plan links open the public site and need internet to open.
 
-If your browser blocks local files, open a terminal in the extracted folder
+If your browser blocks local files (VS Code's integrated browser may reject
+files outside a trusted folder), open a terminal in the extracted folder
 and run one of these commands, if Python is installed:
 
   macOS / Linux:  python3 -m http.server 8000 --bind 127.0.0.1
