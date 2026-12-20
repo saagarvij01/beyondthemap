@@ -298,13 +298,30 @@ window.loadNYCPlaceImage = function (image, place) {
     image.alt = imageInfo?.representative
         ? `${window.NYC_PHOTO_LABEL(place)} for ${place.name}: ${imageInfo.title}`
         : `${place.name}: ${imageInfo?.title || place.name}`;
-    image.onerror = function () {
+    function showUnavailablePhoto() {
         image.onerror = null;
         image.classList.remove("place-image--contain");
         image.style.objectPosition = "";
         image.src = NYC_ILLUSTRATION;
         image.alt = `Illustration for ${place.name}; photograph could not be loaded`;
-    };
+        // Cards may still be assembling when an offline photo is skipped.
+        Promise.resolve().then(() => {
+            const bylines = image.parentElement?.querySelectorAll(".place-photo-byline");
+            const byline = bylines?.[bylines.length - 1];
+            if (byline) byline.textContent = "Illustration shown; photo credit in Sources.";
+            else if (image.parentElement) {
+                const note = document.createElement("span");
+                note.className = "image-context";
+                note.textContent = "Illustration · photo unavailable";
+                image.after(note);
+            }
+        });
+    }
+    image.onerror = showUnavailablePhoto;
+    if (!navigator.onLine && !fallback.startsWith("images/")) {
+        showUnavailablePhoto();
+        return;
+    }
     if (localImages[place.id]) {
         image.src = fallback;
         return;

@@ -1,5 +1,24 @@
 const siteHeader = document.querySelector("header");
 
+// A downloaded copy can navigate locally even when the public site cannot.
+if (siteHeader) {
+    const connectionNote = document.createElement("p");
+    connectionNote.className = "connection-note";
+    connectionNote.setAttribute("role", "status");
+    siteHeader.after(connectionNote);
+    function updateConnectionNote() {
+        const localCopy = location.protocol === "file:" ||
+            ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+        connectionNote.hidden = !localCopy && navigator.onLine;
+        connectionNote.textContent = localCopy
+            ? "Local copy: the guide and planner work offline. Live maps, city permits and external directions need internet. Shared links open the live site."
+            : "Connection lost. Open the downloaded local copy to keep navigating. Live maps, city permits and external directions need internet.";
+    }
+    updateConnectionNote();
+    window.addEventListener("online", updateConnectionNote);
+    window.addEventListener("offline", updateConnectionNote);
+}
+
 if (siteHeader) {
     let previousScrollY = window.scrollY;
     let scrollUpdateScheduled = false;

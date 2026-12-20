@@ -20,8 +20,8 @@ function loadWalkMapLibrary() {
     stylesheet.rel = "stylesheet";
     const script = document.createElement("script");
     walkMapLibrary = Promise.all([
-        load(stylesheet, "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "href"),
-        load(script, "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", "src")
+        load(stylesheet, "vendor/leaflet/leaflet.css", "href"),
+        load(script, "vendor/leaflet/leaflet.js", "src")
     ]);
     return walkMapLibrary;
 }
@@ -44,15 +44,13 @@ function routeMarkerIcon(index, active) {
 
 function drawWalkMap(element, walk, controller) {
     if (typeof L === "undefined") {
-        element.textContent = "The map could not load. Use the stop links and transit notes beside the route.";
+        element.textContent = "The map components could not load. Use the stop links and transit notes beside the route.";
         return;
     }
     const points = walk.steps.map(step => window.NYC_PLACES.find(place => place.id === step.id)).filter(Boolean);
     const map = L.map(element, {scrollWheelZoom:false, zoomAnimation:false, fadeAnimation:false});
     controller.map = map;
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution:"&copy; OpenStreetMap contributors", maxZoom:19
-    }).addTo(map);
+    window.attachNYCMapTiles(map);
     const bounds = [];
     if (walk.startPoint) {
         const start = [walk.startPoint.lat, walk.startPoint.lng];
@@ -513,7 +511,7 @@ for (const walk of walks) {
                 drawWalkMap(map, walk, controller);
             }))
             .catch(() => {
-                map.textContent = "The map could not load. Use the stop links and transit notes beside the route.";
+                map.textContent = "The map components could not load. Use the stop links and transit notes beside the route.";
             });
     }
 }

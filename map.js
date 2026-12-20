@@ -339,16 +339,13 @@ document.getElementById("map-reset").addEventListener("click", () => {
 });
 
 if (typeof L === "undefined") {
-    mapElement.replaceChildren(makeElement("p", "map-fallback", "The interactive map needs an internet connection to load. Use the place list and official links on this page in the meantime."));
+    mapElement.replaceChildren(makeElement("p", "map-fallback", "The map components could not load. Use the place list and official links on this page."));
 } else {
     const fallback = mapElement.querySelector(".map-fallback");
     if (fallback) fallback.remove();
 
-    cityMap = L.map(mapElement, {scrollWheelZoom: false}).setView([40.7128, -73.95], 10);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
-    }).addTo(cityMap);
+    cityMap = L.map(mapElement, {scrollWheelZoom: false, maxZoom: 19}).setView([40.7128, -73.95], 10);
+    window.attachNYCMapTiles(cityMap);
 
     if (typeof L.markerClusterGroup === "function") {
         markerLayer = L.markerClusterGroup({
@@ -522,4 +519,7 @@ function setMapView(view) {
 mapViewMap.addEventListener('click',()=>setMapView('map'));
 mapViewList.addEventListener('click',()=>setMapView('list'));
 if (mobileMap.matches && mapPage.classList.contains("map-mobile-enhanced") && mapSearch.value.trim() &&
+    !query.get("place") && !query.get("ids")) setMapView("list");
+
+if (mobileMap.matches && !navigator.onLine && mapPage.classList.contains("map-mobile-enhanced") &&
     !query.get("place") && !query.get("ids")) setMapView("list");

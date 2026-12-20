@@ -839,14 +839,14 @@ function decorateEditableDays() {
             requestAnimationFrame(()=>{
                 if (!mapBox.isConnected) return;
                 dayMap=L.map(mapBox,{scrollWheelZoom:false,zoomAnimation:false,fadeAnimation:false}).setView([places[0].lat,places[0].lng],13);
-                L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"&copy; OpenStreetMap contributors",maxZoom:19}).addTo(dayMap);
+                window.attachNYCMapTiles(dayMap);
                 places.forEach((place,i)=>L.marker([place.lat,place.lng]).addTo(dayMap).bindPopup(plan.event ? place.name : `${i+1}. ${place.name}`));
                 dayMap.fitBounds(L.latLngBounds(places.map(place=>[place.lat,place.lng])),{padding:[28,28],maxZoom:14,animate:false});
                 dayMaps.push(dayMap);
                 if(dayCard.querySelector(".planner-day-tools").open) dayMap.invalidateSize();
             });
         } else mapBox.textContent=places.length
-            ? "The map needs an internet connection. Use the stop links and directions above."
+            ? "The map components could not load. Use the stop links and directions above."
             : plan.custom
                 ? "Choose a borough and add a stop to begin this day."
                 : "No stops yet. Use Add a stop above.";
@@ -911,7 +911,9 @@ function planPayload() {
     return {v:2,plans:currentTrip.plans.map(day=>({borough:day.borough,stops:day.stops.map(p=>p.id),meal:day.meal?.id||null,date:day.date,event:day.event||null,expanded:day.expanded,custom:day.custom,walkId:getWalkRoute(day.walkId)?.id||null,nextStopIndex:Number(day.nextStopIndex)||0})),stays:currentTrip.stayOptions.map(p=>p.id),requestedStops:currentTrip.requestedStops||null,customDays:currentTrip.customDays===true};
 }
 function sharedPlanUrl() {
-    const url = new URL(location.href);
+    const localCopy = location.protocol === "file:" ||
+        ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+    const url = new URL(localCopy ? "https://beyondthemap.pages.dev/planner" : location.href);
     url.search = "";
     url.hash = "planner-results";
     url.searchParams.set("plan", JSON.stringify(planPayload()));

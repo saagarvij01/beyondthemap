@@ -1,4 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+@import url('vendor/fonts/fonts.css');
+
+.connection-note {
+    padding: .5rem 6%;
+    background: #172B49;
+    border-bottom: 1px solid #38506E;
+    color: #F5F1E8;
+    font-size: .875rem;
+    line-height: 1.45;
+}
+.connection-note[hidden], .map-tile-notice[hidden] { display: none !important; }
+.map-tile-notice {
+    position: absolute;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-content: center;
+    padding: 1.25rem;
+    background: #172B49;
+    color: #F5F1E8;
+    text-align: center;
+    line-height: 1.5;
+}
+.map-tiles-unavailable .leaflet-pane,
+.map-tiles-unavailable .leaflet-control-container { visibility: hidden; }
 
 :root {
     --navy: #0C1930;
