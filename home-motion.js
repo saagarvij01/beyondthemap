@@ -24,9 +24,10 @@ window.addEventListener("pageswap", event => {
     let title;
     if (motionAllowed.matches && destination && indexLabel) {
         const url = new URL(destination, location.href);
-        const match = url.pathname.match(/\/walk-(manhattan|brooklyn|queens|bronx|staten-island)\.html$/);
+        const match = url.pathname.match(/\/walk-(manhattan|brooklyn|queens|bronx|staten-island)(?:\.html)?\/?$/);
+        const routePath = path => path.replace(/\.html$/, "").replace(/\/$/, "");
         if (url.origin === location.origin && match &&
-            url.pathname === new URL(`walk-${match[1]}.html`, location.href).pathname) {
+            routePath(url.pathname) === routePath(new URL(`walk-${match[1]}.html`, location.href).pathname)) {
             title = document.querySelector(`.home-walk-card[href="walk-${match[1]}.html"] strong`);
         }
     }
