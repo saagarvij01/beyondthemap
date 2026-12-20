@@ -49,31 +49,40 @@
             <p>Find seasonal events across the five boroughs. Check the organizer for current hours, tickets, and any schedule changes.</p>
         </div>
         <div class="event-filter-panel">
-            <p>Start with organizer-linked featured events. Browse permit windows separately below; they do not confirm public event times.</p>
-                <div class="live-event-controls" id="live-event-controls" hidden>
-                    <label for="live-event-borough">Filter both sections by borough
-                        <select id="live-event-borough">
-                            <option value="">All boroughs</option>
-                            <option value="Bronx">The Bronx</option>
-                            <option value="Brooklyn">Brooklyn</option>
-                            <option value="Manhattan">Manhattan</option>
-                            <option value="Queens">Queens</option>
-                            <option value="Staten Island">Staten Island</option>
-                        </select>
-                    </label>
-                    <button type="button" class="filter" id="live-event-refresh">Refresh permit feed</button>
-                </div>
+            <p>Borough and date filters also apply to permit windows. Undated seasonal listings appear under All upcoming.</p>
+            <div class="live-event-controls" id="live-event-controls" hidden>
+                <label for="live-event-borough">Borough
+                    <select id="live-event-borough">
+                        <option value="">All boroughs</option>
+                        <option value="The Bronx">The Bronx</option>
+                        <option value="Brooklyn">Brooklyn</option>
+                        <option value="Manhattan">Manhattan</option>
+                        <option value="Queens">Queens</option>
+                        <option value="Staten Island">Staten Island</option>
+                    </select>
+                </label>
+                <label for="featured-date-view">When
+                    <select id="featured-date-view">
+                        <option value="all">All upcoming</option>
+                        <option value="today">Today</option>
+                        <option value="weekend">This weekend</option>
+                        <option value="date">Choose date</option>
+                    </select>
+                </label>
+                <label for="featured-date" hidden>Date
+                    <input id="featured-date" type="date" disabled>
+                </label>
+            </div>
         </div>
         <section aria-labelledby="featured-events-title">
-            <h2 id="featured-events-title" class="featured-events-title">Featured events</h2>
-            <p class="event-section-note">Selected festivals, exhibitions, and city experiences. Each card links to official event information; confirm current dates, public hours, and tickets before traveling.</p>
-            <div class="featured-date-controls"><label for="featured-date-view">When<select id="featured-date-view"><option value="all">All upcoming</option><option value="today">Today</option><option value="weekend">This weekend</option><option value="date">Choose date</option></select></label><label for="featured-date">Date<input id="featured-date" type="date" disabled></label></div>
+            <h2 id="featured-events-title" class="featured-events-title">Dated events</h2>
+            <p class="event-section-note">Organizer-linked listings with published dates. Date ranges may include closed days; confirm public hours and tickets with the organizer.</p>
             <p id="featured-event-count" class="event-result-count" role="status"></p>
-            <p id="featured-event-empty" hidden>No featured events match these choices. Browse the city calendar below or choose another borough.</p>
+            <p id="featured-event-empty" class="event-empty" hidden></p>
             <div class="event-grid">
-                <article class="event-card" data-event-end="2027-01-10" data-trip-borough="The Bronx" data-trip-anchor="new-york-botanical-garden">
+                <article class="event-card" data-event-boroughs="The Bronx" data-event-end="2027-01-10" data-trip-borough="The Bronx" data-trip-anchor="new-york-botanical-garden">
                     <p class="section-label"><time datetime="2026-11-14">Nov 14, 2026</time> – <time datetime="2027-01-10">Jan 10, 2027</time></p>
-                    <h2>Holiday Train Show</h2>
+                    <h3>Holiday Train Show</h3>
                     <p class="event-location">New York Botanical Garden · The Bronx</p>
                     <p>Model trains wind through miniature New York landmarks made with plant materials.</p>
                     <p class="event-access">Ticketed exhibition</p>
@@ -82,9 +91,9 @@
                         <a class="learn-more" href="map.html?place=new-york-botanical-garden">Show on map <span aria-hidden="true">&rarr;</span></a>
                     </div>
                 </article>
-                <article class="event-card" data-event-end="2027-01-16" data-trip-borough="Brooklyn" data-trip-anchor="williamsburg-bedford">
+                <article class="event-card" data-event-boroughs="Brooklyn" data-event-end="2027-01-16" data-trip-borough="Brooklyn" data-trip-anchor="williamsburg-bedford">
                     <p class="section-label"><time datetime="2027-01-16">Jan 16, 2027</time></p>
-                    <h2>Winter Jazzfest Brooklyn Marathon</h2>
+                    <h3>Winter Jazzfest Brooklyn Marathon</h3>
                     <p class="event-location">Multiple venues in Williamsburg · Brooklyn</p>
                     <p>Spend the evening moving between live jazz sets. The organizer lists venues and set times from 6 p.m. to 4 a.m.; choose a venue before traveling.</p>
                     <p class="event-access">Ticketed festival</p>
@@ -93,20 +102,20 @@
                         <a class="learn-more" href="map.html?place=williamsburg-bedford">Neighborhood map <span aria-hidden="true">&rarr;</span></a>
                     </div>
                 </article>
-                <article class="event-card" data-event-end="2027-04-25" data-trip-borough="The Bronx" data-trip-anchor="new-york-botanical-garden">
+                <article class="event-card" data-event-boroughs="The Bronx" data-event-end="2027-04-25" data-trip-borough="The Bronx" data-trip-anchor="new-york-botanical-garden">
                     <p class="section-label"><time datetime="2027-02-06">Feb 6</time> – <time datetime="2027-04-25">Apr 25, 2027</time></p>
-                    <h2>The Orchid Show</h2>
+                    <h3>The Orchid Show</h3>
                     <p class="event-location">New York Botanical Garden · The Bronx</p>
                     <p>Explore displays of orchids inside the garden’s conservatory.</p>
                     <p class="event-access">Ticketed exhibition</p>
                     <div class="event-links">
-                        <a class="learn-more" href="https://www.nybg.org/event/upcoming-exhibitions/the-orchid-show">Official event details <span aria-hidden="true">&rarr;</span></a>
+                        <a class="learn-more" href="https://www.nybg.org/event/upcoming-exhibitions/the-orchid-show-crystal-realm/">Official event details <span aria-hidden="true">&rarr;</span></a>
                         <a class="learn-more" href="map.html?place=new-york-botanical-garden">Show on map <span aria-hidden="true">&rarr;</span></a>
                     </div>
                 </article>
-                <article class="event-card" data-event-end="2027-02-17" data-trip-borough="Staten Island" data-trip-anchor="snug-harbor">
+                <article class="event-card" data-event-boroughs="Staten Island" data-event-end="2027-02-17" data-trip-borough="Staten Island" data-trip-anchor="snug-harbor">
                     <p class="section-label"><time datetime="2027-02-17">Feb 17, 2027</time></p>
-                    <h2>Painting to Music</h2>
+                    <h3>Painting to Music</h3>
                     <p class="event-location">Staten Island Museum · Staten Island</p>
                     <p>The museum’s Black History Month program includes hands-on art and short films from the New York International Children’s Film Festival.</p>
                     <p class="event-access">1–3:30 p.m. · $5–$10; check registration</p>
@@ -115,9 +124,9 @@
                         <a class="learn-more" href="https://www.openstreetmap.org/search?query=Staten%20Island%20Museum%20at%20Snug%20Harbor">Show on map <span aria-hidden="true">&rarr;</span></a>
                     </div>
                 </article>
-                <article class="event-card" data-event-end="2027-04-10" data-trip-borough="Staten Island" data-trip-anchor="snug-harbor">
+                <article class="event-card" data-event-boroughs="Staten Island" data-event-end="2027-04-10" data-trip-borough="Staten Island" data-trip-anchor="snug-harbor">
                     <p class="section-label"><time datetime="2027-04-10">Apr 10, 2027</time></p>
-                    <h2>Earth Day How-To Festival</h2>
+                    <h3>Earth Day How-To Festival</h3>
                     <p class="event-location">Staten Island Museum · Staten Island</p>
                     <p>Take part in hands-on science demonstrations and workshops at the museum’s all-ages festival.</p>
                     <p class="event-access">1–4 p.m. · Free admission</p>
@@ -126,9 +135,9 @@
                         <a class="learn-more" href="https://www.openstreetmap.org/search?query=Staten%20Island%20Museum%20at%20Snug%20Harbor">Show on map <span aria-hidden="true">&rarr;</span></a>
                     </div>
                 </article>
-                <article class="event-card" data-event-end="2027-05-02">
+                <article class="event-card" data-event-boroughs="Manhattan|Brooklyn|Queens|The Bronx|Staten Island" data-event-end="2027-05-02">
                     <p class="section-label"><time datetime="2027-05-02">May 2, 2027</time></p>
-                    <h2>TD Five Boro Bike Tour</h2>
+                    <h3>TD Five Boro Bike Tour</h3>
                     <p class="event-location">Route through all five boroughs</p>
                     <p>Ride through the city on a route without car traffic. Check registration and route details with Bike New York.</p>
                     <p class="event-access">Paid registration</p>
@@ -136,9 +145,9 @@
                         <a class="learn-more" href="https://www.bike.nyc/events/td-five-boro-bike-tour/">Official event details <span aria-hidden="true">&rarr;</span></a>
                     </div>
                 </article>
-                <article class="event-card" data-event-end="2027-05-16" data-trip-borough="Manhattan">
+                <article class="event-card" data-event-boroughs="Manhattan" data-event-end="2027-05-16" data-trip-borough="Manhattan">
                     <p class="section-label"><time datetime="2027-05-12">May 12</time> – <time datetime="2027-05-16">16, 2027</time></p>
-                    <h2>Frieze New York</h2>
+                    <h3>Frieze New York</h3>
                     <p class="event-location">The Shed · Manhattan</p>
                     <p>Visit a contemporary art fair featuring galleries from New York and around the world.</p>
                     <p class="event-access">See organizer for public ticket details</p>
@@ -147,9 +156,17 @@
                         <a class="learn-more" href="https://www.openstreetmap.org/search?query=The%20Shed%2C%20New%20York">Show on map <span aria-hidden="true">&rarr;</span></a>
                     </div>
                 </article>
-                <article class="event-card">
+            </div>
+        </section>
+        <section class="seasonal-events" aria-labelledby="seasonal-events-title">
+            <h2 id="seasonal-events-title" class="featured-events-title">Seasonal events to watch</h2>
+            <p class="event-section-note">These listings have no confirmed dates. Check the organizer before making plans.</p>
+            <p id="seasonal-event-count" class="event-result-count" role="status"></p>
+            <p id="seasonal-event-empty" class="event-empty" hidden></p>
+            <div class="event-grid">
+                <article class="event-card" data-event-boroughs="Queens">
                     <p class="section-label">Seasonal · confirm dates with the organizer</p>
-                    <h2>Queens Night Market</h2>
+                    <h3>Queens Night Market</h3>
                     <p class="event-location">Flushing Meadows Corona Park · Queens</p>
                     <p>Explore food, art, and merchandise from independent vendors near the New York Hall of Science.</p>
                     <p class="event-access">Check the organizer for entry details</p>
@@ -160,19 +177,17 @@
                 </article>
             </div>
         </section>
-        <section class="live-events" aria-labelledby="live-events-title">
-            <div class="live-events-heading">
-                <div>
-                    <h2 id="live-events-title">Street closures &amp; permit windows</h2>
-                    <p>Browse the next 30 days from <a href="https://data.cityofnewyork.us/d/tvpp-9vvx">NYC Open Data</a>. These are permitted event listings, not guaranteed public opening times. Confirm hours and admission with the organizer.</p>
-                </div>
-
+        <details class="permit-disclosure" id="permit-disclosure">
+            <summary>Explore city permit listings</summary>
+            <div class="live-events">
+                <h2 id="live-events-title" class="featured-events-title">Street closures &amp; permit windows</h2>
+                <p class="event-section-note">The NYC Open Data feed covers the next 30 days. Approved windows may include setup and breakdown. A permit does not confirm a public event, admission, or opening hours. <a href="https://data.cityofnewyork.us/d/tvpp-9vvx">View the city data source</a>.</p>
+                <button type="button" class="filter" id="live-event-refresh">Refresh permit feed</button>
+                <p id="live-event-status" role="status">Open this section to load the city permit feed.</p>
+                <div class="event-grid" id="live-event-list"></div>
+                <button type="button" class="filter live-event-more" id="live-event-more" hidden>Show more permit groups</button>
             </div>
-            <p id="live-event-status" role="status">The live calendar needs JavaScript and an internet connection. The featured events above are available without the feed.</p>
-            <div class="event-grid" id="live-event-list"></div>
-            <button type="button" class="filter live-event-more" id="live-event-more" hidden>Show more events</button>
-        </section>
-
+        </details>
     </main>
     <footer>
         <div class="footer-top">

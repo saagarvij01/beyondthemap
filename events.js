@@ -1,66 +1,119 @@
-function markPastFeaturedEvents(today) {
-    for (const event of document.querySelectorAll("[data-event-end]")) {
-        if (event.dataset.eventEnd >= today || event.dataset.past) continue;
-        event.dataset.past = "true";
-        event.querySelector(".event-trip-link")?.remove();
-        event.querySelector(".section-label").prepend("Past event · ");
-        event.parentElement.append(event);
-    }
-}
-
-function addFeaturedTripLinks(today) {
-    for (const card of document.querySelectorAll("[data-event-end]")) {
-        if (card.dataset.eventEnd < today) continue;
-        const links = card.querySelector(".event-links");
-        links.append(tripEventLink({
-            name: card.querySelector("h2").textContent,
-            start: card.querySelector("time").dateTime,
-            end: card.dataset.eventEnd,
-            location: card.querySelector(".event-location").textContent,
-            borough: card.dataset.tripBorough,
-            anchorId: card.dataset.tripAnchor,
-            source: links.querySelector("a").href
-        }));
-    }
-}
-
-const eventsFeed = "https://data.cityofnewyork.us/resource/tvpp-9vvx.json";
+const boroughFilter = document.getElementById("live-event-borough");
+const dateView = document.getElementById("featured-date-view");
+const dateInput = document.getElementById("featured-date");
+const permitDisclosure = document.getElementById("permit-disclosure");
+const permitList = document.getElementById("live-event-list");
+const permitStatus = document.getElementById("live-event-status");
+const refreshPermits = document.getElementById("live-event-refresh");
+const morePermits = document.getElementById("live-event-more");
+const datedCards = [...document.querySelectorAll(".event-card[data-event-end]")];
+const seasonalCards = [...document.querySelectorAll(".seasonal-events .event-card")];
+const permitPageSize = 12;
+const permitRefreshMs = 15 * 60 * 1000;
+const permitDateLabel = new Intl.DateTimeFormat("en-US", {
+    timeZone: "UTC", month: "short", day: "numeric", year: "numeric"
+});
+const permitCheckedLabel = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit"
+});
 const publicEventTypes = [
     "Concert", "Farmers Market", "Parade", "Plaza Event", "Plaza Partner Event",
     "Open Culture", "Public Program/Exhibitions", "Single Block Festival", "Street Festival"
 ];
 const featuredEventWords = ["festival", "parade", "concert", "holiday market", "street fair", "tree lighting"];
-const liveCalendar = document.getElementById("live-event-list");
-const liveStatus = document.getElementById("live-event-status");
-const boroughFilter = document.getElementById("live-event-borough");
-const refreshEvents = document.getElementById("live-event-refresh");
-const moreEvents = document.getElementById("live-event-more");
-const calendarPageSize = 12;
-const calendarRefreshInterval = 15 * 60 * 1000;
-const eventDateLabel = new Intl.DateTimeFormat("en-US", {
-    timeZone: "UTC", weekday: "short", month: "short", day: "numeric"
-});
-const feedUpdatedLabel = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit"
-});
-let cityEvents = [];
-let shownEvents = calendarPageSize;
-let feedUpdatedAt;
-let feedCheckedAt;
-let calendarLoading = false;
-let calendarFailed = false;
+let permitGroups = null;
+let permitWindow = null;
+let permitCheckedAt = null;
+let permitLoading = false;
+let permitFailed = false;
+let permitAtLimit = false;
+let shownPermits = permitPageSize;
 
-function eventFeedUrl(today, borough) {
-    const endDay = new Date(today + "T00:00:00Z");
-    endDay.setUTCDate(endDay.getUTCDate() + 30);
+function addDays(day, count) {
+    return new Date(tripDateValue(day) + count * millisecondsPerDay).toISOString().slice(0, 10);
+}
+
+function selectedDateRange(today) {
+    if (dateView.value === "all") return {start: today, end: null};
+    if (dateView.value === "today") return {start: today, end: today};
+    if (dateView.value === "weekend") {
+        const weekday = new Date(tripDateValue(today)).getUTCDay();
+        const saturday = addDays(today, weekday === 0 ? -1 : (6 - weekday + 7) % 7);
+        return {start: saturday < today ? today : saturday, end: addDays(saturday, 1)};
+    }
+    const chosen = dateInput.value;
+    return Number.isFinite(tripDateValue(chosen)) && chosen >= today
+        ? {start: chosen, end: chosen} : {invalid: true};
+}
+
+function boroughMatches(card) {
+    return !boroughFilter.value || card.dataset.eventBoroughs.split("|").includes(boroughFilter.value);
+}
+
+function overlaps(start, end, range) {
+    return !range.invalid && end >= range.start && (!range.end || start <= range.end);
+}
+
+function addFeaturedTripLinks(today) {
+    for (const card of datedCards) {
+        const start = card.querySelector("time[datetime]")?.dateTime;
+        const end = card.dataset.eventEnd;
+        if (!Number.isFinite(tripDateValue(start)) || !Number.isFinite(tripDateValue(end)) ||
+            end < today || end < start) continue;
+        const links = card.querySelector(".event-links");
+        const source = links.querySelector("a");
+        if (!source) continue;
+        links.append(tripEventLink({
+            name: card.querySelector("h3").textContent,
+            start, end,
+            location: card.querySelector(".event-location").textContent,
+            borough: card.dataset.tripBorough,
+            anchorId: card.dataset.tripAnchor,
+            source: source.href
+        }));
+    }
+}
+
+function renderCurated(today, range) {
+    let datedCount = 0;
+    for (const card of datedCards) {
+        const start = card.querySelector("time[datetime]")?.dateTime;
+        const end = card.dataset.eventEnd;
+        const valid = Number.isFinite(tripDateValue(start)) && Number.isFinite(tripDateValue(end)) && end >= start;
+        card.hidden = !valid || !boroughMatches(card) || !overlaps(start, end, range);
+        if (!card.hidden) datedCount++;
+    }
+    const area = boroughFilter.value ? " in " + boroughFilter.value : " across the city";
+    document.getElementById("featured-event-count").textContent =
+        datedCount + " dated " + (datedCount === 1 ? "event" : "events") + area;
+    const datedEmpty = document.getElementById("featured-event-empty");
+    datedEmpty.hidden = datedCount > 0;
+    datedEmpty.textContent = range.invalid
+        ? "Choose a date today or later to see dated events."
+        : "No dated events match these filters. Try another date or borough.";
+
+    const localSeasonal = seasonalCards.filter(boroughMatches);
+    const showSeasonal = dateView.value === "all";
+    seasonalCards.forEach(card => { card.hidden = !showSeasonal || !boroughMatches(card); });
+    const seasonalCount = showSeasonal ? localSeasonal.length : 0;
+    document.getElementById("seasonal-event-count").textContent =
+        seasonalCount + " seasonal " + (seasonalCount === 1 ? "listing" : "listings") + " shown" + area;
+    const seasonalEmpty = document.getElementById("seasonal-event-empty");
+    seasonalEmpty.hidden = seasonalCount > 0;
+    seasonalEmpty.textContent = !showSeasonal && localSeasonal.length
+        ? "Undated seasonal listings cannot be matched to a date. Choose All upcoming to see them."
+        : "No seasonal listings match this borough.";
+}
+
+function eventFeedUrl(today) {
+    const endExclusive = addDays(today, 30);
     const allowedTypes = publicEventTypes.map(type => "'" + type + "'").join(",");
     const nameChecks = featuredEventWords.map(word => "lower(event_name) like '%" + word + "%'").join(" or ");
-    const url = new URL(eventsFeed);
-    const boroughClause = borough ? " and event_borough = '" + borough.replace(/'/g, "''") + "'" : "";
+    const url = new URL("https://data.cityofnewyork.us/resource/tvpp-9vvx.json");
     url.search = new URLSearchParams({
         $select: "event_id,event_name,event_type,event_borough,event_location,start_date_time,end_date_time",
-        $where: "end_date_time >= '" + today + "T00:00:00' and start_date_time < '" +
-            endDay.toISOString().slice(0, 19) + "'" + boroughClause + " and (event_type in (" + allowedTypes +
+        $where: "end_date_time >= '" + today + "T00:00:00' and start_date_time < '" + endExclusive +
+            "T00:00:00' and (event_type in (" + allowedTypes +
             ") or (event_type in ('Special Event','Street Event') and (" + nameChecks + ")))",
         $order: "start_date_time,event_id",
         $limit: "5000"
@@ -68,164 +121,169 @@ function eventFeedUrl(today, borough) {
     return url;
 }
 
-function createCityEvent(row) {
-    const card = document.createElement("article");
-    card.className = "event-card";
-    const label = document.createElement("p");
-    label.className = "section-label";
-    const start = row.start_date_time.slice(0, 10);
-    const end = row.end_date_time.slice(0, 10);
-    const days = start === end ? [start] : [start, end];
-    for (const day of days) {
-        const time = document.createElement("time");
-        time.dateTime = day;
-        time.textContent = eventDateLabel.format(new Date(day + "T00:00:00Z"));
-        if (label.firstChild) label.append(" – ");
-        label.append(time);
+function normalizeBorough(borough) {
+    return borough === "Bronx" ? "The Bronx" : borough;
+}
+
+function groupPermits(rows) {
+    const groups = new Map();
+    for (const row of rows) {
+        if (typeof row?.event_name !== "string" || typeof row.event_borough !== "string" ||
+            typeof row.event_type !== "string" || !/^\d{4}-\d{2}-\d{2}T/.test(row.start_date_time) ||
+            !/^\d{4}-\d{2}-\d{2}T/.test(row.end_date_time)) continue;
+        const start = row.start_date_time.slice(0, 10);
+        const end = row.end_date_time.slice(0, 10);
+        const borough = normalizeBorough(row.event_borough);
+        if (!Number.isFinite(tripDateValue(start)) || !Number.isFinite(tripDateValue(end)) ||
+            end < start || !tripEventBoroughs.includes(borough) || !row.event_name.trim()) continue;
+        const location = typeof row.event_location === "string" ? row.event_location.trim() : "";
+        const key = [row.event_name.trim().toLowerCase(), borough, location.toLowerCase(), row.event_type].join("|");
+        if (!groups.has(key)) groups.set(key, {
+            name: row.event_name.trim(), borough, location, type: row.event_type, windows: []
+        });
+        const windows = groups.get(key).windows;
+        // Keep separate windows separate: a gap is not an approved permit period.
+        if (!windows.some(window => window.start === start && window.end === end)) windows.push({start, end});
     }
-    const title = document.createElement("h3");
-    title.textContent = row.event_name;
-    const place = document.createElement("p");
-    place.className = "event-location";
-    const borough = row.event_borough === "Bronx" ? "The Bronx" : row.event_borough;
-    place.textContent = borough + (row.event_location ? " · " + row.event_location : "");
-    const kind = document.createElement("p");
-    kind.className = "event-access";
-    kind.textContent = row.event_type;
-    const actions = document.createElement("div");
-    actions.className = "event-links";
-    const permitLink = document.createElement("a");
-    permitLink.className = "learn-more";
-    permitLink.href = "https://nyceventpermits.nyc.gov/cems/findevents";
-    permitLink.textContent = "Search city permits →";
-    actions.append(permitLink);
-    const caution = document.createElement("p");
-    caution.className = "event-access";
-    caution.textContent = "Permit window may include setup and breakdown. Confirm public dates with the organizer.";
-    card.append(label, title, place, kind, caution, actions);
+    return [...groups.values()].map(group => ({
+        ...group, windows: group.windows.sort((a, b) => a.start.localeCompare(b.start))
+    })).sort((a, b) => a.windows[0].start.localeCompare(b.windows[0].start) || a.name.localeCompare(b.name));
+}
+
+function makeNode(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+}
+
+function formatPermitDay(day) {
+    return permitDateLabel.format(new Date(tripDateValue(day)));
+}
+
+function createPermitCard(group, windows) {
+    const card = makeNode("article", "event-card permit-card");
+    const labels = windows.slice(0, 2).map(window => window.start === window.end
+        ? formatPermitDay(window.start) : formatPermitDay(window.start) + " – " + formatPermitDay(window.end));
+    if (windows.length > 2) labels.push("+" + (windows.length - 2) + " other windows");
+    const location = group.location ? group.borough + " · " + group.location : group.borough;
+    const link = makeNode("a", "learn-more", "Search city permits →");
+    link.href = "https://nyceventpermits.nyc.gov/cems/findevents";
+    card.append(
+        makeNode("p", "section-label", "Permit window: " + labels.join("; ")),
+        makeNode("h3", "", group.name),
+        makeNode("p", "event-location", location),
+        makeNode("p", "event-access", group.type),
+        link
+    );
     return card;
 }
 
-function renderCityEvents() {
-    const today = newYorkDay(new Date());
-    const matching = cityEvents.filter(row => row.end_date_time.slice(0, 10) >= today &&
-        (!boroughFilter.value || row.event_borough === boroughFilter.value));
-    liveCalendar.replaceChildren(...matching.slice(0, shownEvents).map(createCityEvent));
-    moreEvents.hidden = matching.length <= shownEvents;
-    moreEvents.textContent = boroughFilter.value ? `Show all ${matching.length} permit groups in ${boroughFilter.options[boroughFilter.selectedIndex].text}` : "Show more permit groups";
-    const updated = feedUpdatedAt ? " City data updated " + feedUpdatedLabel.format(feedUpdatedAt) + " ET." : "";
-    const checked = feedCheckedAt ? " Checked " + feedUpdatedLabel.format(feedCheckedAt) + " ET." : "";
-    const total = matching.length ? "Showing " + Math.min(shownEvents, matching.length) + " of " +
-        matching.length + " permit groups." : "No upcoming permit groups match this view.";
-    liveStatus.textContent = calendarFailed
-        ? "The city feed is temporarily unavailable. " +
-            (feedCheckedAt ? "Showing results from the last successful check." + checked + updated : "Featured events remain available above.")
-        : total + checked + updated;
+function renderPermits(today, range) {
+    if (permitLoading) return;
+    permitList.replaceChildren();
+    morePermits.hidden = true;
+    if (!permitGroups || !permitWindow) {
+        permitStatus.textContent = permitFailed
+            ? "The city permit feed is unavailable. Dated and seasonal listings remain available above."
+            : "Open this section to load the city permit feed.";
+        return;
+    }
+    const effective = {
+        start: range.start && range.start > permitWindow.start ? range.start : permitWindow.start,
+        end: range.end && range.end < permitWindow.end ? range.end : permitWindow.end,
+        invalid: range.invalid
+    };
+    if (effective.start < today) effective.start = today;
+    const matches = range.invalid || effective.start > effective.end ? [] : permitGroups
+        .filter(group => !boroughFilter.value || group.borough === boroughFilter.value)
+        .map(group => ({group, windows: group.windows.filter(window => overlaps(window.start, window.end, effective))}))
+        .filter(item => item.windows.length);
+    permitList.append(...matches.slice(0, shownPermits).map(({group, windows}) => createPermitCard(group, windows)));
+    morePermits.hidden = matches.length <= shownPermits;
+    morePermits.textContent = "Show more permit groups";
+    const checked = " Last checked " + permitCheckedLabel.format(permitCheckedAt) + " ET.";
+    const stale = permitFailed ? " Refresh failed; showing the last successful response." : "";
+    const limit = permitAtLimit ? " The feed reached its 5,000-row limit; results may be incomplete." : "";
+    const scope = boroughFilter.value ? " in " + boroughFilter.value : " across the city";
+    let message;
+    if (range.invalid) message = "Choose a date today or later to filter permit windows.";
+    else if (effective.start > effective.end) message = "The selected date is outside the feed's 30-day window.";
+    else if (!matches.length) message = "No returned permit groups match these filters" + scope + ".";
+    else message = "Showing " + Math.min(shownPermits, matches.length) + " of " + matches.length +
+        " returned permit groups" + scope + ".";
+    permitStatus.textContent = message + checked + stale + limit;
 }
 
-async function loadCityEvents() {
-    if (calendarLoading) return;
-    calendarLoading = true;
-    refreshEvents.disabled = true;
-    liveStatus.textContent = "Updating the city permit feed…";
+async function loadPermits() {
+    if (permitLoading) return;
     const today = newYorkDay(new Date());
-    markPastFeaturedEvents(today);
-    filterFeaturedEvents();
-    const requestedBorough = boroughFilter.value;
+    permitLoading = true;
+    refreshPermits.setAttribute("aria-disabled", "true");
+    permitList.setAttribute("aria-busy", "true");
+    permitStatus.textContent = "Loading the city permit feed…";
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 9000);
     try {
-        const response = await fetch(eventFeedUrl(today, requestedBorough), {signal: controller.signal, cache: "no-cache"});
-        if (!response.ok) throw new Error("City event feed unavailable");
+        const response = await fetch(eventFeedUrl(today), {signal: controller.signal, cache: "no-cache"});
+        if (!response.ok) throw new Error("City permit feed unavailable");
         const rows = await response.json();
-        if (!Array.isArray(rows)) throw new Error("Unexpected city event data");
-        const grouped = new Map();
-        rows.forEach(row => {
-            if (!row?.event_name || !row.event_borough || !row.event_type ||
-                !/^\d{4}-\d{2}-\d{2}T/.test(row.start_date_time) ||
-                !/^\d{4}-\d{2}-\d{2}T/.test(row.end_date_time)) return;
-            const key = [row.event_name.trim().toLowerCase(), row.event_borough, (row.event_location || "").trim().toLowerCase()].join("|");
-            const existing = grouped.get(key);
-            if (!existing) grouped.set(key, {...row});
-            else {
-                if (row.start_date_time < existing.start_date_time) existing.start_date_time = row.start_date_time;
-                if (row.end_date_time > existing.end_date_time) existing.end_date_time = row.end_date_time;
-            }
-        });
-        cityEvents = [...grouped.values()].sort((a, b) => a.start_date_time.localeCompare(b.start_date_time));
-        const modified = new Date(response.headers.get("Last-Modified") || "");
-        feedUpdatedAt = Number.isNaN(modified.getTime()) ? null : modified;
-        feedCheckedAt = new Date();
-        calendarFailed = false;
+        if (!Array.isArray(rows)) throw new Error("Unexpected city permit data");
+        permitGroups = groupPermits(rows);
+        permitWindow = {start: today, end: addDays(today, 29)};
+        permitCheckedAt = new Date();
+        permitAtLimit = rows.length >= 5000;
+        permitFailed = false;
     } catch {
-        calendarFailed = true;
+        permitFailed = true;
     } finally {
         clearTimeout(timeout);
-        calendarLoading = false;
-        refreshEvents.disabled = false;
-        if (requestedBorough !== boroughFilter.value) loadCityEvents();
-        else renderCityEvents();
+        permitLoading = false;
+        refreshPermits.removeAttribute("aria-disabled");
+        permitList.removeAttribute("aria-busy");
+        const now = newYorkDay(new Date());
+        renderPermits(now, selectedDateRange(now));
     }
 }
 
-function filterFeaturedEvents() {
-    const selected = boroughFilter.value === "Bronx" ? "The Bronx" : boroughFilter.value;
-    const cards = [...document.querySelectorAll("#featured-events-title ~ .event-grid .event-card")];
-    const dateView=document.getElementById('featured-date-view').value;
-    const chosen=document.getElementById('featured-date').value;
-    const today=newYorkDay(new Date());
-    const parts=today.split('-').map(Number);
-    const weekday=new Date(Date.UTC(parts[0],parts[1]-1,parts[2])).getUTCDay();
-    const saturdayOffset=weekday===0 ? -1 : (6-weekday+7)%7;
-    const saturday=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]+saturdayOffset));
-    const weekendStart=saturday.toISOString().slice(0,10);
-    const sunday=new Date(saturday.getTime()+86400000).toISOString().slice(0,10);
-    let visible = 0;
-    cards.forEach(card => {
-        const location = card.querySelector(".event-location")?.textContent || "";
-        const times=[...card.querySelectorAll('time[datetime]')];
-        const start=times[0]?.dateTime?.slice(0,10)||'';
-        const end=card.dataset.eventEnd||start;
-        const matchesDate=dateView==='today' ? start<=today&&end>=today
-            : dateView==='weekend' ? start<=sunday&&end>=weekendStart
-            : dateView==='date' ? !!chosen&&start<=chosen&&end>=chosen
-            : !start || end>=today;
-        card.hidden = !matchesDate || (!!selected && !location.includes(selected) && !location.includes("all five boroughs"));
-        if (!card.hidden) visible += 1;
-    });
-    document.getElementById("featured-event-count").textContent = `${visible} featured ${visible === 1 ? "event" : "events"}${selected ? ` for ${selected}` : " across the city"}`;
-    document.getElementById("featured-event-empty").hidden = visible > 0;
+function updateFilters() {
+    const today = newYorkDay(new Date());
+    dateInput.min = today;
+    dateInput.disabled = dateView.value !== "date";
+    dateInput.closest("label").hidden = dateInput.disabled;
+    if (!dateInput.disabled && !dateInput.value) dateInput.value = today;
+    const range = selectedDateRange(today);
+    renderCurated(today, range);
+    shownPermits = permitPageSize;
+    if (permitDisclosure.open || permitGroups) renderPermits(today, range);
+}
+
+function ensurePermits() {
+    const today = newYorkDay(new Date());
+    if (!permitGroups || permitWindow?.start !== today || !permitCheckedAt ||
+        Date.now() - permitCheckedAt.getTime() >= permitRefreshMs) loadPermits();
+    else renderPermits(today, selectedDateRange(today));
 }
 
 document.getElementById("live-event-controls").hidden = false;
 addFeaturedTripLinks(newYorkDay(new Date()));
-filterFeaturedEvents();
-boroughFilter.addEventListener("change", () => {
-    shownEvents = calendarPageSize;
-    filterFeaturedEvents();
-    loadCityEvents();
+updateFilters();
+boroughFilter.addEventListener("change", updateFilters);
+dateView.addEventListener("change", updateFilters);
+dateInput.addEventListener("change", updateFilters);
+permitDisclosure.addEventListener("toggle", () => { if (permitDisclosure.open) ensurePermits(); });
+refreshPermits.addEventListener("click", loadPermits);
+morePermits.addEventListener("click", () => {
+    const firstNew = shownPermits;
+    shownPermits += permitPageSize;
+    const today = newYorkDay(new Date());
+    renderPermits(today, selectedDateRange(today));
+    const title = permitList.children[firstNew]?.querySelector("h3");
+    if (title) { title.tabIndex = -1; title.focus(); }
 });
-const dateViewControl=document.getElementById('featured-date-view');
-const chosenDateControl=document.getElementById('featured-date');
-dateViewControl.addEventListener('change',()=>{chosenDateControl.disabled=dateViewControl.value!=='date';filterFeaturedEvents();});
-chosenDateControl.addEventListener('change',filterFeaturedEvents);
-refreshEvents.addEventListener("click", loadCityEvents);
-moreEvents.addEventListener("click", () => {
-    const firstNew = shownEvents;
-    shownEvents = boroughFilter.value ? cityEvents.length : shownEvents + calendarPageSize;
-    renderCityEvents();
-    const title = liveCalendar.children[firstNew]?.querySelector("h3");
-    if (title) {
-        title.tabIndex = -1;
-        title.focus();
-    }
-});
-setInterval(() => {
-    if (!document.hidden) loadCityEvents();
-}, calendarRefreshInterval);
 document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && (!feedCheckedAt || Date.now() - feedCheckedAt.getTime() >= calendarRefreshInterval)) {
-        loadCityEvents();
+    if (!document.hidden) {
+        updateFilters();
+        if (permitDisclosure.open) ensurePermits();
     }
 });
-loadCityEvents();
