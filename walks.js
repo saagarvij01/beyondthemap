@@ -297,7 +297,7 @@ window.NYC_SHORT_WALKS = [
             ["NYBG directions and entrances", "https://www.nybg.org/visit/how-to-get-here/"],
             ["NYBG visitor map", "https://www.nybg.org/visit/map/"],
             ["NYBG visit information", "https://www.nybg.org/visit/"],
-            ["Arthur Avenue neighborhood directory", "https://www.arthuravenuebronx.com/"],
+            ["NYC Economic Development Corporation: Arthur Avenue Market", "https://edc.nyc/arthur-avenue-market"],
             ["MTA Metro-North service", "https://www.mta.info/"]
         ]
     }
