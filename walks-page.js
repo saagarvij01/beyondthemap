@@ -274,7 +274,7 @@ function createOutingPicker() {
                 textNode("p", "outing-match-meta", `${walk.borough} · ${walk.routeLabel}`),
                 textNode("h4", "", walk.title),
                 textNode("p", "", `${interestSummary}Estimated time on outing: ${walk.duration}. Return travel: ${walk.returnTravel}.`),
-                textNode("p", "", walk.summary)
+                textNode("p", "", `Start: ${walk.start}`)
             );
             const actions = document.createElement("div");
             actions.className = "outing-match-actions";
@@ -354,6 +354,44 @@ function createNearbyHandoff(walk) {
 for (const walk of walks) {
     const article = document.createElement("article");
     article.className = "walk-card";
+    if (!selectedWalk) {
+        article.append(
+            textNode("p", "walk-meta", walk.borough),
+            textNode("h2", "", walk.title),
+            textNode("p", "walk-mode", walk.routeLabel),
+            textNode("p", "walk-duration", `Time on outing: ${walk.duration}. Return travel: ${walk.returnTravel}.`),
+            textNode("p", "walk-start", `Start: ${walk.start}`)
+        );
+        const stops = document.createElement("ol");
+        stops.className = "walk-comparison-stops";
+        stops.setAttribute("aria-label", "Stops in order");
+        for (const step of walk.steps) {
+            const place = window.NYC_PLACES.find(item => item.id === step.id);
+            if (!place) continue;
+            const item = document.createElement("li");
+            const link = textNode("a", "", place.name);
+            link.href = `map.html?place=${encodeURIComponent(place.id)}`;
+            link.setAttribute("aria-label", `View ${place.name} on the map`);
+            item.append(link);
+            stops.append(item);
+        }
+        article.append(textNode("p", "", "Stops in order:"), stops);
+        const actions = document.createElement("div");
+        actions.className = "walk-actions";
+        const detail = textNode("a", "", "See stops and directions →");
+        detail.href = `walk-${encodeURIComponent(walk.id)}.html`;
+        detail.setAttribute("aria-label", `See stops and directions for ${walk.borough}`);
+        const map = textNode("a", "", "Open route map →");
+        map.href = routeMapUrl(walk);
+        map.setAttribute("aria-label", `Open the ${walk.borough} route map`);
+        const plan = textNode("a", "", "Build into a trip →");
+        plan.href = `planner.html?walk=${encodeURIComponent(walk.id)}`;
+        plan.setAttribute("aria-label", `Build the ${walk.borough} outing into a trip`);
+        actions.append(detail, map, plan);
+        article.append(actions);
+        walkGrid.append(article);
+        continue;
+    }
     const localHighlight = {
         bronx: ["index.html#arthur-avenue-highlight", "See the Arthur Avenue highlight"],
         queens: ["index.html#queens-night-market-highlight", "See the Queens Night Market highlight"]

@@ -73,12 +73,19 @@ function renderGuidePlaces(type, containerId) {
             seasonal.textContent = "Seasonal listing. Confirm current dates.";
             practical.append(seasonal);
         }
-        const verified = document.createElement("p");
-        verified.className = "place-guide-checked";
-        verified.textContent = place.checkedAt
-            ? "Visitor details checked " + place.checkedAt + ". Recheck hours, menus, prices, and availability."
-            : "Current hours, menus, prices, and availability have not been independently checked.";
-        practical.append(verified);
+        if (type === "eat") {
+            const verified = document.createElement("p");
+            verified.className = "place-guide-checked";
+            verified.textContent = place.checkedAt
+                ? "Visitor details checked " + place.checkedAt + ". Recheck hours, menus, prices, and availability."
+                : "Current hours, menus, prices, and availability have not been independently checked.";
+            practical.append(verified);
+        } else if (place.checkedAt) {
+            const checked = document.createElement("p");
+            checked.className = "place-guide-checked";
+            checked.textContent = "Listing checked " + place.checkedAt + ".";
+            practical.append(checked);
+        }
 
         const actions = document.createElement("div");
         actions.className = "place-guide-actions";

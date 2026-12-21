@@ -3203,6 +3203,9 @@ footer .footer-links a:hover {
 
 .walks-grid--detail{grid-template-columns:minmax(0,1fr)}
 .walk-card{min-width:0}
+.walks-grid{scroll-margin-top:100px}
+.walk-comparison-stops{margin:.3rem 0 1rem;padding-left:1.5rem;line-height:1.6}
+.walk-comparison-stops li{padding:.1rem 0}
 .walk-summary{max-width:75ch}
 .walk-route-layout--detail{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);align-items:start;gap:1.25rem;margin-top:1rem}
 .walk-route-layout--detail .walk-stops{grid-column:1;grid-row:1;margin:0}
