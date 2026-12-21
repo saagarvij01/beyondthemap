@@ -67,12 +67,12 @@ function makeElement(tag, className, text) {
 }
 
 function getWalkRoute(id) {
-    return window.NYC_WALKS?.find(walk => walk.id === id) || null;
+    return window.NYC_ALL_WALKS?.find(walk => walk.id === id) || null;
 }
 
 function createWalkRouteReference(walk, edited = false) {
     const disclosure = makeElement("details", "planner-original-route");
-    const routeLabel = walk.routeType === "ferry-bus" ? "Original ferry and bus route" : "Original walking route";
+    const routeLabel = walk.shortVersion ? "Short version" : walk.routeType === "ferry-bus" ? "Original ferry and bus route" : "Original walking route";
     disclosure.append(makeElement("summary", "", `${routeLabel} · route notes and time budget`));
     const section = makeElement("section", "planner-pinned-walk");
     section.append(
@@ -963,7 +963,7 @@ document.getElementById('planner-share').addEventListener('click',async()=>{
     catch {window.prompt('Copy this plan link:',sharedPlanUrl());}
 });
 const incomingParams=new URLSearchParams(location.search);
-const incomingWalk=window.NYC_WALKS?.find(w=>w.id===incomingParams.get('walk'));
+const incomingWalk=getWalkRoute(incomingParams.get('walk'));
 if (incomingWalk) {
     plannerSettings.open=false;
     const entries=incomingWalk.steps.map(step=>plannerPlaces.find(p=>p.id===step.id)).filter(Boolean);

@@ -3144,6 +3144,7 @@ footer .footer-links a:hover {
 .map-route li{padding:.15rem 0;color:#f5f1e8}
 .map-route-stop{padding:.35rem .5rem;border:0;background:transparent;color:#ffe17a;font:inherit;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .map-route-stop:hover,.map-route-stop:focus-visible{color:#fff}
+.map-route-actions{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:.75rem}
 
 .planner-capacity-choice{margin-block:2rem;padding:clamp(22px,4vw,36px);border:1px solid var(--border);border-left:4px solid var(--gold);background:var(--surface-raised);scroll-margin-top:100px}
 .planner-capacity-choice .section-heading{margin:.4rem 0 .7rem;font-size:clamp(25px,3vw,36px)}
@@ -3204,6 +3205,9 @@ footer .footer-links a:hover {
 .walks-grid--detail{grid-template-columns:minmax(0,1fr)}
 .walk-card{min-width:0}
 .walks-grid{scroll-margin-top:100px}
+.outing-quick-links{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center}
+.short-outings{margin:2.5rem 0;scroll-margin-top:100px}
+.walk-version-link{display:inline-block;margin:.5rem 0;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .walk-comparison-stops{margin:.3rem 0 1rem;padding-left:1.5rem;line-height:1.6}
 .walk-comparison-stops li{padding:.1rem 0}
 .walk-summary{max-width:75ch}

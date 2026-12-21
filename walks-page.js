@@ -1,6 +1,6 @@
 const walkGrid = document.getElementById("walks-grid");
 const selectedWalk = document.body.dataset.walkId || new URLSearchParams(location.search).get("walk");
-const walks = selectedWalk ? window.NYC_WALKS.filter(walk => walk.id === selectedWalk) : window.NYC_WALKS;
+const walks = selectedWalk ? window.NYC_ALL_WALKS.filter(walk => walk.id === selectedWalk) : window.NYC_WALKS;
 if (!walks.length) walkGrid.textContent = "That walk was not found. Choose a route from the Explore page.";
 walkGrid.classList.toggle("walks-grid--detail", Boolean(selectedWalk));
 const outingSummary = document.querySelector(".outing-summary");
@@ -101,7 +101,9 @@ function legDirections(walk, step, index) {
     if (!place) return null;
     const url = new URL("https://www.google.com/maps/dir/");
     url.searchParams.set("api", "1");
-    if (index === 0 && walk.routeType === "ferry-bus" && walk.startPoint) {
+    if (index === 0 && walk.shortVersion) {
+        url.searchParams.set("origin", walk.startPoint ? `${walk.startPoint.lat},${walk.startPoint.lng}` : walk.start);
+    } else if (index === 0 && walk.routeType === "ferry-bus" && walk.startPoint) {
         url.searchParams.set("origin", `${walk.startPoint.lat},${walk.startPoint.lng}`);
     } else if (index > 0) {
         const previous = window.NYC_PLACES.find(item => item.id === walk.steps[index - 1].id);
@@ -112,7 +114,9 @@ function legDirections(walk, step, index) {
                 : walk.start;
         url.searchParams.set("origin", origin);
     }
-    url.searchParams.set("destination", `${place.lat},${place.lng}`);
+    if (walk.shortVersion && step.leg?.origin) url.searchParams.set("origin", step.leg.origin);
+    url.searchParams.set("destination", walk.shortVersion && step.leg?.destination
+        ? step.leg.destination : `${place.lat},${place.lng}`);
     url.searchParams.set("travelmode", step.leg?.travelMode || "walking");
     return url.href;
 }
@@ -121,6 +125,7 @@ function routeMapUrl(walk) {
     const url = new URL("map.html", location.href);
     url.searchParams.set("ids", walk.steps.map(step => step.id).join(","));
     url.searchParams.set("start", walk.startPoint?.label || walk.start);
+    url.searchParams.set("walk", walk.id);
     return url.href;
 }
 
@@ -240,7 +245,7 @@ function createOutingPicker() {
             status.textContent = "Choose at least one preference to narrow the outings.";
             return;
         }
-        const matches = walks
+        const matches = window.NYC_ALL_WALKS
             .map(walk => {
                 const routePlaces = walk.steps
                     .map(step => window.NYC_PLACES.find(place => place.id === step.id))
@@ -271,19 +276,23 @@ function createOutingPicker() {
                 ? `${matchingStops} listed ${matchingStops === 1 ? "stop matches" : "stops match"} your selected interests. `
                 : "";
             card.append(
-                textNode("p", "outing-match-meta", `${walk.borough} · ${walk.routeLabel}`),
+                textNode("p", "outing-match-meta", `${walk.borough} · ${walk.shortVersion ? "Short version" : "Full outing"} · ${walk.routeLabel}`),
                 textNode("h4", "", walk.title),
                 textNode("p", "", `${interestSummary}Estimated time on outing: ${walk.duration}. Return travel: ${walk.returnTravel}.`),
                 textNode("p", "", `Start: ${walk.start}`)
             );
+            if (walk.shortVersion) card.append(textNode("p", "", walk.durationScope));
             const actions = document.createElement("div");
             actions.className = "outing-match-actions";
             const route = textNode("a", "", "See stops and visitor details →");
             route.href = `walk-${encodeURIComponent(walk.id)}.html`;
+            route.setAttribute("aria-label", `See stops and visitor details for ${walk.title}`);
             const map = textNode("a", "", "Map this outing →");
             map.href = routeMapUrl(walk);
+            map.setAttribute("aria-label", `Map ${walk.title}`);
             const plan = textNode("a", "", "Add to trip planner →");
             plan.href = `planner.html?walk=${encodeURIComponent(walk.id)}`;
+            plan.setAttribute("aria-label", `Add ${walk.title} to the trip planner`);
             actions.append(route, map, plan);
             card.append(actions);
             return card;
@@ -296,6 +305,11 @@ function createOutingPicker() {
         results.replaceChildren();
         status.textContent = "Choose your preferences, then find matching outings.";
     });
+    const requestedTime = new URLSearchParams(location.search).get("time");
+    if (["3", "4.5", "5.5"].includes(requestedTime)) {
+        form.elements.time.value = requestedTime;
+        form.dispatchEvent(new Event("submit", {bubbles:true, cancelable:true}));
+    }
     return section;
 }
 
@@ -351,47 +365,53 @@ function createNearbyHandoff(walk) {
     return section;
 }
 
-for (const walk of walks) {
+function createComparisonCard(walk) {
     const article = document.createElement("article");
     article.className = "walk-card";
+    article.append(
+        textNode("p", "walk-meta", `${walk.borough}${walk.shortVersion ? " · Short version" : " · Full outing"}`),
+        textNode("h2", "", walk.title),
+        textNode("p", "walk-mode", walk.routeLabel),
+        textNode("p", "walk-duration", `Time on outing: ${walk.duration}. Return travel: ${walk.returnTravel}.`),
+        textNode("p", "walk-start", `Start: ${walk.start}`)
+    );
+    const stops = document.createElement("ol");
+    stops.className = "walk-comparison-stops";
+    stops.setAttribute("aria-label", "Stops in order");
+    for (const step of walk.steps) {
+        const place = window.NYC_PLACES.find(item => item.id === step.id);
+        if (!place) continue;
+        const item = document.createElement("li");
+        const link = textNode("a", "", place.name);
+        link.href = `map.html?place=${encodeURIComponent(place.id)}`;
+        link.setAttribute("aria-label", `View ${place.name} on the map`);
+        item.append(link);
+        stops.append(item);
+    }
+    article.append(textNode("p", "", "Stops in order:"), stops);
+    const actions = document.createElement("div");
+    actions.className = "walk-actions";
+    const detail = textNode("a", "", "See stops and directions →");
+    detail.href = `walk-${encodeURIComponent(walk.id)}.html`;
+    detail.setAttribute("aria-label", `See stops and directions for ${walk.title}${walk.shortVersion ? ", short version" : ""}`);
+    const map = textNode("a", "", "Open route map →");
+    map.href = routeMapUrl(walk);
+    map.setAttribute("aria-label", `Open the route map for ${walk.title}${walk.shortVersion ? ", short version" : ""}`);
+    const plan = textNode("a", "", "Build into a trip →");
+    plan.href = `planner.html?walk=${encodeURIComponent(walk.id)}`;
+    plan.setAttribute("aria-label", `Build ${walk.title}${walk.shortVersion ? ", short version," : ""} into a trip`);
+    actions.append(detail, map, plan);
+    article.append(actions);
+    return article;
+}
+
+for (const walk of walks) {
     if (!selectedWalk) {
-        article.append(
-            textNode("p", "walk-meta", walk.borough),
-            textNode("h2", "", walk.title),
-            textNode("p", "walk-mode", walk.routeLabel),
-            textNode("p", "walk-duration", `Time on outing: ${walk.duration}. Return travel: ${walk.returnTravel}.`),
-            textNode("p", "walk-start", `Start: ${walk.start}`)
-        );
-        const stops = document.createElement("ol");
-        stops.className = "walk-comparison-stops";
-        stops.setAttribute("aria-label", "Stops in order");
-        for (const step of walk.steps) {
-            const place = window.NYC_PLACES.find(item => item.id === step.id);
-            if (!place) continue;
-            const item = document.createElement("li");
-            const link = textNode("a", "", place.name);
-            link.href = `map.html?place=${encodeURIComponent(place.id)}`;
-            link.setAttribute("aria-label", `View ${place.name} on the map`);
-            item.append(link);
-            stops.append(item);
-        }
-        article.append(textNode("p", "", "Stops in order:"), stops);
-        const actions = document.createElement("div");
-        actions.className = "walk-actions";
-        const detail = textNode("a", "", "See stops and directions →");
-        detail.href = `walk-${encodeURIComponent(walk.id)}.html`;
-        detail.setAttribute("aria-label", `See stops and directions for ${walk.borough}`);
-        const map = textNode("a", "", "Open route map →");
-        map.href = routeMapUrl(walk);
-        map.setAttribute("aria-label", `Open the ${walk.borough} route map`);
-        const plan = textNode("a", "", "Build into a trip →");
-        plan.href = `planner.html?walk=${encodeURIComponent(walk.id)}`;
-        plan.setAttribute("aria-label", `Build the ${walk.borough} outing into a trip`);
-        actions.append(detail, map, plan);
-        article.append(actions);
-        walkGrid.append(article);
+        walkGrid.append(createComparisonCard(walk));
         continue;
     }
+    const article = document.createElement("article");
+    article.className = "walk-card";
     const localHighlight = {
         bronx: ["index.html#arthur-avenue-highlight", "See the Arthur Avenue highlight"],
         queens: ["index.html#queens-night-market-highlight", "See the Queens Night Market highlight"]
@@ -402,7 +422,7 @@ for (const walk of walks) {
         article.append(highlightsLink);
     }
     const heading = textNode("h2", "", outingSummary ? "Stops and directions" : walk.title);
-    const meta = textNode("p", "walk-meta", walk.borough);
+    const meta = textNode("p", "walk-meta", walk.shortVersion ? `${walk.borough} · Short version` : walk.borough);
     const mode = textNode("p", "walk-mode", walk.routeLabel);
     const duration = textNode("p", "walk-duration", `Time on outing: ${walk.duration}. Return travel: ${walk.returnTravel}.`);
     const summary = textNode("p", "walk-summary", walk.summary);
@@ -510,15 +530,16 @@ for (const walk of walks) {
         returnPlan.id = "outing-return";
         returnPlan.tabIndex = -1;
         const lastPlace = window.NYC_PLACES.find(item => item.id === walk.steps.at(-1).id);
-        const returnLink = textNode("a", "walk-leg-link", walk.routeType === "ferry-bus"
-            ? "Transit directions to Whitehall ↗" : "Directions back to the start ↗");
+        const returnLink = textNode("a", "walk-leg-link", walk.returnPoint
+            ? `Walk to ${walk.returnPoint} ↗`
+            : walk.routeType === "ferry-bus" ? "Transit directions to Whitehall ↗" : "Directions back to the start ↗");
         const returnUrl = new URL("https://www.google.com/maps/dir/");
         returnUrl.searchParams.set("api", "1");
         returnUrl.searchParams.set("origin", lastPlace ? `${lastPlace.lat},${lastPlace.lng}` : walk.steps.at(-1).id);
-        returnUrl.searchParams.set("destination", walk.startPoint
+        returnUrl.searchParams.set("destination", walk.returnPoint || (walk.startPoint
             ? `${walk.startPoint.lat},${walk.startPoint.lng}`
-            : walk.start);
-        returnUrl.searchParams.set("travelmode", "transit");
+            : walk.start));
+        returnUrl.searchParams.set("travelmode", walk.returnPoint ? "walking" : "transit");
         returnLink.href = returnUrl.href;
         returnLink.target = "_blank";
         returnLink.rel = "noopener noreferrer";
@@ -526,7 +547,7 @@ for (const walk of walks) {
     }
     const sources = document.createElement("p");
     sources.className = "walk-sources";
-    sources.append("Route references checked December 13, 2026: ");
+    sources.append(walk.shortVersion ? "Official visitor and transit references: " : "Route references checked December 13, 2026: ");
     walk.sources.forEach(([label, url], index) => {
         if (index) sources.append(" · ");
         const link = textNode("a", "", label);
@@ -536,6 +557,15 @@ for (const walk of walks) {
         sources.append(link);
     });
     article.append(meta, mode, heading, duration);
+    const related = walk.shortVersion
+        ? window.NYC_WALKS.find(item => item.id === walk.fullWalkId)
+        : window.NYC_SHORT_WALKS.find(item => item.fullWalkId === walk.id);
+    if (related) {
+        const link = textNode("a", "walk-version-link", walk.shortVersion
+            ? "See the full outing →" : "See the short version →");
+        link.href = `walk-${encodeURIComponent(related.id)}.html`;
+        article.append(link);
+    }
     if (!outingSummary) article.append(summary);
     article.append(start, routeLayout);
     if (nearby) article.append(nearby);
@@ -554,4 +584,28 @@ for (const walk of walks) {
     }
 }
 
-if (!selectedWalk) walkGrid.before(createOutingPicker());
+if (!selectedWalk) {
+    walkGrid.before(createOutingPicker());
+    const fullHeading = document.createElement("div");
+    fullHeading.className = "outing-list-heading";
+    const fullTitle = textNode("h2", "section-heading", "Full outings");
+    fullTitle.id = "full-outings-title";
+    walkGrid.setAttribute("role", "region");
+    walkGrid.setAttribute("aria-labelledby", fullTitle.id);
+    fullHeading.append(fullTitle);
+    const shortLink = textNode("a", "learn-more", "Browse short versions ↓");
+    shortLink.href = "#short-outings";
+    fullHeading.append(shortLink);
+    walkGrid.before(fullHeading);
+    const shortSection = document.createElement("section");
+    shortSection.id = "short-outings";
+    shortSection.className = "short-outings";
+    shortSection.setAttribute("aria-labelledby", "short-outings-title");
+    const heading = textNode("h2", "section-heading", "Short versions");
+    heading.id = "short-outings-title";
+    const cards = document.createElement("div");
+    cards.className = "walks-grid";
+    cards.append(...window.NYC_SHORT_WALKS.map(createComparisonCard));
+    shortSection.append(heading, textNode("p", "", "Focused outings for about three hours on the route. Travel to and from the starting area is extra."), cards);
+    walkGrid.after(shortSection);
+}

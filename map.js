@@ -328,7 +328,7 @@ document.getElementById("map-reset").addEventListener("click", () => {
     selectionReturnFocus = null;
     activeMapFilter = "all";
     focusedIds.clear();
-    const resetUrl = new URL(window.location.href); resetUrl.searchParams.delete("ids"); resetUrl.searchParams.delete("start"); history.replaceState(null, "", resetUrl);
+    const resetUrl = new URL(window.location.href); resetUrl.searchParams.delete("ids"); resetUrl.searchParams.delete("start"); resetUrl.searchParams.delete("walk"); history.replaceState(null, "", resetUrl);
     routePanel.hidden = true;
     routeStops.replaceChildren();
     mapSearch.value = "";
@@ -504,6 +504,17 @@ if (orderedIds.length) {
         item.append(button);
         routeStops.append(item);
     });
+    const walk = window.NYC_ALL_WALKS?.find(item => item.id === query.get("walk"));
+    if (walk && walk.steps.map(step => step.id).join(",") === orderedIds.join(",")) {
+        const actions = document.createElement("div");
+        actions.className = "map-route-actions";
+        const details = makeElement("a", "learn-more", "Return to outing details →");
+        details.href = `walk-${encodeURIComponent(walk.id)}.html`;
+        const plan = makeElement("a", "learn-more", "Build this outing into a trip →");
+        plan.href = `planner.html?walk=${encodeURIComponent(walk.id)}`;
+        actions.append(details, plan);
+        routePanel.append(actions);
+    }
 }
 
 const mapViewMap=document.getElementById('map-view-map');

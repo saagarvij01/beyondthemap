@@ -193,3 +193,122 @@ window.NYC_WALKS.forEach(walk => {
     const {minMinutes, maxMinutes, qualifier} = walk.timing;
     walk.duration = `about ${outingHours(minMinutes)}–${outingHours(maxMinutes)} hours${qualifier ? " " + qualifier : ""}`;
 });
+
+// Short versions have their own IDs so saved full outings keep their meaning.
+window.NYC_SHORT_WALKS = [
+    {
+        id: "manhattan-short", fullWalkId: "manhattan", shortVersion: true,
+        title: "Harbor to the Tenement Museum", borough: "Manhattan", routeType: "walking", routeLabel: "Walking route",
+        startPoint: {lat: 40.7033, lng: -74.017, label: "The Battery"},
+        start: "The Battery, near State Street and Battery Place",
+        timing: {minMinutes: 135, maxMinutes: 175},
+        returnTravel: "walk to nearby subway included; subway journey extra",
+        returnPoint: "Delancey St–Essex St subway station",
+        summary: "Follow the harbor and Wall Street to a reserved Tenement Museum tour. This short version skips the deli stop.",
+        timeBudget: [
+            {label: "The Battery and harbor views", time: "10–15 min"},
+            {label: "Walk to Federal Hall", time: "15–20 min"},
+            {label: "Federal Hall exterior", time: "10–15 min"},
+            {label: "Walk to the Tenement Museum", time: "20–25 min"},
+            {label: "Allow for tour check-in", time: "15 min"},
+            {label: "Guided apartment tour", time: "60–75 min"},
+            {label: "Walk to Delancey St–Essex St station", time: "5–10 min"}
+        ],
+        durationScope: "Includes the walks, exterior stops, check-in, a 60–75 minute tour and the walk to the subway. Book a tour first; subway travel to and from the outing is extra.",
+        steps: [
+            {id: "the-battery", tip: "Start with the harbor view at The Battery.", leg: {from: "State Street and Battery Place", mode: "Walk", time: "Within the first stop", instruction: "Enter The Battery near State Street and Battery Place."}},
+            {id: "federal-hall", tip: "View Federal Hall from the street; an interior visit is not included.", leg: {from: "The Battery", mode: "Walk", time: "15–20 minutes", instruction: "Walk north toward Wall Street and Nassau Street for Federal Hall."}},
+            {id: "tenement-museum", tip: "Go to the visitor center at 103 Orchard Street for your booked tour. Check the tour’s access information before booking.", leg: {from: "Federal Hall", mode: "Walk", time: "20–25 minutes", instruction: "Walk northeast toward Orchard Street. Allow time to check in before the tour."}}
+        ],
+        returnPlan: "After the tour, walk to Delancey St–Essex St station. Check MTA service for your onward journey.",
+        transit: "Check MTA service before traveling to The Battery or leaving the Lower East Side.",
+        access: "Tour access varies. Check the museum’s tour information and MTA station and elevator status for your needs.",
+        fallback: "If you cannot book a tour, view the museum exterior and use the time for a neighborhood walk. The tour estimate no longer applies.",
+        timingFact: "The museum lists 60–75 minutes for apartment tours. Other times are editorial walking and visit estimates; allow more time for delays.",
+        sources: [
+            ["The Battery directions", "https://www.thebattery.org/get-directions/"],
+            ["NPS Federal Hall directions", "https://www.nps.gov/feha/planyourvisit/directions.htm"],
+            ["Tenement Museum tours", "https://www.tenement.org/public-tours/"],
+            ["MTA service and accessibility", "https://www.mta.info/"]
+        ]
+    },
+    {
+        id: "queens-short", fullWalkId: "queens", shortVersion: true,
+        title: "Unisphere and Queens Museum", borough: "Queens", routeType: "walking", routeLabel: "Walking route",
+        startPoint: {lat: 40.7505, lng: -73.845, label: "Mets–Willets Point station"},
+        start: "Mets–Willets Point station on the 7 train",
+        timing: {minMinutes: 120, maxMinutes: 170},
+        returnTravel: "walk back to Mets–Willets Point included; train journeys extra",
+        returnPoint: "Mets–Willets Point station",
+        summary: "See the Unisphere and the Queens Museum’s Panorama, then walk back to the station. This version skips the garden and Flushing meal.",
+        timeBudget: [
+            {label: "Walk from station toward the Unisphere", time: "10–15 min"},
+            {label: "Unisphere and park", time: "20–25 min"},
+            {label: "Walk to Queens Museum", time: "5–10 min"},
+            {label: "Entry and orientation", time: "10–15 min"},
+            {label: "Museum visit", time: "45–60 min"},
+            {label: "Walk back to the station", time: "15–20 min"},
+            {label: "Extra time for crowds or entry", time: "15–25 min"}
+        ],
+        durationScope: "Includes the station walks, a focused museum visit and a buffer. Train travel to and from Mets–Willets Point is extra. Check museum opening and entry details first.",
+        steps: [
+            {id: "flushing-meadows", tip: "Follow the park path to the Unisphere.", leg: {from: "Mets–Willets Point station", destination: "Unisphere, Flushing Meadows Corona Park, Queens, NY", mode: "Walk", time: "10–15 minutes", instruction: "Take the boardwalk toward the park and follow the path by the tennis courts to the globe."}},
+            {id: "queens-museum", tip: "Focus on the Panorama if it is available; check entry and exhibits before leaving.", leg: {from: "The Unisphere", origin: "Unisphere, Flushing Meadows Corona Park, Queens, NY", mode: "Walk", time: "5–10 minutes", instruction: "Continue past the Unisphere to the Queens Museum entrance."}}
+        ],
+        returnPlan: "Retrace the park path to Mets–Willets Point station. Check MTA service before your onward train journey.",
+        transit: "Check current 7 train service and station access before traveling. The return walk is included; the train ride is not.",
+        access: "Park path conditions and museum access can vary. Check the museum’s visitor information and MTA elevator status.",
+        fallback: "If the museum is closed, explore the Unisphere and nearby park paths, then return to the station. The museum time is no longer needed.",
+        timingFact: "The museum advises allowing about 15 minutes to walk from either nearby subway station. Other times are editorial estimates.",
+        sources: [
+            ["Queens Museum visit and directions", "https://queensmuseum.org/visit/"],
+            ["NYC Parks: Unisphere", "https://nycgovparks.org/parks/flushing-meadows-corona-park/highlights/12761"],
+            ["MTA service and accessibility", "https://www.mta.info/"]
+        ]
+    },
+    {
+        id: "bronx-short", fullWalkId: "bronx", shortVersion: true,
+        title: "Garden and Arthur Avenue sampler", borough: "The Bronx", routeType: "walking", routeLabel: "Walking route",
+        startPoint: {lat: 40.8683, lng: -73.882, label: "Botanical Garden Station"},
+        start: "Botanical Garden Station, Metro-North",
+        timing: {minMinutes: 125, maxMinutes: 175},
+        returnTravel: "walk back to Botanical Garden Station included; train journeys extra",
+        returnPoint: "Botanical Garden Station, Bronx, NY",
+        summary: "Visit a small area of the garden, browse Arthur Avenue’s market, then walk back to the station. Skip the sit-down meal.",
+        timeBudget: [
+            {label: "Walk from station to garden entrance", time: "10–15 min"},
+            {label: "Explore a limited garden area", time: "45–60 min"},
+            {label: "Walk toward Arthur Avenue", time: "25–35 min"},
+            {label: "Browse the retail market", time: "15–20 min"},
+            {label: "Walk back to Botanical Garden Station", time: "25–35 min"},
+            {label: "Extra time for crossings or browsing", time: "5–10 min"}
+        ],
+        durationScope: "Includes local walks, a limited garden visit and market browsing. Metro-North travel and waiting to and from the station are extra; check admission and service first.",
+        steps: [
+            {id: "new-york-botanical-garden", tip: "Choose a small area near the entrance using the garden’s visitor map; check admission before going.", leg: {from: "Botanical Garden Station", destination: "NYBG Mosholu Entrance, 2950 Southern Boulevard, Bronx, NY", mode: "Walk", time: "10–15 minutes", instruction: "Follow the garden’s current directions from the station to the Mosholu Entrance."}},
+            {id: "arthur-avenue-market", tip: "Browse the indoor market in Belmont; check vendor hours. A meal is not included.", leg: {from: "New York Botanical Garden", origin: "New York Botanical Garden, 2900 Southern Boulevard, Bronx, NY", mode: "Walk", time: "25–35 minutes", instruction: "Use the garden map to return to the Southern Boulevard entrance, then follow public streets to Arthur Avenue Retail Market."}}
+        ],
+        returnPlan: "Walk back to Botanical Garden Station on public streets. Check Metro-North service and the route before leaving the market.",
+        transit: "The local walks are included. Check MTA Metro-North service for travel to and from the station.",
+        access: "The garden has varied terrain and street crossings. Check the garden’s access guide and MTA information for your needs.",
+        fallback: "If the garden is closed or a short visit does not suit you, start at the market and check individual vendor hours.",
+        timingFact: "NYBG identifies the station entrance on its map. Walking and visit times are editorial estimates for a small garden area.",
+        sources: [
+            ["NYBG directions and entrances", "https://www.nybg.org/visit/how-to-get-here/"],
+            ["NYBG visitor map", "https://www.nybg.org/visit/map/"],
+            ["NYBG visit information", "https://www.nybg.org/visit/"],
+            ["Arthur Avenue neighborhood directory", "https://www.arthuravenuebronx.com/"],
+            ["MTA Metro-North service", "https://www.mta.info/"]
+        ]
+    }
+];
+
+function shortTime(minutes) {
+    const hours = Math.floor(minutes / 60);
+    const remainder = minutes % 60;
+    return `${hours}h${remainder ? ` ${remainder}m` : ""}`;
+}
+window.NYC_SHORT_WALKS.forEach(walk => {
+    walk.duration = `about ${shortTime(walk.timing.minMinutes)}–${shortTime(walk.timing.maxMinutes)}`;
+});
+window.NYC_ALL_WALKS = [...window.NYC_WALKS, ...window.NYC_SHORT_WALKS];
