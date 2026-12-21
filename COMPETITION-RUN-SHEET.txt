@@ -1,0 +1,31 @@
+BEYOND THE MAP — TECHNICAL RUN SHEET
+
+LIVE SITE
+1. In the existing VS Code window, open the Command Palette
+   (Cmd+Shift+P on Mac; Ctrl+Shift+P on Windows).
+2. Choose “Browser: New Tab”. Enter https://beyondthemap.pages.dev/
+
+PREPARE THE BACKUP BEFORE THE EVENT
+1. Copy Beyond-the-Map-offline.zip onto the device. Extract the entire ZIP.
+   Keep the Beyond-the-Map folder and all its contents together.
+2. Open a terminal in the extracted Beyond-the-Map folder. Check that
+   Python 3 is installed: python3 --version (Mac/Linux) or py --version
+   (Windows). If it is missing, arrange an approved installation beforehand.
+3. Start the server from that folder:
+     Mac/Linux: python3 -m http.server 8000 --bind 127.0.0.1
+     Windows:   py -m http.server 8000 --bind 127.0.0.1
+4. Leave the terminal running. Open http://127.0.0.1:8000/ in a new
+   VS Code browser tab. If port 8000 is busy, use 8001 in both the
+   command and the address. Check the Brooklyn stops and trip planner.
+5. On the actual device, disconnect Wi-Fi briefly and reopen the local
+   address. Check the guide and planner, then reconnect Wi-Fi.
+
+IF THE LIVE SITE STOPS WORKING
+1. Switch to the local tab at http://127.0.0.1:8000/ (or the port used).
+   If the server is not running, start it with step 3 above.
+2. Open an outing, its stops, the trip planner or a place from the local
+   map list. Live map backgrounds may be unavailable; use the stop list.
+3. External directions, current transit/venue details and the city permit
+   feed need internet. Curated listings are local; confirm current dates
+   when connected. Shared plan links open the public site.
+4. After use, press Ctrl+C in the server terminal to stop it.

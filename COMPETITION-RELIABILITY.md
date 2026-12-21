@@ -1,5 +1,28 @@
 # Competition reliability checklist
 
+## Actual Wi-Fi disconnect check — December 20, 2026
+
+The ZIP was extracted outside the project and started with the documented
+`python3 -m http.server 8000 --bind 127.0.0.1` command. Wi-Fi was switched off;
+the public HTTPS probe failed with curl exit 6 (host could not be resolved).
+Wi-Fi was restored after the checks. All 17 requested local HTTP pages and
+assets returned 200, including the Brooklyn photo, scripts, fonts and map
+libraries. No package installation or internet connection was needed to start
+the server; Python 3 must already be installed.
+
+A fresh jsdom JavaScript/DOM check used the extracted files with its online
+flag set to false. This checked application behavior, not browser rendering.
+The homepage listed five outings; Brooklyn's photo returned a JPEG; its three
+stops and directions link were present. The planner showed three stops and
+Times Square details opened from the map list. The map showed its unavailable
+notice. Curated event listings remained; the city permit feed reported that it
+was unavailable. External directions and current information were not usable
+offline. The VS Code browser control connection closed during the attempted
+click-through, so a fresh visual browser session with Wi-Fi off remains
+unverified. Repeat the run sheet on the competition device.
+
+Use `COMPETITION-RUN-SHEET.txt` for the one-page technical steps.
+
 ## Device check
 
 - [ ] Extract the whole ZIP and open `index.html` on the device you will use.

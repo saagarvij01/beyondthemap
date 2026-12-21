@@ -1,30 +1,18 @@
-BEYOND THE MAP — LOCAL COPY
+BEYOND THE MAP — LOCAL BACKUP
 
-1. Extract the entire ZIP to a folder on your device. Keep the files and
-   folders together.
-2. Open index.html in your browser. No account or internet is
-   needed for the local guide and trip planner.
-3. Check the outing photos, stop lists, filters and planner on the device
-   before relying on the copy.
+1. Extract the entire ZIP. Keep all files and folders together.
+2. Open COMPETITION-RUN-SHEET.txt for the live URL, backup commands and
+   steps to switch if internet fails.
+3. Start the local server and open its address before the competition.
+   Keep the terminal running. The server needs Python 3, but no internet.
 
-Offline limits
-- Live map backgrounds are unavailable. Use the outing stop lists and place
-  index for locations; directions need an internet connection.
-- The city permit feed, current service, venue hours and external sources
-  require internet. Curated event listings remain available.
-- Most directory photos are hosted online. The local copy shows a labeled
-  illustration when a photo cannot load. The five outing photos are local.
-- Shared plan links open the public site and need internet to open.
+If local files are allowed in your browser, you can also open index.html
+directly. VS Code's integrated browser may reject files outside a trusted
+folder; use the local server in the run sheet if that happens.
 
-If your browser blocks local files (VS Code's integrated browser may reject
-files outside a trusted folder), open a terminal in the extracted folder
-and run one of these commands, if Python is installed:
+The local guide and planner work without internet. Live map backgrounds,
+external directions, current transit and venue information, and the city
+permit feed require internet. Curated event listings remain in the copy.
+Shared plan links open the public site and require internet.
 
-  macOS / Linux:  python3 -m http.server 8000 --bind 127.0.0.1
-  Windows:        py -m http.server 8000 --bind 127.0.0.1
-
-Then open http://127.0.0.1:8000/ in the browser. Stop the server with Ctrl+C.
-This server runs on the device and does not need internet. On a managed
-device, check with your adviser about permitted software and local files.
-
-See COMPETITION-RELIABILITY.md for the technical checks and limits.
+See COMPETITION-RELIABILITY.md for the test results and limits.
