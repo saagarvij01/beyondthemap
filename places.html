@@ -57,17 +57,32 @@
                         <button class="filter" data-place-filter="stay" aria-pressed="false">Stay</button>
                         <button class="filter" data-place-filter="shop" aria-pressed="false">Shop</button>
                     </div>
-                    <input type="search" class="search" id="place-search" placeholder="Search places..." aria-label="Search places">
+                    <input type="search" class="search" id="place-search" placeholder="Search places..." aria-label="Search places" autocomplete="off">
                 </div>
                 <div class="filter-row">
                     <label class="filter-field" for="place-borough">Borough<select id="place-borough"><option value="">Everything</option><option value="Manhattan">Manhattan</option><option value="Brooklyn">Brooklyn</option><option value="Queens">Queens</option><option value="The Bronx">The Bronx</option><option value="Staten Island">Staten Island</option></select></label>
                     <label class="filter-field" for="place-area">Area<select id="place-area"><option value="">Every area</option></select></label>
                     <label class="filter-field" for="place-kind">Kind of place<select id="place-kind"><option value="">Every kind</option></select></label>
                 </div>
-                <p id="place-count" aria-live="polite"></p>
+                <h2 id="places-results-heading" class="places-results-heading" tabindex="-1">Places results</h2>
+                <p id="place-count" role="status" aria-live="polite" aria-atomic="true"></p>
                 <div class="place-index-grid" id="places-index"></div>
                 <p id="places-empty" hidden>No places match that search. Try another name, neighborhood, or type.</p>
                 <button id="places-clear" class="filter" type="button" hidden>Clear search and filters</button>
+                <nav id="places-pagination" class="places-pagination" aria-label="Places result pages" hidden>
+                    <div class="places-page-controls">
+                        <button id="places-previous" class="filter" type="button" aria-controls="places-index">← Previous</button>
+                        <div id="places-page-numbers" class="places-page-numbers"></div>
+                        <button id="places-next" class="filter" type="button" aria-controls="places-index">Next →</button>
+                    </div>
+                    <form id="places-page-form" class="places-page-form" novalidate>
+                        <label for="places-page-input">Go to page</label>
+                        <input id="places-page-input" type="number" inputmode="numeric" min="1" step="1" required aria-describedby="places-page-help places-page-error">
+                        <button class="filter" type="submit">Go</button>
+                        <p id="places-page-help" class="places-page-help"></p>
+                        <p id="places-page-error" class="places-page-error" role="alert" hidden></p>
+                    </form>
+                </nav>
             </div>
         </section>
     </main>

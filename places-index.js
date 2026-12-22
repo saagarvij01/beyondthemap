@@ -18,13 +18,19 @@ const placeCategoryLabels = {
     stay:"Stay"
 };
 let selectedPlaceType = "all";
-let visiblePlaceCount = 24;
-const loadMorePlaces = document.createElement("button");
-loadMorePlaces.type = "button";
-loadMorePlaces.className = "filter place-index-more";
-loadMorePlaces.textContent = "Load 24 more places";
-loadMorePlaces.setAttribute("aria-controls", "places-index");
-placeIndex.after(loadMorePlaces);
+const placesPerPage = 24;
+let currentPlacePage = 1;
+let placePageCount = 0;
+let searchEntryActive = false;
+const resultsHeading = document.getElementById("places-results-heading");
+const pagination = document.getElementById("places-pagination");
+const previousPage = document.getElementById("places-previous");
+const nextPage = document.getElementById("places-next");
+const pageNumbers = document.getElementById("places-page-numbers");
+const pageForm = document.getElementById("places-page-form");
+const pageInput = document.getElementById("places-page-input");
+const pageHelp = document.getElementById("places-page-help");
+const pageError = document.getElementById("places-page-error");
 const searchAliases = {"moma":"moma", "museum of modern art":"moma", "statue of libery":"statue-of-liberty"};
 const placeBorough = document.getElementById("place-borough");
 const placeArea = document.getElementById("place-area");
@@ -55,6 +61,7 @@ document.getElementById("places-total").textContent = String(window.NYC_PLACES.f
 function createPlaceCard(place) {
     const card = document.createElement("article");
     card.className = `place-index-card place-index-card--${place.type}`;
+    card.id = `place-card-${place.id}`;
 
     const image = document.createElement("img");
     image.className = "place-index-image";
@@ -155,6 +162,14 @@ function createPlaceCard(place) {
     if (verified) card.append(verified);
     if (category.textContent.toLowerCase() !== type.textContent.toLowerCase()) card.append(category);
     card.append(actions, photoByline);
+    card.querySelectorAll("a").forEach((link, index) => {
+        link.addEventListener("click", event => {
+            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            try {
+                history.replaceState({...history.state, placeReturn: {id: place.id, linkIndex: index}}, "", location.href);
+            } catch { /* Pagination still works when history is unavailable. */ }
+        });
+    });
     return card;
 }
 
@@ -178,10 +193,16 @@ function renderPlaceIndex() {
         return typeMatches && (!placeKind.value || place.category === placeKind.value) && (!placeBorough.value || place.borough === placeBorough.value) && (!placeArea.value || place.neighborhood === placeArea.value) && (freeMuseums ? place.freeAdmission && place.category === "museums" : searchText.includes(resolvedQuery));
     });
 
-    placeIndex.replaceChildren(...filteredPlaces.slice(0, visiblePlaceCount).map(createPlaceCard));
-    loadMorePlaces.hidden = filteredPlaces.length <= visiblePlaceCount;
-    loadMorePlaces.textContent = `Load ${Math.min(24, Math.max(0, filteredPlaces.length - visiblePlaceCount))} more places`;
-    placeCount.textContent = `Showing ${Math.min(visiblePlaceCount, filteredPlaces.length)} of ${filteredPlaces.length} matching places`;
+    placePageCount = Math.ceil(filteredPlaces.length / placesPerPage);
+    if (currentPlacePage < 1 || currentPlacePage > placePageCount) currentPlacePage = 1;
+    const start = (currentPlacePage - 1) * placesPerPage;
+    const end = Math.min(start + placesPerPage, filteredPlaces.length);
+    placeIndex.replaceChildren(...filteredPlaces.slice(start, end).map(createPlaceCard));
+    const noun = filteredPlaces.length === 1 ? "place" : "places";
+    const range = filteredPlaces.length ? (start + 1 === end ? `${end}` : `${start + 1}–${end}`) : "0";
+    placeCount.textContent = `Showing ${range} of ${filteredPlaces.length} ${noun}` +
+        (placePageCount ? ` · Page ${currentPlacePage} of ${placePageCount}` : "");
+    renderPlacePagination();
     placesEmpty.hidden = filteredPlaces.length > 0;
     document.getElementById("places-clear").hidden =
         !placeSearch.value.trim() && !placeBorough.value && !placeArea.value && !placeKind.value && selectedPlaceType === "all";
@@ -190,31 +211,123 @@ function renderPlaceIndex() {
         : "No places match. Clear the search or choose Everything for borough and area.";
 }
 
-loadMorePlaces.addEventListener("click", () => {
-    const firstNew = visiblePlaceCount;
-    visiblePlaceCount += 24;
-    renderPlaceIndex();
-    const heading = placeIndex.children[firstNew]?.querySelector("h2");
-    if (heading) {
-        heading.tabIndex = -1;
-        heading.focus();
+function renderPlacePagination() {
+    pagination.hidden = placePageCount <= 1;
+    previousPage.disabled = currentPlacePage <= 1;
+    nextPage.disabled = currentPlacePage >= placePageCount;
+    pageInput.max = String(Math.max(1, placePageCount));
+    pageInput.value = String(currentPlacePage);
+    pageHelp.textContent = `Enter a page from 1 to ${Math.max(1, placePageCount)}.`;
+    clearPageError();
+    pageNumbers.replaceChildren();
+    if (placePageCount <= 1) return;
+
+    // Keep the first and last pages visible, with neighbors around the current page.
+    const pages = new Set([1, placePageCount]);
+    for (let n = Math.max(1, currentPlacePage - 1); n <= Math.min(placePageCount, currentPlacePage + 1); n++) pages.add(n);
+    if (currentPlacePage <= 2) pages.add(3);
+    if (currentPlacePage >= placePageCount - 1) pages.add(placePageCount - 2);
+    let last = 0;
+    [...pages].filter(n => n >= 1 && n <= placePageCount).sort((a, b) => a - b).forEach(n => {
+        if (last && n - last > 1) {
+            const gap = document.createElement("span");
+            gap.className = "places-page-gap";
+            gap.textContent = "…";
+            gap.setAttribute("aria-hidden", "true");
+            pageNumbers.append(gap);
+        }
+        const item = document.createElement(n === currentPlacePage ? "span" : "button");
+        item.className = "places-page-number";
+        item.textContent = String(n);
+        if (n === currentPlacePage) {
+            item.setAttribute("aria-current", "page");
+            item.setAttribute("aria-label", `Page ${n}, current page`);
+        } else {
+            item.type = "button";
+            item.setAttribute("aria-label", `Go to page ${n}`);
+            item.setAttribute("aria-controls", "places-index");
+            item.addEventListener("click", () => goToPlacePage(n));
+        }
+        pageNumbers.append(item);
+        last = n;
+    });
+}
+
+function clearPageError() {
+    pageError.hidden = true;
+    pageError.textContent = "";
+    pageInput.removeAttribute("aria-invalid");
+}
+
+function writePlaceUrl(mode) {
+    const url = new URL(location.href);
+    const values = {q:placeSearch.value, type:selectedPlaceType === "all" ? "" : selectedPlaceType,
+        borough:placeBorough.value, area:placeArea.value, kind:placeKind.value,
+        page:currentPlacePage === 1 ? "" : String(currentPlacePage)};
+    for (const [key, value] of Object.entries(values)) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
     }
+    if (url.href === location.href) return;
+    try {
+        history[mode === "replace" ? "replaceState" : "pushState"]({places: true}, "", url);
+    } catch { /* The directory remains usable if history is unavailable. */ }
+}
+
+function goToPlacePage(page) {
+    if (!Number.isSafeInteger(page) || page < 1 || page > placePageCount) return;
+    searchEntryActive = false;
+    if (page !== currentPlacePage) {
+        currentPlacePage = page;
+        writePlaceUrl("push");
+        renderPlaceIndex();
+    }
+    resultsHeading.focus({preventScroll:true});
+    resultsHeading.scrollIntoView({block:"start", behavior:"instant"});
+}
+
+previousPage.addEventListener("click", () => goToPlacePage(currentPlacePage - 1));
+nextPage.addEventListener("click", () => goToPlacePage(currentPlacePage + 1));
+pageInput.addEventListener("input", clearPageError);
+pageForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const value = pageInput.value.trim();
+    const page = Number(value);
+    if (!/^\d+$/.test(value) || !Number.isSafeInteger(page) || page < 1 || page > placePageCount) {
+        pageError.textContent = `Enter a whole page number from 1 to ${placePageCount}.`;
+        pageError.hidden = false;
+        pageInput.setAttribute("aria-invalid", "true");
+        pageInput.focus();
+        return;
+    }
+    goToPlacePage(page);
 });
+
+function filtersChanged(mode = "push") {
+    currentPlacePage = 1;
+    renderPlaceIndex();
+    writePlaceUrl(mode);
+}
+
+function selectPlaceType(type) {
+    selectedPlaceType = type;
+    updatePlaceKinds();
+    placeFilters.forEach(button => {
+        const active = button.dataset.placeFilter === type;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+    });
+}
+
 document.getElementById("places-clear").addEventListener("click", () => {
     placeSearch.value = "";
     placeBorough.value = "";
     placeArea.value = "";
     updatePlaceAreas();
-    selectedPlaceType = "all";
     placeKind.value = "";
-    updatePlaceKinds();
-    visiblePlaceCount = 24;
-    placeFilters.forEach(button => {
-        const active = button.dataset.placeFilter === "all";
-        button.classList.toggle("active", active);
-        button.setAttribute("aria-pressed", String(active));
-    });
-    renderPlaceIndex();
+    selectPlaceType("all");
+    searchEntryActive = false;
+    filtersChanged();
     placeSearch.focus();
 });
 
@@ -226,22 +339,51 @@ placeFilters.forEach(button => {
     button.textContent = `${placeTypeLabels[type] || "All"} (${count})`;
 
     button.addEventListener("click", () => {
-        visiblePlaceCount = 24;
-        selectedPlaceType = type;
-        updatePlaceKinds();
-        placeFilters.forEach(filter => {
-            const isSelected = filter === button;
-            filter.classList.toggle("active", isSelected);
-            filter.setAttribute("aria-pressed", String(isSelected));
-        });
-        renderPlaceIndex();
+        searchEntryActive = false;
+        selectPlaceType(type);
+        filtersChanged();
     });
 });
 
-placeSearch.addEventListener("input", () => { visiblePlaceCount = 24; renderPlaceIndex(); });
-placeBorough.addEventListener("change", () => { visiblePlaceCount = 24; updatePlaceAreas(); renderPlaceIndex(); });
-placeArea.addEventListener("change", () => { visiblePlaceCount = 24; renderPlaceIndex(); });
-placeKind.addEventListener("change", () => { visiblePlaceCount = 24; renderPlaceIndex(); });
-updatePlaceAreas();
-updatePlaceKinds();
-renderPlaceIndex();
+placeSearch.addEventListener("input", () => {
+    filtersChanged(searchEntryActive ? "replace" : "push");
+    searchEntryActive = true;
+});
+placeSearch.addEventListener("blur", () => { searchEntryActive = false; });
+placeBorough.addEventListener("change", () => { searchEntryActive = false; updatePlaceAreas(); filtersChanged(); });
+placeArea.addEventListener("change", () => { searchEntryActive = false; filtersChanged(); });
+placeKind.addEventListener("change", () => { searchEntryActive = false; filtersChanged(); });
+
+function restorePlacesFromUrl() {
+    const params = new URLSearchParams(location.search);
+    placeSearch.value = params.get("q") || "";
+    const type = params.get("type");
+    selectPlaceType(["visit", "eat", "stay", "shop"].includes(type) ? type : "all");
+    const borough = params.get("borough") || "";
+    placeBorough.value = [...placeBorough.options].some(option => option.value === borough) ? borough : "";
+    updatePlaceAreas();
+    const area = params.get("area") || "";
+    placeArea.value = [...placeArea.options].some(option => option.value === area) ? area : "";
+    const kind = params.get("kind") || "";
+    placeKind.value = [...placeKind.options].some(option => option.value === kind) ? kind : "";
+    const page = params.get("page") || "1";
+    currentPlacePage = /^\d+$/.test(page) && Number.isSafeInteger(Number(page)) ? Number(page) : 1;
+    searchEntryActive = false;
+    renderPlaceIndex();
+}
+
+window.addEventListener("popstate", () => setTimeout(restorePlacesFromUrl, 0));
+window.addEventListener("pageshow", event => {
+    const navigation = performance.getEntriesByType?.("navigation")[0];
+    const saved = history.state?.placeReturn;
+    if ((!event.persisted && navigation?.type !== "back_forward") || !saved) return;
+    requestAnimationFrame(() => {
+        const card = document.getElementById(`place-card-${saved.id}`);
+        const link = card?.querySelectorAll("a")[saved.linkIndex];
+        if (!link) return;
+        link.focus({preventScroll:true});
+        const rect = link.getBoundingClientRect();
+        if (rect.top < 0 || rect.bottom > window.innerHeight) link.scrollIntoView({block:"nearest", behavior:"instant"});
+    });
+});
+restorePlacesFromUrl();
