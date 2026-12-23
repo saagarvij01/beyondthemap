@@ -12,7 +12,7 @@
 .collection-card-summary, .collection-card-cost { color: #b8c7d8; line-height: 1.5; }
 .collection-card-cost { font-size: .9rem; }
 .collection-card-body .walk-actions { margin-top: auto; padding-top: .7rem; }
-.collection-filters { display: flex; align-items: end; flex-wrap: wrap; gap: .8rem; margin-block: 1.2rem; padding: 1rem; border: 1px solid #38506e; border-radius: 12px; background: #172b49; }
+.collection-filters { display: flex; align-items: end; flex-wrap: wrap; gap: .8rem; margin-block: 1.2rem; padding: 1rem; border: 1px solid #38506e; border-radius: 12px; background: #142454; }
 .collection-filters label { display: grid; gap: .35rem; flex: 1 1 150px; color: #f5f1e8; font-weight: 600; min-width: 0; }
 .collection-filters select { width: 100%; min-height: 44px; padding: .5rem; font: inherit; color: #f5f1e8; background: #0c1930; border: 1px solid #38506e; border-radius: 6px; }
 .collection-filters button, .collection-empty button { min-height: 44px; }
