@@ -589,5 +589,17 @@ for (const walk of walks) {
 
 if (!selectedWalk && !collectionDetail) {
     walkGrid.className = "outing-collection";
-    walkGrid.replaceChildren(...createCollectionBrowser());
+    const showCollection = () => walkGrid.replaceChildren(...createCollectionBrowser());
+    if (window.NYC_OUTING_QUERY) {
+        showCollection();
+    } else {
+        // Older cached HTML may not include the shared query script.
+        const queryScript = document.createElement("script");
+        queryScript.src = "outing-query.js";
+        queryScript.onload = showCollection;
+        queryScript.onerror = () => {
+            walkGrid.textContent = "The outing filters could not load. Refresh the page to try again.";
+        };
+        document.head.append(queryScript);
+    }
 }

@@ -19,6 +19,7 @@ The local browser checks used VS Code's built-in browser (Code 1.151.1, Chromium
 | Medium | Planner progress could point past the end of a restored plan; malformed place/outing links had no clear recovery. | Clamp progress to actual stops and meal, reject non-day dates in shared data, and offer a clear recovery message for invalid links. |
 | Medium | A mobile map detail could reopen after closing while a cluster zoom or popup was still in flight. | Select on marker clicks, ignore stale zoom callbacks and close stale popups. Return focus to the previous list control when details close. |
 | Medium | The collection had a fixed count and little guidance before many similar cards. Filters were lost on return. | Generate totals, separate short versions, add clear reset/empty states and restore filters from the URL. Give the next actions distinct, responsive controls. |
+| Medium | A published collection response still contained the previous HTML while new scripts were available. The old page lacked the new count element and query script. | Load the query script when older HTML omits it, and update the count only when its element exists. |
 | Low | A missing page had no project-specific recovery path. Some listings had no explicit explanation for their illustrated fallback. | Add a branded 404 with links to Home, Outings and Places; record fallback reasons for the remaining three listings. |
 
 No critical issue was confirmed in the checks performed. Map marker clustering already exists and uses a bundled library; the list remains available if tiles fail. The dense Manhattan map is still best explored with the borough filter and cluster zoom. Marker entrance precision and all external venue facts were not independently field verified.
@@ -79,6 +80,8 @@ The VS Code browser ran 159 initial checks: the page sweep at 320, 390, 768, 128
 The directory was stepped through all eight pages at 390 and 1280 pixels: 188 active cards and no broken images in either run. A filtered Manhattan page was restored with browser Back and Forward. The matcher, directory invalid input and empty state, and planner removal, undo and sharing were exercised at 390 and 1280 pixels. An image failure loaded the labeled illustration; a delayed image loaded after about 275 ms with a simulated 250 ms server delay. Map and event feed failure notices were tested with the browser's online flag and fetch disabled. This was not a real slow network or a physical disconnect.
 
 The mobile map close race was reproduced in the targeted test, then fixed and retested at 320, 390, 768 and 1280 pixels. Marker selection and direct place links also passed at 390 and 1280 pixels. Tab navigation was checked in the built-in browser on the outing collection. The 640 and 720 pixel layouts also had no horizontal overflow, as an approximation of a 1280/1440 pixel screen at 200% zoom.
+
+An older collection HTML response was also tested with the new scripts at 390 and 1280 pixels. The collection filters and time matcher rendered and returned results.
 
 One local 1280 pixel navigation timing sample, in milliseconds to DOMContentLoaded:
 

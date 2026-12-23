@@ -102,7 +102,8 @@ function createCollectionBrowser() {
             else url.searchParams.delete("browse_" + name);
         }
         try { history.replaceState(history.state, "", url); } catch { /* Local files may restrict history. */ }
-        document.getElementById("outing-total").textContent =
+        const total = document.getElementById("outing-total");
+        if (total) total.textContent =
             window.NYC_WALKS.length + " full outings · " + window.NYC_SHORT_WALKS.length + " short versions";
         featured.hidden = filtered;
         shortSection.hidden = filtered;
