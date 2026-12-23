@@ -37,3 +37,23 @@
 
 .outing-photo .outing-cover-image figcaption { display: block; line-height: 1.5; }
 .outing-cover-title { display: block; color: #f5f1e8; }
+
+/* Put the next decision beside the collection introduction, with room for wrapped labels. */
+.collection-intro > p { max-width: 64ch; }
+.collection-jumps { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.2rem; }
+.collection-jumps a {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px;
+  padding: .55rem .85rem; border: 1px solid #38506e; border-radius: 6px;
+  color: #f5f1e8; background: #172b49; text-decoration: none; line-height: 1.35;
+}
+.collection-jumps a:first-child { background: #f2c94c; border-color: #f2c94c; color: #0c1930; font-weight: 700; }
+.collection-jumps a:hover { text-decoration: underline; }
+.collection-jumps a:focus-visible { outline: 3px solid #f5f1e8; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .collection-jumps { display: grid; grid-template-columns: 1fr; }
+  .collection-jumps a { justify-content: space-between; }
+}
+@media print { .collection-jumps { display: none; } }
+nav.collection-jumps { justify-content: flex-start; max-width: none; padding: 0; }
+
+.short-outings[hidden] { display: none; }

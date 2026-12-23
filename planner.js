@@ -103,6 +103,7 @@ function createWalkRouteReference(walk, edited = false) {
             budget.append(item);
         });
         section.append(budget, makeElement("p", "", walk.durationScope));
+        if (walk.budgetRounding) section.append(makeElement("p", "", walk.budgetRounding));
     }
     if (walk.returnPlan) section.append(makeElement("p", "planner-walk-return", `Return: ${walk.returnPlan}`));
     const links = makeElement("div", "planner-walk-links");
@@ -315,11 +316,14 @@ function directionsToStop(plan, places, index, walk, edited) {
 
     const previous = places[index - 1];
     const originalStep = !edited && walk?.steps.find(step => step.id === destination.id);
-    if (originalStep?.leg?.url && walk.steps.indexOf(originalStep) > 0) return originalStep.leg.url;
+    if (originalStep?.leg?.url) return originalStep.leg.url;
+    if (walk?.shortVersion && originalStep?.leg?.destination) url.searchParams.set("destination", originalStep.leg.destination);
     const routePosition = originalStep ? walk.steps.indexOf(originalStep) : -1;
-    if (previous) {
+    if (originalStep?.leg?.origin) {
+        url.searchParams.set("origin", originalStep.leg.origin);
+    } else if (previous) {
         url.searchParams.set("origin", `${previous.lat},${previous.lng}`);
-    } else if (walk?.routeType === "ferry-bus" && walk.startPoint) {
+    } else if (["ferry-bus", "mixed"].includes(walk?.routeType) && walk.startPoint) {
         url.searchParams.set("origin", `${walk.startPoint.lat},${walk.startPoint.lng}`);
     } else if (routePosition > 0) {
         const previousStep = walk.steps[routePosition - 1];
@@ -442,7 +446,7 @@ function createNextStop(plan, places, walk, edited, dayIndex) {
         next.append(makeElement("p", "planner-directions-note", "Google Maps is a cross-check; follow the named ferry or bus instruction above and confirm service and fares."));
     }
     const isFerryLeg = String(originalStep?.leg?.mode || "").toLowerCase().includes("ferry");
-    const isTrailMap = Boolean(originalStep?.leg?.url && walk.steps.indexOf(originalStep) > 0);
+    const isTrailMap = Boolean(originalStep?.leg?.url);
     const directionsLabel = isTrailMap ? "Open official trail map ↗" : isFerryLeg ? "Staten Island Ferry directions ↗" : "Directions to next stop ↗";
     const directions = makeElement("a", "planner-next-directions", directionsLabel);
     directions.href = directionsToStop(plan, places, index, walk, edited);
@@ -801,9 +805,12 @@ function decorateEditableDays() {
             links.append(boroughChoice);
         }
         if (!plan.event && places.length > 1) {
-            const modes = walk?.routeType === "ferry-bus"
-                ? [["Transit directions between these stops ↗", "transit"]]
-                : [["Walking directions between these stops ↗", "walking"], ["Transit directions between these stops ↗", "transit"]];
+            // Generic street directions cannot describe a woodland trail or a named ferry leg.
+            const hasSpecialLeg = walk?.steps.some(step => step.leg?.url || /ferry|bus|trail|transit|train/i.test(step.leg?.mode || ""));
+            const modes = hasSpecialLeg ? [] : [
+                ["Walking directions between these stops ↗", "walking"],
+                ["Transit directions between these stops ↗", "transit"]
+            ];
             for (const [label, mode] of modes) {
                 const directions=directionsFor(places,mode);
                 if (!directions) continue;
@@ -942,7 +949,7 @@ function readSharedTrip(saved) {
             place?.type === "visit" || (savedWalk?.collection && place && savedWalk.steps.some(step => step.id === place.id)));
         const meal = lookup(day.meal);
         const date = typeof day.date === "number" && Number.isFinite(day.date) &&
-            !Number.isNaN(new Date(day.date).getTime()) ? day.date : null;
+            day.date % millisecondsPerDay === 0 && !Number.isNaN(new Date(day.date).getTime()) ? day.date : null;
         const event = readTripEvent(new URLSearchParams({event: JSON.stringify(day.event)}), "0001-01-01");
         return {
             borough: day.borough,
@@ -954,7 +961,7 @@ function readSharedTrip(saved) {
             custom: day.custom === true,
             walkId: getWalkRoute(day.walkId)?.id || null,
             nextStopIndex: Number.isInteger(day.nextStopIndex) && day.nextStopIndex >= 0
-                ? Math.min(day.nextStopIndex, stops.length + 1) : 0
+                ? Math.min(day.nextStopIndex, stops.length + Number(meal?.type === "eat")) : 0
         };
     });
     return {
@@ -986,6 +993,11 @@ if (incomingWalk) {
     plannerSettings.open=false;
     const place=plannerPlaces.find(p=>p.id===incomingParams.get('place')&&p.status!=='closed');
     if(place){currentTrip={plans:[{borough:place.borough,stops:place.type==='visit'?[place]:[],meal:place.type==='eat'?place:null,date:null,event:null,expanded:false}],stayOptions:[],requestedStops:null};document.getElementById('planner-summary').textContent='Start with this place. Add or replace stops using the controls below.';renderCurrentTrip();}
+    else {document.getElementById('planner-summary').textContent='That place was not found. Choose a place or build a new plan below.';plannerResults.hidden=false;plannerSettings.open=true;}
+} else if (incomingParams.has('walk')) {
+    document.getElementById('planner-summary').textContent='That outing was not found. Choose an outing or build a new plan below.';
+    plannerResults.hidden=false;
+    plannerSettings.open=true;
 } else if (incomingParams.has('plan')) {
     plannerSettings.open=false;
     try {

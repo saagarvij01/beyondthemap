@@ -1,2 +1,71 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Twenty curated New York City outings with ordered stops, estimated legs, transit guidance, and maps."><title>NYC Outing Collection | Beyond the Map</title><link rel="canonical" href="https://beyondthemap.pages.dev/walks"><meta property="og:title" content="NYC outing collection | Beyond the Map"><meta property="og:description" content="Choose a walking route or a ferry, bus, and walking outing, with stop-by-stop directions."><meta property="og:type" content="website"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="outing-collection.css"><script defer src="navigation.js"></script><script defer src="place-images.js"></script><script defer src="photo-credits.js"></script><script defer src="places.js"></script><script defer src="walks.js"></script><script defer src="outing-collection.js"></script><script defer src="map-tiles.js"></script><script defer src="outing-browser.js"></script><script defer src="walks-page.js"></script></head><body><a class="skip-link" href="#main">Skip to content</a><header><nav aria-label="Main navigation"><a href="index.html" class="logo">beyond<span>the</span>map.</a><button class="nav-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="nav-toggle-text">Menu</span></button><ul class="nav-links" id="navigation"><li><a href="index.html">Home</a></li><li><a href="walks.html" aria-current="page">Outings</a></li><li><a href="places.html">Places</a></li><li><a href="explore.html">Explore</a></li><li><a href="events.html">Events &amp; Festivals</a></li><li><a href="map.html">Map</a></li><li><a href="planner.html">Trip Planner</a></li></ul></nav></header><main id="main" class="container guide-page"><div class="guide-page-heading"><div class="section-label">Five boroughs · 20 outings</div><h1 class="section-heading">NYC outing collection.</h1><p>Compare signature routes and neighborhood outings across the five boroughs. Open an outing for stop-by-stop timing and directions. Check current transit, opening hours, and access before leaving. <a href="#all-outings">Browse all 20 outings and filters →</a> · <a href="?time=3#day-picker">Find options for about three hours →</a></p></div><div id="walks-grid" class="walks-grid"></div></main><footer><div class="footer-top"><div><a href="index.html" class="logo">beyond<span>the</span>map.</a><p>A five-borough NYC visitor guide.</p></div><div class="footer-links"><a href="explore.html">Explore</a><a href="planner.html">Trip Planner</a><a href="sources.html">Sources &amp; Photo Credits</a></div></div><p class="copyright">&copy; <span id="year"></span> Beyond the Map. A student project.</p></footer><script src="site.js"></script></body></html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Curated New York City outings with ordered stops, estimated legs, transit guidance, and maps.">
+    <title>NYC Outing Collection | Beyond the Map</title>
+    <link rel="canonical" href="https://beyondthemap.pages.dev/walks">
+    <meta property="og:title" content="NYC outing collection | Beyond the Map">
+    <meta property="og:description" content="Compare walking and transit outings with stop-by-stop directions.">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="outing-collection.css">
+    <script defer src="navigation.js"></script>
+    <script defer src="place-images.js"></script>
+    <script defer src="photo-credits.js"></script>
+    <script defer src="places.js"></script>
+    <script defer src="walks.js"></script>
+    <script defer src="outing-collection.js"></script>
+    <script defer src="map-tiles.js"></script>
+    <script defer src="outing-query.js"></script>
+    <script defer src="outing-browser.js"></script>
+    <script defer src="walks-page.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header>
+        <nav aria-label="Main navigation">
+            <a href="index.html" class="logo">beyond<span>the</span>map.</a>
+            <button class="nav-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu">
+                <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="nav-toggle-text">Menu</span>
+            </button>
+            <ul class="nav-links" id="navigation">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="walks.html" aria-current="page">Outings</a></li>
+                <li><a href="places.html">Places</a></li>
+                <li><a href="explore.html">Explore</a></li>
+                <li><a href="events.html">Events &amp; Festivals</a></li>
+                <li><a href="map.html">Map</a></li>
+                <li><a href="planner.html">Trip Planner</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main" class="container guide-page">
+        <div class="guide-page-heading collection-intro">
+            <div class="section-label">Five boroughs · <span id="outing-total">Outing collection</span></div>
+            <h1 class="section-heading">NYC outing collection.</h1>
+            <p>Compare borough routes by time, travel and stops. Open an outing for its starting point, directions and return guidance.</p>
+            <nav class="collection-jumps" aria-label="Find an outing">
+                <a href="?time=3#day-picker">Find a three-hour outing <span aria-hidden="true">↓</span></a>
+                <a href="#all-outings">Browse with filters <span aria-hidden="true">↓</span></a>
+                <a href="#short-outings">See short versions <span aria-hidden="true">↓</span></a>
+            </nav>
+        </div>
+        <div id="walks-grid" class="walks-grid"></div>
+    </main>
+    <footer>
+        <div class="footer-top">
+            <div><a href="index.html" class="logo">beyond<span>the</span>map.</a><p>A five-borough NYC visitor guide.</p></div>
+            <div class="footer-links">
+                <a href="explore.html">Explore</a>
+                <a href="planner.html">Trip Planner</a>
+                <a href="sources.html">Sources &amp; Photo Credits</a>
+            </div>
+        </div>
+        <p class="copyright">&copy; <span id="year"></span> Beyond the Map. A student project.</p>
+    </footer>
+    <script src="site.js"></script>
+</body>
+</html>

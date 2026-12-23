@@ -52,6 +52,7 @@ function createCollectionBrowser() {
     const options = [
         ["borough", "Borough", [["", "All boroughs"], ...["Manhattan","Brooklyn","Queens","The Bronx","Staten Island"].map(x => [x,x])]],
         ["interest", "Interest", [["","All interests"],["art","Art & museums"],["history","History"],["food","Food"],["outdoors","Parks & outdoors"],["views","Views"],["family","Families"],["architecture","Architecture"],["indoors","Mostly indoors"],["shopping","Shopping"]]],
+        ["mode", "Travel included", [["","Any travel"],["walk","Walking between stops"],["transit","Transit included"],["ferry","Ferry included"],["trail","Trail route"]]],
         ["duration", "Time available", [["","Any duration"],["120","Up to 2 hours"],["180","Up to 3 hours"],["270","Up to 4½ hours"],["330","Up to 5½ hours"]]],
         ["cost", "Cost considerations", [["","Any cost"],["free-space","No paid stop planned"],["paid-possible","Paid stops or purchases may apply"]]]
     ];
@@ -79,26 +80,6 @@ function createCollectionBrowser() {
     empty.append(textNode("p", "", "No outings match these filters. Try a wider time limit or reset your choices."));
     const clear = textNode("button", "filter", "Reset filters");
     clear.type = "button"; clear.addEventListener("click", () => form.reset()); empty.append(clear);
-    function render() {
-        const data = new FormData(form);
-        const borough = data.get("borough"), interest = data.get("interest");
-        const duration = Number(data.get("duration")) || Infinity, cost = data.get("cost");
-        const filtered = Boolean(borough || interest || duration !== Infinity || cost);
-        const matches = window.NYC_WALKS.filter(w =>
-            (!borough || w.borough === borough) && (!interest || w.interests.includes(interest)) &&
-            w.timing.maxMinutes <= duration && (!cost || w.costBand === cost));
-        featured.hidden = filtered;
-        const shown = filtered ? matches : matches.filter(w => !w.signature);
-        grid.replaceChildren(...shown.map(createComparisonCard));
-        status.textContent = matches.length + (matches.length === 1 ? " outing" : " outings") +
-            (filtered ? " match your filters." : " in the collection · signatures shown above.");
-        empty.hidden = matches.length > 0;
-    }
-    form.addEventListener("submit", event => event.preventDefault());
-    form.addEventListener("change", render);
-    form.addEventListener("reset", () => setTimeout(render, 0));
-    browser.append(heading, textNode("p", "", "Filters use the longer time estimate. Costs refer to planned stops; travel to and from the outing is extra."), form, status, grid, empty);
-    render();
     const shortSection = document.createElement("section");
     shortSection.id = "short-outings"; shortSection.className = "short-outings";
     const shortHeading = textNode("h2", "section-heading", "Short versions");
@@ -106,5 +87,40 @@ function createCollectionBrowser() {
     shortCards.className = "collection-grid";
     shortCards.append(...window.NYC_SHORT_WALKS.map(createComparisonCard));
     shortSection.append(shortHeading, textNode("p", "", "Focused versions of three signature outings. Travel to and from the start is extra."), shortCards);
-    return [featured, browser, createOutingPicker(), shortSection];
+    function render() {
+        const data = new FormData(form);
+        const borough = data.get("borough"), interest = data.get("interest");
+        const duration = Number(data.get("duration")) || null, cost = data.get("cost"), mode = data.get("mode");
+        const filtered = Boolean(borough || interest || duration || cost || mode);
+        const matches = window.NYC_ALL_WALKS.filter(w => window.NYC_OUTING_QUERY.matches(w, {
+            borough, interests: interest ? [interest] : [], minutes: duration, cost, mode
+        }));
+        const url = new URL(location.href);
+        for (const name of ["borough", "interest", "duration", "cost", "mode"]) {
+            const value = data.get(name);
+            if (value) url.searchParams.set("browse_" + name, value);
+            else url.searchParams.delete("browse_" + name);
+        }
+        try { history.replaceState(history.state, "", url); } catch { /* Local files may restrict history. */ }
+        document.getElementById("outing-total").textContent =
+            window.NYC_WALKS.length + " full outings · " + window.NYC_SHORT_WALKS.length + " short versions";
+        featured.hidden = filtered;
+        shortSection.hidden = filtered;
+        const shown = filtered ? matches : matches.filter(w => !w.signature && !w.shortVersion);
+        grid.replaceChildren(...shown.map(createComparisonCard));
+        status.textContent = matches.length + (matches.length === 1 ? " outing" : " outings") +
+            (filtered ? " match your filters, including short versions." : " total, including short versions · signatures shown above.");
+        empty.hidden = matches.length > 0;
+    }
+    for (const name of ["borough", "interest", "duration", "cost", "mode"]) {
+        const value = new URLSearchParams(location.search).get("browse_" + name);
+        const field = form.elements.namedItem(name);
+        if (value && [...field.options].some(option => option.value === value)) field.value = value;
+    }
+    form.addEventListener("submit", event => event.preventDefault());
+    form.addEventListener("change", render);
+    form.addEventListener("reset", () => setTimeout(render, 0));
+    browser.append(heading, textNode("p", "", "Filters use the longer time estimate. Costs refer to planned stops; travel to and from the outing is extra."), form, status, grid, empty);
+    render();
+    return [featured, createOutingPicker(), browser, shortSection];
 }

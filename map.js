@@ -227,6 +227,8 @@ function createMapEntry(place) {
 
         if (markerLayer.zoomToShowLayer) {
             markerLayer.zoomToShowLayer(marker, () => {
+                // A delayed cluster zoom must not reopen a closed or changed selection.
+                if (selectedPlaceId !== place.id) return;
                 cityMap.setView(marker.getLatLng(), 16);
                 marker.openPopup();
             });
@@ -410,12 +412,21 @@ if (typeof L === "undefined") {
         planLink.href = "planner.html?place=" + encodeURIComponent(place.id);
         popup.append(planLink);
         marker.bindPopup(popup);
-        marker.on("popupopen", () => {
+        marker.on("click", () => {
             selectPlace(place, true, marker.getElement());
             const url = new URL(window.location.href);
             url.searchParams.set("place", place.id);
             history.replaceState(null, "", url);
             if (mobileMap.matches) cityMap.closePopup();
+        });
+        marker.on("popupopen", () => {
+            // Programmatic popups can arrive after a visitor closes the detail panel.
+            // A marker click selects the place separately.
+            if (selectedPlaceId !== place.id) {
+                queueMicrotask(() => {
+                    if (selectedPlaceId !== place.id) marker.closePopup();
+                });
+            } else if (mobileMap.matches) cityMap.closePopup();
         });
         markerById.set(place.id, marker);
     });
@@ -442,6 +453,7 @@ if (targetPlace && cityMap) {
         const marker = markerById.get(place.id);
         if (markerLayer.zoomToShowLayer) {
             markerLayer.zoomToShowLayer(marker, () => {
+                if (selectedPlaceId !== place.id) return;
                 cityMap.setView(marker.getLatLng(), 16);
                 marker.openPopup();
                 if (mobileMap.matches) mapElement.scrollIntoView({block: "start"});
@@ -485,6 +497,7 @@ if (orderedIds.length) {
             if (!cityMap || !marker) return;
             if (markerLayer.zoomToShowLayer) {
                 markerLayer.zoomToShowLayer(marker, () => {
+                    if (selectedPlaceId !== place.id) return;
                     cityMap.setView(marker.getLatLng(), 16);
                     marker.openPopup();
                     if (mobileMap.matches) mapElement.scrollIntoView({block: "start"});

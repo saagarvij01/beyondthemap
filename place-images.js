@@ -1512,6 +1512,9 @@ window.NYC_VERIFIED_PLACE_IMAGES = {
 };
 
 window.NYC_PLACE_PHOTO_FALLBACKS = {
+    "ovelias": "No verified reusable photograph is recorded for this restaurant.",
+    "high-rock-park": "No verified reusable photograph is recorded for this park.",
+    "greenbelt-nature-center": "No verified reusable photograph is recorded for this nature center.",
     "1-hotel-central-park": "The previous image showed Bow Bridge, not the hotel.",
     "ace-hotel-brooklyn": "The previous image showed an intersection, not the hotel.",
     "archer-hotel-new-york": "The previous image showed Bryant Park.",

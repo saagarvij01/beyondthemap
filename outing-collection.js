@@ -284,4 +284,11 @@ const signatureDetails = {
 for (const walk of window.NYC_WALKS) {
   if (signatureDetails[walk.id]) Object.assign(walk, signatureDetails[walk.id], {signature:true});
 }
+for (const walk of window.NYC_SHORT_WALKS) {
+    const original = window.NYC_WALKS.find(route => route.id === walk.fullWalkId);
+    // Short versions have their own stops; do not inherit interests from omitted stops.
+    walk.interests = [...new Set(walk.steps.flatMap(step =>
+        window.NYC_PLACES.find(place => place.id === step.id)?.interests || []))].filter(tag => tag !== "indoors");
+    walk.costBand = original?.costBand || "paid-possible";
+}
 window.NYC_ALL_WALKS = [...window.NYC_WALKS, ...window.NYC_SHORT_WALKS];

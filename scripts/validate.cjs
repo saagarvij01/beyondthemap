@@ -1,0 +1,164 @@
+// Run with Node.js: node scripts/validate.cjs
+// No network or third-party packages are needed.
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const root = path.resolve(__dirname, "..");
+const read = file => fs.readFileSync(path.join(root, file), "utf8");
+const failures = [];
+const check = (condition, message) => { if (!condition) failures.push(message); };
+const files = fs.readdirSync(root);
+const context = vm.createContext({window:{}, URL, URLSearchParams, console, Intl, Date, Set, Map});
+for (const file of ["place-images.js", "photo-credits.js", "places.js", "walks.js", "outing-collection.js", "outing-query.js"]) {
+    vm.runInContext(read(file), context, {filename:file});
+}
+const {NYC_PLACES:places, NYC_ALL_WALKS:walks, NYC_VERIFIED_PLACE_IMAGES:images,
+    NYC_PHOTO_CREDITS:credits, NYC_OUTING_QUERY:query} = context.window;
+const byId = new Map(places.map(p => [p.id, p]));
+check(byId.size === places.length, "Duplicate place IDs");
+check(new Set(walks.map(w => w.id)).size === walks.length, "Duplicate outing IDs");
+for (const place of places) {
+    check(Number.isFinite(place.lat) && Number.isFinite(place.lng) &&
+        place.lat > 40 && place.lat < 42 && place.lng < -73 && place.lng > -75, "Invalid coordinates: " + place.id);
+    check(Boolean(images[place.id] || context.window.NYC_PLACE_PHOTO_FALLBACKS[place.id]),
+        "Missing photo or fallback explanation: " + place.id);
+}
+for (const [id, image] of Object.entries(images)) {
+    check(byId.has(id), "Photo for unknown place: " + id);
+    check(Boolean(credits[id]?.credit && credits[id]?.license && credits[id]?.licenseUrl && image.source && image.title),
+        "Incomplete photo credit: " + id);
+    for (const file of [image.url, image.small]) {
+        check(Boolean(file && fs.existsSync(path.join(root, file))), "Missing photo: " + id + " " + file);
+    }
+}
+for (const walk of walks) {
+    check(walk.steps.length > 0 && new Set(walk.steps.map(s => s.id)).size === walk.steps.length, "Empty or repeated stops: " + walk.id);
+    check(byId.has(walk.coverId || walk.steps[0]?.id), "Missing cover place: " + walk.id);
+    for (const step of walk.steps) {
+        check(byId.has(step.id), "Missing stop: " + walk.id + " / " + step.id);
+        check(Boolean(step.leg?.mode && step.leg?.instruction && step.leg?.time), "Incomplete leg: " + walk.id + " / " + step.id);
+        if (step.leg?.mode === "Trail") check(/^https:\/\/.*nycgovparks\.org\//.test(step.leg.url || ""),
+            "Trail without official map: " + walk.id);
+    }
+    const t = walk.timing;
+    check(Number.isFinite(t?.minMinutes) && t.minMinutes > 0 && t.maxMinutes >= t.minMinutes,
+        "Invalid time: " + walk.id);
+    check(Boolean(walk.returnPlan && walk.returnTravel && walk.durationScope), "Missing return or scope: " + walk.id);
+    // Signature estimates round up to half hours; other routes sum exactly.
+    const budget = (walk.timeBudget || []).map(s => {
+        const m = /^(\d+)(?:–(\d+))? min$/.exec(s.time);
+        return m ? [+m[1], +(m[2] || m[1])] : null;
+    });
+    check(budget.length > 0 && budget.every(Boolean), "Unrecognized budget: " + walk.id);
+    if (budget.every(Boolean)) {
+        const lo = budget.reduce((n, x) => n + x[0], 0), hi = budget.reduce((n, x) => n + x[1], 0);
+        const expectedLo = walk.signature ? Math.ceil(lo / 30) * 30 : lo;
+        const expectedHi = walk.signature ? Math.ceil(hi / 30) * 30 : hi;
+        check(expectedLo === t.minMinutes && expectedHi === t.maxMinutes,
+            "Budget mismatch: " + walk.id + " (" + lo + "–" + hi + " vs " + t.minMinutes + "–" + t.maxMinutes + ")");
+    }
+    check(query.matches(walk, {borough:walk.borough, minutes:t.maxMinutes}), "Exact time filter failed: " + walk.id);
+    check(!query.matches(walk, {minutes:t.maxMinutes - 1}), "Time ceiling failed: " + walk.id);
+}
+let linkCount = 0;
+const htmlFiles = files.filter(f => f.endsWith(".html"));
+const htmlIds = new Map(htmlFiles.map(file => [file,
+    new Set([...read(file).matchAll(/\sid=["']([^"']+)["']/g)].map(m => m[1]))]));
+// These IDs are inserted by the route, collection and credit renderers.
+const dynamicAnchors = new Set(["outing-stops", "outing-map", "outing-time-budget", "outing-return",
+    "day-picker", "all-outings", "short-outings", "credits-manhattan", "credits-brooklyn",
+    "credits-queens", "credits-the-bronx", "credits-staten-island"]);
+for (const file of htmlFiles) {
+    const html = read(file);
+    const ids = [...html.matchAll(/\sid=["']([^"']+)["']/g)].map(m => m[1]);
+    check(ids.length === new Set(ids).size, "Duplicate HTML ID: " + file);
+    for (const match of html.matchAll(/\s(?:href|src)=["']([^"']+)["']/g)) {
+        const ref = match[1].replace(/&amp;/g, "&");
+        if (/^(?:[a-z]+:|\/\/|#)/i.test(ref)) continue;
+        const target = decodeURIComponent(ref.split(/[?#]/)[0]);
+        if (!target) continue;
+        linkCount++;
+        check(fs.existsSync(target.startsWith("/") ? path.join(root, target.slice(1)) : path.resolve(root, path.dirname(file), target)), "Broken local reference: " + file + " → " + ref);
+    }
+    for (const match of html.matchAll(/<a\b[^>]*\shref=["']([^"']*#[^"']+)["']/gi)) {
+        const ref = match[1].replace(/&amp;/g, "&");
+        const url = new URL(ref, "https://local.test/" + file);
+        if (url.origin !== "https://local.test") continue;
+        const target = decodeURIComponent(url.pathname.slice(1));
+        const anchor = decodeURIComponent(url.hash.slice(1));
+        if (htmlIds.has(target)) check(htmlIds.get(target).has(anchor) || dynamicAnchors.has(anchor) ||
+            (target === "sources.html" && byId.has(anchor)), "Broken anchor: " + file + " → " + ref);
+    }
+}
+for (const file of files.filter(f => f.endsWith(".js"))) {
+    try { new vm.Script(read(file), {filename:file}); }
+    catch (e) { failures.push("JavaScript syntax: " + file + ": " + e.message); }
+}
+// Exercise the real planner in a minimal DOM. This checks data generation, not rendering.
+const nodes = new Map();
+const element = () => ({addEventListener(){}, setCustomValidity(){}, focus(){}, scrollIntoView(){},
+    classList:{add(){},remove(){},toggle(){}}, append(){}, replaceChildren(){}, dataset:{}, style:{}});
+const document = {getElementById(id) { if (!nodes.has(id)) nodes.set(id, element()); return nodes.get(id); },
+    createElement:element};
+const location = {search:"", href:"https://example.test/planner.html"};
+const planner = vm.createContext({window:{...context.window, location}, document, location,
+    URL, URLSearchParams, Intl, Date, Set, Map, console});
+vm.runInContext(read("trip-events.js"), planner, {filename:"trip-events.js"});
+vm.runInContext(read("planner.js"), planner, {filename:"planner.js"});
+let plansTested = 0;
+for (const days of [1,2,3]) for (const borough of ["any","Manhattan","Brooklyn","Queens","The Bronx","Staten Island"])
+for (const pace of ["easy","balanced","full"]) for (const budget of ["value","moderate","premium"])
+for (const interests of [[],["art","history"],["food","outdoors"]]) {
+    const form = new URLSearchParams({days, borough, pace, budget, boroughMode:"stay", tripStart:"2027-04-01"});
+    interests.forEach(x => form.append("interest", x));
+    planner.testForm = form;
+    const trip = vm.runInContext("buildTrip(testForm)", planner);
+    check(trip.plans.length === days, "Wrong day count: " + form);
+    const used = new Set();
+    for (const day of trip.plans) {
+        const stops = [...day.stops, ...(day.meal ? [day.meal] : [])];
+        check(stops.length <= ({easy:2,balanced:3,full:4})[pace], "Pace exceeded: " + form);
+        for (const place of stops) {
+            check(!used.has(place.id), "Duplicate generated stop: " + form + " / " + place.id);
+            used.add(place.id);
+            check(borough === "any" || place.borough === borough, "Wrong borough: " + form);
+        }
+    }
+    plansTested++;
+}
+for (const walk of walks) {
+    const entries = walk.steps.map(s => byId.get(s.id));
+    const stops = walk.collection ? entries : entries.filter(p => p.type === "visit");
+    const meal = walk.collection ? null : entries.find(p => p.type === "eat");
+    planner.saved = {v:2, plans:[{borough:walk.borough, walkId:walk.id,
+        stops:stops.map(p => p.id), meal:meal?.id, nextStopIndex:0}], stays:[]};
+    const trip = vm.runInContext("readSharedTrip(saved)", planner);
+    const day = trip.plans[0];
+    check(!vm.runInContext("isWalkPlanEdited", planner)(day, walk), "Shared route changed: " + walk.id);
+}
+const event = {name:"Test event", start:"2027-04-02", end:"2027-04-02", selectedDate:"2027-04-02",
+    borough:"Queens", anchorId:"queens-museum", source:"https://example.org/event", location:"Queens Museum"};
+for (const pace of ["easy","balanced","full"]) {
+    const form = new URLSearchParams({days:"3", borough:"Manhattan", pace, budget:"premium", boroughMode:"stay",
+        tripStart:"2027-04-01", eventDate:"2027-04-02"});
+    planner.testForm = form; planner.testEvent = event;
+    const trip = vm.runInContext("buildTrip(testForm, testEvent)", planner);
+    check(trip.plans[1].event?.name === event.name && trip.plans[1].borough === "Queens", "Event missing: " + pace);
+    check(trip.plans[1].stops.length + Number(Boolean(trip.plans[1].meal)) + 1 <=
+        ({easy:2,balanced:3,full:4})[pace], "Event exceeds pace: " + pace);
+}
+for (const saved of [null, {}, {v:2,plans:[]}, {v:2,plans:[{borough:"Unknown",stops:[]}]}]) {
+    planner.saved = saved;
+    let rejected = false;
+    try { vm.runInContext("readSharedTrip(saved)", planner); } catch { rejected = true; }
+    check(rejected, "Malformed shared plan accepted");
+}
+planner.saved = {v:1, plans:[{borough:"Queens",stops:["queens-museum"],nextStopIndex:99,date:123}]};
+const legacy = vm.runInContext("readSharedTrip(saved)", planner).plans[0];
+check(legacy.stops.length === 1 && legacy.nextStopIndex === 1 && legacy.date === null, "Legacy plan normalization failed");
+console.log("Checked " + files.filter(f => f.endsWith(".html")).length + " HTML pages, " + linkCount +
+    " local references, " + places.length + " places, " + walks.length + " outings, " + plansTested + " planner combinations.");
+if (failures.length) {
+    console.error(failures.length + " failures:\n" + failures.join("\n"));
+    process.exitCode = 1;
+} else console.log("All checks passed.");

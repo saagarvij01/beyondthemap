@@ -6,7 +6,7 @@ window.NYC_WALKS = [
         startPoint: {lat: 40.7019, lng: -74.0122, label: "Whitehall Terminal"},
         title: "Harbor to gardens",
         borough: "Staten Island",
-        timing: {minMinutes: 240, maxMinutes: 330, cardTravel: "Return to Whitehall included"},
+        timing: {cardTravel: "Return to Whitehall included"},
         returnTravel: "included to Whitehall Terminal",
         start: "Whitehall Terminal, 1 Whitehall Street at South Street, Manhattan",
         summary: "Cross the harbor, explore Snug Harbor’s historic grounds, then finish with a Staten Island pizza stop.",
@@ -53,7 +53,7 @@ window.NYC_WALKS = [
         startPoint: {lat: 40.7505, lng: -73.845, label: "Mets–Willets Point station"},
         title: "World’s Fair to Flushing food",
         borough: "Queens",
-        timing: {minMinutes: 240, maxMinutes: 330, cardTravel: "7 train to and from outing extra"},
+        timing: {cardTravel: "7 train to and from outing extra"},
         returnTravel: "extra; transit to/from the route is not included",
         start: "Mets–Willets Point station on the 7 train",
         summary: "See the Unisphere and the city in miniature, then continue toward Flushing for soup dumplings.",
@@ -83,14 +83,14 @@ window.NYC_WALKS = [
     },
     {
         id: "bronx",
-        routeType: "walking",
-        routeLabel: "Walking route",
-        startPoint: {lat: 40.8683, lng: -73.882, label: "Botanical Garden Station"},
+        routeType: "mixed",
+        routeLabel: "Metro-North and walking",
+        startPoint: {lat: 40.7527, lng: -73.9772, label: "Grand Central Terminal"},
         title: "Garden and Arthur Avenue",
         borough: "The Bronx",
-        timing: {minMinutes: 240, maxMinutes: 330, cardTravel: "Inbound Metro-North included; return extra"},
+        timing: {cardTravel: "Inbound Metro-North included; return extra"},
         returnTravel: "extra; the inbound Metro-North trip from Grand Central is included",
-        start: "Botanical Garden Station, Metro-North",
+        start: "Grand Central Terminal, for Metro-North to Botanical Garden Station",
         summary: "Visit the garden, then head to Belmont’s market and food shops.",
         timeBudget: [
             {label: "Metro-North and walk to the garden entrance", time: "30–40 min"},
@@ -101,7 +101,7 @@ window.NYC_WALKS = [
         ],
         durationScope: "Includes the inbound Metro-North trip from Grand Central, garden, meal, and walks between stops; return travel is extra.",
         steps: [
-            {id: "new-york-botanical-garden", tip: "Start at the main visitor entrance and check admission and timed programs.", leg: {from: "Botanical Garden Station", mode: "Walk", time: "About 10–15 minutes", instruction: "Follow the garden’s current station-to-entrance directions."}},
+            {id: "new-york-botanical-garden", tip: "Check garden admission and timed programs.", leg: {from: "Grand Central Terminal", mode: "Metro-North and walk", time: "About 30–40 minutes, depending on service", travelMode: "transit", instruction: "Check Metro-North service to Botanical Garden Station, then follow the garden’s station-to-entrance directions."}},
             {id: "arthur-avenue-market", tip: "Browse the indoor market in Belmont; confirm vendor hours.", leg: {from: "New York Botanical Garden", mode: "Walk", time: "About 25–35 minutes", instruction: "Walk west toward Belmont using the garden’s recommended exit; a local bus can shorten this leg.", travelMode: "transit"}},
             {id: "arthur-avenue-eats", tip: "Choose a bakery or trattoria around Arthur Avenue rather than assuming one fixed menu.", leg: {from: "Arthur Avenue Retail Market", mode: "Walk", time: "About 5–10 minutes", instruction: "Explore the nearby Arthur Avenue food shops on foot."}}
         ],
@@ -122,7 +122,7 @@ window.NYC_WALKS = [
         startPoint: {lat: 40.7133, lng: -74.0046, label: "Manhattan bridge entrance"},
         title: "Bridge to the waterfront",
         borough: "Brooklyn",
-        timing: {minMinutes: 120, maxMinutes: 180, qualifier: "on foot, without a museum or meal stop", cardTravel: "Subway to and from outing extra"},
+        timing: {qualifier: "on foot, without a museum or meal stop", cardTravel: "Subway to and from outing extra"},
         returnTravel: "extra; subway travel to/from the route is not included",
         start: "Manhattan bridge entrance at Centre Street and Park Row, by City Hall Park",
         summary: "Cross the bridge from Manhattan, then explore DUMBO and the Brooklyn waterfront.",
@@ -154,7 +154,7 @@ window.NYC_WALKS = [
         startPoint: {lat: 40.7033, lng: -74.017, label: "The Battery"},
         title: "Lower Manhattan stories",
         borough: "Manhattan",
-        timing: {minMinutes: 180, maxMinutes: 270, cardTravel: "Subway to and from outing extra"},
+        timing: {cardTravel: "Subway to and from outing extra"},
         returnTravel: "extra; subway travel to/from the route is not included",
         start: "The Battery, near Battery Place and State Street",
         summary: "Follow the city’s shoreline and civic beginnings toward immigrant stories on the Lower East Side.",
@@ -190,6 +190,19 @@ function outingHours(minutes) {
 }
 
 window.NYC_WALKS.forEach(walk => {
+    // Signature headlines round the sum of the listed segments up to half hours.
+    const ranges = walk.timeBudget.map(segment => {
+        const match = /^(\d+)(?:–(\d+))? min$/.exec(segment.time);
+        return [Number(match[1]), Number(match[2] || match[1])];
+    });
+    const low = ranges.reduce((sum, range) => sum + range[0], 0);
+    const high = ranges.reduce((sum, range) => sum + range[1], 0);
+    walk.timing.minMinutes = Math.ceil(low / 30) * 30;
+    walk.timing.maxMinutes = Math.ceil(high / 30) * 30;
+    if (low !== walk.timing.minMinutes || high !== walk.timing.maxMinutes) {
+        walk.budgetRounding = "Listed segments total " + low + "–" + high +
+            " minutes. The headline rounds each end up to the next half hour.";
+    }
     const {minMinutes, maxMinutes, qualifier} = walk.timing;
     walk.duration = `about ${outingHours(minMinutes)}–${outingHours(maxMinutes)} hours${qualifier ? " " + qualifier : ""}`;
 });

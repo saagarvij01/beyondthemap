@@ -136,7 +136,7 @@ function legDirections(walk, step, index) {
     url.searchParams.set("api", "1");
     if (index === 0 && walk.shortVersion) {
         url.searchParams.set("origin", walk.startPoint ? `${walk.startPoint.lat},${walk.startPoint.lng}` : walk.start);
-    } else if (index === 0 && walk.routeType === "ferry-bus" && walk.startPoint) {
+    } else if (index === 0 && (walk.routeType === "ferry-bus" || walk.routeType === "mixed") && walk.startPoint) {
         url.searchParams.set("origin", `${walk.startPoint.lat},${walk.startPoint.lng}`);
     } else if (index > 0) {
         const previous = window.NYC_PLACES.find(item => item.id === walk.steps[index - 1].id);
@@ -162,9 +162,6 @@ function routeMapUrl(walk) {
     return url.href;
 }
 
-function estimatedDurationCeiling(walk) {
-    return walk.timing.maxMinutes / 60;
-}
 
 function createOutingPicker() {
     const section = document.createElement("section");
@@ -244,7 +241,7 @@ function createOutingPicker() {
     }
     interestFieldset.append(
         interestOptions,
-        textNode("p", "outing-picker-help", "Matches use route and place tags. Mostly indoor outings still include outdoor walks.")
+        textNode("p", "outing-picker-help", "Matches use any selected interest. “Mostly indoors” uses the route’s own label; walks between stops may be outside.")
     );
     form.append(interestFieldset);
 
@@ -267,7 +264,7 @@ function createOutingPicker() {
     form.addEventListener("submit", event => {
         event.preventDefault();
         const data = new FormData(form);
-        const maxHours = Number(data.get("time")) || Infinity;
+        const maxMinutes = Number(data.get("time")) * 60 || null;
         const borough = data.get("borough");
         const selectedTags = new Set(
             interestTags
@@ -279,22 +276,20 @@ function createOutingPicker() {
             status.textContent = "Choose at least one preference to narrow the outings.";
             return;
         }
+        const interests = data.getAll("interest");
+        const url = new URL(location.href);
+        for (const name of ["time", "borough", "interest"]) url.searchParams.delete(name);
+        if (data.get("time")) url.searchParams.set("time", data.get("time"));
+        if (borough) url.searchParams.set("borough", borough);
+        interests.forEach(value => url.searchParams.append("interest", value));
+        try { history.replaceState(history.state, "", url); } catch { /* Local files may restrict history. */ }
         const matches = window.NYC_ALL_WALKS
+            .filter(walk => window.NYC_OUTING_QUERY.matches(walk, {borough, minutes:maxMinutes, interests}))
             .map(walk => {
-                const routePlaces = walk.steps
-                    .map(step => window.NYC_PLACES.find(place => place.id === step.id))
-                    .filter(Boolean);
-                const placeInterests = [...routePlaces.flatMap(place => place.interests || []), ...(walk.interests || [])];
-                const matchingStops = selectedTags.size
-                    ? routePlaces.filter(place => place.interests?.some(tag => selectedTags.has(tag))).length
-                    : 0;
-                return {walk, placeInterests, matchingStops};
-            })
-            .filter(({walk, placeInterests}) => {
-                const duration = estimatedDurationCeiling(walk);
-                return (!borough || walk.borough === borough) &&
-                    (maxHours === Infinity || (duration !== null && duration <= maxHours)) &&
-                    (!selectedTags.size || placeInterests.some(tag => selectedTags.has(tag)));
+                const matchingStops = selectedTags.size ? walk.steps.filter(step =>
+                    window.NYC_PLACES.find(place => place.id === step.id)?.interests?.some(tag =>
+                        selectedTags.has(tag) && tag !== "indoors")).length : 0;
+                return {walk, matchingStops};
             });
 
         results.replaceChildren();
@@ -338,10 +333,18 @@ function createOutingPicker() {
     form.addEventListener("reset", () => {
         results.replaceChildren();
         status.textContent = "Choose your preferences, then find matching outings.";
+        const url = new URL(location.href);
+        for (const name of ["time", "borough", "interest"]) url.searchParams.delete(name);
+        try { history.replaceState(history.state, "", url); } catch { /* Local files may restrict history. */ }
     });
-    const requestedTime = new URLSearchParams(location.search).get("time");
-    if (["3", "4.5", "5.5"].includes(requestedTime)) {
-        form.elements.time.value = requestedTime;
+    const requested = new URLSearchParams(location.search);
+    const time = requested.get("time");
+    const borough = requested.get("borough");
+    const interests = requested.getAll("interest");
+    if (["3", "4.5", "5.5"].includes(time)) form.elements.time.value = time;
+    if ([...form.elements.borough.options].some(option => option.value === borough)) form.elements.borough.value = borough;
+    for (const input of form.querySelectorAll('input[name="interest"]')) input.checked = interests.includes(input.value);
+    if (form.elements.time.value || form.elements.borough.value || form.querySelector('input[name="interest"]:checked')) {
         form.dispatchEvent(new Event("submit", {bubbles:true, cancelable:true}));
     }
     return section;
@@ -365,6 +368,7 @@ function createTimeBudget(walk) {
         list.append(item);
     }
     section.append(list, textNode("p", "", walk.durationScope));
+    if (walk.budgetRounding) section.append(textNode("p", "", walk.budgetRounding));
     return section;
 }
 
@@ -470,8 +474,8 @@ for (const walk of walks) {
             ? "Transit directions: Whitehall to St. George ↗"
             : index === 0 ? `Directions to ${place.name} ↗` : "Open directions ↗";
         const directions = textNode("a", "walk-leg-link", directionLabel);
-        directions.href = step.leg.url && index > 0 ? step.leg.url : legDirections(walk, step, index);
-        if (step.leg.url && index > 0) directions.textContent = "Open official trail map ↗";
+        directions.href = step.leg.url ? step.leg.url : legDirections(walk, step, index);
+        if (step.leg.url) directions.textContent = "Open official trail map ↗";
         directions.target = "_blank";
         directions.rel = "noopener noreferrer";
         leg.append(directions);
