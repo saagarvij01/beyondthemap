@@ -1,0 +1,39 @@
+/* A compact editorial grid; photo credits remain visible at every width. */
+.outing-collection { display: block; }
+.collection-section, .outing-collection .short-outings { margin-block: 2.5rem 3.5rem; }
+.collection-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr)); gap: 1.1rem; align-items: stretch; }
+.collection-card { display: flex; flex-direction: column; overflow: hidden; padding: 0; min-width: 0; }
+.collection-card-photo, .outing-cover-image { margin: 0; min-width: 0; }
+.collection-card-photo img, .outing-cover-image img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; background: #0c1930; }
+.collection-card-photo .place-photo-caption, .outing-cover-image .place-photo-caption { padding: .45rem .8rem; margin: 0; font-size: .75rem; color: var(--muted, #b8c7d8); }
+.collection-card-body { display: flex; flex-direction: column; flex: 1; padding: 1rem 1.1rem 1.2rem; gap: .45rem; min-width: 0; }
+.collection-card-body > * { margin: 0; }
+.collection-card-body h3 { font-size: 1.35rem; line-height: 1.2; color: #f5f1e8; }
+.collection-card-summary, .collection-card-cost { color: #b8c7d8; line-height: 1.5; }
+.collection-card-cost { font-size: .9rem; }
+.collection-card-body .walk-actions { margin-top: auto; padding-top: .7rem; }
+.collection-filters { display: flex; align-items: end; flex-wrap: wrap; gap: .8rem; margin-block: 1.2rem; padding: 1rem; border: 1px solid #38506e; border-radius: 12px; background: #172b49; }
+.collection-filters label { display: grid; gap: .35rem; flex: 1 1 150px; color: #f5f1e8; font-weight: 600; min-width: 0; }
+.collection-filters select { width: 100%; min-height: 44px; padding: .5rem; font: inherit; color: #f5f1e8; background: #0c1930; border: 1px solid #38506e; border-radius: 6px; }
+.collection-filters button, .collection-empty button { min-height: 44px; }
+.collection-count { color: #b8c7d8; font-weight: 600; margin-block: 1rem; }
+.collection-empty { padding: 1rem; border: 1px solid #38506e; border-radius: 10px; }
+.collection-section[hidden], .collection-empty[hidden], #outing-intro[hidden] { display: none; }
+.walk-cost-note { color: #b8c7d8; }
+@media (max-width: 600px) {
+  .collection-grid { grid-template-columns: minmax(0,1fr); }
+  .collection-filters label { flex-basis: 100%; }
+}
+@media print {
+  .collection-filters, .outing-collection .outing-picker, .collection-card .walk-actions { display: none; }
+  .collection-card { break-inside: avoid; }
+}
+
+.collection-card-photo, .outing-cover-image { width: 100%; }
+@media print {
+  body[data-collection-detail] .outing-intro { display: block; }
+  body[data-collection-detail] .outing-photo { width: 220px; }
+}
+
+.outing-photo .outing-cover-image figcaption { display: block; line-height: 1.5; }
+.outing-cover-title { display: block; color: #f5f1e8; }

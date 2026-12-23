@@ -71,3 +71,16 @@ in VS Code.
 The Chrome checks simulated network loss; they did not verify a physical
 computer without power or an external display. Check current service and
 venue information with the operator when connected.
+
+## Outing collection update — December 23, 2026
+
+The collection now contains five signature outings and 15 additional routes.
+The local VS Code browser checked all 15 detail, map and planner handoffs,
+legacy outing pages and version 1/2 shared plans. Collection and representative
+detail layouts were checked at 390, 768, 1280 and 1440 pixels. Filters and a
+shared plan containing a meal were checked separately.
+
+The rebuilt ZIP contains the same site files as the committed revision. Start
+it using the run sheet. The new routes were checked over loopback; a physical
+network disconnect was not repeated for this update. Live map tiles, external
+directions and current venue and transit information still require internet.

@@ -72,7 +72,7 @@ function getWalkRoute(id) {
 
 function createWalkRouteReference(walk, edited = false) {
     const disclosure = makeElement("details", "planner-original-route");
-    const routeLabel = walk.shortVersion ? "Short version" : walk.routeType === "ferry-bus" ? "Original ferry and bus route" : "Original walking route";
+    const routeLabel = walk.shortVersion ? "Short version" : walk.collection ? "Curated outing" : walk.routeType === "ferry-bus" ? "Original ferry and bus route" : "Original walking route";
     disclosure.append(makeElement("summary", "", `${routeLabel} · route notes and time budget`));
     const section = makeElement("section", "planner-pinned-walk");
     section.append(
@@ -107,11 +107,12 @@ function createWalkRouteReference(walk, edited = false) {
     if (walk.returnPlan) section.append(makeElement("p", "planner-walk-return", `Return: ${walk.returnPlan}`));
     const links = makeElement("div", "planner-walk-links");
     const fullRoute = makeElement("a", "", routeLabel + " →");
-    fullRoute.href = `walk-${encodeURIComponent(walk.id)}.html`;
+    fullRoute.href = window.NYC_WALK_URL(walk.id);
     const map = makeElement("a", "", "Map original outing →");
     const mapUrl = new URL("map.html", location.href);
     mapUrl.searchParams.set("ids", walk.steps.map(step => step.id).join(","));
     mapUrl.searchParams.set("start", walk.startPoint?.label || walk.start);
+    mapUrl.searchParams.set("walk", walk.id);
     map.href = mapUrl.href;
     links.append(fullRoute, map);
     section.append(links);
@@ -279,6 +280,10 @@ function dayPlaces(plan) {
 
 function isWalkPlanEdited(plan, walk) {
     if (!walk) return false;
+    if (walk.collection) {
+        return Boolean(plan.meal) || walk.steps.length !== plan.stops.length ||
+            walk.steps.some((step, index) => step.id !== plan.stops[index]?.id);
+    }
     const originalStops = walk.steps
         .map(step => plannerPlaces.find(place => place.id === step.id))
         .filter(place => place?.type === "visit");
@@ -310,6 +315,7 @@ function directionsToStop(plan, places, index, walk, edited) {
 
     const previous = places[index - 1];
     const originalStep = !edited && walk?.steps.find(step => step.id === destination.id);
+    if (originalStep?.leg?.url && walk.steps.indexOf(originalStep) > 0) return originalStep.leg.url;
     const routePosition = originalStep ? walk.steps.indexOf(originalStep) : -1;
     if (previous) {
         url.searchParams.set("origin", `${previous.lat},${previous.lng}`);
@@ -436,7 +442,8 @@ function createNextStop(plan, places, walk, edited, dayIndex) {
         next.append(makeElement("p", "planner-directions-note", "Google Maps is a cross-check; follow the named ferry or bus instruction above and confirm service and fares."));
     }
     const isFerryLeg = String(originalStep?.leg?.mode || "").toLowerCase().includes("ferry");
-    const directionsLabel = isFerryLeg ? "Staten Island Ferry directions ↗" : "Directions to next stop ↗";
+    const isTrailMap = Boolean(originalStep?.leg?.url && walk.steps.indexOf(originalStep) > 0);
+    const directionsLabel = isTrailMap ? "Open official trail map ↗" : isFerryLeg ? "Staten Island Ferry directions ↗" : "Directions to next stop ↗";
     const directions = makeElement("a", "planner-next-directions", directionsLabel);
     directions.href = directionsToStop(plan, places, index, walk, edited);
     directions.target = "_blank";
@@ -453,13 +460,14 @@ function createNextStop(plan, places, walk, edited, dayIndex) {
 }
 
 function createDayCard(plan, index, stopCount, meal) {
+    const walk = getWalkRoute(plan.walkId);
     const card = makeElement("article", "planner-day-card");
     const heading = makeElement("div", "planner-day-heading");
     heading.append(
         makeElement("span", "planner-day-number", "DAY " + String(index + 1).padStart(2, "0")),
         makeElement("h3", "", plan.event ? (plan.event.borough || "Event day") : plan.custom && !plan.stops.length ? "Build this day yourself" : plan.borough),
         makeElement("p", "", plan.date ? tripEventDateLabel.format(plan.date) :
-            plan.event ? "Confirm the event date." : "A loose route through " + plan.borough + ". Leave time for the in-between.")
+            plan.event ? "Confirm the event date." : walk ? "Follow the listed stops in order and check the travel notes." : "A loose route through " + plan.borough + ". Leave time for the in-between.")
     );
     if (plan.custom && !plan.stops.length) heading.append(makeElement("p", "planner-custom-day-note", "Choose a borough and add your own sightseeing stops."));
     if (plan.expanded) heading.append(makeElement("p", "planner-area-note", plan.event
@@ -467,7 +475,6 @@ function createDayCard(plan, index, stopCount, meal) {
         : "Expanded beyond your preferred borough to fill this day."));
 
     const body = makeElement("div", "planner-day-body");
-    const walk = getWalkRoute(plan.walkId);
     const edited = isWalkPlanEdited(plan, walk);
     const places = dayPlaces(plan);
     body.append(createDayQuickView(plan, index, places, walk, edited, stopCount));
@@ -502,7 +509,7 @@ function createDayCard(plan, index, stopCount, meal) {
     if (!plan.stops.length && plan.custom) {
         stopDetails.append(makeElement("p", "planner-custom-day-empty", "No stops selected yet. Use the day controls to choose a borough and add a place."));
     }
-    if (!plan.custom || meal) stopDetails.append(createMealCard(meal));
+    if (!walk?.collection && (!plan.custom || meal)) stopDetails.append(createMealCard(meal));
     body.append(stopDetails);
     const tools = makeElement("details", "planner-day-tools");
     tools.append(makeElement("summary", "", plan.event ? "Map and suggestion controls" : "Directions, map, and day controls"));
@@ -930,7 +937,9 @@ function readSharedTrip(saved) {
         if (!day || !tripEventBoroughs.includes(day.borough) || !Array.isArray(day.stops)) {
             throw Error("Invalid day");
         }
-        const stops = [...new Set(day.stops)].slice(0, 8).map(lookup).filter(place => place?.type === "visit");
+        const savedWalk = getWalkRoute(day.walkId);
+        const stops = [...new Set(day.stops)].slice(0, 8).map(lookup).filter(place =>
+            place?.type === "visit" || (savedWalk?.collection && place && savedWalk.steps.some(step => step.id === place.id)));
         const meal = lookup(day.meal);
         const date = typeof day.date === "number" && Number.isFinite(day.date) &&
             !Number.isNaN(new Date(day.date).getTime()) ? day.date : null;
@@ -969,8 +978,8 @@ const incomingWalk=getWalkRoute(incomingParams.get('walk'));
 if (incomingWalk) {
     plannerSettings.open=false;
     const entries=incomingWalk.steps.map(step=>plannerPlaces.find(p=>p.id===step.id)).filter(Boolean);
-    const stops=entries.filter(p=>p.type==='visit');
-    currentTrip={plans:[{borough:incomingWalk.borough,stops,meal:entries.find(p=>p.type==='eat')||null,date:null,event:null,expanded:false,walkId:incomingWalk.id,nextStopIndex:0}],stayOptions:[],requestedStops:null};
+    const stops=incomingWalk.collection ? entries : entries.filter(p=>p.type==='visit');
+    currentTrip={plans:[{borough:incomingWalk.borough,stops,meal:incomingWalk.collection ? null : entries.find(p=>p.type==='eat')||null,date:null,event:null,expanded:false,walkId:incomingWalk.id,nextStopIndex:0}],stayOptions:[],requestedStops:null};
     document.getElementById('planner-summary').textContent=`${incomingWalk.title}. ${incomingWalk.routeLabel}.`;
     renderCurrentTrip();plannerResults.focus();plannerResults.scrollIntoView({block:'start'});
 } else if (incomingParams.has('place')) {

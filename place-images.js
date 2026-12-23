@@ -1537,3 +1537,181 @@ window.NYC_PLACE_PHOTO_FALLBACKS = {
     "the-evelyn-hotel": "The previous image showed Madison Square Park Tower.",
     "xian-famous-foods": "The previous menu photo was from a different branch on Saint Marks Place."
 };
+
+// Licensed photographs for the expanded outing collection.
+Object.assign(window.NYC_VERIFIED_PLACE_IMAGES, {
+  "luna-park": {
+    "url": "images/places/luna-park-800.webp",
+    "small": "images/places/luna-park-480.webp",
+    "title": "Luna Park on its 2010 opening weekend",
+    "source": "https://commons.wikimedia.org/wiki/File:Luna_Park_Coney_Island.jpg",
+    "fit": "contain",
+    "width": 960,
+    "height": 638,
+    "smallWidth": 480
+  },
+  "flushing-town-hall": {
+    "url": "images/places/flushing-town-hall-800.webp",
+    "small": "images/places/flushing-town-hall-480.webp",
+    "title": "Town Hall, Flushing",
+    "source": "https://commons.wikimedia.org/wiki/File:Flushing_Town_hall_20181010_103552.jpg",
+    "fit": "contain",
+    "width": 960,
+    "height": 720,
+    "smallWidth": 480
+  },
+  "new-world-mall": {
+    "url": "images/places/new-world-mall-800.webp",
+    "small": "images/places/new-world-mall-480.webp",
+    "title": "New World Mall entrance on Main Street",
+    "source": "https://commons.wikimedia.org/wiki/File:New_World_Mall_Main_Street_Entrance.jpg",
+    "fit": "contain",
+    "width": 663,
+    "height": 960,
+    "smallWidth": 332
+  },
+  "moma-ps1": {
+    "url": "images/places/moma-ps1-800.webp",
+    "small": "images/places/moma-ps1-480.webp",
+    "title": "MoMA PS1 in Long Island City, Queens",
+    "source": "https://commons.wikimedia.org/wiki/File:MoMA_PS1.jpg",
+    "fit": "contain",
+    "width": 960,
+    "height": 720,
+    "smallWidth": 480
+  },
+  "joyce-kilmer-park": {
+    "url": "images/places/joyce-kilmer-park-800.webp",
+    "small": "images/places/joyce-kilmer-park-480.webp",
+    "title": "Bronx Courthouse from Joyce Kilmer Park",
+    "source": "https://commons.wikimedia.org/wiki/File:Bronx_Courthouse_from_Joyce_Kilmer_Park.jpg",
+    "fit": "contain",
+    "width": 960,
+    "height": 720,
+    "smallWidth": 480
+  },
+  "city-island-nautical-museum": {
+    "url": "images/places/city-island-nautical-museum-800.webp",
+    "small": "images/places/city-island-nautical-museum-480.webp",
+    "title": "City Island Nautical Museum on City Island in Bronx, NY",
+    "source": "https://commons.wikimedia.org/wiki/File:City_Island_Nautical_Museum.JPG",
+    "fit": "contain",
+    "width": 960,
+    "height": 720,
+    "smallWidth": 480
+  },
+  "van-cortlandt-house": {
+    "url": "images/places/van-cortlandt-house-800.webp",
+    "small": "images/places/van-cortlandt-house-480.webp",
+    "title": "Second-floor interior of Van Cortlandt House, June 2026",
+    "source": "https://commons.wikimedia.org/wiki/File:Van_Cortlandt_House_Jun_2026_83.jpg",
+    "fit": "contain",
+    "width": 720,
+    "height": 960,
+    "smallWidth": 360
+  },
+  "national-lighthouse-museum": {
+    "url": "images/places/national-lighthouse-museum-800.webp",
+    "small": "images/places/national-lighthouse-museum-480.webp",
+    "title": "National Lighthouse Museum Educational Resource Center",
+    "source": "https://commons.wikimedia.org/wiki/File:National_Lighthouse_Museum_Educational_Resource_Center.jpg",
+    "fit": "contain",
+    "width": 960,
+    "height": 833,
+    "smallWidth": 480
+  },
+  "staten-island-memorial": {
+    "url": "images/places/staten-island-memorial-800.webp",
+    "small": "images/places/staten-island-memorial-480.webp",
+    "title": "The Postcards 9/11 memorial in St. George, Staten Island. Taken following the Staten Island Yankees vs Brooklyn Cyclones game on August 27, 2017.",
+    "source": "https://commons.wikimedia.org/wiki/File:Postcards_memorial,_Staten_Island,_New_York_-_08-27-17_(08).jpg",
+    "fit": "contain",
+    "width": 960,
+    "height": 720,
+    "smallWidth": 480
+  },
+  "third-county-courthouse": {
+    "url": "images/places/third-county-courthouse-800.webp",
+    "small": "images/places/third-county-courthouse-480.webp",
+    "title": "Third County Courthouse, historic postcard",
+    "representative": true,
+    "label": "Historic postcard; appearance may differ",
+    "source": "https://commons.wikimedia.org/wiki/File:Third_County_Courthouse.jpg",
+    "fit": "contain",
+    "width": 760,
+    "height": 493,
+    "smallWidth": 480
+  },
+  "voorlezers-house": {
+    "url": "images/places/voorlezers-house-800.webp",
+    "small": "images/places/voorlezers-house-480.webp",
+    "title": "Voorlezer's House, Staten Island, NY",
+    "source": "https://commons.wikimedia.org/wiki/File:Vorleezer-house.jpg",
+    "fit": "contain",
+    "width": 960,
+    "height": 720,
+    "smallWidth": 480
+  },
+  "greenbelt-trail-bridge": {
+    "url": "images/places/greenbelt-trail-bridge-800.webp",
+    "small": "images/places/greenbelt-trail-bridge-480.webp",
+    "title": "Greenbelt bridge, December 2025",
+    "source": "https://commons.wikimedia.org/wiki/File:Staten_Island_Greenbelt_Bridge,_NYC,_December_2025.jpg",
+    "fit": "contain",
+    "width": 720,
+    "height": 960,
+    "smallWidth": 360
+  }
+});
+
+// These two images document an earlier view; the captions identify the date or medium.
+Object.assign(window.NYC_VERIFIED_PLACE_IMAGES["luna-park"], {representative:true, label:"Opening weekend, 2010"});
+Object.assign(window.NYC_VERIFIED_PLACE_IMAGES["third-county-courthouse"], {representative:true, label:"Historic postcard"});
+
+// Licensed photographs for the expanded outing collection.
+Object.assign(window.NYC_VERIFIED_PLACE_IMAGES, {
+  "central-park-obelisk": {
+    "url": "images/places/central-park-obelisk-800.webp",
+    "small": "images/places/central-park-obelisk-480.webp",
+    "title": "Cleopatra's Needle in Central Park (panorama)",
+    "source": "https://commons.wikimedia.org/wiki/File:Cleopatra%27s_Needle_in_CP_(40538p).jpg",
+    "fit": "contain",
+    "width": 730,
+    "height": 960,
+    "smallWidth": 365
+  },
+  "soldiers-sailors-arch": {
+    "url": "images/places/soldiers-sailors-arch-800.webp",
+    "small": "images/places/soldiers-sailors-arch-480.webp",
+    "title": "Soldiers’ and Sailors’ Arch in Grand Army Plaza",
+    "source": "https://commons.wikimedia.org/wiki/File:Soldiers_and_Sailors_Arch.jpg",
+    "fit": "contain",
+    "width": 960,
+    "height": 720,
+    "smallWidth": 480
+  },
+  "city-island-bridge": {
+    "url": "images/places/city-island-bridge-800.webp",
+    "small": "images/places/city-island-bridge-480.webp",
+    "title": "New City Island Bridge over Eastchester Bay, Rodman's Neck - City Island, Bronx, New York City",
+    "source": "https://commons.wikimedia.org/wiki/File:New_City_Island_Bridge_Bronx_20180530-jag9889.jpg",
+    "fit": "contain",
+    "width": 960,
+    "height": 540,
+    "smallWidth": 480
+  }
+});
+
+// Waterfront view for the Williamsburg outing.
+Object.assign(window.NYC_VERIFIED_PLACE_IMAGES, {
+  "domino-park": {
+    "url": "images/places/domino-park-800.webp",
+    "small": "images/places/domino-park-480.webp",
+    "title": "Domino Park looking north along the East River in June 2022",
+    "source": "https://commons.wikimedia.org/wiki/File:Domino_Park,_Brooklyn_-_20220615_-_01_-_view_northward_featuring_skylines.jpg",
+    "fit": "contain",
+    "width": 960,
+    "height": 576,
+    "smallWidth": 480
+  }
+});

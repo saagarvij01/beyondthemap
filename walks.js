@@ -144,7 +144,7 @@ window.NYC_WALKS = [
         access: "The bridge pedestrian path and waterfront have grades and busy shared areas. Check the park access guide.",
         sources: [
             ["NYC DOT Brooklyn Bridge", "https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml"],
-            ["Brooklyn Bridge Park visit", "https://www.brooklynbridgepark.org/visit/"]
+            ["Brooklyn Bridge Park visit", "https://brooklynbridgepark.org/plan-your-visit/maps-and-directions/"]
         ]
     },
     {
@@ -312,3 +312,6 @@ window.NYC_SHORT_WALKS.forEach(walk => {
     walk.duration = `about ${shortTime(walk.timing.minMinutes)}–${shortTime(walk.timing.maxMinutes)}`;
 });
 window.NYC_ALL_WALKS = [...window.NYC_WALKS, ...window.NYC_SHORT_WALKS];
+// Keep links to the original outing pages and use one shared page for new routes.
+window.NYC_WALK_URL = id => window.NYC_WALKS.find(w => w.id === id)?.collection
+  ? "outing.html?walk=" + encodeURIComponent(id) : "walk-" + encodeURIComponent(id) + ".html";

@@ -503,7 +503,7 @@ if (orderedIds.length) {
         const actions = document.createElement("div");
         actions.className = "map-route-actions";
         const details = makeElement("a", "learn-more", "Return to outing details →");
-        details.href = `walk-${encodeURIComponent(walk.id)}.html`;
+        details.href = window.NYC_WALK_URL(walk.id);
         const plan = makeElement("a", "learn-more", "Build this outing into a trip →");
         plan.href = `planner.html?walk=${encodeURIComponent(walk.id)}`;
         actions.append(details, plan);

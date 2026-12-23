@@ -17,7 +17,7 @@ window.NYC_PLACES = [
     {id:"soho-broadway", name:"SoHo Broadway", borough:"Manhattan", neighborhood:"SoHo", type:"visit", category:"shopping", lat:40.7246, lng:-73.998, description:"Designer flagships, independent labels, and cast-iron architecture.", interests:["shopping","architecture","art"], costLevel:1, website:"https://www.sohobroadway.org/"},
     {id:"fifth-avenue", name:"Fifth Avenue", borough:"Manhattan", neighborhood:"Midtown", type:"visit", category:"shopping", lat:40.7636, lng:-73.974, description:"Department stores and notable brand flagships along Midtown's main shopping corridor.", interests:["shopping","architecture"], costLevel:2, website:"https://fifthavenue.nyc/"},
     {id:"herald-square", name:"Herald Square", borough:"Manhattan", neighborhood:"Midtown", type:"visit", category:"shopping", lat:40.7506, lng:-73.989, description:"Macy's Herald Square and a busy cluster of everyday retailers.", interests:["shopping","architecture"], costLevel:1, website:"https://www.macys.com/stores/ny/new-york/heraldsquare_3.html"},
-    {id:"williamsburg-bedford", name:"Williamsburg / Bedford Avenue", borough:"Brooklyn", neighborhood:"Williamsburg", type:"visit", category:"shopping", lat:40.714, lng:-73.961, description:"Vintage shops, local designers, records, and neighborhood boutiques.", interests:["shopping","art","food"], costLevel:1, website:"https://www.nyc.gov/site/planning/plans/williamsburg/williamsburg.page"},
+    {id:"williamsburg-bedford", name:"Williamsburg / Bedford Avenue", borough:"Brooklyn", neighborhood:"Williamsburg", type:"visit", category:"shopping", lat:40.71772, lng:-73.95756, description:"Vintage shops, local designers, records, and neighborhood boutiques.", interests:["shopping","art","food"], costLevel:1, website:"https://www.nyc.gov/site/planning/plans/williamsburg/williamsburg.page"},
     {id:"queens-center", name:"Queens Center", borough:"Queens", neighborhood:"Elmhurst", type:"visit", category:"shopping", lat:40.7349, lng:-73.869, description:"A large indoor shopping center in Elmhurst, just off Queens Boulevard.", interests:["shopping","family"], costLevel:1, website:"https://www.queenscenter.com/"},
     {id:"union-square-greenmarket", name:"Union Square Greenmarket", borough:"Manhattan", neighborhood:"Union Square", type:"visit", category:"markets", lat:40.7359, lng:-73.9906, description:"A farmers market in Union Square; check GrowNYC for current market days and vendors.", interests:["food","shopping","outdoors"], costLevel:1, website:"https://www.grownyc.org/greenmarket/manhattan-union-square"},
     {id:"brooklyn-flea-dumbo", name:"Brooklyn Flea / DUMBO", borough:"Brooklyn", neighborhood:"DUMBO", type:"visit", category:"markets", lat:40.7034411, lng:-73.9878255, description:"Market vendors sell vintage goods, collectibles, and food near the Manhattan Bridge. Check the organizer’s site for dates.", interests:["shopping","food","history"], costLevel:1, website:"https://www.brooklynflea.com/"},
@@ -120,7 +120,7 @@ window.NYC_PLACES = [
     {id:"queens-night-market", name:"Queens Night Market", borough:"Queens", neighborhood:"Flushing Meadows", type:"eat", category:"food", lat:40.7473, lng:-73.851, description:"A seasonal outdoor night market with independent food vendors; dates and vendors change.", interests:["food","culture","family"], costLevel:1, website:"https://queensnightmarket.com/"},
     {id:"jackson-diner", name:"Jackson Diner", borough:"Queens", neighborhood:"Jackson Heights", type:"eat", category:"food", lat:40.7555, lng:-73.8838, description:"A Jackson Heights restaurant serving Indian dishes and a lunch buffet.", interests:["food","culture"], costLevel:2, website:"https://www.jacksondiner.com/"},
     {id:"pugsley-pizza", name:"Pugsley Pizza", borough:"The Bronx", neighborhood:"Belmont", type:"eat", category:"food", lat:40.8567, lng:-73.8876, description:"A casual pizzeria in Belmont near Arthur Avenue.", interests:["food"], costLevel:1, website:"https://pugsleypizza.com/"},
-    {id:"city-island-lobster-house", name:"City Island Lobster House", borough:"The Bronx", neighborhood:"City Island", type:"eat", category:"food", lat:40.8421, lng:-73.7877, description:"A seafood restaurant on City Island; confirm current menus and reservations directly.", interests:["food","views"], costLevel:3, website:"https://cityislandlobsterhouse.com/"},
+    {id:"city-island-lobster-house", name:"City Island Lobster House", borough:"The Bronx", neighborhood:"City Island", type:"eat", category:"food", lat:40.856673, lng:-73.790782, address:"691 Bridge Street, Bronx, NY 10464", description:"A seafood restaurant on City Island; confirm current menus and reservations directly.", interests:["food","views"], costLevel:3, website:"https://cilobsterhouse.com/contact/"},
     {id:"deninos-staten-island", name:"Denino's Pizzeria & Tavern", borough:"Staten Island", neighborhood:"Port Richmond", type:"eat", category:"food", lat:40.6386, lng:-74.1066, description:"A Staten Island pizzeria and tavern serving pies and Italian-American fare.", interests:["food","family"], costLevel:2, website:"https://www.deninos.com/"},
     {id:"ralphs-famous-ices", name:"Ralph's Famous Italian Ices", borough:"Staten Island", neighborhood:"Port Richmond", type:"eat", category:"food", lat:40.6339, lng:-74.1371, description:"A Staten Island ice and dessert shop; seasonal hours and flavors vary.", interests:["food","family"], costLevel:1, website:"https://ralphsices.com/"},
 
@@ -346,3 +346,328 @@ for (const place of window.NYC_PLACES) {
     const facts = window.NYC_PLACE_FACTS[place.id];
     if (facts) Object.assign(place, facts);
 }
+
+// Places added for the expanded outing collection.
+window.NYC_PLACES.push(...[
+  {
+    "id": "luna-park",
+    "name": "Luna Park",
+    "borough": "Brooklyn",
+    "neighborhood": "Coney Island",
+    "type": "visit",
+    "category": "attractions",
+    "lat": 40.575223,
+    "lng": -73.978651,
+    "description": "Coney Island amusement park; rides have separate operating dates and charges.",
+    "interests": [
+      "family",
+      "views"
+    ],
+    "costLevel": 1,
+    "website": "https://lunaparknyc.com/",
+    "address": "1000 Surf Avenue, Brooklyn, NY"
+  },
+  {
+    "id": "flushing-town-hall",
+    "name": "Flushing Town Hall",
+    "borough": "Queens",
+    "neighborhood": "Flushing",
+    "type": "visit",
+    "category": "museums",
+    "lat": 40.763883,
+    "lng": -73.830072,
+    "description": "A cultural venue on Northern Boulevard; check the program calendar.",
+    "interests": [
+      "history",
+      "art",
+      "architecture"
+    ],
+    "costLevel": 1,
+    "website": "https://www.flushingtownhall.org/visitorinfo",
+    "address": "137-35 Northern Boulevard, Queens, NY"
+  },
+  {
+    "id": "new-world-mall",
+    "name": "New World Mall",
+    "borough": "Queens",
+    "neighborhood": "Flushing",
+    "type": "eat",
+    "category": "food",
+    "lat": 40.759358,
+    "lng": -73.829205,
+    "description": "A shopping center with a food court; vendors set their own menus and hours.",
+    "interests": [
+      "food",
+      "shopping",
+      "family"
+    ],
+    "costLevel": 2,
+    "website": "https://www.newworldmallnyc.com/food-court",
+    "address": "136-20 Roosevelt Avenue, Queens, NY"
+  },
+  {
+    "id": "moma-ps1",
+    "name": "MoMA PS1",
+    "borough": "Queens",
+    "neighborhood": "Long Island City",
+    "type": "visit",
+    "category": "museums",
+    "lat": 40.745592,
+    "lng": -73.946932,
+    "description": "Contemporary art in a former public school.",
+    "interests": [
+      "art",
+      "architecture"
+    ],
+    "costLevel": 1,
+    "website": "https://www.moma.org/visit/?location=ps1",
+    "address": "22-25 Jackson Avenue, Queens, NY"
+  },
+  {
+    "id": "ovelias",
+    "name": "Ovelia",
+    "borough": "Queens",
+    "neighborhood": "Astoria",
+    "type": "eat",
+    "category": "food",
+    "lat": 40.765906,
+    "lng": -73.918715,
+    "description": "A Greek restaurant on 30th Avenue; check the current menu and seating.",
+    "interests": [
+      "food"
+    ],
+    "costLevel": 2,
+    "website": "https://www.ovelianyc.com/contact",
+    "address": "34-01 30th Avenue, Queens, NY"
+  },
+  {
+    "id": "joyce-kilmer-park",
+    "name": "Joyce Kilmer Park",
+    "borough": "The Bronx",
+    "neighborhood": "Concourse",
+    "type": "visit",
+    "category": "parks",
+    "lat": 40.82853,
+    "lng": -73.92266,
+    "description": "A public park along the Grand Concourse near the Bronx County Courthouse.",
+    "interests": [
+      "outdoors",
+      "history",
+      "architecture"
+    ],
+    "costLevel": 1,
+    "website": "https://www.nycgovparks.org/parks/joyce-kilmer-park",
+    "address": "Grand Concourse and East 161st Street, Bronx, NY"
+  },
+  {
+    "id": "city-island-nautical-museum",
+    "name": "City Island Nautical Museum",
+    "borough": "The Bronx",
+    "neighborhood": "City Island",
+    "type": "visit",
+    "category": "museums",
+    "lat": 40.84728,
+    "lng": -73.784428,
+    "description": "A museum of City Island’s maritime history in the former public school.",
+    "interests": [
+      "history",
+      "art"
+    ],
+    "costLevel": 1,
+    "website": "https://www.cityislandmuseum.org/general-4",
+    "address": "190 Fordham Street, Bronx, NY"
+  },
+  {
+    "id": "van-cortlandt-house",
+    "name": "Van Cortlandt House Museum",
+    "borough": "The Bronx",
+    "neighborhood": "Riverdale",
+    "type": "visit",
+    "category": "museums",
+    "lat": 40.891241,
+    "lng": -73.894867,
+    "description": "Historic house museum within Van Cortlandt Park.",
+    "interests": [
+      "history",
+      "architecture"
+    ],
+    "costLevel": 1,
+    "website": "https://vchm.org/visit/",
+    "address": "Van Cortlandt Park, Bronx, NY"
+  },
+  {
+    "id": "national-lighthouse-museum",
+    "name": "National Lighthouse Museum",
+    "borough": "Staten Island",
+    "neighborhood": "St. George",
+    "type": "visit",
+    "category": "museums",
+    "lat": 40.640723,
+    "lng": -74.073411,
+    "description": "A museum about lighthouse history near the ferry terminal.",
+    "interests": [
+      "history",
+      "family"
+    ],
+    "costLevel": 1,
+    "website": "https://lighthousemuseum.org/plan-your-visit/",
+    "address": "200 The Promenade at Lighthouse Point, Staten Island, NY"
+  },
+  {
+    "id": "staten-island-memorial",
+    "name": "Postcards 9/11 Memorial",
+    "borough": "Staten Island",
+    "neighborhood": "St. George",
+    "type": "visit",
+    "category": "landmarks",
+    "lat": 40.64666667,
+    "lng": -74.07638889,
+    "description": "A waterfront memorial on the St. George Esplanade.",
+    "interests": [
+      "history",
+      "views",
+      "architecture"
+    ],
+    "costLevel": 1,
+    "website": "https://www.friendsofpostcards.org/about-1",
+    "address": "St. George Esplanade, Staten Island, NY"
+  },
+  {
+    "id": "third-county-courthouse",
+    "name": "Third County Courthouse",
+    "borough": "Staten Island",
+    "neighborhood": "Richmond Town",
+    "type": "visit",
+    "category": "landmarks",
+    "lat": 40.57083333,
+    "lng": -74.14555556,
+    "description": "The courthouse and visitor center at Historic Richmond Town.",
+    "interests": [
+      "history",
+      "architecture"
+    ],
+    "costLevel": 1,
+    "website": "https://www.historicrichmondtown.org/third-county-court-house",
+    "address": "302 Center Street, Staten Island, NY"
+  },
+  {
+    "id": "voorlezers-house",
+    "name": "Voorlezer’s House",
+    "borough": "Staten Island",
+    "neighborhood": "Richmond Town",
+    "type": "visit",
+    "category": "landmarks",
+    "lat": 40.572983,
+    "lng": -74.146127,
+    "description": "A historic house on the grounds of Historic Richmond Town.",
+    "interests": [
+      "history",
+      "architecture"
+    ],
+    "costLevel": 1,
+    "website": "https://www.historicrichmondtown.org/voorlezers-house",
+    "address": "Historic Richmond Town, Staten Island, NY"
+  },
+  {
+    "id": "high-rock-park",
+    "name": "High Rock Park",
+    "borough": "Staten Island",
+    "neighborhood": "Greenbelt",
+    "type": "visit",
+    "category": "parks",
+    "lat": 40.58346,
+    "lng": -74.12339,
+    "description": "A wooded part of the Staten Island Greenbelt with trails and ponds.",
+    "interests": [
+      "outdoors",
+      "family",
+      "views"
+    ],
+    "costLevel": 1,
+    "website": "https://sigreenbelt.org/landmarks/high-rock-park/",
+    "address": "200 Nevada Avenue, Staten Island, NY"
+  },
+  {
+    "id": "greenbelt-trail-bridge",
+    "name": "Greenbelt trail bridge",
+    "borough": "Staten Island",
+    "neighborhood": "Greenbelt",
+    "type": "visit",
+    "category": "parks",
+    "lat": 40.579708,
+    "lng": -74.128158,
+    "description": "A trail viewpoint in the Greenbelt; use the official trail map to locate the marked path.",
+    "interests": [
+      "outdoors",
+      "views"
+    ],
+    "costLevel": 1,
+    "website": "https://sigreenbelt.org/",
+    "address": "Staten Island Greenbelt, Staten Island, NY"
+  },
+  {
+    "id": "greenbelt-nature-center",
+    "name": "Greenbelt Nature Center",
+    "borough": "Staten Island",
+    "neighborhood": "Greenbelt",
+    "type": "visit",
+    "category": "museums",
+    "lat": 40.588384,
+    "lng": -74.139132,
+    "description": "The Greenbelt’s nature education center; check current opening information.",
+    "interests": [
+      "outdoors",
+      "family"
+    ],
+    "costLevel": 1,
+    "website": "https://sigreenbelt.org/rentals/greenbelt-nature-center/",
+    "address": "700 Rockland Avenue, Staten Island, NY"
+  },
+  {
+    "id": "central-park-obelisk",
+    "name": "Central Park Obelisk",
+    "borough": "Manhattan",
+    "neighborhood": "Central Park",
+    "type": "visit",
+    "category": "landmarks",
+    "lat": 40.779612,
+    "lng": -73.965414,
+    "description": "The Obelisk stands in Central Park between the Great Lawn and the Metropolitan Museum of Art.",
+    "interests": [
+      "history",
+      "outdoors",
+      "architecture"
+    ],
+    "costLevel": 0,
+    "website": "https://www.centralparknyc.org/locations/obelisk",
+    "address": "Central Park, west of the Metropolitan Museum of Art"
+  },
+  {
+    "id": "soldiers-sailors-arch",
+    "name": "Soldiers’ and Sailors’ Arch",
+    "borough": "Brooklyn",
+    "neighborhood": "Grand Army Plaza",
+    "type": "visit",
+    "category": "landmarks",
+    "lat": 40.673,
+    "lng": -73.9699,
+    "description": "The memorial arch at Grand Army Plaza, by the northern entrance to Prospect Park.",
+    "interests": [
+      "history",
+      "architecture",
+      "outdoors"
+    ],
+    "costLevel": 0,
+    "website": "https://www.prospectpark.org/",
+    "address": "Grand Army Plaza, Brooklyn, NY"
+  }
+]);
+
+// The bridge is a separate stop from the surrounding park and island neighborhoods.
+window.NYC_PLACES.push({
+  id:"city-island-bridge", name:"City Island Bridge", borough:"The Bronx", neighborhood:"City Island",
+  type:"visit", category:"landmarks", lat:40.856257, lng:-73.793291,
+  description:"The bridge crosses Eastchester Bay between the mainland and City Island.",
+  interests:["views","architecture","history"], costLevel:0,
+  website:"https://www.nyc.gov/html/dot/html/infrastructure/bridges.shtml", address:"City Island Bridge, Bronx, NY"
+});

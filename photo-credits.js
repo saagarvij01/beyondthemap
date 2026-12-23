@@ -735,3 +735,95 @@ window.NYC_PHOTO_CREDITS = {
         "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain"
     }
 };
+
+// Licensed photographs for the expanded outing collection.
+Object.assign(window.NYC_PHOTO_CREDITS, {
+  "luna-park": {
+    "credit": "Newkai",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "flushing-town-hall": {
+    "credit": "CaptJayRuffins",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "new-world-mall": {
+    "credit": "Morgan695",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "moma-ps1": {
+    "credit": "Kidfly182",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "joyce-kilmer-park": {
+    "credit": "JR11288",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "city-island-nautical-museum": {
+    "credit": "Bigtimepeace",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "van-cortlandt-house": {
+    "credit": "Epicgenius",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "national-lighthouse-museum": {
+    "credit": "Hamza Qureshi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "staten-island-memorial": {
+    "credit": "Tdorante10",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "third-county-courthouse": {
+    "credit": "Unknown photographer",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "voorlezers-house": {
+    "credit": "Dmadeo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "greenbelt-trail-bridge": {
+    "credit": "CastIronSeasoner",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  }
+});
+
+// Licensed photographs for the expanded outing collection.
+Object.assign(window.NYC_PHOTO_CREDITS, {
+  "central-park-obelisk": {
+    "credit": "Rhododendrites",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "soldiers-sailors-arch": {
+    "credit": "Kidfly182",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "city-island-bridge": {
+    "credit": "Jag9889",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+});
+
+// Waterfront view for the Williamsburg outing.
+Object.assign(window.NYC_PHOTO_CREDITS, {
+  "domino-park": {
+    "credit": "Andre Carrotflower",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+});
