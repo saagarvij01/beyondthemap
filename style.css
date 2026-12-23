@@ -3699,3 +3699,15 @@ nav.outing-jumps {
     .event-filter-panel>p{max-width:none}
     .event-filter-panel .live-event-controls{margin-left:0}
 }
+
+/* Field guide hierarchy: borough, route name, then time and travel mode. */
+.hero .eyebrow{display:flex;align-items:center;gap:.65rem;letter-spacing:.12em}
+.hero .eyebrow::before{content:"";width:2rem;height:2px;background:currentColor;flex:none}
+.hero .hero-image-credit{max-width:100%;padding:.3rem .55rem;font-size:.78rem!important;line-height:1.5}
+.home-walk-card>span:first-child{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.home-walk-card>strong{font-family:'Playfair Display',Georgia,serif;font-size:1.4rem;line-height:1.25}
+.home-walk-card>em{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.home-connection-copy>p a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.home-connection-photo img{height:auto;max-height:min(70vh,560px);object-fit:contain;object-position:center;background:var(--navy-deep)}
+.shopping-place .shopping-index{font-weight:700;letter-spacing:.08em}
+#editorial-assistance a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
