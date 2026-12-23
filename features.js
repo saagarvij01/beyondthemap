@@ -36,7 +36,7 @@ function createFeatureCard(place) {
     const areaView = document.createElement("span");
     areaView.className = "area-view-label";
     areaView.textContent = window.NYC_PHOTO_LABEL(place);
-    areaView.hidden = !window.NYC_VERIFIED_PLACE_IMAGES?.[place.id]?.representative;
+    areaView.hidden = !areaView.textContent;
     const label = document.createElement("span");
     label.className = "section-label";
     label.textContent = `${featureKindNames[place.category] || "City favorite"} / ${place.borough}`;

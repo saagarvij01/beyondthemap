@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Illustration; no place photo available">
+  <rect width="800" height="450" fill="#0c1930"/>
+  <circle cx="649" cy="91" r="39" fill="#f2c94c"/>
+  <path d="M0 320V214h70v106h32V161h63v159h31V238h65v82h25V120h66v200h29V200h69v120h29V151h69v169h27V230h75v90h25V184h66v136h59v45H0z" fill="#38506e"/>
+  <path d="M0 335h800v115H0z" fill="#172b49"/>
+  <path d="M0 335h800" stroke="#b8c7d8" stroke-width="3"/>
+  <text x="400" y="395" text-anchor="middle" fill="#f5f1e8" font-family="system-ui, sans-serif" font-size="31">Illustration · photo unavailable</text>
+</svg>

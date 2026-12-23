@@ -73,7 +73,7 @@ function createPlaceCard(place) {
     const areaView = document.createElement("span");
     areaView.className = "area-view-label";
     areaView.textContent = window.NYC_PHOTO_LABEL(place);
-    areaView.hidden = !window.NYC_VERIFIED_PLACE_IMAGES?.[place.id]?.representative;
+    areaView.hidden = !areaView.textContent;
 
     const type = document.createElement("span");
     type.className = "place-index-type";

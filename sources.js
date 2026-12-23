@@ -50,9 +50,9 @@ const sourceEntries = [...window.NYC_PLACES]
             byline.append(details.credit === "Creator not identified" ? details.credit : "Photo by " + details.credit);
             byline.append(" · ");
             byline.append(details.license);
-            byline.append(" · Cropped for card display when needed");
+            byline.append(" · Resized and converted to WebP");
         } else {
-            byline.textContent = "Original site illustration; no place photograph is shown because reuse rights were not documented.";
+            byline.textContent = "Original site illustration · no place photograph shown.";
         }
 
         const links = document.createElement("div");
@@ -84,6 +84,11 @@ const sourceEntries = [...window.NYC_PLACES]
         summary.append(document.createTextNode(place.name), byline);
         const content = document.createElement("div");
         content.className = "source-entry-content";
+        if (!documented) {
+            const reason = document.createElement("p");
+            reason.textContent = window.NYC_PLACE_PHOTO_FALLBACKS?.[place.id] || "No verified reusable place photo is available.";
+            content.append(reason);
+        }
         content.append(checked, links);
         if (place.research?.length) {
             const heading = document.createElement("h4");
@@ -132,8 +137,11 @@ for (const item of sourceEntries) {
 function filterSources() {
     const query = sourceSearch.value.trim().toLowerCase();
     let shown = 0;
-    for (const {entry, searchText, representative} of sourceEntries) {
-        const matchesRights = !sourceRights.value || representative === (sourceRights.value === "area");
+    for (const {entry, searchText, representative, documented} of sourceEntries) {
+        const matchesRights = !sourceRights.value ||
+            (sourceRights.value === "illustration" && !documented) ||
+            (sourceRights.value === "area" && documented && representative) ||
+            (sourceRights.value === "place" && documented && !representative);
         entry.hidden = !searchText.includes(query) || !matchesRights;
         if (!entry.hidden) shown += 1;
     }

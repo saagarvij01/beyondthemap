@@ -240,6 +240,7 @@ function createStop(place, index, flexibleTime) {
         makeElement("span", "planner-stop-time", flexibleTime ? "Suggested place" : timeLabel),
         makeElement("h4", "", place.name),
         makeElement("p", "", place.neighborhood + " · " + place.description),
+        window.createNYCPlacePhoto(place, "planner-stop-photo"),
         getLink(place, "See it on the map →")
     );
     return item;
@@ -263,6 +264,7 @@ function createMealCard(place) {
         makeElement("span", "planner-card-kicker", "Eat / nearby idea"),
         makeElement("h4", "", place.name),
         makeElement("p", "", place.neighborhood + " · " + place.description),
+        window.createNYCPlacePhoto(place, "planner-stop-photo"),
         getLink(place, "Find it on the map →")
     );
     if (place.status === "seasonal") {

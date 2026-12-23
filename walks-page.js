@@ -492,7 +492,9 @@ for (const walk of walks) {
         }
         const link = textNode("a", "", "See stop on map →");
         link.href = `map.html?place=${encodeURIComponent(place.id)}`;
-        item.append(focus, textNode("p", "walk-stop-tip", step.tip), leg, link);
+        item.append(focus, textNode("p", "walk-stop-tip", step.tip));
+        if (selectedWalk) item.append(window.createNYCPlacePhoto(place, "walk-stop-photo"));
+        item.append(leg, link);
         list.append(item);
     }
 

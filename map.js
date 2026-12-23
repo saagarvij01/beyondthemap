@@ -166,7 +166,8 @@ function selectPlace(place, focusPanel = false, returnFocus = document.activeEle
     const information = makeElement("details", "map-selected-information");
     information.append(makeElement("summary", "", "Place details and visitor notes"), description, where, tip, checked);
     information.open = true;
-    selectedPanel.replaceChildren(title, area, close, directions, information, moreActions);
+    selectedPanel.replaceChildren(title, area, close, directions,
+        window.createNYCPlacePhoto(place, "map-selected-photo"), information, moreActions);
     if (window.NYC_HAS_DOCUMENTED_PHOTO?.(place)) {
         const credit = window.NYC_PHOTO_CREDITS[place.id];
         information.append(makeElement("p", "map-selected-credit", `Photo: ${credit.credit} · ${credit.license}`));
@@ -196,7 +197,7 @@ function createMapEntry(place) {
         window.loadNYCPlaceImage(image, place);
     }
     const areaView = makeElement("span", "area-view-label", window.NYC_PHOTO_LABEL(place));
-    areaView.hidden = !window.NYC_VERIFIED_PLACE_IMAGES?.[place.id]?.representative;
+    areaView.hidden = !areaView.textContent;
 
     const topline = makeElement("span", "map-place-topline");
     topline.append(
@@ -388,16 +389,9 @@ if (typeof L === "undefined") {
         marker.on("add", () => marker.getElement()?.setAttribute("aria-label", markerLabel));
         const popup = document.createElement("div");
         popup.className = "map-popup";
-        const popupImage = makeElement("img", "map-popup-image");
-        window.loadNYCPlaceImage(popupImage, place);
-        popupImage.loading = "lazy";
-        popupImage.width = 800;
-        popupImage.height = 450;
+        const popupPhoto = window.createNYCPlacePhoto(place, "map-popup-photo");
         popup.append(
-            popupImage,
-            ...(window.NYC_VERIFIED_PLACE_IMAGES?.[place.id]?.representative
-                ? [makeElement("small", "area-view-label", window.NYC_PHOTO_LABEL(place))]
-                : []),
+            popupPhoto,
             makeElement("strong", "", place.name),
             makeElement("span", "", place.neighborhood + " · " + place.borough),
             makeElement("p", "", place.description)

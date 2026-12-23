@@ -236,24 +236,10 @@ window.NYC_PLACES = [
     }
 ];
 
+// All place photos are stored locally. Their Commons sources and licenses are
+// recorded in place-images.js and photo-credits.js.
 window.NYC_PLACE_IMAGE = function (place) {
-    const localImages = {
-        "times-square": "images/times-square.jpg",
-        "central-park": "images/central-park.jpg",
-        "statue-of-liberty": "images/statue-of-liberty.jpg"
-    };
-    if (localImages[place.id]) return localImages[place.id];
-
-    const curatedImages = {
-        "high-line": "https://commons.wikimedia.org/wiki/Special:FilePath/High%20Line%20park.jpg?width=800",
-        "ellis-island": "https://commons.wikimedia.org/wiki/Special:FilePath/Main%20building%2C%20Ellis%20Island%20NY.jpg?width=800",
-        "flushing-meadows": "https://commons.wikimedia.org/wiki/Special:FilePath/Flushing%20Meadows%20Corona%20Park%20Unisphere.jpg?width=800",
-        "new-york-botanical-garden": "https://commons.wikimedia.org/wiki/Special:FilePath/NYBG%20Conservatory%20NY1.jpg?width=800",
-        "historic-richmond-town": "https://commons.wikimedia.org/wiki/Special:FilePath/RIchmondTownSI.jpg?width=800",
-        "brooklyn-museum": "https://commons.wikimedia.org/wiki/Special:FilePath/Brooklyn%20Museum%20-%20Entrance%20(52302265063).jpg?width=800"
-    };
-    const verifiedImage = window.NYC_VERIFIED_PLACE_IMAGES && window.NYC_VERIFIED_PLACE_IMAGES[place.id];
-    return verifiedImage ? verifiedImage.url : curatedImages[place.id] || "";
+    return window.NYC_VERIFIED_PLACE_IMAGES?.[place.id]?.url || "";
 };
 
 window.NYC_HAS_DOCUMENTED_PHOTO = function (place) {
@@ -264,76 +250,68 @@ window.NYC_HAS_DOCUMENTED_PHOTO = function (place) {
 
 window.NYC_PHOTO_LABEL = function (place) {
     const image = window.NYC_VERIFIED_PLACE_IMAGES?.[place.id];
-    return image?.representative ? image.label || "Area view" : "";
+    if (!image) return "Illustration · no place photo";
+    return image.representative ? image.label || "Context photo" : "";
 };
 
-const NYC_ILLUSTRATION = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Illustrated New York skyline"><rect width="800" height="450" fill="#152c4e"/><circle cx="655" cy="105" r="54" fill="#f3cc54" opacity=".9"/><path d="M0 305h72V175h53v130h35V230h68v75h35V120h63v185h42V205h48v100h38V155h73v150h34V218h77v87h57V182h59v123h51V245h50v60h58v145H0z" fill="#314d70"/><path d="M0 340h800v110H0z" fill="#0e203b"/><path d="M0 340h800" stroke="#f3cc54" stroke-width="5"/><text x="44" y="401" fill="#ffe36e" font-family="Georgia,serif" font-size="32">Beyond the Map · NYC</text></svg>`);
-
-window.NYC_PLACE_IMAGE_CACHE = window.NYC_PLACE_IMAGE_CACHE || new Map();
-window.NYC_PLACE_IMAGE_USED = window.NYC_PLACE_IMAGE_USED || new Set();
-
 window.loadNYCPlaceImage = function (image, place) {
+    const info = window.NYC_VERIFIED_PLACE_IMAGES?.[place.id];
+    const illustration = "images/places/illustration.svg";
     image.decoding = "async";
-    if (!window.NYC_HAS_DOCUMENTED_PHOTO(place)) {
-        image.hidden = false;
-        image.src = NYC_ILLUSTRATION;
-        image.alt = `Illustration for ${place.name}; no place photograph is shown`;
-        return;
-    }
-    const localImages = {
-        "times-square": "images/times-square.jpg",
-        "central-park": "images/central-park.jpg",
-        "statue-of-liberty": "images/statue-of-liberty.jpg"
-    };
-    const fallback = window.NYC_PLACE_IMAGE(place);
-    if (!fallback) {
-        image.hidden = true;
-        return;
-    }
-
+    image.loading = "lazy";
+    image.width = 800;
+    image.height = 450;
     image.hidden = false;
-    const imageInfo = window.NYC_VERIFIED_PLACE_IMAGES?.[place.id];
-    image.classList.toggle("place-image--contain", imageInfo?.fit === "contain");
-    image.style.objectPosition = imageInfo?.position || "";
-    image.alt = imageInfo?.representative
-        ? `${window.NYC_PHOTO_LABEL(place)} for ${place.name}: ${imageInfo.title}`
-        : `${place.name}: ${imageInfo?.title || place.name}`;
-    function showUnavailablePhoto() {
+    image.classList.add("place-image--contain");
+    image.style.objectPosition = "center";
+
+    function showIllustration() {
         image.onerror = null;
-        image.classList.remove("place-image--contain");
-        image.style.objectPosition = "";
-        image.src = NYC_ILLUSTRATION;
-        image.alt = `Illustration for ${place.name}; photograph could not be loaded`;
-        // Cards may still be assembling when an offline photo is skipped.
-        Promise.resolve().then(() => {
-            const bylines = image.parentElement?.querySelectorAll(".place-photo-byline");
-            const byline = bylines?.[bylines.length - 1];
-            if (byline) byline.textContent = "Illustration shown; photo credit in Sources.";
-            else if (image.parentElement) {
-                const note = document.createElement("span");
-                note.className = "image-context";
-                note.textContent = "Illustration · photo unavailable";
-                image.after(note);
-            }
-        });
-    }
-    image.onerror = showUnavailablePhoto;
-    if (!navigator.onLine && !fallback.startsWith("images/")) {
-        showUnavailablePhoto();
-        return;
-    }
-    if (localImages[place.id]) {
-        image.src = fallback;
-        return;
+        image.removeAttribute("srcset");
+        image.removeAttribute("sizes");
+        image.src = illustration;
+        image.alt = "Illustration for " + place.name + "; no place photograph available";
+        const container = image.closest("article, li, figure, .map-popup, .map-selected");
+        const caption = container?.querySelector(".place-photo-byline, .place-photo-caption");
+        if (caption) caption.textContent = "Illustration · photo unavailable";
     }
 
-    if (window.NYC_PLACE_IMAGE_CACHE.has(place.id)) {
-        image.src = window.NYC_PLACE_IMAGE_CACHE.get(place.id);
+    if (!window.NYC_HAS_DOCUMENTED_PHOTO(place)) {
+        showIllustration();
         return;
     }
+    image.alt = info.title;
+    image.onerror = showIllustration;
+    if (info.smallWidth < info.width) {
+        image.sizes = "(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw";
+        image.srcset = info.small + " " + info.smallWidth + "w, " + info.url + " " + info.width + "w";
+    }
+    image.src = info.url;
+};
 
-    window.NYC_PLACE_IMAGE_CACHE.set(place.id, fallback);
-    image.src = fallback;
+window.createNYCPlacePhoto = function (place, className) {
+    const figure = document.createElement("figure");
+    figure.className = "place-photo-figure" + (className ? " " + className : "");
+    const image = document.createElement("img");
+    window.loadNYCPlaceImage(image, place);
+    const caption = document.createElement("figcaption");
+    caption.className = "place-photo-caption";
+    const credit = window.NYC_PHOTO_CREDITS?.[place.id];
+    const info = window.NYC_VERIFIED_PLACE_IMAGES?.[place.id];
+    if (window.NYC_HAS_DOCUMENTED_PHOTO(place)) {
+        const source = document.createElement("a");
+        source.href = info.source;
+        source.textContent = "Photo: " + credit.credit;
+        const license = document.createElement("a");
+        license.href = credit.licenseUrl;
+        license.textContent = credit.license;
+        caption.append(source, " · ", license);
+        if (info.representative) caption.append(" · " + info.label);
+    } else {
+        caption.textContent = "Illustration · no place photo";
+    }
+    figure.append(image, caption);
+    return figure;
 };
 
 // Visitor details checked against the linked operator pages on 2026-12-13.

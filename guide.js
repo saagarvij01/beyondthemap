@@ -33,7 +33,7 @@ function renderGuidePlaces(type, containerId) {
         const areaView = document.createElement("span");
         areaView.className = "area-view-label";
         areaView.textContent = window.NYC_PHOTO_LABEL(place);
-        areaView.hidden = !window.NYC_VERIFIED_PLACE_IMAGES?.[place.id]?.representative;
+        areaView.hidden = !areaView.textContent;
 
         const location = document.createElement("p");
         location.className = "place-guide-location";

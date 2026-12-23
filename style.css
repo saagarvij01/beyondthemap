@@ -3709,5 +3709,50 @@ nav.outing-jumps {
 .home-walk-card>em{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .home-connection-copy>p a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .home-connection-photo img{height:auto;max-height:min(70vh,560px);object-fit:contain;object-position:center;background:var(--navy-deep)}
+
+/* Keep complete landmarks and signs visible in the reserved photo frame. */
+.place-image--contain {
+    object-fit: contain !important;
+    background: #0c1930;
+}
+:is(.place-index-image, .place-guide-image, .featured-place-image, .map-place-image) {
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+.place-photo-figure {
+    margin: .8rem 0;
+    width: min(100%, 280px);
+}
+.place-photo-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+.place-photo-caption {
+    margin-top: .35rem;
+    color: var(--text-muted);
+    font-size: .75rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.place-photo-caption a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.walk-stop-photo, .planner-stop-photo {
+    width: min(100%, 200px);
+}
+.map-selected-photo {
+    width: min(100%, 340px);
+}
+.map-popup-photo {
+    width: 100%;
+    margin: 0 0 .5rem;
+}
+.map-popup-photo .place-photo-caption {
+    color: #34465b;
+}
 .shopping-place .shopping-index{font-weight:700;letter-spacing:.08em}
 #editorial-assistance a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
