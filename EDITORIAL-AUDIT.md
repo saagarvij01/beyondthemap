@@ -58,3 +58,32 @@ home archive story and shopping cards. `git diff --check` was also run.
 This was a local review, not a study with visitors or a full audit of every
 listing. The existing route data, photo credits, planner, and event logic were
 not rewritten in this pass.
+
+## Advanced discovery and planning pass
+
+This pass identified three visitor-facing gaps in the current experience:
+
+| Finding | Change | Visitor decision improved |
+| --- | --- | --- |
+| The homepage asked visitors to choose a borough before helping them sort by time, interests, weather, or budget. | Added a short wayfinding index linking to the existing three-hour matcher, art-interest results, museum results, the verified budget guide, and the neighborhood food directory. | A first-time visitor can start with a constraint or interest without learning the site structure first. |
+| A selected place on the map offered directions and planning links but no contextual next discovery. | The details panel now links to up to three other directory entries with the same borough and neighborhood labels. It says to check their locations and directions and makes no walking-distance claim. | Visitors can compare nearby-by-neighborhood listings without assuming a route or distance. |
+| A multi-day plan required scanning the day cards to understand its shape. | Added a “Trip at a glance” index linking to each day and showing its borough, date when set, and actual listed-stop count. Meals and events are explicitly counted; travel time, directions, and costs are not presented as totals. | Visitors can inspect the complete draft and jump to a day before opening its detailed controls. |
+
+Saved places were considered and not added. The existing planner already supports selecting, editing, undoing, mapping, and sharing stops; another saved list would recreate the older shortlist pattern and add browser-storage failure behavior without a clear planning advantage. The planner handoff remains the stronger existing path.
+
+### Student-team research and design decisions
+
+- The team should choose whether the new homepage wayfinding order matches how a first-time visitor would actually decide; this code review is not visitor research.
+- The team can add original neighborhood observations after its own research or visits, with sources and clear separation between personal observation and verified venue facts.
+- The museum link is a rainy-day starting point, not a promise that every museum is open, fully indoors, or suitable for every visitor. Confirm venue and access details before going.
+- The directory's neighborhood labels support grouping only. The map handoff does not establish walking distance, route quality, or suitability for a combined visit.
+
+### AI assistance record
+
+OpenAI Codex reviewed the existing homepage, Explore page, places/map interface, and planner renderer; proposed the three changes above; implemented the homepage wayfinding links, same-neighborhood map handoff, multi-day trip overview, and responsive styles; and reviewed the resulting diff. It did not add cultural-history claims or new attraction facts. The saved-places option was assessed and deferred for the reason above. The student team should review and own its final editorial and design decisions under applicable competition rules.
+
+### Verification limits
+
+The VS Code built-in browser was used against a local Python server. Rendered desktop views confirmed the homepage wayfinding, the time-limited outing matcher opening with its three-hour selection, a Times Square map detail with three same-neighborhood links and the location caveat, and a generated three-day planner with its overview and day links. The planner sample showed three listed stops per day, with meals counted. These are local checks; they do not verify the public deployment or a specific physical screen.
+
+`git diff --check` passed. The requested `node scripts/validate.cjs` could not run because Node.js is not installed or available on PATH. Consequently the validator's full checks of place images and credits, outing records, legacy shared plans, HTML references, and all 486 planner combinations remain unrun. The visual checks did not cover 320, 390, 768, and 1280px as separate responsive viewport sizes, nor did they verify every filter, keyboard path, or external source destination. No production, assistive-technology, or visitor-study result is claimed.

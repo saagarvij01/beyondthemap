@@ -466,6 +466,7 @@ function createNextStop(plan, places, walk, edited, dayIndex) {
 function createDayCard(plan, index, stopCount, meal) {
     const walk = getWalkRoute(plan.walkId);
     const card = makeElement("article", "planner-day-card");
+    card.id = `planner-day-${index + 1}`;
     const heading = makeElement("div", "planner-day-heading");
     heading.append(
         makeElement("span", "planner-day-number", "DAY " + String(index + 1).padStart(2, "0")),
@@ -537,6 +538,36 @@ function createStayCard(place, index) {
     websiteLink.rel = "noopener noreferrer";
     card.append(websiteLink);
     return card;
+}
+
+function createTripOverview(trip) {
+    if (trip.plans.length < 2) return null;
+    const overview = makeElement("section", "planner-trip-overview");
+    overview.setAttribute("aria-labelledby", "planner-trip-overview-title");
+    const heading = makeElement("h3", "", "Trip at a glance");
+    heading.id = "planner-trip-overview-title";
+    overview.append(heading,
+        makeElement("p", "planner-trip-overview-note", "A quick index of your draft. Stop totals include meals and selected events; directions, costs, and travel time still need checking.")
+    );
+    const list = makeElement("ol", "planner-trip-overview-list");
+    trip.plans.forEach((plan, index) => {
+        const places = dayPlaces(plan);
+        const count = places.length + Number(Boolean(plan.event));
+        const item = makeElement("li", "planner-trip-overview-item");
+        const link = makeElement("a", "planner-trip-overview-link");
+        link.href = `#planner-day-${index + 1}`;
+        link.setAttribute("aria-label", `Go to day ${index + 1}, ${plan.borough || "event day"}, ${count} listed stop${count === 1 ? "" : "s"}`);
+        link.append(
+            makeElement("span", "planner-trip-overview-day", `Day ${index + 1}`),
+            makeElement("strong", "", plan.event ? `${plan.borough || "Event day"} · ${plan.event.name}` : plan.borough || "Choose a borough"),
+            makeElement("span", "planner-trip-overview-count", `${count} listed stop${count === 1 ? "" : "s"}${plan.meal ? " · meal included" : ""}${plan.event ? " · event included" : ""}`)
+        );
+        if (plan.date) link.append(makeElement("span", "planner-trip-overview-date", tripEventDateLabel.format(plan.date)));
+        item.append(link);
+        list.append(item);
+    });
+    overview.append(list);
+    return overview;
 }
 
 function buildTrip(formData, tripEvent = null, customDays = false) {
@@ -643,6 +674,12 @@ function buildAndRender(data, customDays = false) {
     dayMaps.forEach(map=>map.remove()); dayMaps=[];
     dayOutput.replaceChildren();
     stayOutput.replaceChildren();
+    document.getElementById("planner-trip-overview")?.remove();
+    const overview = createTripOverview(trip);
+    if (overview) {
+        overview.id = "planner-trip-overview";
+        dayOutput.before(overview);
+    }
     trip.plans.forEach((plan, index) => {
         dayOutput.append(createDayCard(plan, index, trip.requestedStops, plan.meal));
     });
@@ -739,6 +776,12 @@ function renderCurrentTrip(focusDayIndex = null, focusTargetId = null) {
     dayMaps.forEach(map=>map.remove()); dayMaps=[];
     dayOutput.replaceChildren();
     stayOutput.replaceChildren();
+    document.getElementById("planner-trip-overview")?.remove();
+    const overview = createTripOverview(currentTrip);
+    if (overview) {
+        overview.id = "planner-trip-overview";
+        dayOutput.before(overview);
+    }
     currentTrip.plans.forEach((plan,index) => dayOutput.append(createDayCard(plan,index,currentTrip.requestedStops,plan.meal)));
     currentTrip.stayOptions.forEach((place,index) => stayOutput.append(createStayCard(place,index)));
     if (!currentTrip.stayOptions.length) {

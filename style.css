@@ -3912,3 +3912,36 @@ nav.outing-jumps {
 .source-reset:hover,.source-reset:focus-visible{border-color:var(--gold)}
 .source-reset:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .source-fallback-note{margin:12px 0 0;padding:10px 12px;border-left:3px solid var(--gold);background:#142454}
+
+/* A compact wayfinding index sends first-time visitors into existing, useful results. */
+.home-wayfinding{display:grid;grid-template-columns:minmax(190px,.7fr) minmax(0,2fr);gap:24px;align-items:center;padding:24px max(24px,calc((100vw - 1280px)/2));background:#142454;border-block:1px solid var(--border)}
+.home-wayfinding-heading .section-label{margin:0 0 8px;color:var(--gold)}
+.home-wayfinding-heading h2{margin:0;color:var(--text);font-family:var(--serif,Georgia,serif);font-size:clamp(1.3rem,2vw,1.8rem);line-height:1.16}
+.home-wayfinding-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.home-wayfinding-links>a{display:flex;min-width:0;min-height:84px;flex-direction:column;justify-content:space-between;gap:10px;padding:12px;border:1px solid #38506E;border-radius:7px;color:var(--text);text-decoration:none}
+.home-wayfinding-links>a span:first-child{color:#B8C7D8;font-size:.76rem;line-height:1.25}
+.home-wayfinding-links>a strong{font-size:.86rem;line-height:1.3}
+.home-wayfinding-links>a strong span{color:var(--gold);font-size:1rem}
+.home-wayfinding-links>a:hover,.home-wayfinding-links>a:focus-visible{border-color:var(--gold);background:#192e50}
+.home-wayfinding-links>a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.map-selected-related{margin-top:14px;padding:12px 14px;border-left:3px solid var(--gold);background:#0C1930}
+.map-selected-related h3{margin:0 0 4px;color:var(--text);font-size:1rem}
+.map-selected-related p{font-size:.85rem}
+.map-selected-related-list{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;padding:0;list-style:none}
+.map-selected-related-list a{color:var(--gold);text-underline-offset:3px}
+.map-selected-related-list a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.planner-trip-overview{margin:18px 0;padding:18px;border:1px solid var(--border);border-radius:10px;background:#142454}
+.planner-trip-overview h3{margin:0 0 5px;color:var(--text);font-family:var(--serif,Georgia,serif);font-size:1.35rem}
+.planner-trip-overview-note{max-width:85ch;margin:0 0 14px;color:var(--text-muted);font-size:.9rem;line-height:1.5}
+.planner-trip-overview-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin:0;padding:0;list-style:none}
+.planner-trip-overview-item{min-width:0}
+.planner-trip-overview-link{display:grid;height:100%;gap:4px;padding:12px;border:1px solid var(--border);border-radius:7px;color:var(--text);text-decoration:none}
+.planner-trip-overview-link:hover,.planner-trip-overview-link:focus-visible{border-color:var(--gold);background:#192e50}
+.planner-trip-overview-link:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.planner-trip-overview-day{color:var(--gold);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.planner-trip-overview-link strong{overflow-wrap:anywhere}
+.planner-trip-overview-count,.planner-trip-overview-date{color:var(--text-muted);font-size:.85rem;line-height:1.4}
+@media(max-width:1000px){.home-wayfinding{grid-template-columns:1fr;gap:14px}.home-wayfinding-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.home-wayfinding{padding:18px 20px}.home-wayfinding-links{grid-template-columns:1fr 1fr}.home-wayfinding-links>a{min-height:92px;padding:11px}.home-wayfinding-links>a:last-child{grid-column:1/-1}.planner-trip-overview{padding:14px}.planner-trip-overview-list{grid-template-columns:1fr}}

@@ -166,6 +166,26 @@ function selectPlace(place, focusPanel = false, returnFocus = document.activeEle
     const information = makeElement("details", "map-selected-information");
     information.append(makeElement("summary", "", "Place details and visitor notes"), description, where, tip, checked);
     information.open = true;
+    const sameArea = mapPlaces
+        .filter(item => item.id !== place.id && item.borough === place.borough && item.neighborhood === place.neighborhood)
+        .slice(0, 3);
+    if (sameArea.length) {
+        const related = makeElement("section", "map-selected-related");
+        related.append(
+            makeElement("h3", "", `More listings in ${place.neighborhood}`),
+            makeElement("p", "", "These places share the neighborhood label in our directory; check their locations and directions before combining them.")
+        );
+        const links = makeElement("ul", "map-selected-related-list");
+        sameArea.forEach(item => {
+            const row = makeElement("li");
+            const link = makeElement("a", "", `${item.name} · ${categoryLabels[item.category] || item.category}`);
+            link.href = `map.html?place=${encodeURIComponent(item.id)}`;
+            row.append(link);
+            links.append(row);
+        });
+        related.append(links);
+        information.append(related);
+    }
     selectedPanel.replaceChildren(title, area, close, directions,
         window.createNYCPlacePhoto(place, "map-selected-photo"), information, moreActions);
     if (window.NYC_HAS_DOCUMENTED_PHOTO?.(place)) {
