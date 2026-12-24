@@ -2,11 +2,11 @@
 
 ## Scope and method
 
-December 23, 2026. Baseline: d5e2bcf on both main branches. Reviewed the published site, the existing editorial, photo, FBLA and competition reliability audits, and the current source. The site is a static HTML/CSS/JavaScript visitor guide; there is no application server or build step. The root contains 24 HTML pages, 23 first-party JavaScript files and 3 first-party stylesheets. Leaflet, marker clustering and fonts are bundled in vendor/.
+December 23, 2026. Baseline for this pass: `bac6667c9556430ff8b6b3de1976bfe0e2400d18`, matching on both `main` branches before edits. Reviewed the published site, prior audits and the local source. The site is a static HTML/CSS/JavaScript visitor guide; there is no application server or build step. This pass did not manually verify every visitor claim on all 189 records. It produced a record-by-record evidence inventory to guide those checks.
 
 The main paths are Home → Outings → detail → map/directions → Planner; Places → filtered pages → place details; Map → search/list/markers → details; Explore → borough/history, food, shopping and stay; Events → dated/seasonal listings → Planner; and Sources & Photo Credits. The planner also accepts older shared URLs. Live tiles, permit data, venue information and external directions need a connection.
 
-The local browser checks used VS Code's built-in browser (Code 1.151.1, Chromium 150.0.7871.250, Electron 43.8.13). Widths below are CSS viewport widths in a local test frame, not physical devices. Browser checks supplement source and Node data checks; they are not a full accessibility certification or a substitute for testing with visitors.
+The local browser inspected in this pass was VS Code's built-in Chromium browser (Code 1.151.1, Chromium 150.0.7871.250, Electron 43.8.13). No second browser window was opened. Safari, Firefox and Edge were not tested. The rendered local Explore page was inspected at the available desktop pane width; this pass did not establish exact 1366×768 and 1440×900 viewports or save new before/after screenshots. Browser checks supplement local validation; they are not a full accessibility review or visitor study.
 
 ## Findings, causes and changes
 
@@ -21,8 +21,25 @@ The local browser checks used VS Code's built-in browser (Code 1.151.1, Chromium
 | Medium | The collection had a fixed count and little guidance before many similar cards. Filters were lost on return. | Generate totals, separate short versions, add clear reset/empty states and restore filters from the URL. Give the next actions distinct, responsive controls. |
 | Medium | A published collection response still contained the previous HTML while new scripts were available. The old page lacked the new count element and query script. | Load the query script when older HTML omits it, and update the count only when its element exists. |
 | Low | A missing page had no project-specific recovery path. Some listings had no explicit explanation for their illustrated fallback. | Add a branded 404 with links to Home, Outings and Places; record fallback reasons for the remaining three listings. |
+| High | A venue or listing link could look like evidence for every claim in its description. Only 7 of 189 place records currently contain any claim-specific citations, and 28 have a review date in the data. | The Sources page now separates listing references, image rights and claim-specific research. A dated note or venue link is not presented as proof of all claims. The new CSV inventory lists every place and the team follow-up needed. |
+| Medium | Sources could not be narrowed by borough or place category, and empty searches gave no direct recovery hint. | Add borough, category, evidence-type and image-view filters, a clear-filters action, a result count and a no-match message. Native labeled controls preserve keyboard use. |
+| Medium | The guide had no quick visual cue for the boroughs’ relative positions. | Add a small linked schematic on Explore. It is labeled as approximate, not to scale, and not a transit map; official boundary data, MTA maps and Staten Island Ferry information are linked. |
+| Medium | Chelsea Flea linked to the organizer’s general homepage rather than its dedicated listing. | Correct the link to the organizer’s Chelsea Flea page. Current dates and operating details still require checking with the organizer. |
+| Low | Canonical metadata across 20 pages pointed to an old GitHub Pages hostname. | Point page canonicals to the current Cloudflare Pages host and clean page paths. Verify those routes after deployment. |
 
 No critical issue was confirmed in the checks performed. Map marker clustering already exists and uses a bundled library; the list remains available if tiles fail. The dense Manhattan map is still best explored with the borough filter and cluster zoom. Marker entrance precision and all external venue facts were not independently field verified.
+
+### Place evidence and image inventory
+
+The generated [place evidence matrix](docs/audit/place-evidence-matrix.csv) covers all 189 place records (188 not marked closed and one closed record). It reports source and review-date fields already present in the data, whether any claim-specific citations are recorded, and documented photo/fallback metadata. It is an inventory, not a source audit verdict: a URL existing does not prove the linked page supports the listing, and a photo license record does not independently prove that the image depicts the named place. The current data has 162 documented photo records and 27 labeled fallback records, including the closed M. Wells listing. The CSV lists each fallback reason and asks the team to verify image subject, reuse terms and current place status before replacing or relying on it. No AI-generated attraction photos were added.
+
+The only live link correction made in this pass was Chelsea Flea, from the organizer’s general URL to its dedicated organizer page. I did not claim to have tested every external destination, admission statement, opening time, accessible entrance or historical detail. The source matrix makes those gaps visible for student follow-up.
+
+## NYC orientation and student contribution
+
+Explore now has a linked five-borough arrangement tied to the five existing signature outings. The cards use the site’s own route imagery and labels; there is no new map asset. The arrangement is deliberately schematic and does not imply scale, borough boundary geometry, route duration or a transit connection. It cites the [NYC Department of City Planning boundary dataset](https://www.nyc.gov/content/planning/pages/resources/datasets/borough-boundaries), the [official MTA maps](https://www.mta.info/maps), and [NYC DOT Staten Island Ferry traveler information](https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml).
+
+The team’s [local story checklist](STUDENT-LOCAL-STORY-RESEARCH.md) gives borough-specific prompts, a source/date record and a place to note uncertainty. It does not supply finished cultural copy. Students should choose the stories and voices, research them, and decide how they fit the visitor’s route.
 
 ## Design evidence
 
@@ -32,7 +49,7 @@ The collection introduction now gives the three-hour matcher, filtered browsing 
 
 ![After: distinct actions and the collection cards](docs/audit/outings-after.jpg)
 
-These are desktop screenshots from the built-in browser, cropped to the page content. The before image is the published baseline; the after image is the local revision. The local browser harness can show a loopback notice that is absent on the public site.
+These earlier desktop screenshots document the outing collection changes in the prior pass. They do not show the new borough schematic or Sources filters. In this pass I inspected Explore in the existing VS Code browser, but could not capture a reliable saved before/after pair at the requested exact desktop dimensions. Do not use these older images as evidence for the new elements.
 
 ## Tourism benchmarks
 
@@ -54,15 +71,15 @@ This is a strict editorial estimate of website criteria only, not a judge's scor
 
 | Official criterion | Evidence | Weakness / next step | Implemented | Estimate |
 | --- | --- | --- | --- | ---: |
-| Topic understood | Five boroughs, attractions, businesses, events and visitor tools | Some visitors may not recognize borough geography | Clearer route entry and travel labels | 9/10 |
-| Audience appeal | Original palette, local photography, route stories | Repeated card grids; some photo fallbacks | Clearer collection actions | 8/10 |
+| Topic understood | Five boroughs, attractions, businesses, events and visitor tools | Some visitors may not recognize borough geography | Linked approximate borough orientation, with scale and travel caveats | 9/10 |
+| Audience appeal | Original palette, local photography, route stories | Repeated card grids; some photo fallbacks | Existing brand retained; no full desktop comparison completed this pass | 8/10 |
 | Required elements | Events, festivals, activities, resources and local places | Visitor traditions need more first-hand detail | Route discovery and planning handoffs | 13/15 |
-| Research sources | Sources page, venue links, photo credits and licenses | Older claims need periodic individual review; not every external link was rechecked | Documented missing-photo fallbacks | 11/15 |
-| Standard browsers | Responsive site and Chromium checks | Current Safari/Firefox and physical devices not verified in this pass | Local checks and recovery page | 7/10 |
+| Research sources | Sources page, venue links, photo credits, licenses and a 189-place evidence inventory | Only 7 records have claim-specific citations; most claims and external destinations remain to be checked | Better provenance filters and a transparent evidence inventory | 11/15 |
+| Standard browsers | Responsive design and one VS Code Chromium browser | Safari, Firefox, Edge and physical devices not verified in this pass | No cross-browser compatibility claim made | 7/10 |
 | Navigation and links | Shared navigation, filters, map and planner | Inconsistent discovery rules made results hard to predict | Shared rules, reset and link recovery | 9/10 |
 | **Website subtotal** | | | | **57/70** |
 
-National guidelines say only registered competitors may plan, research, prepare and set up presentations. This pass used AI for code investigation, changes, validation and this documentation. The team should accurately identify any original student contributions and discuss the competition's rules and AI assistance with its adviser. No student research or testing is claimed here.
+The national guidelines say only registered competitors may plan, research, prepare and set up presentations. The team has confirmed that AI assistance is allowed for this project. This pass used OpenAI Codex for code and source-coverage review, one verified listing-link correction, Sources and Explore changes, inventory generation, validation and this documentation. It did not perform student fieldwork or original cultural research. The team should identify its own contributions and describe assistance accurately under the rules that apply to its event.
 
 ## Repeatable checks
 

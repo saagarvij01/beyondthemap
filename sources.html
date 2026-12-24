@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Research references, venue websites, and photo credits for Beyond the Map.">
     <title>Sources &amp; Photo Credits | Beyond the Map</title>
-    <link rel="canonical" href="https://saagarvij01.github.io/beyondthemap/sources.html">
+    <link rel="canonical" href="https://beyondthemap.pages.dev/sources">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Sources &amp; Photo Credits | Beyond the Map">
     <meta property="og:description" content="Research references, venue websites, and photo credits for Beyond the Map.">
@@ -67,8 +67,8 @@
         <section class="research-section" id="editorial-assistance" aria-labelledby="editorial-assistance-title">
             <h2 id="editorial-assistance-title">Editorial assistance</h2>
             <div class="citation-method">
-                <p>OpenAI Codex helped audit and revise the homepage, Explore, featured-place, shopping, and food guide copy, and the related styling. The World’s Fair text links to the Queens Museum and NYC Parks. The team can review the <a href="EDITORIAL-AUDIT.md">editorial audit and review notes</a> for the changes, open decisions, and limits of this review.</p>
-                <p>This note covers this revision. The team should record any other assistance used and confirm its own writing, design choices, and competition requirements with its adviser.</p>
+                <p>OpenAI Codex helped review the site’s code and source coverage, correct a confirmed listing link, improve source filters, add a borough-orientation guide, and prepare the audit inventory. It did not verify every place claim or research local culture on the team’s behalf. See the <a href="QUALITY-AUDIT-2026-12-23.md">quality audit</a>, <a href="docs/audit/place-evidence-matrix.csv">189-place evidence inventory</a>, and <a href="STUDENT-LOCAL-STORY-RESEARCH.md">student local-story research checklist</a> for work completed and still open.</p>
+                <p>The team has said AI assistance is allowed for this project. Registered competitors should make the original cultural research and editorial decisions and describe assistance accurately under the applicable event rules.</p>
             </div>
         </section>
         <section class="research-section" id="research" aria-labelledby="research-title">
@@ -110,6 +110,8 @@
                     <h3>Visitor and map resources</h3>
                     <ul>
                         <li><a href="https://www.mta.info/">Metropolitan Transportation Authority</a></li>
+                        <li><a href="https://www.mta.info/maps">Official MTA maps for trip planning</a></li>
+                        <li><a href="https://www.nyc.gov/content/planning/pages/resources/datasets/borough-boundaries">NYC Department of City Planning borough boundary data</a></li>
                         <li><a href="https://www.mta.info/accessibility">MTA accessibility resources</a></li>
                         <li><a href="https://www.nps.gov/stli/planyourvisit/directions.htm">National Park Service ferry departure information</a></li>
                         <li><a href="https://www.nyc.gov/html/dot/html/ferrybus/siferryschedule.shtml">NYC DOT Staten Island Ferry schedule and fare information</a></li>
@@ -147,8 +149,8 @@
         </section>
         <section class="research-section" id="photo-credits" aria-labelledby="photo-credits-title">
             <h2 id="photo-credits-title">Photo credits and venue references</h2>
-            <p>Place photographs link to their Wikimedia Commons source and reuse information. Context photos, including street views and menu examples, are labeled. Where a suitable photo could not be verified, the guide shows a labeled illustration.</p>
-            <p>Open a place entry for its source, license, venue reference, and last-checked note. Place photos are resized and converted to WebP. The guide preserves their proportions and links to the original and its license. Resized copies retain the linked license, including share-alike terms where applicable.</p>
+            <p>Open a place entry to see its listing reference, photo credit and reuse terms, and any claim-specific research that has been added. A venue link identifies the destination; it does not verify every description, price, hour, or access note.</p>
+            <p>Place photos are resized as WebP and link to their original source and license. Context photos are labeled. Where a suitable, reusable place photo has not been verified, the guide uses a labeled illustration.</p>
             <div class="citation-method">
                 <h3>Outing photographs</h3>
                 <p>Outing images are resized for display. Each image credits its creator and links to its source and license; some images use different licenses or are in the public domain.</p>
@@ -162,7 +164,26 @@
             </div>
             <div class="source-filters">
                 <label class="source-search" for="source-search">Find a place or creator
-                    <input type="search" id="source-search" class="map-search" placeholder="Place, creator, or publisher">
+                    <input type="search" id="source-search" class="map-search" placeholder="Place, publisher, claim, or creator">
+                </label>
+                <label class="source-search" for="source-borough">Borough
+                    <select id="source-borough" class="map-search">
+                        <option value="">All boroughs</option>
+                        <option>Manhattan</option><option>Brooklyn</option><option>Queens</option><option>The Bronx</option><option>Staten Island</option>
+                    </select>
+                </label>
+                <label class="source-search" for="source-category">Place category
+                    <select id="source-category" class="map-search">
+                        <option value="">All categories</option>
+                    </select>
+                </label>
+                <label class="source-search" for="source-kind">Evidence type
+                    <select id="source-kind" class="map-search">
+                        <option value="">All evidence types</option>
+                        <option value="listing">Listing reference</option>
+                        <option value="claims">Claim-specific research</option>
+                        <option value="photo">Photo and reuse rights</option>
+                    </select>
                 </label>
                 <label class="source-search" for="source-rights">Photo view
                     <select id="source-rights" class="map-search">
@@ -172,8 +193,10 @@
                         <option value="illustration">Illustrations</option>
                     </select>
                 </label>
+                <button type="button" id="source-reset" class="source-reset">Clear filters</button>
             </div>
             <p id="source-count" role="status"></p>
+            <p id="source-empty" class="source-empty" hidden>No place entries match. Try a shorter search or clear one of the filters.</p>
             <div class="source-groups" id="source-list"></div>
             <noscript><p>Enable JavaScript to browse the individual photo credits and venue links.</p></noscript>
         </section>

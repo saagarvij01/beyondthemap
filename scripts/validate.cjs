@@ -68,6 +68,66 @@ const htmlIds = new Map(htmlFiles.map(file => [file,
 const dynamicAnchors = new Set(["outing-stops", "outing-map", "outing-time-budget", "outing-return",
     "day-picker", "all-outings", "short-outings", "credits-manhattan", "credits-brooklyn",
     "credits-queens", "credits-the-bronx", "credits-staten-island"]);
+const sourceMarkup = read("sources.html");
+for (const id of ["source-search", "source-borough", "source-category", "source-kind", "source-rights", "source-count", "source-empty", "source-reset"]) {
+    check(new RegExp(`\\bid=["']${id}["']`).test(sourceMarkup), "Sources filter or status element missing: " + id);
+}
+const evidenceMatrix = read("docs/audit/place-evidence-matrix.csv").trim().split(/\r?\n/);
+check(evidenceMatrix.length === places.length + 1, "Evidence matrix does not include each place record");
+check(sourceMarkup.includes("https://www.nyc.gov/content/planning/pages/resources/datasets/borough-boundaries"),
+    "Sources page is missing the official borough boundary reference");
+class TestElement {
+    constructor(tagName = "div") { this.tagName = tagName.toUpperCase(); this.children = []; this.handlers = {}; this.value = ""; this.hidden = false; this._text = ""; this.dataset = {}; }
+    append(...items) { this.children.push(...items.map(item => typeof item === "string" ? {textContent:item} : item)); }
+    addEventListener(type, handler) { this.handlers[type] = handler; }
+    dispatch(type) { this.handlers[type]?.({target:this}); }
+    focus() { this.focused = true; }
+    set textContent(value) { this._text = String(value); this.children = []; }
+    get textContent() { return this._text + this.children.map(item => item.textContent || "").join(""); }
+    querySelectorAll(selector) {
+        const wanted = selector.toUpperCase(), results = [];
+        const visit = parent => parent.children.forEach(child => {
+            if (child.tagName === wanted) results.push(child);
+            child.children && visit(child);
+        });
+        visit(this);
+        return results;
+    }
+}
+const sourceNodes = new Map();
+const sourceElements = [];
+const sourceDoc = {
+    getElementById(id) { if (!id) return null; if (!sourceNodes.has(id)) { const node = new TestElement(); node.id = id; sourceNodes.set(id,node); } return sourceNodes.get(id); },
+    createElement(tagName) { const node = new TestElement(tagName); sourceElements.push(node); return node; },
+    createTextNode(text) { return {textContent:String(text),children:[]}; }
+};
+const sourceWindow = {...context.window, location:{hash:""}, addEventListener(){}};
+const sourceContext = vm.createContext({window:sourceWindow, document:sourceDoc, URL, URLSearchParams, Set, Map, Intl, Date, console});
+vm.runInContext(read("sources.js"), sourceContext, {filename:"sources.js"});
+const sourceVisibleCount = () => sourceElements.filter(node => node.className === "source-entry" && !node.hidden).length;
+const sourceCountText = () => sourceDoc.getElementById("source-count").textContent;
+check(sourceVisibleCount() === places.length, "Sources page does not initially show every place");
+const boroughSelect = sourceDoc.getElementById("source-borough");
+boroughSelect.value = "Brooklyn"; boroughSelect.dispatch("change");
+check(sourceVisibleCount() === places.filter(place => place.borough === "Brooklyn").length, "Sources borough filter returned the wrong count");
+const categorySelect = sourceDoc.getElementById("source-category");
+categorySelect.value = "markets"; categorySelect.dispatch("change");
+check(sourceVisibleCount() === places.filter(place => place.borough === "Brooklyn" && place.category === "markets").length,
+    "Combined Sources borough and category filters returned the wrong count");
+boroughSelect.value = ""; categorySelect.value = "";
+sourceDoc.getElementById("source-kind").value = "claims"; sourceDoc.getElementById("source-kind").dispatch("change");
+check(sourceVisibleCount() === places.filter(place => place.research?.length).length, "Claim-specific source filter returned the wrong count");
+sourceDoc.getElementById("source-kind").value = "photo"; sourceDoc.getElementById("source-kind").dispatch("change");
+check(sourceVisibleCount() === Object.keys(context.window.NYC_VERIFIED_PLACE_IMAGES).length, "Photo-rights filter returned the wrong count");
+sourceDoc.getElementById("source-kind").value = "";
+sourceDoc.getElementById("source-rights").value = "illustration"; sourceDoc.getElementById("source-rights").dispatch("change");
+check(sourceVisibleCount() === places.length - Object.keys(context.window.NYC_VERIFIED_PLACE_IMAGES).length,
+    "Photo fallback filter returned the wrong count");
+sourceDoc.getElementById("source-search").value = "definitely-no-place-with-this-name";
+sourceDoc.getElementById("source-search").dispatch("input");
+check(sourceVisibleCount() === 0 && !sourceDoc.getElementById("source-empty").hidden, "Sources no-result message did not appear");
+sourceDoc.getElementById("source-reset").dispatch("click");
+check(sourceVisibleCount() === places.length && sourceDoc.getElementById("source-search").focused, "Sources clear action did not restore results and focus");
 for (const file of htmlFiles) {
     const html = read(file);
     const ids = [...html.matchAll(/\sid=["']([^"']+)["']/g)].map(m => m[1]);

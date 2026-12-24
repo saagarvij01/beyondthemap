@@ -1,7 +1,12 @@
 const sourceList = document.getElementById("source-list");
 const sourceSearch = document.getElementById("source-search");
 const sourceRights = document.getElementById("source-rights");
+const sourceBorough = document.getElementById("source-borough");
+const sourceCategory = document.getElementById("source-category");
+const sourceKind = document.getElementById("source-kind");
 const sourceCount = document.getElementById("source-count");
+const sourceEmpty = document.getElementById("source-empty");
+const sourceReset = document.getElementById("source-reset");
 const boroughGroups = new Map();
 
 function boroughKey(borough) {
@@ -84,15 +89,34 @@ const sourceEntries = [...window.NYC_PLACES]
         summary.append(document.createTextNode(place.name), byline);
         const content = document.createElement("div");
         content.className = "source-entry-content";
+        const listingHeading = document.createElement("h4");
+        listingHeading.textContent = "Listing reference";
+        const listingLinks = document.createElement("div");
+        listingLinks.className = "credit-links";
         if (!documented) {
             const reason = document.createElement("p");
             reason.textContent = window.NYC_PLACE_PHOTO_FALLBACKS?.[place.id] || "No verified reusable place photo is available.";
+            reason.className = "source-fallback-note";
             content.append(reason);
         }
-        content.append(checked, links);
+        for (const link of links.querySelectorAll("a")) {
+            if (link.textContent === "Original photo and attribution" || link.textContent === "License details") continue;
+            listingLinks.append(link);
+        }
+        content.append(listingHeading, listingLinks, checked);
+        if (documented) {
+            const photoHeading = document.createElement("h4");
+            photoHeading.textContent = "Photo and reuse rights";
+            const photoLinks = document.createElement("div");
+            photoLinks.className = "credit-links";
+            for (const link of links.querySelectorAll("a")) {
+                if (link.textContent === "Original photo and attribution" || link.textContent === "License details") photoLinks.append(link);
+            }
+            content.append(photoHeading, photoLinks);
+        }
         if (place.research?.length) {
             const heading = document.createElement("h4");
-            heading.textContent = "Sources for this listing";
+            heading.textContent = "Claim-specific research";
             const claims = document.createElement("ul");
             claims.className = "source-research-claims";
             for (const reference of place.research) {
@@ -107,13 +131,26 @@ const sourceEntries = [...window.NYC_PLACES]
         return {
             entry,
             borough: place.borough,
+            category: place.category,
             documented,
             representative: Boolean(image?.representative),
-            searchText: [place.name, place.borough, place.neighborhood, details.credit, details.license,
+            hasResearch: Boolean(place.research?.length),
+            searchText: [place.name, place.borough, place.neighborhood, place.category, place.type, details.credit, details.license,
                 details.publisher, image?.title, image?.source,
                 ...(place.research || []).flatMap(reference => [reference.claim, reference.publisher])].join(" ").toLowerCase()
         };
     });
+
+const categoryLabels = new Map([
+    ["parks", "Parks"], ["sights", "Landmarks & sights"], ["museums", "Museums"],
+    ["shopping", "Shopping"], ["markets", "Markets"], ["food", "Food"], ["stay", "Hotels"]
+]);
+for (const category of [...new Set(sourceEntries.map(item => item.category).filter(Boolean))].sort()) {
+    const option = document.createElement("option");
+    option.value = category;
+    option.textContent = categoryLabels.get(category) || category.replace(/\b\w/g, letter => letter.toUpperCase());
+    sourceCategory.append(option);
+}
 
 for (const item of sourceEntries) {
     let group = boroughGroups.get(item.borough);
@@ -136,24 +173,45 @@ for (const item of sourceEntries) {
 
 function filterSources() {
     const query = sourceSearch.value.trim().toLowerCase();
+    const borough = sourceBorough.value;
+    const category = sourceCategory.value;
+    const kind = sourceKind.value;
     let shown = 0;
-    for (const {entry, searchText, representative, documented} of sourceEntries) {
+    for (const {entry, searchText, representative, documented, borough:entryBorough, category:entryCategory, hasResearch} of sourceEntries) {
         const matchesRights = !sourceRights.value ||
             (sourceRights.value === "illustration" && !documented) ||
             (sourceRights.value === "area" && documented && representative) ||
             (sourceRights.value === "place" && documented && !representative);
-        entry.hidden = !searchText.includes(query) || !matchesRights;
+        const matchesKind = !kind ||
+            (kind === "listing") ||
+            (kind === "claims" && hasResearch) ||
+            (kind === "photo" && documented);
+        entry.hidden = !searchText.includes(query) || !matchesRights || !matchesKind ||
+            (borough && borough !== entryBorough) || (category && category !== entryCategory);
         if (!entry.hidden) shown += 1;
     }
     for (const {section, entries} of boroughGroups.values()) {
         section.hidden = !entries.some(({entry}) => !entry.hidden);
     }
     const credited = sourceEntries.filter(({documented}) => documented).length;
-    sourceCount.textContent = `Showing ${shown} of ${sourceEntries.length} place entries. ${credited} photographs with source and reuse-rights information; creator names are included when identified. Representative photos are labeled by what they show.`;
+    sourceCount.textContent = `Showing ${shown} of ${sourceEntries.length} place records. ${sourceEntries.filter(item => item.hasResearch).length} records include at least one claim-specific citation; that does not cover every visitor claim. ${credited} photos have source and reuse-rights information.`;
+    sourceEmpty.hidden = shown !== 0;
 }
 
 sourceSearch.addEventListener("input", filterSources);
 sourceRights.addEventListener("change", filterSources);
+sourceBorough.addEventListener("change", filterSources);
+sourceCategory.addEventListener("change", filterSources);
+sourceKind.addEventListener("change", filterSources);
+sourceReset.addEventListener("click", () => {
+    sourceSearch.value = "";
+    sourceBorough.value = "";
+    sourceCategory.value = "";
+    sourceKind.value = "";
+    sourceRights.value = "";
+    filterSources();
+    sourceSearch.focus();
+});
 filterSources();
 
 function revealSourceFromHash() {
@@ -163,6 +221,9 @@ function revealSourceFromHash() {
     if (source) {
         sourceSearch.value = "";
         sourceRights.value = "";
+        sourceBorough.value = "";
+        sourceCategory.value = "";
+        sourceKind.value = "";
         filterSources();
         target.querySelector("details").open = true;
     }
