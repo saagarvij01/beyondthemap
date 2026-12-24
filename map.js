@@ -90,12 +90,12 @@ function straightLineDistanceKm(a, b) {
     return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
 }
 
-function getRelatedPlaces(place, limit = 3) {
+function getRelatedPlaces(place, limit = 3, accepts = () => true) {
     const seen = new Set([place.id]);
     const interests = new Set(place.interests || []);
     return mapPlaces
         .filter(item => {
-            if (seen.has(item.id) || item.status === "closed" || item.borough !== place.borough ||
+            if (seen.has(item.id) || !accepts(item) || item.status === "closed" || item.borough !== place.borough ||
                 item.neighborhood !== place.neighborhood || straightLineDistanceKm(place, item) > 1.5) return false;
             seen.add(item.id);
             return true;
@@ -173,7 +173,9 @@ function selectPlace(place, focusPanel = false, returnFocus = document.activeEle
     plan.href = `planner.html?place=${encodeURIComponent(place.id)}`;
     const source = makeElement("a", "", "Source & photo credit →");
     source.href = `sources.html#${encodeURIComponent(place.id)}`;
-    actions.append(reference, plan, source, window.BTMSaved.shareButton(`map.html?place=${encodeURIComponent(place.id)}`));
+    actions.append(reference);
+    if (['visit','eat'].includes(place.type)) actions.append(plan);
+    actions.append(source, window.BTMSaved.shareButton(`map.html?place=${encodeURIComponent(place.id)}`));
     const visitorSources = new Set([place.website]);
     for (const [url, label] of [
         [place.accessUrl, "Visitor access information ↗"],
@@ -194,7 +196,34 @@ function selectPlace(place, focusPanel = false, returnFocus = document.activeEle
     const information = makeElement("details", "map-selected-information");
     information.append(makeElement("summary", "", "Place details and visitor notes"), description, where, tip, checked);
     information.open = true;
-    const sameArea = getRelatedPlaces(place);
+    const outings = (window.NYC_ALL_WALKS || []).filter(w => w.steps.some(step => step.id === place.id));
+    const connections = makeElement('section', 'map-selected-related');
+    connections.append(makeElement('h3', '', 'Explore connections'));
+    const connectionLinks = makeElement('ul', 'map-selected-related-list');
+    for (const walk of outings.slice(0, 3)) {
+        const row = makeElement('li'), link = makeElement('a', '', `Outing: ${walk.title}`);
+        link.href = window.NYC_WALK_URL(walk.id); row.append(link); connectionLinks.append(row);
+    }
+    const boroughAnchor = {'Manhattan':'manhattan','Brooklyn':'brooklyn','Queens':'queens','The Bronx':'bronx','Staten Island':'staten'}[place.borough];
+    if (boroughAnchor) {
+        const row = makeElement('li'), link = makeElement('a', '', `${place.borough} history guide`);
+        link.href = `boroughs.html#${boroughAnchor}`; row.append(link); connectionLinks.append(row);
+    }
+    connections.append(connectionLinks);
+    information.append(connections);
+    const dining = place.type !== 'eat' ? getRelatedPlaces(place, 2, item => item.type === 'eat') : [];
+    if (dining.length) {
+        const section = makeElement('section', 'map-selected-related');
+        section.append(makeElement('h3', '', 'Food in the same neighborhood'));
+        const list = makeElement('ul', 'map-selected-related-list');
+        for (const item of dining) {
+            const row = makeElement('li'), link = makeElement('a', '', item.name);
+            link.href = `map.html?place=${encodeURIComponent(item.id)}`; row.append(link); list.append(row);
+        }
+        section.append(list, makeElement('p', '', 'Check locations and travel directions before adding a meal.'));
+        information.append(section);
+    }
+    const sameArea = getRelatedPlaces(place, 3, item => !dining.some(food => food.id === item.id));
     if (sameArea.length) {
         const related = makeElement("section", "map-selected-related");
         related.append(

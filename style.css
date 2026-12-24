@@ -3843,6 +3843,49 @@ nav.outing-jumps {
     object-fit: contain !important;
     background: #0c1930;
 }
+.photo-unavailable {
+    display: grid;
+    place-items: center;
+    min-height: 5rem;
+    aspect-ratio: 16 / 9;
+    padding: .75rem;
+    background: #172b49;
+    color: #f5f1e8;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+.place-image--contain[hidden] { display: none !important; }
+.leaflet-container .leaflet-control-attribution {
+    background: #fff;
+    color: #25364a;
+}
+.leaflet-container .leaflet-control-attribution a {
+    color: #16466e;
+    text-decoration: underline;
+}
+.copy-link-fallback {
+    display: grid;
+    gap: .35rem;
+    margin: .5rem 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+.copy-link-fallback input { width: 100%; min-width: 0; }
+#planner-input-error:not([hidden]) {
+    border-left: 3px solid var(--gold);
+    padding: .6rem .85rem;
+    color: var(--text);
+    background: var(--card, #172b49);
+}
+.home-connection-photo figcaption a,
+.borough-orientation-note a,
+.borough-place a,
+.borough-archive figcaption a,
+#outing-stops a,
+.walk-sources a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
 :is(.place-index-image, .place-guide-image, .featured-place-image, .map-place-image) {
     height: auto;
     aspect-ratio: 16 / 9;

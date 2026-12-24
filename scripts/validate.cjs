@@ -3,6 +3,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+const {spawnSync} = require("node:child_process");
 const root = path.resolve(__dirname, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
 const failures = [];
@@ -58,6 +59,14 @@ check(!savedTest.api.canAdd(byId.get('moma'), day, 2, [day]), 'Saved stop should
 check(Boolean(savedTest.api.canAdd(byId.get('moma'), day, 1, [day])), 'Saved stop exceeded capacity');
 check(Boolean(savedTest.api.canAdd(byId.get('queens-museum'), day, 3, [day])), 'Saved stop crossed boroughs');
 check(Boolean(savedTest.api.canAdd(byId.get('times-square'), day, 3, [day])), 'Saved stop duplicated');
+for (let i = 0; i < 100; i++) savedTest.api.set('times-square', i % 2 === 0);
+check(!savedTest.api.has('times-square') && !savedHarness(savedTest.raw()).api.has('times-square'), 'Rapid saves did not persist');
+const meal = places.find(p => p.type === 'eat' && p.borough === 'Manhattan');
+if (meal) {
+    const mealDay = {...day, meal};
+    check(Boolean(savedTest.api.canAdd(byId.get('moma'), mealDay, 2, [mealDay])), 'Meal was not counted toward capacity');
+    check(Boolean(savedTest.api.canAdd(meal, mealDay, 4, [mealDay])), 'Duplicate meal was accepted');
+}
 const mapSource = read("map.js");
 const relatedStart = mapSource.indexOf("function straightLineDistanceKm");
 const relatedEnd = mapSource.indexOf("function selectPlace", relatedStart);
@@ -74,6 +83,9 @@ if (relatedStart >= 0 && relatedEnd > relatedStart) {
         place.neighborhood === selected.neighborhood && mapContext.straightLineDistanceKm(selected, place) <= 1.5),
         "Map recommends a closed or geographically unrelated place");
     check(nearby[0]?.id === "rockefeller-center", "Map does not prioritize a related Midtown place");
+    const dining = vm.runInContext('getRelatedPlaces(selected, 2, p => p.type === "eat")', vm.createContext({...mapContext, selected}));
+    check(dining.length <= 2 && dining.every(p => p.type === 'eat' && p.id !== selected.id && p.status !== 'closed' && p.neighborhood === selected.neighborhood),
+        'Map dining suggestions contain an unrelated place');
 }
 for (const place of places) {
     check(Number.isFinite(place.lat) && Number.isFinite(place.lng) &&
@@ -281,6 +293,9 @@ const roundTrip = vm.runInContext('readSharedTrip(planPayload())', planner);
 check(roundTrip.customDays && roundTrip.requestedStops === 4 && roundTrip.plans[0].custom &&
     roundTrip.plans[0].stops.map(p => p.id).join(',') === 'moma,times-square' &&
     roundTrip.plans[0].nextStopIndex === 1, 'Custom shared plan round trip failed');
+const searchAudit = spawnSync(process.execPath, [path.join(__dirname, 'search-audit.cjs')], {encoding:'utf8'});
+check(searchAudit.status === 0, 'Search audit failed: ' + (searchAudit.stderr || searchAudit.error || ''));
+if (searchAudit.stdout) process.stdout.write(searchAudit.stdout);
 console.log("Checked " + files.filter(f => f.endsWith(".html")).length + " HTML pages, " + linkCount +
     " local references, " + places.length + " places, " + walks.length + " outings, " + plansTested + " planner combinations.");
 if (failures.length) {

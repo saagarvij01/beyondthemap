@@ -266,7 +266,17 @@ window.loadNYCPlaceImage = function (image, place) {
     image.style.objectPosition = "center";
 
     function showIllustration() {
-        image.onerror = null;
+        image.onerror = function () {
+            image.onerror = null;
+            image.hidden = true;
+            const fallback = document.createElement("span");
+            fallback.className = "photo-unavailable";
+            fallback.textContent = "Photo unavailable · " + place.name;
+            image.insertAdjacentElement("afterend", fallback);
+            const container = image.closest("article, li, figure, .map-popup, .map-selected");
+            const caption = container?.querySelector(".place-photo-byline, .place-photo-caption");
+            if (caption) caption.textContent = "Photo unavailable";
+        };
         image.removeAttribute("srcset");
         image.removeAttribute("sizes");
         image.src = illustration;

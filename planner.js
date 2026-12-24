@@ -773,6 +773,7 @@ function directionsFor(stops, mode = "walking") {
     return url.href;
 }
 function renderCurrentTrip(focusDayIndex = null, focusTargetId = null) {
+    document.getElementById('planner-input-error').hidden = true;
     dayMaps.forEach(map=>map.remove()); dayMaps=[];
     dayOutput.replaceChildren();
     stayOutput.replaceChildren();
@@ -982,6 +983,11 @@ function renderSavedTripPanel() {
         list.append(makeElement('h3', '', borough));
         for (const place of group) {
             const row = makeElement('div', 'saved-trip-row');
+            if (place.type === 'stay') {
+                row.append(makeElement('p', '', `${place.name} is saved for reference. Hotels cannot be added as day stops.`), BTMSaved.button(place, status));
+                list.append(row);
+                continue;
+            }
             const label = makeElement('label', '', `Day for ${place.name}`);
             const select = makeElement('select', '');
             select.id = `saved-day-${place.id}`; label.htmlFor = select.id;
@@ -1001,10 +1007,21 @@ function renderSavedTripPanel() {
                 document.getElementById('planner-saved-panel').querySelector('summary').focus();
             });
             row.append(label, select, add, BTMSaved.button(place, status)); list.append(row);
+            const reasons = [...new Set(currentTrip.plans.map(day => BTMSaved.canAdd(place, day, currentTrip.requestedStops, currentTrip.plans)).filter(Boolean))];
+            if (reasons.length === currentTrip.plans.length && reasons.length) {
+                row.append(makeElement('p', '', `No available day: ${reasons.join('; ')}.`));
+            }
         }
     }
 }
-window.addEventListener('btm-saved-change', () => { if (currentTrip) renderSavedTripPanel(); });
+window.addEventListener('btm-saved-change', () => {
+    if (!currentTrip) return;
+    const panel = document.getElementById('planner-saved-panel');
+    const list = document.getElementById('planner-saved-list');
+    const restoreFocus = list.contains(document.activeElement);
+    renderSavedTripPanel();
+    if (restoreFocus) panel.querySelector('summary').focus({preventScroll:true});
+});
 function planPayload() {
     return {v:2,plans:currentTrip.plans.map(day=>({borough:day.borough,stops:day.stops.map(p=>p.id),meal:day.meal?.id||null,date:day.date,event:day.event||null,expanded:day.expanded,custom:day.custom,walkId:getWalkRoute(day.walkId)?.id||null,nextStopIndex:Number(day.nextStopIndex)||0})),stays:currentTrip.stayOptions.map(p=>p.id),requestedStops:currentTrip.requestedStops||null,customDays:currentTrip.customDays===true};
 }
@@ -1059,10 +1076,17 @@ function readSharedTrip(saved) {
 }
 document.getElementById('planner-share').addEventListener('click',async()=>{
     const button=document.getElementById('planner-share');
-    try {await navigator.clipboard.writeText(sharedPlanUrl());button.textContent='Link copied';}
-    catch {window.prompt('Copy this plan link:',sharedPlanUrl());}
+    await BTMSaved.copyLink(sharedPlanUrl(), button);
 });
 const incomingParams=new URLSearchParams(location.search);
+function showInputError(message) {
+    const error = document.getElementById('planner-input-error');
+    error.textContent = message;
+    error.hidden = false;
+    plannerResults.hidden = true;
+    plannerSettings.open = true;
+    error.focus();
+}
 if (incomingParams.has('saved')) {
     const preview = document.getElementById('saved-plan-preview');
     const description = document.getElementById('saved-plan-description');
@@ -1092,11 +1116,9 @@ if (incomingWalk) {
     plannerSettings.open=false;
     const place=plannerPlaces.find(p=>p.id===incomingParams.get('place')&&p.status!=='closed');
     if(place){currentTrip={plans:[{borough:place.borough,stops:place.type==='visit'?[place]:[],meal:place.type==='eat'?place:null,date:null,event:null,expanded:false}],stayOptions:[],requestedStops:null};document.getElementById('planner-summary').textContent='Start with this place. Add or replace stops using the controls below.';renderCurrentTrip();}
-    else {document.getElementById('planner-summary').textContent='That place was not found. Choose a place or build a new plan below.';plannerResults.hidden=false;plannerSettings.open=true;}
+    else showInputError('That place was not found. Use the trip settings below to start a new plan.');
 } else if (incomingParams.has('walk')) {
-    document.getElementById('planner-summary').textContent='That outing was not found. Choose an outing or build a new plan below.';
-    plannerResults.hidden=false;
-    plannerSettings.open=true;
+    showInputError('That outing was not found. Use the trip settings below to start a new plan.');
 } else if (incomingParams.has('plan')) {
     plannerSettings.open=false;
     try {
@@ -1104,5 +1126,5 @@ if (incomingWalk) {
         currentTrip = readSharedTrip(saved);
         document.getElementById('planner-summary').textContent=currentTrip.summaryBase;
         renderCurrentTrip();
-    } catch {document.getElementById('planner-summary').textContent='This shared plan could not be opened.';plannerResults.hidden=false;}
+    } catch {showInputError('This shared plan could not be opened. Use the trip settings below to start a new plan.');}
 }

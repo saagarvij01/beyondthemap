@@ -64,6 +64,22 @@ window.BTMSaved = (() => {
         if (plan.stops.length + Number(Boolean(plan.meal)) + Number(Boolean(plan.event)) >= (limit || 4)) return 'This day is full.';
         return '';
     }
+    async function copyLink(url, button) {
+        try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = 'Link copied';
+        } catch {
+            const existing = button.nextElementSibling;
+            if (existing?.classList.contains('copy-link-fallback')) { existing.querySelector('input').select(); return; }
+            const label = document.createElement('label');
+            label.className = 'copy-link-fallback';
+            label.append('Copy this link manually: ');
+            const input = document.createElement('input');
+            input.type = 'text'; input.readOnly = true; input.value = url;
+            label.append(input); button.insertAdjacentElement('afterend', label);
+            input.focus(); input.select();
+        }
+    }
     function shareButton(href) {
         const button = document.createElement('button');
         button.type = 'button'; button.className = 'place-save-button'; button.textContent = 'Copy link';
@@ -75,8 +91,7 @@ window.BTMSaved = (() => {
                 publicUrl.search = url.search; publicUrl.hash = url.hash;
                 url.href = publicUrl.href;
             }
-            try { await navigator.clipboard.writeText(url.href); button.textContent = 'Link copied'; }
-            catch { window.prompt('Copy this link:', url.href); }
+            await copyLink(url.href, button);
         });
         return button;
     }
@@ -85,5 +100,5 @@ window.BTMSaved = (() => {
             (document.body.hasAttribute('data-walk-id') || /\/(outing|outing\.html)$/.test(location.pathname) ? document.querySelector('main h1') : null);
         if (target) target.insertAdjacentElement('afterend', shareButton());
     });
-    return {has: id => ids.has(id), list: () => [...ids], set, decode, button, prune, canAdd, shareButton, available: () => persistent};
+    return {has: id => ids.has(id), list: () => [...ids], set, decode, button, prune, canAdd, shareButton, copyLink, available: () => persistent};
 })();

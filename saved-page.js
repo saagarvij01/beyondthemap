@@ -48,5 +48,15 @@ function renderSaved() {
     }
     updatePlanLink();
 }
-window.addEventListener('btm-saved-change', renderSaved);
+window.addEventListener('btm-saved-change', () => {
+    const focused = document.activeElement;
+    const removedId = focused?.dataset?.savedId;
+    const nextId = focused?.closest('li')?.nextElementSibling?.querySelector('[data-saved-id]')?.dataset.savedId;
+    renderSaved();
+    if (removedId && !BTMSaved.has(removedId)) {
+        const next = nextId && [...savedList.querySelectorAll('[data-saved-id]')].find(el => el.dataset.savedId === nextId);
+        (next || document.querySelector('#main h1')).focus({preventScroll:true});
+    }
+});
+document.querySelector('#main h1').tabIndex = -1;
 renderSaved();
