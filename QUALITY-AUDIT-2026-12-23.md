@@ -24,6 +24,7 @@ The local browser inspected in this pass was VS Code's built-in Chromium browser
 | High | A venue or listing link could look like evidence for every claim in its description. Only 7 of 189 place records currently contain any claim-specific citations, and 28 have a review date in the data. | The Sources page now separates listing references, image rights and claim-specific research. A dated note or venue link is not presented as proof of all claims. The new CSV inventory lists every place and the team follow-up needed. |
 | Medium | Sources could not be narrowed by borough or place category, and empty searches gave no direct recovery hint. | Add borough, category, evidence-type and image-view filters, a clear-filters action, a result count and a no-match message. Native labeled controls preserve keyboard use. |
 | Medium | The guide had no quick visual cue for the boroughs’ relative positions. | Add a small linked schematic on Explore. It is labeled as approximate, not to scale, and not a transit map; official boundary data, MTA maps and Staten Island Ferry information are linked. |
+| Low | The Staten Island tile in the borough schematic had half the width of the other tiles, which made its label wrap tightly and weakened the geographic grouping. | Use a three-column arrangement with consistent borough tile widths while keeping a loose north/south and east/west relationship. |
 | Medium | Chelsea Flea linked to the organizer’s general homepage rather than its dedicated listing. | Correct the link to the organizer’s Chelsea Flea page. Current dates and operating details still require checking with the organizer. |
 | Low | Canonical metadata across 20 pages pointed to an old GitHub Pages hostname. | Point page canonicals to the current Cloudflare Pages host and clean page paths. Verify those routes after deployment. |
 
@@ -50,6 +51,14 @@ The collection introduction now gives the three-hour matcher, filtered browsing 
 ![After: distinct actions and the collection cards](docs/audit/outings-after.jpg)
 
 These earlier desktop screenshots document the outing collection changes in the prior pass. They do not show the new borough schematic or Sources filters. In this pass I inspected Explore in the existing VS Code browser, but could not capture a reliable saved before/after pair at the requested exact desktop dimensions. Do not use these older images as evidence for the new elements.
+
+### Final refinement pass
+
+On the live Explore page in VS Code's built-in Chromium pane, the first borough diagram showed Staten Island in a narrow single-column tile, beside a wider Brooklyn tile. I changed the desktop diagram to three equal columns and kept two columns on smaller screens. This keeps the cards evenly readable while leaving their rough placement as an orientation cue. The diagram still carries its existing warning that it is illustrative and not a boundary or travel map. The revised CSS was checked in source and the project validator passed, but the updated layout was not rendered at an exact controlled viewport: the browser host and local runtime did not provide a reliable viewport-control path in this pass.
+
+The comparison sites suggest useful principles rather than a template to copy: The Met pairs exhibition imagery with timely visitor actions; NYC Tourism connects attractions to borough identity and neighborhood context; Visit London joins area discovery to travel planning; Visit Singapore organizes neighborhood guides around local character; Visit Copenhagen uses neighborhood stories and routes as a way into the city. These are design references, not evidence for Beyond the Map's route claims.
+
+The full page-by-page visual scorecard requested for 1366×768 and 1440×900 remains open. I did not inspect every page at both exact sizes or create new before-and-after captures, so assigning scores for every page would imply a review that did not happen. The same applies to a complete browser matrix, production Lighthouse measurements, axe-core results, and a fresh runtime test of the offline archive.
 
 ## Tourism benchmarks
 
