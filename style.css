@@ -3931,6 +3931,14 @@ nav.outing-jumps {
 .map-selected-related-list{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;padding:0;list-style:none}
 .map-selected-related-list a{color:var(--gold);text-underline-offset:3px}
 .map-selected-related-list a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.place-save-button{padding:7px 10px;border:1px solid var(--border);border-radius:4px;background:transparent;color:var(--text);font-family:inherit;font-size:12px;font-weight:700;line-height:1.3;cursor:pointer}
+.place-save-button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.place-save-button:hover,.place-save-button:focus-visible{border-color:var(--gold);background:#142454}
+.place-save-button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.places-saved-note{margin:0 0 6px;color:var(--text-muted);font-size:13px;line-height:1.5}
+.places-saved-feedback{min-height:1.35em;margin:0 0 12px;color:var(--gold);font-size:13px}
+.home-wayfinding-links>a strong{overflow-wrap:anywhere}
+.home-wayfinding-links>a:focus-visible{scroll-margin:16px}
 
 .planner-trip-overview{margin:18px 0;padding:18px;border:1px solid var(--border);border-radius:10px;background:#142454}
 .planner-trip-overview h3{margin:0 0 5px;color:var(--text);font-family:var(--serif,Georgia,serif);font-size:1.35rem}
@@ -3944,4 +3952,4 @@ nav.outing-jumps {
 .planner-trip-overview-link strong{overflow-wrap:anywhere}
 .planner-trip-overview-count,.planner-trip-overview-date{color:var(--text-muted);font-size:.85rem;line-height:1.4}
 @media(max-width:1000px){.home-wayfinding{grid-template-columns:1fr;gap:14px}.home-wayfinding-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.home-wayfinding{padding:18px 20px}.home-wayfinding-links{grid-template-columns:1fr 1fr}.home-wayfinding-links>a{min-height:92px;padding:11px}.home-wayfinding-links>a:last-child{grid-column:1/-1}.planner-trip-overview{padding:14px}.planner-trip-overview-list{grid-template-columns:1fr}}
+@media(max-width:600px){.home-wayfinding{padding:18px 20px}.home-wayfinding-links{grid-template-columns:1fr 1fr}.home-wayfinding-links>a{min-height:92px;padding:11px}.home-wayfinding-links>a:last-child{grid-column:1/-1}.planner-trip-overview{padding:14px}.planner-trip-overview-list{grid-template-columns:1fr}.places-saved-note{margin-top:10px}}

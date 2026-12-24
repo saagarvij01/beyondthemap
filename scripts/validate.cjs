@@ -17,6 +17,23 @@ const {NYC_PLACES:places, NYC_ALL_WALKS:walks, NYC_VERIFIED_PLACE_IMAGES:images,
 const byId = new Map(places.map(p => [p.id, p]));
 check(byId.size === places.length, "Duplicate place IDs");
 check(new Set(walks.map(w => w.id)).size === walks.length, "Duplicate outing IDs");
+const mapSource = read("map.js");
+const relatedStart = mapSource.indexOf("function straightLineDistanceKm");
+const relatedEnd = mapSource.indexOf("function selectPlace", relatedStart);
+check(relatedStart >= 0 && relatedEnd > relatedStart, "Map nearby-place helpers are missing");
+if (relatedStart >= 0 && relatedEnd > relatedStart) {
+    const mapContext = vm.createContext({mapPlaces:places.filter(place => place.status !== "closed")});
+    vm.runInContext(mapSource.slice(relatedStart, relatedEnd), mapContext, {filename:"map.js nearby helpers"});
+    const selected = byId.get("times-square");
+    const nearby = vm.runInContext("getRelatedPlaces(selected)", vm.createContext({...mapContext, selected}));
+    check(nearby.length <= 3, "Map shows more than three nearby places");
+    check(!nearby.some(place => place.id === selected.id), "Map recommends the selected place");
+    check(new Set(nearby.map(place => place.id)).size === nearby.length, "Map recommendations contain duplicates");
+    check(nearby.every(place => place.status !== "closed" && place.borough === selected.borough &&
+        place.neighborhood === selected.neighborhood && mapContext.straightLineDistanceKm(selected, place) <= 1.5),
+        "Map recommends a closed or geographically unrelated place");
+    check(nearby[0]?.id === "rockefeller-center", "Map does not prioritize a related Midtown place");
+}
 for (const place of places) {
     check(Number.isFinite(place.lat) && Number.isFinite(place.lng) &&
         place.lat > 40 && place.lat < 42 && place.lng < -73 && place.lng > -75, "Invalid coordinates: " + place.id);

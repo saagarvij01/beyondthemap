@@ -82,6 +82,34 @@ function makeElement(tag, className, text) {
     return element;
 }
 
+function straightLineDistanceKm(a, b) {
+    const rad = value => value * Math.PI / 180;
+    const lat1 = rad(a.lat), lat2 = rad(b.lat);
+    const dLat = lat2 - lat1, dLng = rad(b.lng - a.lng);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) ** 2;
+    return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+}
+
+function getRelatedPlaces(place, limit = 3) {
+    const seen = new Set([place.id]);
+    const interests = new Set(place.interests || []);
+    return mapPlaces
+        .filter(item => {
+            if (seen.has(item.id) || item.status === "closed" || item.borough !== place.borough ||
+                item.neighborhood !== place.neighborhood || straightLineDistanceKm(place, item) > 1.5) return false;
+            seen.add(item.id);
+            return true;
+        })
+        .map(item => ({
+            item,
+            shared: (item.interests || []).reduce((count, interest) => count + Number(interests.has(interest)), 0),
+            distance: straightLineDistanceKm(place, item)
+        }))
+        .sort((a, b) => b.shared - a.shared || a.distance - b.distance)
+        .slice(0, limit)
+        .map(result => result.item);
+}
+
 function markerClass(place) {
     if (place.category === "shopping" || place.category === "markets") return "shopping";
     return place.type;
@@ -166,9 +194,7 @@ function selectPlace(place, focusPanel = false, returnFocus = document.activeEle
     const information = makeElement("details", "map-selected-information");
     information.append(makeElement("summary", "", "Place details and visitor notes"), description, where, tip, checked);
     information.open = true;
-    const sameArea = mapPlaces
-        .filter(item => item.id !== place.id && item.borough === place.borough && item.neighborhood === place.neighborhood)
-        .slice(0, 3);
+    const sameArea = getRelatedPlaces(place);
     if (sameArea.length) {
         const related = makeElement("section", "map-selected-related");
         related.append(

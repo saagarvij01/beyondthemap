@@ -7,7 +7,7 @@ const placeSearch = document.getElementById("place-search");
 const placeCount = document.getElementById("place-count");
 const placesEmpty = document.getElementById("places-empty");
 const placeFilters = document.querySelectorAll("[data-place-filter]");
-const placeTypeLabels = {visit:"Visit", eat:"Eat & drink", stay:"Stay", shop:"Shop"};
+const placeTypeLabels = {visit:"Visit", eat:"Eat & drink", stay:"Stay", shop:"Shop", saved:"Saved"};
 const placeCategoryLabels = {
     sights:"Sight",
     parks:"Park",
@@ -18,6 +18,20 @@ const placeCategoryLabels = {
     stay:"Stay"
 };
 let selectedPlaceType = "all";
+const savedPlaceStorageKey = "beyondthemap.saved-places.v1";
+const savedPlaceFeedback = document.getElementById("places-saved-feedback");
+let savedPlaceIds = new Set();
+let savedStorageAvailable = true;
+try {
+    const stored = JSON.parse(localStorage.getItem(savedPlaceStorageKey) || "[]");
+    if (Array.isArray(stored)) savedPlaceIds = new Set(stored.filter(id => typeof id === "string"));
+} catch {
+    savedStorageAvailable = false;
+}
+savedPlaceIds = new Set([...savedPlaceIds].filter(id => window.NYC_PLACES.some(place => place.id === id && place.status !== "closed")));
+if (!savedStorageAvailable) {
+    savedPlaceFeedback.textContent = "Browser storage is unavailable. Saved places will last only until you leave this page.";
+}
 const placesPerPage = 24;
 let currentPlacePage = 1;
 let placePageCount = 0;
@@ -38,7 +52,41 @@ const placeKind = document.getElementById("place-kind");
 
 function matchesPlaceType(place, type) {
     const shopping = ["shopping", "markets"].includes(place.category);
-    return type === "all" || (type === "shop" ? shopping : place.type === type && !shopping);
+    return type === "all" || (type === "saved" ? savedPlaceIds.has(place.id) : type === "shop" ? shopping : place.type === type && !shopping);
+}
+
+function updatePlaceFilterButtons() {
+    const counts = {
+        all: window.NYC_PLACES.filter(place => place.status !== "closed").length,
+        visit: window.NYC_PLACES.filter(place => place.status !== "closed" && place.type === "visit" && !["shopping", "markets"].includes(place.category)).length,
+        eat: window.NYC_PLACES.filter(place => place.status !== "closed" && place.type === "eat").length,
+        stay: window.NYC_PLACES.filter(place => place.status !== "closed" && place.type === "stay").length,
+        shop: window.NYC_PLACES.filter(place => place.status !== "closed" && ["shopping", "markets"].includes(place.category)).length,
+        saved: savedPlaceIds.size
+    };
+    placeFilters.forEach(button => {
+        const type = button.dataset.placeFilter;
+        button.textContent = `${placeTypeLabels[type] || "All"} (${counts[type] ?? 0})`;
+    });
+}
+
+function savePlace(place) {
+    if (savedPlaceIds.has(place.id)) savedPlaceIds.delete(place.id);
+    else savedPlaceIds.add(place.id);
+    if (savedStorageAvailable) {
+        try {
+            localStorage.setItem(savedPlaceStorageKey, JSON.stringify([...savedPlaceIds]));
+        } catch {
+            savedStorageAvailable = false;
+        }
+    }
+    savedPlaceFeedback.textContent = savedStorageAvailable
+        ? `${place.name} ${savedPlaceIds.has(place.id) ? "saved for later." : "removed from saved places."}`
+        : `${place.name} ${savedPlaceIds.has(place.id) ? "saved for this visit only." : "removed from saved places."} Browser storage is unavailable, so this change will not persist after leaving.`;
+    updatePlaceFilterButtons();
+    renderPlaceIndex();
+    const updatedButton = document.getElementById(`place-card-${place.id}`)?.querySelector(".place-save-button");
+    (updatedButton || resultsHeading).focus({preventScroll:true});
 }
 
 function updatePlaceKinds() {
@@ -116,6 +164,14 @@ function createPlaceCard(place) {
     const actions = document.createElement("div");
     actions.className = "place-index-actions";
 
+    const saveButton = document.createElement("button");
+    saveButton.className = "place-save-button";
+    saveButton.type = "button";
+    saveButton.setAttribute("aria-pressed", String(savedPlaceIds.has(place.id)));
+    saveButton.setAttribute("aria-label", `${savedPlaceIds.has(place.id) ? "Remove" : "Save"} ${place.name} ${savedPlaceIds.has(place.id) ? "from" : "to"} saved places`);
+    saveButton.textContent = savedPlaceIds.has(place.id) ? "Saved ✓" : "Save for later +";
+    saveButton.addEventListener("click", () => savePlace(place));
+
     const website = document.createElement("a");
     website.className = "learn-more";
     website.href = place.website;
@@ -157,7 +213,7 @@ function createPlaceCard(place) {
     } else {
         photoByline.textContent = "Original site illustration";
     }
-    actions.append(website, mapLink, ...sourceLinks, credit);
+    actions.append(saveButton, website, mapLink, ...sourceLinks, credit);
     card.append(image, metadata, location, heading, practical, description, visitTip);
     if (verified) card.append(verified);
     if (category.textContent.toLowerCase() !== type.textContent.toLowerCase()) card.append(category);
@@ -206,7 +262,9 @@ function renderPlaceIndex() {
     placesEmpty.hidden = filteredPlaces.length > 0;
     document.getElementById("places-clear").hidden =
         !placeSearch.value.trim() && !placeBorough.value && !placeArea.value && !placeKind.value && selectedPlaceType === "all";
-    placesEmpty.textContent = freeMuseums
+    placesEmpty.textContent = selectedPlaceType === "saved"
+        ? "You have no saved places yet. Save a place from its card to keep it here."
+        : freeMuseums
         ? "No independently confirmed free-admission sites match these filters. Clear filters or check individual museum admission pages."
         : "No places match. Clear the search or choose Everything for borough and area.";
 }
@@ -333,17 +391,13 @@ document.getElementById("places-clear").addEventListener("click", () => {
 
 placeFilters.forEach(button => {
     const type = button.dataset.placeFilter;
-    const count = type === "all"
-        ? window.NYC_PLACES.filter(place => place.status !== "closed").length
-        : window.NYC_PLACES.filter(place => place.status !== "closed" && (type === "shop" ? ["shopping", "markets"].includes(place.category) : place.type === type && !["shopping", "markets"].includes(place.category))).length;
-    button.textContent = `${placeTypeLabels[type] || "All"} (${count})`;
-
     button.addEventListener("click", () => {
         searchEntryActive = false;
         selectPlaceType(type);
         filtersChanged();
     });
 });
+updatePlaceFilterButtons();
 
 placeSearch.addEventListener("input", () => {
     filtersChanged(searchEntryActive ? "replace" : "push");
@@ -358,7 +412,7 @@ function restorePlacesFromUrl() {
     const params = new URLSearchParams(location.search);
     placeSearch.value = params.get("q") || "";
     const type = params.get("type");
-    selectPlaceType(["visit", "eat", "stay", "shop"].includes(type) ? type : "all");
+    selectPlaceType(["visit", "eat", "stay", "shop", "saved"].includes(type) ? type : "all");
     const borough = params.get("borough") || "";
     placeBorough.value = [...placeBorough.options].some(option => option.value === borough) ? borough : "";
     updatePlaceAreas();
