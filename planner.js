@@ -811,6 +811,7 @@ function renderCurrentTrip(focusDayIndex = null, focusTargetId = null) {
 }
 function decorateEditableDays() {
     if (!currentTrip) return;
+    renderSavedTripPanel();
     [...dayOutput.children].forEach((dayCard,dayIndex) => {
         const plan=currentTrip.plans[dayIndex];
         const tools=dayCard.querySelector(".planner-day-tools-content");
@@ -966,6 +967,44 @@ function decorateEditableDays() {
         });
     });
 }
+
+function renderSavedTripPanel() {
+    const list = document.getElementById('planner-saved-list');
+    const status = document.getElementById('planner-saved-status');
+    const places = plannerPlaces.filter(p => BTMSaved.has(p.id) && p.status !== 'closed');
+    list.replaceChildren();
+    if (!places.length) {
+        const link = makeElement('a', '', 'Review saved places →'); link.href = 'saved.html'; list.append(link); return;
+    }
+    for (const borough of tripEventBoroughs) {
+        const group = places.filter(p => p.borough === borough);
+        if (!group.length) continue;
+        list.append(makeElement('h3', '', borough));
+        for (const place of group) {
+            const row = makeElement('div', 'saved-trip-row');
+            const label = makeElement('label', '', `Day for ${place.name}`);
+            const select = makeElement('select', '');
+            select.id = `saved-day-${place.id}`; label.htmlFor = select.id;
+            select.append(new Option('Choose a day…', ''));
+            currentTrip.plans.forEach((day, i) => {
+                const reason = BTMSaved.canAdd(place, day, currentTrip.requestedStops, currentTrip.plans);
+                const option = new Option(`Day ${i+1} · ${day.borough}${reason ? ' · '+reason : ''}`, String(i));
+                option.disabled = Boolean(reason); select.append(option);
+            });
+            const add = makeElement('button', 'filter', 'Add to day'); add.type = 'button'; add.disabled = true;
+            select.addEventListener('change', () => { add.disabled = select.value === ''; });
+            add.addEventListener('click', () => {
+                const i = Number(select.value), day = currentTrip.plans[i];
+                if (!day || BTMSaved.canAdd(place, day, currentTrip.requestedStops, currentTrip.plans)) return;
+                if (place.type === 'eat') day.meal = place; else day.stops.push(place);
+                renderCurrentTrip(); status.textContent = `${place.name} added to day ${i+1}. Check the new stop order and directions.`;
+                document.getElementById('planner-saved-panel').querySelector('summary').focus();
+            });
+            row.append(label, select, add, BTMSaved.button(place, status)); list.append(row);
+        }
+    }
+}
+window.addEventListener('btm-saved-change', () => { if (currentTrip) renderSavedTripPanel(); });
 function planPayload() {
     return {v:2,plans:currentTrip.plans.map(day=>({borough:day.borough,stops:day.stops.map(p=>p.id),meal:day.meal?.id||null,date:day.date,event:day.event||null,expanded:day.expanded,custom:day.custom,walkId:getWalkRoute(day.walkId)?.id||null,nextStopIndex:Number(day.nextStopIndex)||0})),stays:currentTrip.stayOptions.map(p=>p.id),requestedStops:currentTrip.requestedStops||null,customDays:currentTrip.customDays===true};
 }
@@ -1024,6 +1063,23 @@ document.getElementById('planner-share').addEventListener('click',async()=>{
     catch {window.prompt('Copy this plan link:',sharedPlanUrl());}
 });
 const incomingParams=new URLSearchParams(location.search);
+if (incomingParams.has('saved')) {
+    const preview = document.getElementById('saved-plan-preview');
+    const description = document.getElementById('saved-plan-description');
+    const confirm = document.getElementById('saved-plan-confirm');
+    const ids = [...new Set((incomingParams.get('saved') || '').split(',').filter(Boolean))];
+    const places = ids.map(id => plannerPlaces.find(p => p.id === id && p.status !== 'closed'));
+    const valid = places.length > 0 && places.length <= 4 && places.every(p => p && ['visit','eat'].includes(p.type) && p.borough === places[0]?.borough) && places.filter(p => p?.type === 'eat').length <= 1;
+    preview.hidden = false; confirm.hidden = !valid;
+    description.textContent = valid ? `${places.map(p => p.name).join(' · ')}. This creates one day in ${places[0].borough}; the order and directions need checking.` : 'These selections cannot fit one day. Choose up to four places in one borough, with at most one meal.';
+    confirm.addEventListener('click', () => {
+        if (!valid) return;
+        currentTrip = {plans:[{borough:places[0].borough, stops:places.filter(p => p.type === 'visit'), meal:places.find(p => p.type === 'eat') || null, date:null, event:null, custom:true, nextStopIndex:0}], stayOptions:[], requestedStops:4, summaryBase:'Your selected places. Check the order and directions before leaving.'};
+        preview.hidden = true; plannerSettings.open = false;
+        document.getElementById('planner-summary').textContent = currentTrip.summaryBase;
+        renderCurrentTrip(); plannerResults.focus();
+    });
+}
 const incomingWalk=getWalkRoute(incomingParams.get('walk'));
 if (incomingWalk) {
     plannerSettings.open=false;

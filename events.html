@@ -10,9 +10,12 @@
     <meta property="og:title" content="Events &amp; Festivals | Beyond the Map">
     <meta property="og:description" content="Find NYC events, festivals, and seasonal activities with dates and official organizer links.">
     <link rel="stylesheet" href="style.css">
-    <script defer src="navigation.js"></script>
+    <script src="saved-places.js"></script><script defer src="navigation.js"></script>
     <script defer src="trip-events.js"></script>
     <script defer src="events.js"></script>
+
+    <meta property="og:url" content="https://beyondthemap.pages.dev/events">
+    <meta property="og:image" content="https://beyondthemap.pages.dev/images/history-staten-ferry.jpg">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -22,7 +25,7 @@
             <button class="nav-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="nav-toggle-text">Menu</span></button>
             <ul class="nav-links" id="navigation">
                 <li><a href="index.html">Home</a></li><li><a href="walks.html">Outings</a></li>
-                <li><a href="places.html">Places</a></li>
+                <li><a href="search.html">Search</a></li><li><a href="places.html">Places</a></li>
                 <li class="nav-explore">
                     <details class="nav-dropdown">
                         <summary>Explore</summary>
@@ -80,7 +83,7 @@
             <p id="featured-event-count" class="event-result-count" role="status"></p>
             <p id="featured-event-empty" class="event-empty" hidden></p>
             <div class="event-grid">
-                <article class="event-card" data-event-boroughs="The Bronx" data-event-end="2027-01-10" data-trip-borough="The Bronx" data-trip-anchor="new-york-botanical-garden">
+                <article id="event-holiday-train-show" class="event-card" data-event-boroughs="The Bronx" data-event-end="2027-01-10" data-trip-borough="The Bronx" data-trip-anchor="new-york-botanical-garden">
                     <p class="section-label"><time datetime="2026-11-14">Nov 14, 2026</time> – <time datetime="2027-01-10">Jan 10, 2027</time></p>
                     <h3>Holiday Train Show</h3>
                     <p class="event-location">New York Botanical Garden · The Bronx</p>
@@ -91,7 +94,7 @@
                         <a class="learn-more" href="map.html?place=new-york-botanical-garden">Show on map <span aria-hidden="true">&rarr;</span></a>
                     </div>
                 </article>
-                <article class="event-card" data-event-boroughs="Brooklyn" data-event-end="2027-01-16" data-trip-borough="Brooklyn" data-trip-anchor="williamsburg-bedford">
+                <article id="event-winter-jazzfest-brooklyn-marathon" class="event-card" data-event-boroughs="Brooklyn" data-event-end="2027-01-16" data-trip-borough="Brooklyn" data-trip-anchor="williamsburg-bedford">
                     <p class="section-label"><time datetime="2027-01-16">Jan 16, 2027</time></p>
                     <h3>Winter Jazzfest Brooklyn Marathon</h3>
                     <p class="event-location">Multiple venues in Williamsburg · Brooklyn</p>
@@ -102,7 +105,7 @@
                         <a class="learn-more" href="map.html?place=williamsburg-bedford">Neighborhood map <span aria-hidden="true">&rarr;</span></a>
                     </div>
                 </article>
-                <article class="event-card" data-event-boroughs="The Bronx" data-event-end="2027-04-25" data-trip-borough="The Bronx" data-trip-anchor="new-york-botanical-garden">
+                <article id="event-the-orchid-show" class="event-card" data-event-boroughs="The Bronx" data-event-end="2027-04-25" data-trip-borough="The Bronx" data-trip-anchor="new-york-botanical-garden">
                     <p class="section-label"><time datetime="2027-02-06">Feb 6</time> – <time datetime="2027-04-25">Apr 25, 2027</time></p>
                     <h3>The Orchid Show</h3>
                     <p class="event-location">New York Botanical Garden · The Bronx</p>
@@ -113,7 +116,7 @@
                         <a class="learn-more" href="map.html?place=new-york-botanical-garden">Show on map <span aria-hidden="true">&rarr;</span></a>
                     </div>
                 </article>
-                <article class="event-card" data-event-boroughs="Staten Island" data-event-end="2027-02-17" data-trip-borough="Staten Island" data-trip-anchor="snug-harbor">
+                <article id="event-painting-to-music" class="event-card" data-event-boroughs="Staten Island" data-event-end="2027-02-17" data-trip-borough="Staten Island" data-trip-anchor="snug-harbor">
                     <p class="section-label"><time datetime="2027-02-17">Feb 17, 2027</time></p>
                     <h3>Painting to Music</h3>
                     <p class="event-location">Staten Island Museum · Staten Island</p>
@@ -124,7 +127,7 @@
                         <a class="learn-more" href="https://www.openstreetmap.org/search?query=Staten%20Island%20Museum%20at%20Snug%20Harbor">Show on map <span aria-hidden="true">&rarr;</span></a>
                     </div>
                 </article>
-                <article class="event-card" data-event-boroughs="Staten Island" data-event-end="2027-04-10" data-trip-borough="Staten Island" data-trip-anchor="snug-harbor">
+                <article id="event-earth-day-how-to-festival" class="event-card" data-event-boroughs="Staten Island" data-event-end="2027-04-10" data-trip-borough="Staten Island" data-trip-anchor="snug-harbor">
                     <p class="section-label"><time datetime="2027-04-10">Apr 10, 2027</time></p>
                     <h3>Earth Day How-To Festival</h3>
                     <p class="event-location">Staten Island Museum · Staten Island</p>
@@ -135,7 +138,7 @@
                         <a class="learn-more" href="https://www.openstreetmap.org/search?query=Staten%20Island%20Museum%20at%20Snug%20Harbor">Show on map <span aria-hidden="true">&rarr;</span></a>
                     </div>
                 </article>
-                <article class="event-card" data-event-boroughs="Manhattan|Brooklyn|Queens|The Bronx|Staten Island" data-event-end="2027-05-02">
+                <article id="event-td-five-boro-bike-tour" class="event-card" data-event-boroughs="Manhattan|Brooklyn|Queens|The Bronx|Staten Island" data-event-end="2027-05-02">
                     <p class="section-label"><time datetime="2027-05-02">May 2, 2027</time></p>
                     <h3>TD Five Boro Bike Tour</h3>
                     <p class="event-location">Route through all five boroughs</p>
@@ -145,7 +148,7 @@
                         <a class="learn-more" href="https://www.bike.nyc/events/td-five-boro-bike-tour/">Official event details <span aria-hidden="true">&rarr;</span></a>
                     </div>
                 </article>
-                <article class="event-card" data-event-boroughs="Manhattan" data-event-end="2027-05-16" data-trip-borough="Manhattan">
+                <article id="event-frieze-new-york" class="event-card" data-event-boroughs="Manhattan" data-event-end="2027-05-16" data-trip-borough="Manhattan">
                     <p class="section-label"><time datetime="2027-05-12">May 12</time> – <time datetime="2027-05-16">16, 2027</time></p>
                     <h3>Frieze New York</h3>
                     <p class="event-location">The Shed · Manhattan</p>
@@ -164,7 +167,7 @@
             <p id="seasonal-event-count" class="event-result-count" role="status"></p>
             <p id="seasonal-event-empty" class="event-empty" hidden></p>
             <div class="event-grid">
-                <article class="event-card" data-event-boroughs="Queens">
+                <article id="event-queens-night-market" class="event-card" data-event-boroughs="Queens">
                     <p class="section-label">Seasonal · confirm dates with the organizer</p>
                     <h3>Queens Night Market</h3>
                     <p class="event-location">Flushing Meadows Corona Park · Queens</p>

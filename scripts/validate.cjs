@@ -17,6 +17,47 @@ const {NYC_PLACES:places, NYC_ALL_WALKS:walks, NYC_VERIFIED_PLACE_IMAGES:images,
 const byId = new Map(places.map(p => [p.id, p]));
 check(byId.size === places.length, "Duplicate place IDs");
 check(new Set(walks.map(w => w.id)).size === walks.length, "Duplicate outing IDs");
+const searchContext = vm.createContext({window:{}});
+vm.runInContext(read('search-core.js'), searchContext);
+const search = searchContext.window.BTMSearch;
+check(search.score('MoMA', 'Museum of Modern Art') > 0, 'Search abbreviation failed');
+check(search.score('Statue of Libery', 'Statue of Liberty') > 0, 'Search spelling correction failed');
+check(search.score('Queens Museum', 'Queens Museum') > search.score('Queens Museum', 'Other museum', 'Queens'), 'Exact search ranking failed');
+check(search.score('unrelatedxyz', 'Queens Museum') === 0, 'Search returned an unrelated result');
+vm.runInContext(read('search-events.js'), searchContext);
+for (const event of searchContext.window.BTMSearchEvents) {
+    check(read('events.html').includes(`id="event-${event.id}"`) && read('events.html').includes(event.name), 'Broken event search target: '+event.name);
+}
+const sitemap = read('sitemap.xml');
+check(read('robots.txt').includes('https://beyondthemap.pages.dev/sitemap.xml'), 'Sitemap missing from robots');
+for (const walk of walks.filter(w => w.collection)) {
+    check(sitemap.includes(`https://beyondthemap.pages.dev/outing?walk=${walk.id}</loc>`), 'Outing missing from sitemap: '+walk.id);
+}
+function savedHarness(raw, failRead = false, failWrite = false) {
+    const listeners = {};
+    const win = {addEventListener(type, fn) { (listeners[type] ||= []).push(fn); }, dispatchEvent(event) { (listeners[event.type] || []).forEach(fn => fn(event)); }};
+    const storage = {getItem() { if (failRead) throw Error('blocked'); return raw; }, setItem(key, value) { if (failWrite) throw Error('blocked'); raw=value; }};
+    const ctx = vm.createContext({window:win, localStorage:storage, document:{addEventListener(){},querySelectorAll(){return [];}}, Event:class {constructor(type){this.type=type;}}});
+    vm.runInContext(read('saved-places.js'), ctx);
+    return {api:win.BTMSaved, raw:()=>raw, storageEvent:value=>win.dispatchEvent({type:'storage',key:'beyondthemap.saved-places.v1',newValue:value})};
+}
+const savedTest = savedHarness('["times-square","times-square","unknown"]');
+savedTest.api.prune(places);
+check(savedTest.api.list().length === 1 && savedTest.api.has('times-square'), 'Saved deduplication or pruning failed');
+savedTest.api.set('times-square', false); savedTest.api.set('queens-museum', true);
+check(savedHarness(savedTest.raw()).api.has('queens-museum'), 'Saved persistence failed');
+savedTest.storageEvent('["brooklyn-bridge"]');
+check(savedTest.api.has('brooklyn-bridge') && !savedTest.api.has('queens-museum'), 'Cross-tab saved state failed');
+check(savedHarness('{broken').api.list().length === 0, 'Malformed saved storage failed');
+const blocked = savedHarness(null, true).api; blocked.set('times-square', true);
+check(!blocked.available() && blocked.has('times-square'), 'Blocked storage fallback failed');
+const writeBlocked = savedHarness(null, false, true).api; writeBlocked.set('times-square', true);
+check(!writeBlocked.available() && writeBlocked.has('times-square'), 'Blocked storage write fallback failed');
+const day = {borough:'Manhattan',stops:[byId.get('times-square')],meal:null};
+check(!savedTest.api.canAdd(byId.get('moma'), day, 2, [day]), 'Saved stop should fit');
+check(Boolean(savedTest.api.canAdd(byId.get('moma'), day, 1, [day])), 'Saved stop exceeded capacity');
+check(Boolean(savedTest.api.canAdd(byId.get('queens-museum'), day, 3, [day])), 'Saved stop crossed boroughs');
+check(Boolean(savedTest.api.canAdd(byId.get('times-square'), day, 3, [day])), 'Saved stop duplicated');
 const mapSource = read("map.js");
 const relatedStart = mapSource.indexOf("function straightLineDistanceKm");
 const relatedEnd = mapSource.indexOf("function selectPlace", relatedStart);
@@ -178,7 +219,7 @@ const element = () => ({addEventListener(){}, setCustomValidity(){}, focus(){}, 
 const document = {getElementById(id) { if (!nodes.has(id)) nodes.set(id, element()); return nodes.get(id); },
     createElement:element};
 const location = {search:"", href:"https://example.test/planner.html"};
-const planner = vm.createContext({window:{...context.window, location}, document, location,
+const planner = vm.createContext({window:{...context.window, location, addEventListener(){}}, document, location,
     URL, URLSearchParams, Intl, Date, Set, Map, console});
 vm.runInContext(read("trip-events.js"), planner, {filename:"trip-events.js"});
 vm.runInContext(read("planner.js"), planner, {filename:"planner.js"});
@@ -233,6 +274,13 @@ for (const saved of [null, {}, {v:2,plans:[]}, {v:2,plans:[{borough:"Unknown",st
 planner.saved = {v:1, plans:[{borough:"Queens",stops:["queens-museum"],nextStopIndex:99,date:123}]};
 const legacy = vm.runInContext("readSharedTrip(saved)", planner).plans[0];
 check(legacy.stops.length === 1 && legacy.nextStopIndex === 1 && legacy.date === null, "Legacy plan normalization failed");
+planner.saved = {v:2, requestedStops:4, customDays:true, plans:[{borough:'Manhattan',
+    stops:['moma','times-square'], meal:null, custom:true, nextStopIndex:1}]};
+vm.runInContext('currentTrip = readSharedTrip(saved)', planner);
+const roundTrip = vm.runInContext('readSharedTrip(planPayload())', planner);
+check(roundTrip.customDays && roundTrip.requestedStops === 4 && roundTrip.plans[0].custom &&
+    roundTrip.plans[0].stops.map(p => p.id).join(',') === 'moma,times-square' &&
+    roundTrip.plans[0].nextStopIndex === 1, 'Custom shared plan round trip failed');
 console.log("Checked " + files.filter(f => f.endsWith(".html")).length + " HTML pages, " + linkCount +
     " local references, " + places.length + " places, " + walks.length + " outings, " + plansTested + " planner combinations.");
 if (failures.length) {

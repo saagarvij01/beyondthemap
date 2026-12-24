@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved places | Beyond the Map</title>
+    <meta name="description" content="Review saved places by borough and select stops for a trip.">
+    <link rel="canonical" href="https://beyondthemap.pages.dev/saved">
+    <meta property="og:type" content="website"><meta property="og:title" content="Saved places | Beyond the Map"><meta property="og:description" content="Review saved places by borough and select stops for a trip."><meta property="og:url" content="https://beyondthemap.pages.dev/saved">
+    <link rel="stylesheet" href="style.css"><script src="saved-places.js"></script><script defer src="navigation.js"></script>
+    <script defer src="places.js"></script>
+    <script defer src="saved-page.js"></script>
+<meta name="robots" content="noindex,follow">
+</head><body><a class="skip-link" href="#main">Skip to content</a>
+<header>
+        <nav aria-label="Main navigation">
+            <a href="index.html" class="logo">beyond<span>the</span>map.</a>
+            <button class="nav-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="nav-toggle-text">Menu</span></button>
+            <ul class="nav-links" id="navigation">
+                <li><a href="index.html">Home</a></li><li><a href="walks.html">Outings</a></li>
+                <li><a href="search.html">Search</a></li><li><a href="places.html">Places</a></li>
+                <li class="nav-explore">
+                    <details class="nav-dropdown">
+                        <summary>Explore</summary>
+                        <ul class="nav-dropdown-links">
+                            <li><a href="explore.html">Explore overview</a></li>
+                            <li><a href="features.html">Featured Places</a></li>
+                            <li><a href="walks.html">Borough outings</a></li>
+                            <li><a href="eat.html">Eat</a></li>
+                            <li><a href="stay.html">Stay</a></li>
+                            <li><a href="shopping.html">Shopping</a></li>
+                            <li><a href="boroughs.html">City &amp; Borough History</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li><a href="events.html">Events &amp; Festivals</a></li>
+                <li><a href="map.html">Map</a></li>
+                <li><a href="planner.html">Trip Planner</a></li>
+            </ul>
+        </nav>
+    </header>
+<main id="main"><section class="container discovery-page"><p class="section-label">Your browser</p><h1 class="section-heading">Saved places.</h1><p>Compare places before planning. Select up to four day stops in one borough, including at most one meal. Hotels can be saved for reference.</p><p id="saved-status" role="status"></p><p id="saved-feedback" role="status"></p><a id="saved-plan-link" class="discovery-primary" hidden>Continue to planner →</a><div id="saved-list"></div><p><a href="places.html">Browse all places →</a></p></section></main>
+<footer><div class="footer-top"><div><a class="logo" href="index.html">beyond<span>the</span>map.</a><p>A five-borough NYC visitor guide.</p></div><div class="footer-links"><a href="places.html">Places</a><a href="saved.html">Saved places</a><a href="planner.html">Trip Planner</a><a href="sources.html">Sources &amp; Photo Credits</a></div></div></footer>
+</body></html>

@@ -69,7 +69,7 @@ function createFeatureCard(place) {
     credit.className = "learn-more";
     credit.href = `sources.html#${encodeURIComponent(place.id)}`;
     credit.textContent = window.NYC_HAS_DOCUMENTED_PHOTO(place) ? "Photo credit" : "Venue source";
-    actions.append(map, details, credit);
+    actions.append(window.BTMSaved.button(place), map, details, credit);
     if (note[3]) {const walk=document.createElement("a");walk.className="learn-more";walk.href=`walk-${note[3]}.html`;walk.textContent="Follow the walk →";actions.append(walk);}
     card.append(image, areaView, label, title, location, description, reason, pair, actions);
     return card;

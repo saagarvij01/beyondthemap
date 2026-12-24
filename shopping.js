@@ -11,6 +11,7 @@ const corridorGuides = {
 for (const card of shoppingCards) {
     const place = shoppingPlaceById.get(card.dataset.placeId);
     if (!place) continue;
+    card.append(window.BTMSaved.button(place));
     if (!card.querySelector(".shopping-visit-note")) {
         const note = corridorGuides[place.id] || place.schedule || (place.address ? `Start at ${place.address}. Check individual business hours before visiting.` : "Use the map link to choose a starting point; check individual business hours before visiting.");
         const practical = document.createElement("p");

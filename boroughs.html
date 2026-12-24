@@ -10,7 +10,10 @@
     <meta property="og:title" content="New York City &amp; Borough History | Beyond the Map">
     <meta property="og:description" content="Explore one continuous history page with stories from New York City’s five boroughs and a city timeline.">
     <link rel="stylesheet" href="style.css">
-    <script defer src="navigation.js"></script>
+    <script src="saved-places.js"></script><script defer src="navigation.js"></script>
+
+    <meta property="og:url" content="https://beyondthemap.pages.dev/boroughs">
+    <meta property="og:image" content="https://beyondthemap.pages.dev/images/history-staten-ferry.jpg">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -20,7 +23,7 @@
             <button class="nav-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="nav-toggle-text">Menu</span></button>
             <ul class="nav-links" id="navigation">
                 <li><a href="index.html">Home</a></li><li><a href="walks.html">Outings</a></li>
-                <li><a href="places.html">Places</a></li>
+                <li><a href="search.html">Search</a></li><li><a href="places.html">Places</a></li>
                 <li class="nav-explore">
                     <details class="nav-dropdown">
                         <summary class="nav-parent-current">Explore</summary>
@@ -45,7 +48,7 @@
         <section class="boroughs" id="boroughs">
             <div class="container">
                 <div class="section-label">Five boroughs / five histories</div>
-                <h1 class="section-heading">New York City &amp; borough history.</h1>
+                <h1 class="section-heading" data-share-page>New York City &amp; borough history.</h1>
                 <p class="borough-intro">New York’s five boroughs became one city in 1898, but each kept a distinct past. Choose a borough to follow its history and find a place to start exploring. <a class="learn-more" href="https://www.nyc.gov/site/dcas/about/green-book-important-nyc-dates.page">NYC historical dates</a></p>
                 <div class="filter-row"><label class="filter-field" for="borough-filter">Borough<select id="borough-filter"><option value="">Everything</option><option value="Manhattan">Manhattan</option><option value="Brooklyn">Brooklyn</option><option value="Queens">Queens</option><option value="The Bronx">The Bronx</option><option value="Staten Island">Staten Island</option></select></label></div>
                 <div class="borough-list borough-history-list">

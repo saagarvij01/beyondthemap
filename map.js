@@ -173,7 +173,7 @@ function selectPlace(place, focusPanel = false, returnFocus = document.activeEle
     plan.href = `planner.html?place=${encodeURIComponent(place.id)}`;
     const source = makeElement("a", "", "Source & photo credit →");
     source.href = `sources.html#${encodeURIComponent(place.id)}`;
-    actions.append(reference, plan, source);
+    actions.append(reference, plan, source, window.BTMSaved.shareButton(`map.html?place=${encodeURIComponent(place.id)}`));
     const visitorSources = new Set([place.website]);
     for (const [url, label] of [
         [place.accessUrl, "Visitor access information ↗"],
@@ -212,7 +212,7 @@ function selectPlace(place, focusPanel = false, returnFocus = document.activeEle
         related.append(links);
         information.append(related);
     }
-    selectedPanel.replaceChildren(title, area, close, directions,
+    selectedPanel.replaceChildren(title, area, close, directions, window.BTMSaved.button(place),
         window.createNYCPlacePhoto(place, "map-selected-photo"), information, moreActions);
     if (window.NYC_HAS_DOCUMENTED_PHOTO?.(place)) {
         const credit = window.NYC_PHOTO_CREDITS[place.id];

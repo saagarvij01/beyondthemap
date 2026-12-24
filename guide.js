@@ -128,7 +128,7 @@ function renderGuidePlaces(type, containerId) {
         } else {
             photoByline.textContent = "Original site illustration";
         }
-        actions.append(website, mapLink);
+        actions.append(window.BTMSaved.button(place), website, mapLink);
         if (menu) actions.append(menu);
         actions.append(...visitorSources);
         actions.append(credit);

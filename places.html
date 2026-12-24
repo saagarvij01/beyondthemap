@@ -10,7 +10,10 @@
     <meta property="og:title" content="Places | Beyond the Map">
     <meta property="og:description" content="Search New York City places to visit, eat, stay, and shop, with map and source links.">
     <link rel="stylesheet" href="style.css">
-    <script defer src="navigation.js"></script>
+    <script src="saved-places.js"></script><script defer src="navigation.js"></script>
+
+    <meta property="og:url" content="https://beyondthemap.pages.dev/places">
+    <meta property="og:image" content="https://beyondthemap.pages.dev/images/history-staten-ferry.jpg">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -20,7 +23,7 @@
             <button class="nav-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="nav-toggle-text">Menu</span></button>
             <ul class="nav-links" id="navigation">
                 <li><a href="index.html">Home</a></li><li><a href="walks.html">Outings</a></li>
-                <li><a href="places.html" aria-current="page">Places</a></li>
+                <li><a href="search.html">Search</a></li><li><a href="places.html" aria-current="page">Places</a></li>
                 <li class="nav-explore">
                     <details class="nav-dropdown">
                         <summary>Explore</summary>
@@ -60,14 +63,14 @@
                     </div>
                     <input type="search" class="search" id="place-search" placeholder="Search places..." aria-label="Search places" autocomplete="off">
                 </div>
-                <p class="places-saved-note">Save places to compare later. Saved places stay in this browser and are not added to a trip automatically.</p>
+                <p class="places-saved-note">Save places to compare later. Saved places stay in this browser and are not added to a trip automatically. <a href="saved.html">Review saved places →</a></p>
                 <p id="places-saved-feedback" class="places-saved-feedback" role="status" aria-live="polite" aria-atomic="true"></p>
                 <div class="filter-row">
                     <label class="filter-field" for="place-borough">Borough<select id="place-borough"><option value="">Everything</option><option value="Manhattan">Manhattan</option><option value="Brooklyn">Brooklyn</option><option value="Queens">Queens</option><option value="The Bronx">The Bronx</option><option value="Staten Island">Staten Island</option></select></label>
                     <label class="filter-field" for="place-area">Area<select id="place-area"><option value="">Every area</option></select></label>
                     <label class="filter-field" for="place-kind">Kind of place<select id="place-kind"><option value="">Every kind</option></select></label>
                 </div>
-                <h2 id="places-results-heading" class="places-results-heading" tabindex="-1">Places results</h2>
+                <h2 id="places-results-heading" class="places-results-heading" tabindex="-1" data-share-page>Places results</h2>
                 <p id="place-count" role="status" aria-live="polite" aria-atomic="true"></p>
                 <div class="place-index-grid" id="places-index"></div>
                 <p id="places-empty" hidden>No places match that search. Try another name, neighborhood, or type.</p>

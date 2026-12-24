@@ -16,6 +16,9 @@ if (collectionDetail) {
         document.title = walk.title + " | Beyond the Map";
         document.getElementById("outing-canonical").href = "https://beyondthemap.pages.dev/outing?walk=" + encodeURIComponent(walk.id);
         document.querySelector('meta[name="description"]').content = walk.summary;
+        document.querySelector('meta[property="og:url"]').content = document.getElementById("outing-canonical").href;
+        document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
+        document.querySelector('meta[property="og:description"]')?.setAttribute('content', walk.summary);
         document.getElementById("outing-title").textContent = walk.title;
         document.getElementById("outing-kicker").textContent = walk.borough + " · Borough outing";
         document.getElementById("outing-plan").href = "planner.html?walk=" + encodeURIComponent(walk.id);
@@ -212,6 +215,8 @@ function createOutingPicker() {
         ["The Bronx", "The Bronx"],
         ["Staten Island", "Staten Island"]
     ]);
+    addSelect("Cost considerations", "cost", [["", "Any cost"], ["free-space", "No paid stop planned"], ["paid-possible", "Paid stops or purchases may apply"]]);
+    addSelect("Travel included", "mode", [["", "Any travel"], ["walk", "Walking between stops"], ["transit", "Transit included"], ["ferry", "Ferry included"], ["trail", "Trail route"]]);
     form.append(fields);
 
     const interestTags = [
@@ -271,20 +276,23 @@ function createOutingPicker() {
                 .filter(([value]) => data.getAll("interest").includes(value))
                 .flatMap(([, , tags]) => tags)
         );
-        if (!data.get("time") && !borough && !selectedTags.size) {
+        const cost = data.get("cost"), mode = data.get("mode");
+        if (!data.get("time") && !borough && !cost && !mode && !selectedTags.size) {
             results.replaceChildren();
             status.textContent = "Choose at least one preference to narrow the outings.";
             return;
         }
         const interests = data.getAll("interest");
         const url = new URL(location.href);
-        for (const name of ["time", "borough", "interest"]) url.searchParams.delete(name);
+        for (const name of ["time", "borough", "interest", "cost", "mode"]) url.searchParams.delete(name);
         if (data.get("time")) url.searchParams.set("time", data.get("time"));
         if (borough) url.searchParams.set("borough", borough);
+        if (cost) url.searchParams.set("cost", cost);
+        if (mode) url.searchParams.set("mode", mode);
         interests.forEach(value => url.searchParams.append("interest", value));
         try { history.replaceState(history.state, "", url); } catch { /* Local files may restrict history. */ }
         const matches = window.NYC_ALL_WALKS
-            .filter(walk => window.NYC_OUTING_QUERY.matches(walk, {borough, minutes:maxMinutes, interests}))
+            .filter(walk => window.NYC_OUTING_QUERY.matches(walk, {borough, minutes:maxMinutes, interests, cost, mode}))
             .map(walk => {
                 const matchingStops = selectedTags.size ? walk.steps.filter(step =>
                     window.NYC_PLACES.find(place => place.id === step.id)?.interests?.some(tag =>
@@ -334,17 +342,21 @@ function createOutingPicker() {
         results.replaceChildren();
         status.textContent = "Choose your preferences, then find matching outings.";
         const url = new URL(location.href);
-        for (const name of ["time", "borough", "interest"]) url.searchParams.delete(name);
+        for (const name of ["time", "borough", "interest", "cost", "mode"]) url.searchParams.delete(name);
         try { history.replaceState(history.state, "", url); } catch { /* Local files may restrict history. */ }
     });
     const requested = new URLSearchParams(location.search);
+    for (const name of ['cost','mode']) {
+        const value = requested.get(name);
+        if ([...form.elements[name].options].some(option => option.value === value)) form.elements[name].value = value;
+    }
     const time = requested.get("time");
     const borough = requested.get("borough");
     const interests = requested.getAll("interest");
     if (["3", "4.5", "5.5"].includes(time)) form.elements.time.value = time;
     if ([...form.elements.borough.options].some(option => option.value === borough)) form.elements.borough.value = borough;
     for (const input of form.querySelectorAll('input[name="interest"]')) input.checked = interests.includes(input.value);
-    if (form.elements.time.value || form.elements.borough.value || form.querySelector('input[name="interest"]:checked')) {
+    if (form.elements.time.value || form.elements.borough.value || form.elements.cost.value || form.elements.mode.value || form.querySelector('input[name="interest"]:checked')) {
         form.dispatchEvent(new Event("submit", {bubbles:true, cancelable:true}));
     }
     return section;

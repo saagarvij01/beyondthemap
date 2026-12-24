@@ -18,20 +18,11 @@ const placeCategoryLabels = {
     stay:"Stay"
 };
 let selectedPlaceType = "all";
-const savedPlaceStorageKey = "beyondthemap.saved-places.v1";
 const savedPlaceFeedback = document.getElementById("places-saved-feedback");
-let savedPlaceIds = new Set();
-let savedStorageAvailable = true;
-try {
-    const stored = JSON.parse(localStorage.getItem(savedPlaceStorageKey) || "[]");
-    if (Array.isArray(stored)) savedPlaceIds = new Set(stored.filter(id => typeof id === "string"));
-} catch {
-    savedStorageAvailable = false;
-}
-savedPlaceIds = new Set([...savedPlaceIds].filter(id => window.NYC_PLACES.some(place => place.id === id && place.status !== "closed")));
-if (!savedStorageAvailable) {
-    savedPlaceFeedback.textContent = "Browser storage is unavailable. Saved places will last only until you leave this page.";
-}
+window.BTMSaved.prune(window.NYC_PLACES);
+let savedPlaceIds = new Set(window.BTMSaved.list());
+let savedStorageAvailable = window.BTMSaved.available();
+if (!savedStorageAvailable) savedPlaceFeedback.textContent = "Browser storage is unavailable. Saves last only on this page.";
 const placesPerPage = 24;
 let currentPlacePage = 1;
 let placePageCount = 0;
@@ -71,23 +62,17 @@ function updatePlaceFilterButtons() {
 }
 
 function savePlace(place) {
-    if (savedPlaceIds.has(place.id)) savedPlaceIds.delete(place.id);
-    else savedPlaceIds.add(place.id);
-    if (savedStorageAvailable) {
-        try {
-            localStorage.setItem(savedPlaceStorageKey, JSON.stringify([...savedPlaceIds]));
-        } catch {
-            savedStorageAvailable = false;
-        }
-    }
-    savedPlaceFeedback.textContent = savedStorageAvailable
-        ? `${place.name} ${savedPlaceIds.has(place.id) ? "saved for later." : "removed from saved places."}`
-        : `${place.name} ${savedPlaceIds.has(place.id) ? "saved for this visit only." : "removed from saved places."} Browser storage is unavailable, so this change will not persist after leaving.`;
-    updatePlaceFilterButtons();
-    renderPlaceIndex();
+    window.BTMSaved.set(place.id, !window.BTMSaved.has(place.id));
+    const selected = window.BTMSaved.has(place.id);
+    savedPlaceFeedback.textContent = `${place.name} ${selected ? "saved for later." : "removed from saved places."}${window.BTMSaved.available() ? "" : " Storage is unavailable; this change lasts only on this page."}`;
     const updatedButton = document.getElementById(`place-card-${place.id}`)?.querySelector(".place-save-button");
     (updatedButton || resultsHeading).focus({preventScroll:true});
 }
+window.addEventListener("btm-saved-change", () => {
+    savedPlaceIds = new Set(window.BTMSaved.list());
+    updatePlaceFilterButtons();
+    renderPlaceIndex();
+});
 
 function updatePlaceKinds() {
     const current = placeKind.value;

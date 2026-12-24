@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
     <script defer src="vendor/leaflet/leaflet.js"></script>
-    <script defer src="navigation.js"></script>
+    <script src="saved-places.js"></script><script defer src="navigation.js"></script>
     <script defer src="place-images.js"></script>
     <script defer src="photo-credits.js"></script>
     <script defer src="places.js"></script>
@@ -20,6 +20,9 @@
     <script defer src="walks.js"></script><script defer src="outing-collection.js"></script>
     <script defer src="map-tiles.js"></script>
     <script defer src="planner.js"></script>
+
+    <meta property="og:url" content="https://beyondthemap.pages.dev/planner">
+    <meta property="og:image" content="https://beyondthemap.pages.dev/images/history-staten-ferry.jpg">
 </head>
 
 <body>
@@ -33,7 +36,7 @@
             <button class="nav-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="nav-toggle-text">Menu</span></button>
             <ul class="nav-links" id="navigation">
                 <li><a href="index.html">Home</a></li><li><a href="walks.html">Outings</a></li>
-                <li><a href="places.html">Places</a></li>
+                <li><a href="search.html">Search</a></li><li><a href="places.html">Places</a></li>
                 <li class="nav-explore">
                     <details class="nav-dropdown">
                         <summary>Explore</summary>
@@ -61,6 +64,12 @@
             <p>Choose your days, pace, and interests to get an outline you can edit.</p>
         </section>
 
+        <section class="container saved-plan-preview" id="saved-plan-preview" hidden aria-labelledby="saved-plan-title">
+            <h2 id="saved-plan-title">Start with your selected places</h2>
+            <p id="saved-plan-description" role="status"></p>
+            <button type="button" id="saved-plan-confirm" class="filter">Create this one-day draft</button>
+            <a href="saved.html">Back to saved places</a>
+        </section>
         <section class="planner-builder">
             <div class="container">
                 <details class="planner-settings" id="planner-settings" open>
@@ -187,6 +196,12 @@
                 <button id="planner-share" type="button">Copy plan link</button>
             </div>
 
+            <details class="planner-saved-panel" id="planner-saved-panel">
+                <summary>Add a saved place to a day</summary>
+                <p>Choose a day for a saved place. Each day stays in its borough and follows its stop limit. Check directions after adding a stop.</p>
+                <div id="planner-saved-list"></div>
+                <p id="planner-saved-status" role="status"></p>
+            </details>
             <div id="planner-days-output" class="planner-days-output"></div>
 
             <details class="planner-stays">
