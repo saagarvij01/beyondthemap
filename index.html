@@ -11,7 +11,7 @@
     <meta property="og:description" content="A five-borough visitor guide for first-time New York City explorers. Compare curated outings, check visitor details, and follow local stops.">
     <meta property="og:image" content="https://beyondthemap.pages.dev/images/history-staten-ferry.jpg">
     <link rel="preload" as="image" href="images/history-staten-ferry.jpg" fetchpriority="high">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261225">
     <link rel="stylesheet" href="outing-motion.css">
     <script src="saved-places.js"></script><script defer blocking="render" src="navigation.js"></script>
     <script defer src="walks.js"></script>
@@ -50,14 +50,18 @@
         </nav>
     </header>
     <main id="main">
-        <section class="hero">
+        <section class="hero hero--field-guide">
             <div class="hero-content">
                 <div class="eyebrow">NYC field guide / Five boroughs</div>
                 <h1>New York,<br>borough by borough.</h1>
                 <p>Compare borough outings by time and travel mode. Open one for its starting point, stops, and directions.</p>
                 <div class="hero-actions"><a href="#home-walks" class="primary-button">Choose a borough outing &darr;</a><a href="planner.html" class="hero-secondary">Plan a trip &rarr;</a><a href="places.html" class="hero-secondary">Browse all places &rarr;</a></div>
+                <p class="guide-byline">An independent student-created guide. Check <a href="sources.html">our sources</a> and the linked venue information before visiting.</p>
             </div>
-            <p class="hero-image-credit">Archive photo: Whitehall ferry terminal, c. 1905 · <a href="boroughs.html#staten">Source &amp; credit</a></p>
+            <figure class="hero-archive">
+                <img src="images/history-staten-ferry.jpg" alt="Whitehall Staten Island Ferry terminal seen from the East River around 1905" width="960" height="765" fetchpriority="high" decoding="async">
+                <figcaption><span>From the archive · Whitehall ferry terminal, c. 1905</span><a href="boroughs.html#staten">Photo credit &amp; history →</a></figcaption>
+            </figure>
         </section>
         <section class="home-wayfinding" aria-labelledby="home-wayfinding-title">
             <div class="home-wayfinding-heading">

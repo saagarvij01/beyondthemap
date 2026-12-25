@@ -4019,3 +4019,73 @@ nav.outing-jumps {
 .save-status{display:block;color:var(--text-muted);font-size:.85rem}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media(max-width:600px){.search-result-group li{align-items:flex-start}.saved-trip-row{align-items:stretch;flex-direction:column}.site-search-form>div{align-items:stretch}.site-search-form input{width:100%}}
+
+/* Field guide spreads: photographs carry context; captions remain in the reading order. */
+.hero.hero--field-guide {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    align-items:center;
+    gap:clamp(1.5rem,4vw,4rem);
+    min-height:0;
+    padding:clamp(2rem,4vw,4rem) max(5%,calc((100% - 1280px)/2));
+    background:#0c1930;
+}
+.hero--field-guide .hero-content { max-width:660px; }
+.hero--field-guide h1 { font-size:clamp(2.5rem,5.2vw,5.2rem); line-height:1.04; }
+.hero--field-guide .guide-byline { color:#b8c7d8; font-size:.82rem; line-height:1.5; margin:1rem 0 0; }
+.guide-byline a,.hero-archive a { color:#ffe17a; text-decoration:underline; text-underline-offset:3px; }
+.hero-archive { margin:0; min-width:0; background:#172b49; border:1px solid #38506e; border-radius:10px; overflow:hidden; }
+.hero-archive img { display:block; width:100%; height:clamp(250px,30vw,420px); object-fit:contain; background:#0c1930; }
+.hero-archive figcaption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.35rem 1rem; padding:.7rem 1rem; color:#b8c7d8; font-size:.78rem; line-height:1.45; }
+.explore-walk-hub .home-walk-grid { align-items:stretch; }
+@media (min-width:761px) {
+    .explore-walk-hub .home-walk-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+.explore-feature-card { grid-column:span 2; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); padding:0; overflow:hidden; }
+.explore-feature-card .home-walk-photo { align-self:stretch; }
+.explore-feature-card .home-walk-photo img { height:clamp(160px,19vw,260px); object-fit:contain; background:#0c1930; }
+.explore-feature-card .home-walk-copy { padding:1rem 1.2rem; }
+.borough-list .borough-history {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"heading heading" "image story";
+    gap:1rem clamp(1.5rem,4vw,4rem);
+    padding:clamp(1.5rem,3vw,3rem) 0 clamp(1.5rem,3vw,3rem) 1.2rem;
+    align-items:start;
+}
+.borough-list .borough-history[hidden] { display:none; }
+.borough-list .borough-history:nth-of-type(even) { grid-template-areas:"heading heading" "story image"; }
+.borough-story-heading { grid-area:heading; display:flex; gap:1rem; align-items:center; }
+.borough-story-heading .borough-number { flex:none; }
+.borough-story-heading .section-label { margin:0 0 .25rem; }
+.borough-story-heading h2 { margin:0; }
+.borough-story-image { grid-area:image; margin:0; padding:0; width:100%; max-width:none; background:#0c1930; border:1px solid #38506e; border-radius:8px; overflow:hidden; }
+.borough-story-image img { display:block; width:100%; height:clamp(190px,25vw,360px); max-height:none; object-fit:contain; object-position:center; }
+.borough-story-image figcaption { padding:.65rem .85rem; margin:0; color:#b8c7d8; font-size:.78rem; line-height:1.5; }
+.borough-story-image a { color:#ffe17a; text-decoration:underline; text-underline-offset:3px; }
+.borough-history .borough-story { grid-area:story; min-width:0; }
+.borough-history .borough-story p:first-child { margin-top:0; }
+@media(max-width:760px) {
+    .hero.hero--field-guide { grid-template-columns:1fr; gap:1.2rem; padding:1.7rem 5%; }
+    .hero--field-guide h1 { font-size:clamp(2.3rem,9vw,3.6rem); }
+    .hero-archive img { height:clamp(145px,38vw,250px); }
+    .explore-feature-card { grid-column:auto; grid-template-columns:1fr; }
+    .borough-list .borough-history,.borough-list .borough-history:nth-of-type(even) {
+        grid-template-columns:1fr; grid-template-areas:"heading" "image" "story"; padding-left:.8rem; gap:.85rem;
+    }
+    .borough-story-image img { height:clamp(160px,52vw,310px); }
+}
+@media print {
+    .hero.hero--field-guide,.borough-list .borough-history { display:block; background:white; color:#111; }
+    .hero-archive,.borough-story-image { break-inside:avoid; }
+}
+/* Reserve the collapsed navigation layout before the deferred menu script runs.
+   With scripting disabled, the ordinary navigation links remain visible. */
+@media (max-width:760px) and (scripting:enabled) {
+    header:not(.menu-open) .nav-links { display:none; }
+    header .nav-toggle {
+        display:inline-flex; align-items:center; gap:10px; min-height:44px;
+        padding:9px 12px; color:var(--text); background:var(--surface-raised);
+        border:1px solid var(--border); border-radius:6px; font-size:14px; font-weight:700;
+    }
+}
