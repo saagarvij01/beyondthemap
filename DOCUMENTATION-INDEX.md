@@ -4,6 +4,7 @@
 
 - [Technical overview](PROJECT-TECHNICAL-OVERVIEW.md): architecture and service limits.
 - [Website scorecard](FBLA-JUDGING-SCORECARD.md): authoritative current internal estimate.
+- [National differentiation review](NATIONAL-DIFFERENTIATION-REVIEW.md): rubric gaps, tourism benchmarks and design decisions.
 - [Final quality review](FINAL-QUALITY-REVIEW-2026-12-25.md): latest design changes, visual comparisons and test results.
 - [Earlier release review](NATIONAL-RELEASE-REVIEW.md): previous release measurements.
 - [Citation audit](CLAIM-SPECIFIC-CITATION-AUDIT.md): checked sources and remaining work.

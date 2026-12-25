@@ -514,7 +514,7 @@ window.NYC_VERIFIED_PLACE_IMAGES = {
     "guggenheim-museum": {
         "url": "images/places/guggenheim-museum-800.webp",
         "small": "images/places/guggenheim-museum-480.webp",
-        "title": "The rounded exterior of the Solomon R. Guggenheim Museum",
+        "title": "The spiral ramp inside the Solomon R. Guggenheim Museum",
         "source": "https://commons.wikimedia.org/wiki/File:NYC,_Solomon_R._Guggenheim_Museum.jpg",
         "fit": "contain",
         "width": 640,
@@ -1680,7 +1680,7 @@ Object.assign(window.NYC_VERIFIED_PLACE_IMAGES, {
   "central-park-obelisk": {
     "url": "images/places/central-park-obelisk-800.webp",
     "small": "images/places/central-park-obelisk-480.webp",
-    "title": "Cleopatra's Needle in Central Park (panorama)",
+    "title": "The Central Park Obelisk on Greywacke Knoll",
     "source": "https://commons.wikimedia.org/wiki/File:Cleopatra%27s_Needle_in_CP_(40538p).jpg",
     "fit": "contain",
     "width": 730,

@@ -1,0 +1,55 @@
+.discovery-page { max-width: 1320px; }
+.discovery-intro { max-width: 760px; margin-bottom: 1.75rem; }
+.discovery-intro .section-label { margin-bottom: .5rem; }
+.discovery-intro > p:last-child, .discovery-footnote { color: #b8c7d8; line-height: 1.6; }
+.discovery-picker { border-top: 1px solid #38506e; border-bottom: 1px solid #38506e; padding: 1rem 0; margin-bottom: 2rem; }
+.discovery-picker > span { display: block; color: #b8c7d8; font-size: .85rem; margin-bottom: .55rem; }
+.discovery-picker > div { display: flex; flex-wrap: wrap; gap: .5rem; }
+.discovery-picker a { display: inline-flex; align-items: center; min-height: 44px; padding: .45rem .9rem; border: 1px solid #38506e; border-radius: .3rem; color: #f5f1e8; text-decoration: none; }
+.discovery-picker a[aria-current] { background: #f2c94c; border-color: #f2c94c; color: #0c1930; font-weight: 700; }
+.discovery-page :focus-visible, .borough-connection a:focus-visible { outline: 3px solid #f2c94c; outline-offset: 4px; }
+.discovery-story[hidden] { display: none; }
+.discovery-story { border-top: 3px solid #f2c94c; padding-top: 1.25rem; }
+.discovery-story-heading { margin-bottom: 1rem; }
+.discovery-story-heading .section-label { margin: 0 0 .4rem; }
+.discovery-story-heading h2 { width: fit-content; color: #f5f1e8; font-family: Georgia, serif; font-size: clamp(1.8rem, 3.5vw, 3rem); line-height: 1.12; margin: 0; }
+.discovery-story-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(1.2rem, 3vw, 3rem); align-items: start; }
+.discovery-photo { margin: 0; min-width: 0; }
+.discovery-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #172b49; border: 1px solid #38506e; border-radius: .35rem; }
+.discovery-photo figcaption { color: #b8c7d8; font-size: .78rem; line-height: 1.5; margin-top: .45rem; }
+.discovery-story-copy { color: #f5f1e8; line-height: 1.55; }
+.discovery-story-copy p { margin: 0 0 .9rem; }
+.discovery-page a:not(.discovery-picker a) { color: #ffe17a; text-decoration: underline; text-underline-offset: 3px; }
+.discovery-reason { font-size: clamp(1.06rem, 1.6vw, 1.35rem); }
+.discovery-place-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 1rem 0; }
+.discovery-local { max-width: 240px; margin: 1.25rem 0; }
+.discovery-sources { font-size: .9rem; color: #b8c7d8; }
+.discovery-footnote { border-top: 1px solid #38506e; padding-top: 1rem; margin-top: 2rem; }
+.borough-connection { border-left: 3px solid #f2c94c; padding: .2rem 0 .2rem .85rem; margin: 1rem 0; }
+.borough-connection p { margin: .25rem 0; }
+.home-field-note { background: #172b49; border-block: 1px solid #38506e; }
+.home-field-note-inner { max-width: 1400px; margin: auto; padding: 1.2rem clamp(1.25rem, 5vw, 5rem); display: grid; grid-template-columns: max-content minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: center; }
+.home-field-note .section-label { margin: 0 0 .25rem; }
+.home-field-note h2 { font: 600 clamp(1.5rem, 2.4vw, 2.25rem)/1.15 Georgia, serif; color: #f5f1e8; margin: 0; }
+.home-field-note p:not(.section-label) { color: #b8c7d8; line-height: 1.5; margin: 0; max-width: 58ch; }
+.home-field-note a { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .55rem .9rem; border: 1px solid #f2c94c; border-radius: .3rem; color: #f2c94c; font-weight: 700; text-decoration: none; }
+.home-field-note a:focus-visible { outline: 3px solid #f2c94c; outline-offset: 4px; }
+@media (min-width: 1000px) {
+    .borough-list #brooklyn.borough-history { grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); }
+    .borough-list #queens.borough-history { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
+    .borough-list #bronx.borough-history { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+    .borough-list #staten.borough-history { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+}
+@media (max-width: 760px) {
+    .discovery-story-body { grid-template-columns: minmax(0, 1fr); }
+    .discovery-picker { margin-bottom: 1.4rem; }
+    .home-field-note-inner { grid-template-columns: 1fr; gap: .65rem; }
+    .home-field-note a { justify-self: start; }
+}
+@media print {
+    .discovery-picker { display: none; }
+    .discovery-story[hidden] { display: block; }
+    .discovery-story { break-before: page; }
+    .discovery-story-body { display: block; }
+    .discovery-photo img { max-height: 3in; }
+}

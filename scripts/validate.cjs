@@ -318,6 +318,8 @@ check(searchAudit.status === 0, 'Search audit failed: ' + (searchAudit.stderr ||
 if (searchAudit.stdout) process.stdout.write(searchAudit.stdout);
 const featureCheck = spawnSync(process.execPath, [path.join(__dirname, 'build-outing-feature.cjs'), '--check'], {encoding:'utf8'});
 check(featureCheck.status === 0, 'Static outing card is out of date: ' + (featureCheck.stderr || featureCheck.error || ''));
+const storiesCheck = spawnSync(process.execPath, [path.join(__dirname, 'build-discovery-stories.cjs'), '--check'], {encoding:'utf8'});
+check(storiesCheck.status === 0, 'Discovery stories are out of date: ' + (storiesCheck.stderr || storiesCheck.error || ''));
 console.log("Checked " + files.filter(f => f.endsWith(".html")).length + " HTML pages, " + linkCount +
     " local references, " + places.length + " places, " + walks.length + " outings, " + plansTested + " planner combinations.");
 if (failures.length) {
