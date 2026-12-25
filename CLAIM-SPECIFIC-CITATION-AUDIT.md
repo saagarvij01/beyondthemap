@@ -21,3 +21,11 @@ Run `node scripts/build-claim-inventory.cjs` after editing content. The inventor
 For each item, split compound claims, open the exact source, record the supporting passage and publication date if available, the check date and reviewer. Replace or remove unsupported facts. Verify admission, service, access and current status with the operator; never infer them from an image. Treat route times as estimates, not official schedules. Recheck linked destinations when content changes. Existing citations require review too.
 
 The previous place inventory contained 189 records; a source or checkedAt field is not evidence that every claim was checked. No completed student review is implied by this audit.
+
+## Prioritized review queue
+
+The [complete grouped queue](docs/audit/research-queue.csv) covers the structured claim inventory plus documented place photographs and the homepage archive. The [40 priority groups](docs/audit/research-priorities.csv) favor visitor-critical access, travel, admission and operating information, then history, rights and general descriptions. Categories are assigned by a text heuristic; check them before relying on the order. A group can contain several claims. Candidate URLs are starting points, not verified support.
+
+Rebuild with `node scripts/build-claim-inventory.cjs`, then `python3 scripts/build-research-queue.py` (set NODE to the Node executable if it is not on PATH). The queue records no completed student work.
+
+Additional borough context links to the [Met’s Custom House record](https://www.metmuseum.org/art/collection/search/381127), [Brooklyn Bridge Park’s pier history](https://brooklynbridgepark.org/press-releases/brooklyn-bridge-park-completes-maritime-maintenance-work/), [Queens Museum’s language art project](https://queensmuseum.org/exhibition/the-worlds-we-speak/) and [Snug Harbor’s historic site guide](https://snug-harbor.org/about-us/historic-site/). These support the specific descriptions in the borough stories; the art project concerns the wider region, not a count of languages in Queens.

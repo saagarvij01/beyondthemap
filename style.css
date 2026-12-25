@@ -4096,3 +4096,83 @@ nav.outing-jumps {
     text-decoration: underline;
     text-underline-offset: 3px;
 }
+
+
+/* The archive fills the frame; the gradient protects the text at its reading edge. */
+.hero.hero--immersive {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(500px, 68svh, 720px);
+    padding: clamp(42px, 6vw, 88px) max(6%, calc((100% - 1280px) / 2));
+    background: #0c1930;
+    overflow: hidden;
+}
+.hero--immersive .hero-content { position: relative; z-index: 1; max-width: 720px; }
+.hero--immersive h1 { font-size: clamp(3.5rem, 7.5vw, 7.5rem); line-height: 1.01; max-width: 15ch; }
+.hero--immersive .hero-archive {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 0;
+    border-radius: 0;
+    background: #0c1930;
+    overflow: hidden;
+}
+.hero--immersive .hero-archive img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+}
+.hero--immersive .hero-archive::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(8,20,44,.94) 0%, rgba(8,20,44,.82) 32%, rgba(8,20,44,.38) 62%, rgba(8,20,44,.12) 100%);
+    pointer-events: none;
+}
+.hero--immersive .hero-archive figcaption {
+    position: absolute;
+    z-index: 1;
+    right: max(2%, calc((100% - 1280px) / 2));
+    bottom: 12px;
+    max-width: calc(100% - 24px);
+    padding: .35rem .65rem;
+    border-radius: 4px;
+    background: rgba(8,20,44,.88);
+    color: #f5f1e8;
+}
+.hero--immersive .guide-byline { color: #e1e8f0; }
+.home-wayfinding-heading p { margin: .5rem 0 0; color: var(--text-muted); font-size: .9rem; line-height: 1.45; }
+.home-wayfinding-heading h2 { font-size: clamp(1.6rem, 2.5vw, 2.25rem); }
+@media (max-width: 760px) {
+    .hero.hero--immersive {
+        min-height: clamp(510px, 72svh, 620px);
+        padding: 100px 5% 34px;
+        align-items: flex-end;
+    }
+    .hero--immersive h1 { font-size: clamp(2.7rem, 11vw, 4.5rem); }
+    .hero--immersive .hero-archive img { height: 100%; object-position: 60% center; }
+    .hero--immersive .hero-archive::after {
+        background: linear-gradient(0deg, rgba(8,20,44,.98) 0%, rgba(8,20,44,.90) 43%, rgba(8,20,44,.30) 80%, rgba(8,20,44,.15) 100%);
+    }
+    .hero--immersive .hero-archive figcaption { top: 10px; bottom: auto; right: 10px; font-size: .7rem !important; }
+}
+@media print {
+    .hero.hero--immersive { display: block; min-height: 0; padding: 1rem 0; overflow: visible; background: white; color: #111; }
+    .hero--immersive .hero-archive { position: static; z-index: auto; }
+    .hero--immersive .hero-archive img { height: 180px; object-fit: contain; }
+    .hero--immersive .hero-archive::after { display: none; }
+    .hero--immersive .hero-archive figcaption { position: static; background: white; color: #111; }
+}
+@media screen and (min-width: 761px) {
+    .hero.hero--immersive { min-height: clamp(500px, 70svh, 680px); padding-block: clamp(42px, 5vw, 72px); }
+    .hero--immersive .hero-content { max-width: min(64vw, 820px); }
+    .hero--immersive h1 { max-width: none; font-size: clamp(3.5rem, 6.8vw, 6.8rem); }
+}
+@media screen and (min-width: 1440px) {
+    .hero--immersive .hero-content { max-width: min(64vw, 1000px); }
+}

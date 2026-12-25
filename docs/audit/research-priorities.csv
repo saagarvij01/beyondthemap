@@ -1,0 +1,63 @@
+Category,Record,Candidate source,Items,Review text,Status
+Accessibility,place:federal-hall,https://www.nps.gov/feha/,1,entrance: Visitor entrance at 15 Pine Street near Nassau Street; check the NPS page for accessible entry.,Needs human verification
+Transportation,place:staten-island-ferry,https://www.nyc.gov/site/dot/about/staten-island-ferry.page,2,"description: The St. George terminal is the Staten Island end of the free ferry crossing. Check service updates before boarding.
+visitTip: The Staten Island Ferry is free. Check current service before boarding, then connect to the S40 bus for Snug Harbor.",Needs human verification
+Admission and reservations,place:federal-hall,https://www.nps.gov/feha/,1,visitTip: The NPS confirms free weekday access and self-guided exploration; check its page for current visitor hours.,Needs human verification
+Venue operations,place:staten-island-ferry,https://www.nyc.gov/site/dot/about/staten-island-ferry.page,2,"address: St. George Terminal, 1 Bay Street, Staten Island
+entrance: Arrive via Whitehall Terminal, 1 Whitehall Street at South Street in Manhattan.",Needs human verification
+History and culture,place:snug-harbor,https://snug-harbor.org/,1,"description: A waterfront campus of historic buildings, gardens, galleries, and cultural programs.",Needs human verification
+Photo rights,page:home-hero,https://commons.wikimedia.org/wiki/File:Staten_Island_Ferry_1905.jpg,1,"Whitehall terminal, circa 1905; Detroit Publishing Co., Library of Congress; public domain. Check file record and caption.",Needs human verification
+General descriptions,place:queens-museum,https://queensmuseum.org/,1,description: Art and the Panorama of the City of New York at Flushing Meadows.,Needs human verification
+Accessibility,place:new-york-botanical-garden,https://www.nybg.org/,1,visitTip: Allow time for the large grounds; some paths have uneven terrain.,Needs human verification
+Transportation,place:snug-harbor,https://snug-harbor.org/,1,"entrance: For the North Gate, take the S40 bus from St. George Ramp D to Sailor’s Snug Harbor Gate.",Needs human verification
+Admission and reservations,place:bronx-museum-of-arts,https://bronxmuseum.org/visit/,1,visitTip: Admission is free. The North Wing remains open during South Wing renovation; check current gallery access.,Needs human verification
+Venue operations,place:snug-harbor,https://snug-harbor.org/,2,"address: 1000 Richmond Terrace, Staten Island, NY 10301
+visitTip: Gardens and galleries have different hours. The outdoor grounds are a useful alternative if a building is closed.",Needs human verification
+History and culture,place:federal-hall,https://www.nps.gov/feha/,1,description: A historic site on Wall Street where George Washington took the presidential oath of office.,Needs human verification
+Photo rights,place:staten-island-ferry,https://commons.wikimedia.org/wiki/File:Staten_Island_Ferry_terminal.jpg,1,Subject: Staten Island Ferry terminal in Lower Manhattan; creator: Daniel Schwen; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
+General descriptions,place:brooklyn-bridge,https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml,2,"description: Walk the pedestrian path between Manhattan and Brooklyn above the East River.
+visitTip: Cross toward DUMBO and continue to the waterfront instead of turning around at the midpoint.",Needs human verification
+Accessibility,page:explore.html,,2,"paragraph 7: Use MTA trip planning for subway and bus legs. Check service changes, elevator status, and route access for your specific trip.
+paragraph 9: Access varies by station, stop, vehicle, and route. Check the official information for every leg; this guide does not certify an entire outing as accessible.",Needs human verification
+Transportation,place:queens-museum,https://queensmuseum.org/,2,"entrance: From Mets–Willets Point on the 7 train, follow the park boardwalk and path past the Unisphere. The museum has a park-facing entrance.
+visitTip: The museum advises allowing about 15 minutes from the station; check gallery days before traveling.",Needs human verification
+Admission and reservations,outing:manhattan,https://www.nps.gov/feha/planyourvisit/ | https://www.tenement.org/visit/,1,stop 3: Continue to the Lower East Side. Guided building tours require a booking.,Needs human verification
+Venue operations,place:queens-museum,https://queensmuseum.org/,1,"address: New York City Building, Flushing Meadows Corona Park, Queens, NY 11368",Needs human verification
+History and culture,outing:staten-island,https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml | https://snug-harbor.org/visit/directions-parking/,1,"summary: Cross the harbor, explore Snug Harbor’s historic grounds, then finish with a Staten Island pizza stop.",Needs human verification
+Photo rights,place:snug-harbor,"https://commons.wikimedia.org/wiki/File:Covered_path_at_Snug_Harbor_Cultural_Center_%26_Botanical_Garden,_Staten_Island,_NYC.jpg",1,Subject: Covered path at Snug Harbor Cultural Center and Botanical Garden; creator: Ysmp bkln; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
+General descriptions,place:new-york-botanical-garden,https://www.nybg.org/,1,"description: Gardens, conservatory, and forest trails.",Needs human verification
+Accessibility,page:index.html,,1,"paragraph 35: Check station access, elevator status, and accessible travel options for your route.",Needs human verification
+Transportation,outing:staten-island,,1,estimated minutes: 240–330,Needs human verification
+Admission and reservations,outing:queens,https://queensmuseum.org/visit/ | https://queensbotanical.org/visit/,2,"stop 3: Continue east through the park toward the garden; admission varies by season.
+leg 3: Continue east through Flushing Meadows Corona Park; check the garden entrance and admission before you go.",Needs human verification
+Venue operations,place:federal-hall,https://www.nps.gov/feha/,1,"address: 15 Pine Street, New York, NY 10005",Needs human verification
+History and culture,page:boroughs.html,,5,"paragraph 3: See this history at Federal Hall and continue on the Lower Manhattan walk .
+paragraph 4: Where to begin: Start at Federal Hall on Wall Street for the civic story. The Lower Manhattan outing continues to the Tenement Museum, where booked tours explore a different side of the city’s history.
+paragraph 6: See this history at the Brooklyn Bridge , then follow the waterfront walk .
+paragraph 7: Where to begin: Explore Brooklyn Heights, the waterfront, and Downtown Brooklyn to see layers of civic and industrial history.
+paragraph 9: Visit Queens Museum in the World’s Fair park, then follow the Flushing walk .",Needs human verification
+Photo rights,place:queens-museum,https://commons.wikimedia.org/wiki/File:Queens_Museum-1.jpg,1,Subject: Exterior of the Queens Museum; creator: Leo Chiou; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
+General descriptions,place:bronx-museum-of-arts,https://bronxmuseum.org/visit/,1,description: Contemporary art and programs centered on artists and communities in the Bronx.,Needs human verification
+Accessibility,page:map.html,https://www.openstreetmap.org/copyright,1,"paragraph 4: Map tiles &copy; OpenStreetMap contributors . Pins show approximate locations; check the venue for the exact entrance, hours, tickets, and accessibility details.",Needs human verification
+Transportation,outing:staten-island,https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml | https://snug-harbor.org/visit/directions-parking/,8,"durationScope: Includes ferry and bus waits, stops, meal, and return to Whitehall; segment times are planning ranges and waits vary.
+returnPlan: Return from Port Richmond toward St. George by local bus, then take the ferry back to Whitehall. Check live bus and ferry service before leaving the restaurant.
+returnTravel: included to Whitehall Terminal
+stop 1: Ride the free ferry to St. George. Check current service and allow time for boarding.
+leg 1: Board the Staten Island Ferry at Whitehall and get off at St. George.
+leg time 2: About 10 minutes on the bus, plus waiting
+leg 3: Check current local bus service from the Snug Harbor gate to Port Richmond; a taxi is a direct alternative.
+leg time 3: Allow about 20–30 minutes",Needs human verification
+Admission and reservations,outing:bronx,https://www.nybg.org/visit/ | https://arthuravenuebronx.com/,1,stop 1: Check garden admission and timed programs.,Needs human verification
+Venue operations,place:brooklyn-bridge,https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml,1,entrance: Manhattan pedestrian entrance at Centre Street and Park Row; Brooklyn approach at Tillary Street and Adams Street.,Needs human verification
+History and culture,page:boroughs.html,https://nmaahc.si.edu/explore/stories/hip-hop-bronx,1,"paragraph 11: In the 1970s, the Bronx helped shape the emerging hip-hop scene. The National Museum of African American History and Culture highlights Bronx DJ Angelo “DJ Tony Tone” King and the turntable he used to make music.",Needs human verification
+Photo rights,place:federal-hall,https://commons.wikimedia.org/wiki/File:Federal_Hall_National_Memorial.jpg,1,Subject: The columned front of Federal Hall National Memorial; creator: Upstateherd; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
+General descriptions,outing:staten-island,https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml | https://snug-harbor.org/visit/directions-parking/,3,"start: Whitehall Terminal, 1 Whitehall Street at South Street, Manhattan
+stop 2: From St. George, board the S40 at Ramp D. Get off at Sailors’ Snug Harbor Gate for the North Gate.
+leg 2: Follow the signs to Ramp D and take the S40 to Sailors’ Snug Harbor Gate.",Needs human verification
+Accessibility,page:planner.html,,1,"paragraph 5: These hotels match your selected budget tier. Check current prices, location, accessibility, and cancellation terms before booking.",Needs human verification
+Transportation,outing:manhattan,,1,estimated minutes: 180–270,Needs human verification
+Admission and reservations,page:boroughs.html,https://archaeology.cityofnewyork.us/collection/nyc-timeline,2,"paragraph 19: English forces take control of New Amsterdam and rename it New York. NYC Landmarks Preservation Commission
+paragraph 21: The five boroughs consolidate into Greater New York City. NYC Landmarks Preservation Commission",Needs human verification
+Venue operations,place:new-york-botanical-garden,https://www.nybg.org/,2,"address: 2900 Southern Boulevard, Bronx, NY 10458
+entrance: Main visitor entrance: 2900 Southern Boulevard. Metro-North visitors can use the Mosholu Entrance at 2950 Southern Boulevard.",Needs human verification
+History and culture,page:boroughs.html,https://queensmuseum.org/exhibition/worlds-fair-collection/ | https://queensmuseum.org/exhibition/the-worlds-we-speak/,1,"paragraph 8: The Queens Museum occupies the New York City Building, the city’s pavilion for the 1939–40 and 1964–65 World’s Fairs. The museum’s collection guide also notes that the building housed the United Nations General Assembly from 1946 to 1950. In its The Worlds We Speak project, the museum presents an artist’s response to the region’s many languages.",Needs human verification
