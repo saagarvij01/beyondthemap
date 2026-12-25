@@ -4089,3 +4089,10 @@ nav.outing-jumps {
         border:1px solid var(--border); border-radius:6px; font-size:14px; font-weight:700;
     }
 }
+
+/* Keep inline history citations recognizable within the prose. */
+.borough-story > p a {
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}

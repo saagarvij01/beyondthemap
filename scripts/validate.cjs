@@ -266,6 +266,20 @@ for (const walk of walks) {
     const day = trip.plans[0];
     check(!vm.runInContext("isWalkPlanEdited", planner)(day, walk), "Shared route changed: " + walk.id);
 }
+// Shared plans resolve IDs against local records, never arbitrary URLs or markup.
+planner.saved = {v:2, plans:[{borough:"Manhattan", stops:["javascript:alert(1)",
+    "<img src=x onerror=alert(1)>", "times-square", "times-square"], meal:"https://evil.example"}],
+    stays:["https://evil.example"]};
+const filteredShared = vm.runInContext("readSharedTrip(saved)", planner);
+check(filteredShared.plans[0].stops.length === 1 && filteredShared.plans[0].stops[0].id === "times-square" &&
+    !filteredShared.plans[0].meal && !filteredShared.stayOptions.length, "Shared plan accepted unrecognized IDs");
+for (const invalid of [{v:3,plans:[]},{v:2,plans:[{borough:"<script>",stops:[]}]},
+    {v:2,plans:Array(15).fill({borough:"Queens",stops:[]})}]) {
+    planner.saved = invalid;
+    let rejected = false;
+    try { vm.runInContext("readSharedTrip(saved)", planner); } catch { rejected = true; }
+    check(rejected, "Invalid shared plan was accepted");
+}
 const event = {name:"Test event", start:"2027-04-02", end:"2027-04-02", selectedDate:"2027-04-02",
     borough:"Queens", anchorId:"queens-museum", source:"https://www.nybg.org/event/test", location:"Queens Museum"};
 for (const [source, valid] of [[event.source,true], ["https://www.nybg.org.evil.example/event",false],
