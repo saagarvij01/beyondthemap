@@ -1,9 +1,17 @@
 // The signature routes lead the collection until a filter is selected.
-function createComparisonCard(walk) {
+function createComparisonCard(walk, priority = false) {
     const article = document.createElement("article");
     article.className = "walk-card collection-card";
     const cover = window.NYC_PLACES.find(p => p.id === (walk.coverId || walk.steps[0].id));
-    if (cover) article.append(window.createNYCPlacePhoto(cover, "collection-card-photo"));
+    if (cover) {
+        const photo = window.createNYCPlacePhoto(cover, "collection-card-photo");
+        if (priority) {
+            const image = photo.querySelector("img");
+            image.loading = "eager";
+            image.fetchPriority = "high";
+        }
+        article.append(photo);
+    }
     const body = document.createElement("div");
     body.className = "collection-card-body";
     body.append(
@@ -38,7 +46,7 @@ function createCollectionBrowser() {
     signatureTitle.id = "signature-title";
     const signatureGrid = document.createElement("div");
     signatureGrid.className = "collection-grid";
-    signatureGrid.append(...window.NYC_WALKS.filter(w => w.signature).map(createComparisonCard));
+    signatureGrid.append(...window.NYC_WALKS.filter(w => w.signature).map((walk, index) => createComparisonCard(walk, index === 0)));
     featured.append(signatureTitle, textNode("p", "", "Five starting points, one for each borough."), signatureGrid);
 
     const browser = document.createElement("section");
@@ -85,7 +93,7 @@ function createCollectionBrowser() {
     const shortHeading = textNode("h2", "section-heading", "Short versions");
     const shortCards = document.createElement("div");
     shortCards.className = "collection-grid";
-    shortCards.append(...window.NYC_SHORT_WALKS.map(createComparisonCard));
+    shortCards.append(...window.NYC_SHORT_WALKS.map(walk => createComparisonCard(walk)));
     shortSection.append(shortHeading, textNode("p", "", "Focused versions of three signature outings. Travel to and from the start is extra."), shortCards);
     function render() {
         const data = new FormData(form);
@@ -105,12 +113,14 @@ function createCollectionBrowser() {
         const total = document.getElementById("outing-total");
         if (total) total.textContent =
             window.NYC_WALKS.length + " full outings · " + window.NYC_SHORT_WALKS.length + " short versions";
-        featured.hidden = filtered;
+        // Keep the signature section above the filters in place. Hiding it
+        // moves the focused filter and the visitor's scroll position.
+        featured.hidden = false;
         shortSection.hidden = filtered;
         const shown = filtered ? matches : matches.filter(w => !w.signature && !w.shortVersion);
-        grid.replaceChildren(...shown.map(createComparisonCard));
+        grid.replaceChildren(...shown.map(walk => createComparisonCard(walk)));
         status.textContent = matches.length + (matches.length === 1 ? " outing" : " outings") +
-            (filtered ? " match your filters, including short versions." : " total, including short versions · signatures shown above.");
+            (filtered ? " match your filters, including short versions. Signatures remain above." : " total, including short versions · signatures shown above.");
         empty.hidden = matches.length > 0;
     }
     for (const name of ["borough", "interest", "duration", "cost", "mode"]) {

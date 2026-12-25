@@ -267,7 +267,13 @@ for (const walk of walks) {
     check(!vm.runInContext("isWalkPlanEdited", planner)(day, walk), "Shared route changed: " + walk.id);
 }
 const event = {name:"Test event", start:"2027-04-02", end:"2027-04-02", selectedDate:"2027-04-02",
-    borough:"Queens", anchorId:"queens-museum", source:"https://example.org/event", location:"Queens Museum"};
+    borough:"Queens", anchorId:"queens-museum", source:"https://www.nybg.org/event/test", location:"Queens Museum"};
+for (const [source, valid] of [[event.source,true], ["https://www.nybg.org.evil.example/event",false],
+    ["javascript:alert(1)",false], ["https://www.nybg.org@evil.example/event",false]]) {
+    planner.testEventQuery = new URLSearchParams({event:JSON.stringify({...event,source})}).toString();
+    const parsed = vm.runInContext('readTripEvent(testEventQuery, "2027-01-01")', planner);
+    check(Boolean(parsed) === valid, "Shared event source validation failed: " + source);
+}
 for (const pace of ["easy","balanced","full"]) {
     const form = new URLSearchParams({days:"3", borough:"Manhattan", pace, budget:"premium", boroughMode:"stay",
         tripStart:"2027-04-01", eventDate:"2027-04-02"});

@@ -1122,7 +1122,9 @@ if (incomingWalk) {
 } else if (incomingParams.has('plan')) {
     plannerSettings.open=false;
     try {
-        const saved=JSON.parse(incomingParams.get('plan'));
+        const rawPlan=incomingParams.get('plan');
+        if (!rawPlan || rawPlan.length > 65536) throw Error("Plan too large");
+        const saved=JSON.parse(rawPlan);
         currentTrip = readSharedTrip(saved);
         document.getElementById('planner-summary').textContent=currentTrip.summaryBase;
         renderCurrentTrip();

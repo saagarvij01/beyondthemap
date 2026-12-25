@@ -7,6 +7,14 @@
 .collection-section, .outing-collection .short-outings { margin-block: 2.5rem 3.5rem; }
 .collection-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr)); gap: 1.1rem; align-items: stretch; }
 .collection-card { display: flex; flex-direction: column; overflow: hidden; padding: 0; min-width: 0; }
+/* Keep offscreen cards available to keyboard and find-in-page without laying
+   out every route during the first paint. */
+@supports (content-visibility: auto) {
+  #all-outings .collection-card, #short-outings .collection-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 460px;
+  }
+}
 .collection-card-photo, .outing-cover-image { margin: 0; min-width: 0; }
 .collection-card-photo img, .outing-cover-image img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; background: #0c1930; }
 .collection-card-photo .place-photo-caption, .outing-cover-image .place-photo-caption { padding: .45rem .8rem; margin: 0; font-size: .75rem; color: var(--muted, #b8c7d8); }
@@ -29,6 +37,7 @@
   .collection-filters label { flex-basis: 100%; }
 }
 @media print {
+  #all-outings .collection-card, #short-outings .collection-card { content-visibility: visible; }
   .collection-filters, .outing-collection .outing-picker, .collection-card .walk-actions { display: none; }
   .collection-card { break-inside: avoid; }
 }

@@ -10,6 +10,8 @@ window.attachNYCMapTiles = function (map) {
     container.append(notice);
     let tiles = null;
     let timeout;
+    let nearViewport = !("IntersectionObserver" in window);
+    let observer = null;
 
     function unavailable() {
         notice.hidden = false;
@@ -26,6 +28,7 @@ window.attachNYCMapTiles = function (map) {
     }
     function start() {
         if (!navigator.onLine) { unavailable(); return; }
+        if (!nearViewport) return;
         clearTimeout(timeout);
         timeout = setTimeout(() => {
             if (!container.querySelector(".leaflet-tile-loaded")) unavailable();
@@ -50,8 +53,18 @@ window.attachNYCMapTiles = function (map) {
     window.addEventListener("offline", stop);
     map.once("unload", () => {
         clearTimeout(timeout);
+        observer?.disconnect();
         window.removeEventListener("online", start);
         window.removeEventListener("offline", stop);
     });
+    if (!nearViewport) {
+        observer = new IntersectionObserver(entries => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            nearViewport = true;
+            observer.disconnect();
+            start();
+        }, {rootMargin: "200px"});
+        observer.observe(container);
+    }
     start();
 };

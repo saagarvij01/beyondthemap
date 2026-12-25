@@ -6,6 +6,12 @@ const tripEventDateLabel = new Intl.DateTimeFormat("en-US", {
     timeZone: "UTC", weekday: "short", month: "short", day: "numeric", year: "numeric"
 });
 const millisecondsPerDay = 24 * 60 * 60 * 1000;
+// Organizer hosts used by the dated event cards in events.html. Update this
+// list when adding a new organizer so shared links cannot impersonate one.
+const tripOrganizerHosts = new Set([
+    "www.nybg.org", "www.winterjazzfest.com", "www.statenislandmuseum.org",
+    "www.bike.nyc", "www.frieze.com"
+]);
 
 function newYorkDay(date) {
     const parts = Object.fromEntries(tripEventClock.formatToParts(date).map(({type, value}) => [type, value]));
@@ -20,12 +26,15 @@ function tripDateValue(day) {
 
 function readTripEvent(search, today = newYorkDay(new Date())) {
     try {
-        const event = JSON.parse(new URLSearchParams(search).get("event"));
+        const raw = new URLSearchParams(search).get("event");
+        if (!raw || raw.length > 4096) return null;
+        const event = JSON.parse(raw);
         if (!event || typeof event.name !== "string" || !event.name.trim() ||
             !Number.isFinite(tripDateValue(event.start)) || !Number.isFinite(tripDateValue(event.end)) ||
             event.end < event.start || event.end < today || event.permitted === true) return null;
         const source = new URL(event.source);
-        if (source.protocol !== "https:") return null;
+        if (source.protocol !== "https:" || source.username || source.password ||
+            source.port || !tripOrganizerHosts.has(source.hostname)) return null;
         const start = event.start < today ? today : event.start;
         const selectedDate = Number.isFinite(tripDateValue(event.selectedDate)) &&
             event.selectedDate >= start && event.selectedDate <= event.end ? event.selectedDate : "";

@@ -59,6 +59,7 @@ let selectedPlaceId = null;
 let selectionReturnView = "map";
 let selectionReturnFocus = null;
 const markerById = new Map();
+let displayedMarkerIds = new Set();
 let mapImageObserver = null;
 if ("IntersectionObserver" in window) {
     mapImageObserver = new IntersectionObserver(entries => {
@@ -363,11 +364,20 @@ function renderMapPlaces() {
     });
 
     if (markerLayer) {
-        markerLayer.clearLayers();
-        visiblePlaces.forEach(place => markerById.get(place.id).addTo(markerLayer));
-        if (visiblePlaces.length > 0) {
-            const bounds = L.latLngBounds(visiblePlaces.map(place => [place.lat, place.lng]));
-            cityMap.fitBounds(bounds, {padding: [28, 28], maxZoom: focusedIds.size ? 15 : 11});
+        const nextIds = new Set(visiblePlaces.map(place => place.id));
+        const removed = [...displayedMarkerIds].filter(id => !nextIds.has(id)).map(id => markerById.get(id));
+        const added = [...nextIds].filter(id => !displayedMarkerIds.has(id)).map(id => markerById.get(id));
+        // Preserve existing markers and the visitor's zoom when the result set is unchanged.
+        if (removed.length || added.length) {
+            if (markerLayer.removeLayers) markerLayer.removeLayers(removed);
+            else removed.forEach(marker => markerLayer.removeLayer(marker));
+            if (markerLayer.addLayers) markerLayer.addLayers(added);
+            else added.forEach(marker => markerLayer.addLayer(marker));
+            displayedMarkerIds = nextIds;
+            if (visiblePlaces.length) {
+                const bounds = L.latLngBounds(visiblePlaces.map(place => [place.lat, place.lng]));
+                cityMap.fitBounds(bounds, {padding: [28, 28], maxZoom: focusedIds.size ? 15 : 11, animate: false});
+            }
         }
     }
 }
@@ -464,29 +474,33 @@ if (typeof L === "undefined") {
             alt: markerLabel
         });
         marker.on("add", () => marker.getElement()?.setAttribute("aria-label", markerLabel));
-        const popup = document.createElement("div");
-        popup.className = "map-popup";
-        const popupPhoto = window.createNYCPlacePhoto(place, "map-popup-photo");
-        popup.append(
-            popupPhoto,
-            makeElement("strong", "", place.name),
-            makeElement("span", "", place.neighborhood + " · " + place.borough),
-            makeElement("p", "", place.description)
-        );
-        const popupLink = makeElement("a", "", "Details ↗");
-        popupLink.href = place.website;
-        popupLink.target = "_blank";
-        popupLink.rel = "noopener noreferrer";
-        popup.append(popupLink);
-        const directionsLink = makeElement("a", "", "Directions to pin ↗");
-        directionsLink.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place.lat + "," + place.lng)}`;
-        directionsLink.target = "_blank";
-        directionsLink.rel = "noopener noreferrer";
-        popup.append(directionsLink);
-        const planLink = makeElement("a", "", "Start a plan here →");
-        planLink.href = "planner.html?place=" + encodeURIComponent(place.id);
-        popup.append(planLink);
-        marker.bindPopup(popup);
+        // Leaflet calls this only when the marker opens, avoiding a photo and
+        // popup subtree for every place during initial map setup.
+        marker.bindPopup(() => {
+            const popup = document.createElement("div");
+            popup.className = "map-popup";
+            const popupPhoto = window.createNYCPlacePhoto(place, "map-popup-photo");
+            popup.append(
+                popupPhoto,
+                makeElement("strong", "", place.name),
+                makeElement("span", "", place.neighborhood + " · " + place.borough),
+                makeElement("p", "", place.description)
+            );
+            const popupLink = makeElement("a", "", "Details ↗");
+            popupLink.href = place.website;
+            popupLink.target = "_blank";
+            popupLink.rel = "noopener noreferrer";
+            popup.append(popupLink);
+            const directionsLink = makeElement("a", "", "Directions to pin ↗");
+            directionsLink.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place.lat + "," + place.lng)}`;
+            directionsLink.target = "_blank";
+            directionsLink.rel = "noopener noreferrer";
+            popup.append(directionsLink);
+            const planLink = makeElement("a", "", "Start a plan here →");
+            planLink.href = "planner.html?place=" + encodeURIComponent(place.id);
+            popup.append(planLink);
+            return popup;
+        });
         marker.on("click", () => {
             selectPlace(place, true, marker.getElement());
             const url = new URL(window.location.href);

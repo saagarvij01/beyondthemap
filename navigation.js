@@ -1,3 +1,12 @@
+// Direct file copies cannot reliably load external font files. Keep the embedded
+// version available there; served copies use cacheable, subsetted WOFF2 files.
+if (location.protocol === "file:") {
+    const offlineFonts = document.createElement("link");
+    offlineFonts.rel = "stylesheet";
+    offlineFonts.href = "vendor/fonts/fonts.css";
+    document.head.append(offlineFonts);
+}
+
 const siteHeader = document.querySelector("header");
 
 // A downloaded copy can navigate locally even when the public site cannot.
