@@ -15,6 +15,8 @@ if (indexLabel && "IntersectionObserver" in window && motionAllowed.matches) {
 // Other navigation, unsupported browsers, and reduced motion stay static.
 window.addEventListener("pageswap", event => {
     if (!event.viewTransition) return;
+    // Skipping a transition rejects ready; navigation must still proceed quietly.
+    event.viewTransition.ready.catch(() => {});
     const connection = navigator.connection;
     if (connection?.saveData || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType || "")) {
         event.viewTransition.skipTransition();

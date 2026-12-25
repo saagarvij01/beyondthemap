@@ -40,6 +40,21 @@ Students can research the Bronx's hip-hop history using the NYPL, compare Queens
 
 ## Verification
 
-See the accompanying final report for measured performance and deployment results. Automated checks do not establish WCAG conformance or substitute for human testing. Before/after screenshots were captured at 390 and 1280 pixels for Home, Explore and Boroughs; these are local browser captures, not physical-device photographs.
+The following are single Lighthouse 12.8.2 mobile runs against the public site, before and after the first editorial deployment. Scores and timings vary with network and browser conditions. LCP is in milliseconds; CLS is unitless. All measured total blocking times were 0 ms except Map (23 ms before, 21 ms after). Automated checks do not establish WCAG conformance or substitute for human testing. Before/after screenshots were captured at 390 and 1280 pixels for Home, Explore and Boroughs; these are local browser captures, not physical-device photographs.
 
 The existing validator covers 67 search queries, 486 planner combinations, 189 places and 23 outings. Axe-core 4.10.3 scanned the 25 rendered pages (History redirects to Boroughs) at 1280 pixels with no reported WCAG A/AA violations. Chrome 159 and Playwright WebKit 26.0 passed local checks at 390 and 1280 pixels for search/save and refresh, pagination, outing to planner editing and undo, map selection and sources, event filters and horizontal overflow. Firefox's Playwright engine failed to start on this Mac with a graphics framebuffer error, including on a software-rendering retry. Actual Safari, physical devices and measured 200% browser zoom remain unverified.
+
+| Page | Score before → after | LCP before → after | CLS before → after |
+| --- | --- | --- | --- |
+| Home | 77 → 87 | 3666 → 3344 | 0 → 0 |
+| Outings | 61 → 61 | 4123 → 4247 | 1.163 → 0.749 |
+| Places | 76 → 95 | 2302 → 2344 | 0.435 → 0.014 |
+| Map | 78 → 86 | 1857 → 3474 | 0.447 → 0.021 |
+| Planner | 97 → 97 | 2296 → 2299 | 0 → 0.023 |
+| Search | 78 → 98 | 2161 → 1996 | 0.435 → 0.005 |
+
+The Outings result still showed a shifting footer while JavaScript populated the collection. A subsequent change reserves the initial viewport on the empty collection; a local Lighthouse run measured CLS 0.100. That local result is not a production comparison. The same change handles a skipped view transition's rejected promise.
+
+Lighthouse identified the main stylesheet and the approximately 146 KB embedded font stylesheet as render blocking. The fonts are bundled and use swap; keeping them embedded also supports disconnected file copies. The homepage archive is approximately 134 KB. Responsive images and lazy loading are used for the new borough and Explore figures. JavaScript blocking time was low in these runs; the Map LCP regressed and should be measured again on the team's connection. Cloudflare caching and third-party map requests can affect results.
+
+A fresh extracted archive was opened in a new Chrome context with browser networking disabled. Home, Brooklyn outing and its bundled images, planner edit/undo, Places search, search/save, Sources and the selected map panel worked. Live tiles, permit feeds, current venue information and external directions need internet. This is a simulated browser disconnect, not a physical network or device test. The documented local server remains the recommended way to open the backup; file URL storage behavior can vary by browser.

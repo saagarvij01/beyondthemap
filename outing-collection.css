@@ -1,5 +1,9 @@
 /* A compact editorial grid; photo credits remain visible at every width. */
 .outing-collection { display: block; }
+/* Keep the footer below the first viewport while the collection is rendered. */
+@media (scripting:enabled) {
+  body:not([data-collection-detail]) #walks-grid:empty { min-height: 100vh; }
+}
 .collection-section, .outing-collection .short-outings { margin-block: 2.5rem 3.5rem; }
 .collection-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr)); gap: 1.1rem; align-items: stretch; }
 .collection-card { display: flex; flex-direction: column; overflow: hidden; padding: 0; min-width: 0; }
