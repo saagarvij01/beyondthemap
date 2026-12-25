@@ -160,16 +160,19 @@ window.NYC_WALKS = [
         summary: "Follow the city’s shoreline and civic beginnings toward immigrant stories on the Lower East Side.",
         timeBudget: [
             {label: "The Battery and harbor views", time: "15–25 min"},
+            {label: "Walk to Federal Hall", time: "15–20 min"},
             {label: "Federal Hall visit", time: "30–45 min"},
-            {label: "Walk toward the Lower East Side", time: "20–25 min"},
+            {label: "Walk to the Tenement Museum", time: "30–40 min"},
+            {label: "Allow for tour check-in", time: "15 min"},
             {label: "Tenement Museum guided tour", time: "60–90 min"},
+            {label: "Walk to Katz’s", time: "5–10 min"},
             {label: "Katz’s meal and likely queue", time: "45–75 min"}
         ],
         durationScope: "Includes Battery, Federal Hall, walking, museum tour, and meal; subway travel to and from the route is extra.",
         steps: [
             {id: "the-battery", tip: "Begin with the harbor view; this is also close to the Staten Island Ferry terminal.", leg: {from: "Battery Place and State Street", mode: "Walk", time: "About 5 minutes", instruction: "Enter The Battery from Battery Place or State Street."}},
             {id: "federal-hall", tip: "Head northeast to Wall Street and check the National Park Service opening schedule.", leg: {from: "The Battery", mode: "Walk", time: "About 15–20 minutes", instruction: "Walk north through the Financial District to Federal Hall on Wall Street."}},
-            {id: "tenement-museum", tip: "Continue to the Lower East Side. Guided building tours require a booking.", leg: {from: "Federal Hall", mode: "Walk", time: "About 20–25 minutes", instruction: "Walk northeast toward the Lower East Side; subway service can shorten the trip."}},
+            {id: "tenement-museum", tip: "Continue to the Lower East Side. Guided building tours require a booking.", leg: {from: "Federal Hall", mode: "Walk", time: "About 30–40 minutes", instruction: "Walk northeast toward Orchard Street. Allow time to check in; subway service can shorten the trip."}},
             {id: "katzs-delicatessen", tip: "Finish with a deli stop; expect a queue at peak times.", leg: {from: "Tenement Museum", mode: "Walk", time: "About 5–10 minutes", instruction: "Walk north to Katz’s; check opening hours and queue conditions."}}
         ],
         returnPlan: "Use the nearby Delancey St–Essex St subway stations or walk to a route that suits your destination.",
@@ -179,7 +182,7 @@ window.NYC_WALKS = [
         access: "Tenement Museum tours differ in stairs and accessibility; select a suitable tour before booking.",
         sources: [
             ["Federal Hall visitor information", "https://www.nps.gov/feha/planyourvisit/"],
-            ["Tenement Museum visit", "https://www.tenement.org/visit/"]
+            ["Tenement Museum tours and visitor FAQ", "https://www.tenement.org/faqs/"]
         ]
     }
 ];
@@ -214,7 +217,7 @@ window.NYC_SHORT_WALKS = [
         title: "Harbor to the Tenement Museum", borough: "Manhattan", routeType: "walking", routeLabel: "Walking route",
         startPoint: {lat: 40.7033, lng: -74.017, label: "The Battery"},
         start: "The Battery, near State Street and Battery Place",
-        timing: {minMinutes: 135, maxMinutes: 175},
+        timing: {minMinutes: 145, maxMinutes: 175},
         returnTravel: "walk to nearby subway included; subway journey extra",
         returnPoint: "Delancey St–Essex St subway station",
         summary: "Follow the harbor and Wall Street to a reserved Tenement Museum tour. This short version skips the deli stop.",
@@ -222,26 +225,26 @@ window.NYC_SHORT_WALKS = [
             {label: "The Battery and harbor views", time: "10–15 min"},
             {label: "Walk to Federal Hall", time: "15–20 min"},
             {label: "Federal Hall exterior", time: "10–15 min"},
-            {label: "Walk to the Tenement Museum", time: "20–25 min"},
+            {label: "Walk to the Tenement Museum", time: "30–40 min"},
             {label: "Allow for tour check-in", time: "15 min"},
-            {label: "Guided apartment tour", time: "60–75 min"},
+            {label: "Selected 60-minute apartment tour", time: "60 min"},
             {label: "Walk to Delancey St–Essex St station", time: "5–10 min"}
         ],
-        durationScope: "Includes the walks, exterior stops, check-in, a 60–75 minute tour and the walk to the subway. Book a tour first; subway travel to and from the outing is extra.",
+        durationScope: "Includes the walks, exterior stops, check-in, a selected 60-minute tour and the walk to the subway. Book a 60-minute tour first; subway travel to and from the outing is extra.",
         steps: [
             {id: "the-battery", tip: "Start with the harbor view at The Battery.", leg: {from: "State Street and Battery Place", mode: "Walk", time: "Within the first stop", instruction: "Enter The Battery near State Street and Battery Place."}},
             {id: "federal-hall", tip: "View Federal Hall from the street; an interior visit is not included.", leg: {from: "The Battery", mode: "Walk", time: "15–20 minutes", instruction: "Walk north toward Wall Street and Nassau Street for Federal Hall."}},
-            {id: "tenement-museum", tip: "Go to the visitor center at 103 Orchard Street for your booked tour. Check the tour’s access information before booking.", leg: {from: "Federal Hall", mode: "Walk", time: "20–25 minutes", instruction: "Walk northeast toward Orchard Street. Allow time to check in before the tour."}}
+            {id: "tenement-museum", tip: "Go to the visitor center at 103 Orchard Street for your booked tour. Check the tour’s access information before booking.", leg: {from: "Federal Hall", mode: "Walk", time: "30–40 minutes", instruction: "Walk northeast toward Orchard Street. Allow time to check in before the tour."}}
         ],
         returnPlan: "After the tour, walk to Delancey St–Essex St station. Check MTA service for your onward journey.",
         transit: "Check MTA service before traveling to The Battery or leaving the Lower East Side.",
         access: "Tour access varies. Check the museum’s tour information and MTA station and elevator status for your needs.",
         fallback: "If you cannot book a tour, view the museum exterior and use the time for a neighborhood walk. The tour estimate no longer applies.",
-        timingFact: "The museum lists 60–75 minutes for apartment tours. Other times are editorial walking and visit estimates; allow more time for delays.",
+        timingFact: "This estimate uses a 60-minute apartment tour. The museum says most tours run 60–90 minutes; check the selected tour before booking. Walking times are estimates.",
         sources: [
             ["The Battery directions", "https://www.thebattery.org/get-directions/"],
             ["NPS Federal Hall directions", "https://www.nps.gov/feha/planyourvisit/directions.htm"],
-            ["Tenement Museum tours", "https://www.tenement.org/public-tours/"],
+            ["Tenement Museum tour lengths and reservations", "https://www.tenement.org/faqs/"],
             ["MTA service and accessibility", "https://www.mta.info/"]
         ]
     },

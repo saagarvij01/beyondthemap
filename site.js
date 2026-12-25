@@ -7,7 +7,7 @@ if ("IntersectionObserver" in window && "animate" in Element.prototype) {
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const animatedCards = new WeakSet();
     const runningAnimations = new Set();
-    const cardSelector = ".place-index-card, .place-guide-card, .event-card, .city-feature-card, .walk-card";
+    const cardSelector = ".place-index-card, .place-guide-card, .event-card, .city-feature-card, .walk-card:not(.collection-card)";
     const cardObserver = new IntersectionObserver(entries => {
         for (const entry of entries) {
             if (!entry.isIntersecting) continue;

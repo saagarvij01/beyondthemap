@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Curated New York City outings with ordered stops, estimated legs, transit guidance, and maps.">
     <title>NYC Outing Collection | Beyond the Map</title>
-    <link rel="preload" as="image" href="images/places/snug-harbor-800.webp" imagesrcset="images/places/snug-harbor-480.webp 360w, images/places/snug-harbor-800.webp 720w" imagesizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" fetchpriority="high">
+    <link rel="preload" as="style" href="vendor/fonts/fonts-web.css">
     <link rel="preload" as="font" href="vendor/fonts/face-468d56b6b25b.woff2" type="font/woff2" crossorigin>
     <link rel="preload" as="font" href="vendor/fonts/face-5d91eb5d522a.woff2" type="font/woff2" crossorigin>
     <link rel="canonical" href="https://beyondthemap.pages.dev/walks">
@@ -13,17 +13,17 @@
     <meta property="og:description" content="Compare walking and transit outings with stop-by-stop directions.">
     <meta property="og:type" content="website">
     <link rel="stylesheet" href="style.css?v=20261225-perf">
-    <link rel="stylesheet" href="outing-collection.css?v=20261225-perf">
-    <script src="saved-places.js"></script><script defer src="navigation.js"></script>
+    <link rel="stylesheet" href="outing-collection.css?v=20261226-layout">
+    <script defer src="saved-places.js"></script><script defer src="navigation.js?v=20261225-notice"></script>
     <script defer src="place-images.js"></script>
     <script defer src="photo-credits.js"></script>
-    <script defer src="places.js"></script>
+    <script defer src="places.js?v=20261226-sizing"></script>
     <script defer src="walks.js"></script>
     <script defer src="outing-collection.js"></script>
     <script defer src="map-tiles.js?v=20261225-perf"></script>
     <script defer src="outing-query.js"></script>
-    <script defer src="outing-browser.js?v=20261225-perf"></script>
-    <script defer src="walks-page.js"></script>
+    <script defer src="outing-browser.js?v=20261226-static"></script>
+    <script defer src="walks-page.js?v=20261226-static"></script>
 
     <meta property="og:url" content="https://beyondthemap.pages.dev/walks">
     <meta property="og:image" content="https://beyondthemap.pages.dev/images/history-staten-ferry.jpg">
@@ -48,6 +48,12 @@
             </ul>
         </nav>
     </header>
+    <p id="connection-note" class="connection-note" role="status" hidden>Local copy: the guide and planner work offline. Live maps, city permits and external directions need internet. Shared links open the live site.</p>
+    <script>
+        if (location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+            document.getElementById("connection-note").hidden = false;
+        }
+    </script>
     <main id="main" class="container guide-page">
         <div class="guide-page-heading collection-intro">
             <div class="section-label">Five boroughs · <span id="outing-total">Outing collection</span></div>
@@ -59,7 +65,36 @@
                 <a href="#short-outings">See short versions <span aria-hidden="true">↓</span></a>
             </nav>
         </div>
-        <div id="walks-grid" class="walks-grid"></div>
+        <div id="walks-grid" class="outing-collection">
+        <!-- signature-feature:start -->
+        <section class="collection-section" id="signature-outings" aria-labelledby="signature-title">
+            <h2 class="section-heading" id="signature-title">Signature outings</h2>
+            <p>Five starting points, one for each borough.</p>
+            <div class="collection-grid">
+                <article class="walk-card collection-card">
+                    <figure class="place-photo-figure collection-card-photo">
+                        <img class="place-image--contain" src="images/places/snug-harbor-800.webp" srcset="images/places/snug-harbor-480.webp 360w, images/places/snug-harbor-800.webp 720w"
+                            sizes="(max-width: 600px) 46.875vw, (max-width: 900px) 23.438vw, 15.469vw" alt="Covered path at Snug Harbor Cultural Center and Botanical Garden" width="800" height="450" loading="eager" fetchpriority="high" decoding="async">
+                        <figcaption class="place-photo-caption"><a href="https://commons.wikimedia.org/wiki/File:Covered_path_at_Snug_Harbor_Cultural_Center_%26_Botanical_Garden,_Staten_Island,_NYC.jpg">Photo: Ysmp bkln</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+                    </figure>
+                    <div class="collection-card-body">
+                        <p class="walk-meta">Staten Island · Signature</p>
+                        <h3>Harbor to gardens</h3>
+                        <p class="collection-card-summary">Cross the harbor, explore Snug Harbor’s historic grounds, then finish with a Staten Island pizza stop.</p>
+                        <p class="walk-duration">about 4–5½ hours · 3 stops</p>
+                        <p class="walk-mode">Ferry, bus &amp; walking outing</p>
+                        <p class="collection-card-cost">Return travel: included to Whitehall Terminal.</p>
+                        <div class="walk-actions">
+                            <a href="walk-staten-island.html" aria-label="See stops and directions for Harbor to gardens">See stops and directions →</a>
+                            <a href="planner.html?walk=staten-island" aria-label="Build Harbor to gardens into a trip">Build into a trip →</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <!-- signature-feature:end -->
+        </div>
+        <noscript><p>Enable JavaScript to browse and filter the full collection, or open the signature outing above.</p></noscript>
     </main>
     <footer>
         <div class="footer-top">
@@ -72,6 +107,6 @@
         </div>
         <p class="copyright">&copy; <span id="year"></span> Beyond the Map. A student project.</p>
     </footer>
-    <script src="site.js"></script>
+    <script defer src="site.js?v=20261226-collection"></script>
 </body>
 </html>

@@ -11,10 +11,11 @@ const siteHeader = document.querySelector("header");
 
 // A downloaded copy can navigate locally even when the public site cannot.
 if (siteHeader) {
-    const connectionNote = document.createElement("p");
+    const existingNote = document.getElementById("connection-note");
+    const connectionNote = existingNote || document.createElement("p");
     connectionNote.className = "connection-note";
     connectionNote.setAttribute("role", "status");
-    siteHeader.after(connectionNote);
+    if (!existingNote) siteHeader.after(connectionNote);
     function updateConnectionNote() {
         const localCopy = location.protocol === "file:" ||
             ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);

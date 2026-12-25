@@ -14,14 +14,14 @@ Admission and reservations,place:bronx-museum-of-arts,https://bronxmuseum.org/vi
 Venue operations,place:snug-harbor,https://snug-harbor.org/,2,"address: 1000 Richmond Terrace, Staten Island, NY 10301
 visitTip: Gardens and galleries have different hours. The outdoor grounds are a useful alternative if a building is closed.",Needs human verification
 History and culture,place:federal-hall,https://www.nps.gov/feha/,1,description: A historic site on Wall Street where George Washington took the presidential oath of office.,Needs human verification
-Photo rights,place:staten-island-ferry,https://commons.wikimedia.org/wiki/File:Staten_Island_Ferry_terminal.jpg,1,Subject: Staten Island Ferry terminal in Lower Manhattan; creator: Daniel Schwen; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
+Photo rights,place:staten-island-ferry,https://commons.wikimedia.org/wiki/File:Staten_Island_Ferry_terminal.jpg,1,Subject: Whitehall terminal in Lower Manhattan; creator: Daniel Schwen; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
 General descriptions,place:brooklyn-bridge,https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml,2,"description: Walk the pedestrian path between Manhattan and Brooklyn above the East River.
 visitTip: Cross toward DUMBO and continue to the waterfront instead of turning around at the midpoint.",Needs human verification
 Accessibility,page:explore.html,,2,"paragraph 7: Use MTA trip planning for subway and bus legs. Check service changes, elevator status, and route access for your specific trip.
 paragraph 9: Access varies by station, stop, vehicle, and route. Check the official information for every leg; this guide does not certify an entire outing as accessible.",Needs human verification
 Transportation,place:queens-museum,https://queensmuseum.org/,2,"entrance: From Mets–Willets Point on the 7 train, follow the park boardwalk and path past the Unisphere. The museum has a park-facing entrance.
 visitTip: The museum advises allowing about 15 minutes from the station; check gallery days before traveling.",Needs human verification
-Admission and reservations,outing:manhattan,https://www.nps.gov/feha/planyourvisit/ | https://www.tenement.org/visit/,1,stop 3: Continue to the Lower East Side. Guided building tours require a booking.,Needs human verification
+Admission and reservations,outing:manhattan,https://www.nps.gov/feha/planyourvisit/ | https://www.tenement.org/faqs/,1,stop 3: Continue to the Lower East Side. Guided building tours require a booking.,Needs human verification
 Venue operations,place:queens-museum,https://queensmuseum.org/,1,"address: New York City Building, Flushing Meadows Corona Park, Queens, NY 11368",Needs human verification
 History and culture,outing:staten-island,https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml | https://snug-harbor.org/visit/directions-parking/,1,"summary: Cross the harbor, explore Snug Harbor’s historic grounds, then finish with a Staten Island pizza stop.",Needs human verification
 Photo rights,place:snug-harbor,"https://commons.wikimedia.org/wiki/File:Covered_path_at_Snug_Harbor_Cultural_Center_%26_Botanical_Garden,_Staten_Island,_NYC.jpg",1,Subject: Covered path at Snug Harbor Cultural Center and Botanical Garden; creator: Ysmp bkln; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
@@ -55,7 +55,7 @@ General descriptions,outing:staten-island,https://www.nyc.gov/html/dot/html/ferr
 stop 2: From St. George, board the S40 at Ramp D. Get off at Sailors’ Snug Harbor Gate for the North Gate.
 leg 2: Follow the signs to Ramp D and take the S40 to Sailors’ Snug Harbor Gate.",Needs human verification
 Accessibility,page:planner.html,,1,"paragraph 5: These hotels match your selected budget tier. Check current prices, location, accessibility, and cancellation terms before booking.",Needs human verification
-Transportation,outing:manhattan,,1,estimated minutes: 180–270,Needs human verification
+Transportation,outing:manhattan,,1,estimated minutes: 240–330,Needs human verification
 Admission and reservations,page:boroughs.html,https://archaeology.cityofnewyork.us/collection/nyc-timeline,2,"paragraph 19: English forces take control of New Amsterdam and rename it New York. NYC Landmarks Preservation Commission
 paragraph 21: The five boroughs consolidate into Greater New York City. NYC Landmarks Preservation Commission",Needs human verification
 Venue operations,place:new-york-botanical-garden,https://www.nybg.org/,2,"address: 2900 Southern Boulevard, Bronx, NY 10458

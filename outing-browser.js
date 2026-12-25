@@ -1,10 +1,51 @@
+// The image element fills a 16:10 frame, but a portrait photograph occupies
+// only part of its width with object-fit: contain. Tell srcset that width.
+function collectionPhotoSizes(place) {
+    const image = window.NYC_VERIFIED_PLACE_IMAGES?.[place.id];
+    const fraction = image ? Math.min(1, image.width / image.height / 1.6) : 1;
+    const vw = n => Number((n * fraction).toFixed(3)) + "vw";
+    return "(max-width: 600px) " + vw(100) + ", (max-width: 900px) " + vw(50) + ", " + vw(33);
+}
+
+const pendingCollectionPhotos = new Map();
+const collectionPhotoObserver = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const start = pendingCollectionPhotos.get(entry.target);
+        collectionPhotoObserver.unobserve(entry.target);
+        pendingCollectionPhotos.delete(entry.target);
+        if (start) start();
+    }
+}, {rootMargin: "160px 0px"}) : null;
+function deferCollectionPhoto(image, start) {
+    if (!collectionPhotoObserver) { start(); return; }
+    pendingCollectionPhotos.set(image, start);
+    collectionPhotoObserver.observe(image);
+}
+function releaseCollectionPhotos(root) {
+    for (const image of root.querySelectorAll("img")) {
+        collectionPhotoObserver?.unobserve(image);
+        pendingCollectionPhotos.delete(image);
+    }
+}
+window.addEventListener("beforeprint", () => {
+    for (const [image, start] of pendingCollectionPhotos) {
+        collectionPhotoObserver?.unobserve(image);
+        start();
+    }
+    pendingCollectionPhotos.clear();
+});
+
 // The signature routes lead the collection until a filter is selected.
 function createComparisonCard(walk, priority = false) {
     const article = document.createElement("article");
     article.className = "walk-card collection-card";
     const cover = window.NYC_PLACES.find(p => p.id === (walk.coverId || walk.steps[0].id));
     if (cover) {
-        const photo = window.createNYCPlacePhoto(cover, "collection-card-photo");
+        const photo = window.createNYCPlacePhoto(cover, "collection-card-photo", {
+            sizes: collectionPhotoSizes(cover),
+            defer: priority ? null : deferCollectionPhoto
+        });
         if (priority) {
             const image = photo.querySelector("img");
             image.loading = "eager";
@@ -38,16 +79,26 @@ function createComparisonCard(walk, priority = false) {
 }
 
 function createCollectionBrowser() {
-    const featured = document.createElement("section");
-    featured.className = "collection-section";
-    featured.id = "signature-outings";
-    featured.setAttribute("aria-labelledby", "signature-title");
-    const signatureTitle = textNode("h2", "section-heading", "Signature outings");
-    signatureTitle.id = "signature-title";
-    const signatureGrid = document.createElement("div");
-    signatureGrid.className = "collection-grid";
-    signatureGrid.append(...window.NYC_WALKS.filter(w => w.signature).map((walk, index) => createComparisonCard(walk, index === 0)));
-    featured.append(signatureTitle, textNode("p", "", "Five starting points, one for each borough."), signatureGrid);
+    // Keep the first, server-rendered card in place so it can paint before
+    // the collection scripts finish downloading.
+    let featured = document.getElementById("signature-outings");
+    const existing = Boolean(featured);
+    if (!featured) {
+        featured = document.createElement("section");
+        featured.className = "collection-section";
+        featured.id = "signature-outings";
+        featured.setAttribute("aria-labelledby", "signature-title");
+        const title = textNode("h2", "section-heading", "Signature outings");
+        title.id = "signature-title";
+        const grid = document.createElement("div");
+        grid.className = "collection-grid";
+        featured.append(title, textNode("p", "", "Five starting points, one for each borough."), grid);
+    }
+    const signatureGrid = featured.querySelector(".collection-grid");
+    window.NYC_WALKS.filter(w => w.signature).forEach((walk, index) => {
+        if (existing && index === 0) return;
+        signatureGrid.append(createComparisonCard(walk, index === 0));
+    });
 
     const browser = document.createElement("section");
     browser.className = "collection-section";
@@ -118,6 +169,7 @@ function createCollectionBrowser() {
         featured.hidden = false;
         shortSection.hidden = filtered;
         const shown = filtered ? matches : matches.filter(w => !w.signature && !w.shortVersion);
+        releaseCollectionPhotos(grid);
         grid.replaceChildren(...shown.map(walk => createComparisonCard(walk)));
         status.textContent = matches.length + (matches.length === 1 ? " outing" : " outings") +
             (filtered ? " match your filters, including short versions. Signatures remain above." : " total, including short versions · signatures shown above.");

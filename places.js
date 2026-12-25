@@ -96,7 +96,7 @@ window.NYC_PLACES = [
     {id:"balthazar", name:"Balthazar", borough:"Manhattan", neighborhood:"SoHo", type:"eat", category:"food", lat:40.7229, lng:-73.9981, description:"A busy SoHo brasserie serving French-inspired meals from breakfast through dinner.", interests:["food","culture"], costLevel:3, website:"https://balthazarny.com/"},
     {id:"gramercy-tavern", name:"Gramercy Tavern", borough:"Manhattan", neighborhood:"Flatiron District", type:"eat", category:"food", lat:40.7385, lng:-73.988, description:"A long-running American restaurant with a seasonal menu and a casual tavern room.", interests:["food","culture"], costLevel:3, website:"https://www.gramercytavern.com/"},
     {id:"keens-steakhouse", name:"Keens Steakhouse", borough:"Manhattan", neighborhood:"Garment District", type:"eat", category:"food", lat:40.7507, lng:-73.9861, description:"A historic Midtown steakhouse known for its mutton chops and club room.", interests:["food","history"], costLevel:3, website:"https://www.keens.com/"},
-    {id:"prince-street-pizza", name:"Prince Street Pizza", borough:"Manhattan", neighborhood:"Nolita", type:"eat", category:"food", lat:40.7231, lng:-73.9941, description:"A small Nolita pizzeria serving Sicilian-style slices; lines can form at busy times.", interests:["food"], costLevel:1, website:"https://princestreetpizzanyc.com/"},
+    {id:"prince-street-pizza", name:"Prince Street Pizza", borough:"Manhattan", neighborhood:"Nolita", type:"eat", category:"food", lat:40.7231, lng:-73.9941, description:"A small Nolita pizzeria serving Sicilian-style slices; lines can form at busy times.", interests:["food"], costLevel:1, website:"https://locations.princestreetpizza.com/"},
     {id:"mamouns-falafel", name:"Mamoun's Falafel", borough:"Manhattan", neighborhood:"Greenwich Village", type:"eat", category:"food", lat:40.7309, lng:-74.0005, description:"A longtime Greenwich Village counter-service stop for falafel and Middle Eastern dishes.", interests:["food","culture"], costLevel:1, website:"https://mamouns.com/"},
     {id:"the-modern-restaurant", name:"The Modern", borough:"Manhattan", neighborhood:"Midtown", type:"eat", category:"food", lat:40.7615, lng:-73.9776, description:"A contemporary restaurant at the Museum of Modern Art; reservations and service options vary.", interests:["food","art"], costLevel:3, website:"https://www.themodernnyc.com/"},
     {id:"eataly-flatiron", name:"Eataly NYC Flatiron", borough:"Manhattan", neighborhood:"Flatiron District", type:"eat", category:"food", lat:40.7419, lng:-73.9896, description:"An Italian marketplace with counters, cafes, and restaurants near Madison Square Park.", interests:["food","shopping","culture"], costLevel:2, website:"https://www.eataly.com/us_en/stores/nyc-flatiron"},
@@ -113,12 +113,12 @@ window.NYC_PLACES = [
     {id:"toms-restaurant-prospect-heights", name:"Tom's Restaurant", borough:"Brooklyn", neighborhood:"Prospect Heights", type:"eat", category:"food", lat:40.6749, lng:-73.9632, description:"A neighborhood diner near Prospect Park serving breakfast and classic diner fare.", interests:["food","family"], costLevel:1, website:"https://tomsrestaurant.net/"},
     {id:"dekalb-market-hall", name:"DeKalb Market Hall", borough:"Brooklyn", neighborhood:"Downtown Brooklyn", type:"eat", category:"food", lat:40.6908, lng:-73.9826, description:"An indoor food hall with a mix of local vendors and cuisines in Downtown Brooklyn.", interests:["food","culture"], costLevel:2, website:"https://www.dekalbmarkethall.com/"},
     {id:"cafe-mogador-williamsburg", name:"Cafe Mogador", borough:"Brooklyn", neighborhood:"Williamsburg", type:"eat", category:"food", lat:40.7176, lng:-73.9524, description:"A Williamsburg cafe serving Moroccan and Mediterranean-inspired dishes.", interests:["food","culture"], costLevel:2, website:"https://www.cafemogador.com/"},
-    {id:"sripraphai-woodside", name:"SriPraPhai", borough:"Queens", neighborhood:"Woodside", type:"eat", category:"food", lat:40.7447, lng:-73.9038, description:"A Thai restaurant in Woodside.", interests:["food","culture"], costLevel:2, website:"https://www.sripraphai.com/"},
+    {id:"sripraphai-woodside", name:"SriPraPhai", borough:"Queens", neighborhood:"Woodside", type:"eat", category:"food", lat:40.7447, lng:-73.9038, description:"The Woodside restaurant grew from an Elmhurst bakery and Thai takeout; its menu now draws on several regions of Thailand.", interests:["food","culture"], costLevel:2, website:"https://sripraphai.com/locations", research:[{claim:"The Woodside restaurant grew from an Elmhurst bakery and Thai takeout; its menu draws on several regions of Thailand.", publisher:"SriPraPhai", url:"https://sripraphai.com/about"}]},
     {id:"nan-xiang-flushing", name:"Nan Xiang Xiao Long Bao", borough:"Queens", neighborhood:"Flushing", type:"eat", category:"food", lat:40.7595, lng:-73.832, description:"A Flushing restaurant specializing in soup dumplings and Shanghainese dishes.", interests:["food","culture"], costLevel:2, website:"https://nanxiangxiaolongbao.com/"},
     {id:"casa-enrique", name:"Casa Enrique", borough:"Queens", neighborhood:"Long Island City", type:"eat", category:"food", lat:40.7472, lng:-73.9458, description:"A Long Island City restaurant serving Mexican dishes; reservations and menus are on its site.", interests:["food","culture"], costLevel:3, website:"https://casaenriquelic.com/"},
     {id:"m-wells", name:"M. Wells", borough:"Queens", neighborhood:"Long Island City", type:"eat", category:"food", lat:40.7446, lng:-73.954, description:"A former Québécois restaurant in a converted Long Island City auto shop. This location is permanently closed.", interests:["food","culture"], costLevel:2, status:"closed", website:"https://www.theinfatuation.com/new-york/reviews/m-wells-steakhouse"},
     {id:"queens-night-market", name:"Queens Night Market", borough:"Queens", neighborhood:"Flushing Meadows", type:"eat", category:"food", lat:40.7473, lng:-73.851, description:"A seasonal outdoor night market with independent food vendors; dates and vendors change.", interests:["food","culture","family"], costLevel:1, website:"https://queensnightmarket.com/"},
-    {id:"jackson-diner", name:"Jackson Diner", borough:"Queens", neighborhood:"Jackson Heights", type:"eat", category:"food", lat:40.7555, lng:-73.8838, description:"A Jackson Heights restaurant serving Indian dishes and a lunch buffet.", interests:["food","culture"], costLevel:2, website:"https://www.jacksondiner.com/"},
+    {id:"jackson-diner", name:"Jackson Diner", borough:"Queens", neighborhood:"Jackson Heights", type:"eat", category:"food", lat:40.7555, lng:-73.8838, description:"A Jackson Heights restaurant serving North and South Indian dishes.", interests:["food","culture"], costLevel:2, website:"https://www.jacksondiner.com/"},
     {id:"pugsley-pizza", name:"Pugsley Pizza", borough:"The Bronx", neighborhood:"Belmont", type:"eat", category:"food", lat:40.8567, lng:-73.8876, description:"A casual pizzeria in Belmont near Arthur Avenue.", interests:["food"], costLevel:1, website:"https://pugsleypizza.com/"},
     {id:"city-island-lobster-house", name:"City Island Lobster House", borough:"The Bronx", neighborhood:"City Island", type:"eat", category:"food", lat:40.856673, lng:-73.790782, address:"691 Bridge Street, Bronx, NY 10464", description:"A seafood restaurant on City Island; confirm current menus and reservations directly.", interests:["food","views"], costLevel:3, website:"https://cilobsterhouse.com/contact/"},
     {id:"deninos-staten-island", name:"Denino's Pizzeria & Tavern", borough:"Staten Island", neighborhood:"Port Richmond", type:"eat", category:"food", lat:40.6386, lng:-74.1066, description:"A Staten Island pizzeria and tavern serving pies and Italian-American fare.", interests:["food","family"], costLevel:2, website:"https://www.deninos.com/"},
@@ -254,7 +254,7 @@ window.NYC_PHOTO_LABEL = function (place) {
     return image.representative ? image.label || "Context photo" : "";
 };
 
-window.loadNYCPlaceImage = function (image, place) {
+window.loadNYCPlaceImage = function (image, place, sizes) {
     const info = window.NYC_VERIFIED_PLACE_IMAGES?.[place.id];
     const illustration = "images/places/illustration.svg";
     image.decoding = "async";
@@ -293,21 +293,31 @@ window.loadNYCPlaceImage = function (image, place) {
     image.alt = info.title;
     image.onerror = showIllustration;
     if (info.smallWidth < info.width) {
-        image.sizes = "(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw";
+        image.sizes = sizes || "(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw";
         image.srcset = info.small + " " + info.smallWidth + "w, " + info.url + " " + info.width + "w";
     }
     image.src = info.url;
 };
 
-window.createNYCPlacePhoto = function (place, className) {
+window.createNYCPlacePhoto = function (place, className, options = {}) {
     const figure = document.createElement("figure");
     figure.className = "place-photo-figure" + (className ? " " + className : "");
     const image = document.createElement("img");
-    window.loadNYCPlaceImage(image, place);
+    const info = window.NYC_VERIFIED_PLACE_IMAGES?.[place.id];
+    if (options.defer && window.NYC_HAS_DOCUMENTED_PHOTO(place)) {
+        image.width = 800;
+        image.height = 450;
+        image.alt = info.title;
+        options.defer(image, () => {
+            window.loadNYCPlaceImage(image, place, options.sizes);
+            image.loading = "eager";
+        });
+    } else {
+        window.loadNYCPlaceImage(image, place, options.sizes);
+    }
     const caption = document.createElement("figcaption");
     caption.className = "place-photo-caption";
     const credit = window.NYC_PHOTO_CREDITS?.[place.id];
-    const info = window.NYC_VERIFIED_PLACE_IMAGES?.[place.id];
     if (window.NYC_HAS_DOCUMENTED_PHOTO(place)) {
         const source = document.createElement("a");
         source.href = info.source;

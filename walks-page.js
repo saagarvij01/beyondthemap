@@ -601,7 +601,11 @@ for (const walk of walks) {
 
 if (!selectedWalk && !collectionDetail) {
     walkGrid.className = "outing-collection";
-    const showCollection = () => walkGrid.replaceChildren(...createCollectionBrowser());
+    const showCollection = () => {
+        const sections = createCollectionBrowser();
+        if (walkGrid.contains(sections[0])) walkGrid.append(...sections.slice(1));
+        else walkGrid.replaceChildren(...sections);
+    };
     if (window.NYC_OUTING_QUERY) {
         showCollection();
     } else {

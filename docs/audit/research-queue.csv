@@ -20,15 +20,15 @@ leg 1: Board the Staten Island Ferry at Whitehall and get off at St. George.
 leg time 2: About 10 minutes on the bus, plus waiting
 leg 3: Check current local bus service from the Snug Harbor gate to Port Richmond; a taxi is a direct alternative.
 leg time 3: Allow about 20–30 minutes",Needs human verification
-Transportation,outing:manhattan,,1,estimated minutes: 180–270,Needs human verification
-Transportation,outing:manhattan,https://www.nps.gov/feha/planyourvisit/ | https://www.tenement.org/visit/,9,"durationScope: Includes Battery, Federal Hall, walking, museum tour, and meal; subway travel to and from the route is extra.
+Transportation,outing:manhattan,,1,estimated minutes: 240–330,Needs human verification
+Transportation,outing:manhattan,https://www.nps.gov/feha/planyourvisit/ | https://www.tenement.org/faqs/,9,"durationScope: Includes Battery, Federal Hall, walking, museum tour, and meal; subway travel to and from the route is extra.
 returnPlan: Use the nearby Delancey St–Essex St subway stations or walk to a route that suits your destination.
 returnTravel: extra; subway travel to/from the route is not included
 stop 1: Begin with the harbor view; this is also close to the Staten Island Ferry terminal.
 leg time 1: About 5 minutes
 leg time 2: About 15–20 minutes
-leg 3: Walk northeast toward the Lower East Side; subway service can shorten the trip.
-leg time 3: About 20–25 minutes
+leg 3: Walk northeast toward Orchard Street. Allow time to check in; subway service can shorten the trip.
+leg time 3: About 30–40 minutes
 leg time 4: About 5–10 minutes",Needs human verification
 Transportation,outing:brooklyn,,1,estimated minutes: 120–180,Needs human verification
 Transportation,outing:brooklyn,https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml | https://brooklynbridgepark.org/plan-your-visit/maps-and-directions/,6,"durationScope: Includes walking from the Manhattan bridge entrance, park, and DUMBO; subway travel to and from the route is extra.
@@ -150,12 +150,12 @@ Transportation,outing:lic-art-waterfront,https://www.moma.org/visit/?location=ps
 returnTravel: extra; see return guidance below
 leg time 2: 20–25 min
 leg time 3: 5–10 min",Needs human verification
-Transportation,outing:manhattan-short,,1,estimated minutes: 135–175,Needs human verification
-Transportation,outing:manhattan-short,https://www.thebattery.org/get-directions/ | https://www.nps.gov/feha/planyourvisit/directions.htm | https://www.tenement.org/public-tours/ | https://www.mta.info/,5,"durationScope: Includes the walks, exterior stops, check-in, a 60–75 minute tour and the walk to the subway. Book a tour first; subway travel to and from the outing is extra.
+Transportation,outing:manhattan-short,,1,estimated minutes: 145–175,Needs human verification
+Transportation,outing:manhattan-short,https://www.thebattery.org/get-directions/ | https://www.nps.gov/feha/planyourvisit/directions.htm | https://www.tenement.org/faqs/ | https://www.mta.info/,5,"durationScope: Includes the walks, exterior stops, check-in, a selected 60-minute tour and the walk to the subway. Book a 60-minute tour first; subway travel to and from the outing is extra.
 returnPlan: After the tour, walk to Delancey St–Essex St station. Check MTA service for your onward journey.
 returnTravel: walk to nearby subway included; subway journey extra
 leg time 2: 15–20 minutes
-leg time 3: 20–25 minutes",Needs human verification
+leg time 3: 30–40 minutes",Needs human verification
 Transportation,outing:museum-mile,,1,estimated minutes: 145–230,Needs human verification
 Transportation,outing:museum-mile,https://www.centralparknyc.org/locations/obelisk | https://www.metmuseum.org/plan-your-visit | https://www.guggenheim.org/plan-your-visit,5,"durationScope: Includes the listed visits and travel between stops. Travel to the start and from the finish is extra; waits and conditions can change the estimate.
 returnPlan: Finish on Fifth Avenue. Check current MTA bus or subway directions to your next destination; the return trip is extra.
@@ -227,7 +227,8 @@ Transportation,page:outing.html,,1,paragraph 1: Times are estimates; check venue
 Transportation,page:planner.html,,2,"paragraph 3: Before you go, verify venue hours, transit, prices, and availability with official sources.
 paragraph 6: Suggestions are drawn from this site’s place directory. Travel times, schedules, ticket costs, menus, and room availability can change; confirm details with the linked official sites.",Needs human verification
 Transportation,page:shopping.html,,1,paragraph 8: Use Macy’s as the department-store stop; Herald Square also puts you near subway connections and the Empire State Building.,Needs human verification
-Transportation,page:sources.html,,2,"paragraph 10: Research links are grouped by the claims they support. Open the linked organizer or agency before traveling: event dates, prices, hours, and service conditions can change. The place directory links each listing to its venue or an authoritative reference.
+Transportation,page:sources.html,,3,"paragraph 4: Codex also assisted with the December 24 search and recovery fixes and the December 25 editorial layouts, performance changes, security checks and research checklist. The final review aligned the homepage links, adjusted outing image loading, corrected Manhattan walking estimates and clarified a ferry photo caption. The layouts reuse credited photographs and existing guide material. The team should review the wording and make its own choices about which local stories to tell.
+paragraph 10: Research links are grouped by the claims they support. Open the linked organizer or agency before traveling: event dates, prices, hours, and service conditions can change. The place directory links each listing to its venue or an authoritative reference.
 paragraph 12: Each outing links to the venue and transit sources used for its stops. Time budgets are estimates for the listed visits and travel between them; check current service, access, tickets and opening days before leaving.",Needs human verification
 Transportation,page:stay.html,,3,"paragraph 2: For: first visits, Broadway, and train connections. Expect busy streets and compare room size carefully.
 paragraph 6: For: a Brooklyn base with several subway choices and access to DUMBO.
@@ -242,10 +243,12 @@ Transportation,page:walk-queens-short.html,,2,"paragraph 1: A short park walk fr
 paragraph 2: Times are estimates; check venue hours and transit before leaving. Compare outings →",Needs human verification
 Transportation,page:walk-queens.html,,1,paragraph 2: Times are estimates; check venue hours and transit before leaving. Compare all outings →,Needs human verification
 Transportation,page:walk-staten-island.html,,1,paragraph 2: Times are estimates; check venue hours and transit before leaving. Compare all outings →,Needs human verification
-Transportation,page:walks.html,,1,"paragraph 1: Compare borough routes by time, travel and stops. Open an outing for its starting point, directions and return guidance.",Needs human verification
+Transportation,page:walks.html,,3,"paragraph 1: Compare borough routes by time, travel and stops. Open an outing for its starting point, directions and return guidance.
+paragraph 6: Ferry, bus & walking outing
+paragraph 7: Return travel: included to Whitehall Terminal.",Needs human verification
 Admission and reservations,place:federal-hall,https://www.nps.gov/feha/,1,visitTip: The NPS confirms free weekday access and self-guided exploration; check its page for current visitor hours.,Needs human verification
 Admission and reservations,place:bronx-museum-of-arts,https://bronxmuseum.org/visit/,1,visitTip: Admission is free. The North Wing remains open during South Wing renovation; check current gallery access.,Needs human verification
-Admission and reservations,outing:manhattan,https://www.nps.gov/feha/planyourvisit/ | https://www.tenement.org/visit/,1,stop 3: Continue to the Lower East Side. Guided building tours require a booking.,Needs human verification
+Admission and reservations,outing:manhattan,https://www.nps.gov/feha/planyourvisit/ | https://www.tenement.org/faqs/,1,stop 3: Continue to the Lower East Side. Guided building tours require a booking.,Needs human verification
 Admission and reservations,outing:queens,https://queensmuseum.org/visit/ | https://queensbotanical.org/visit/,2,"stop 3: Continue east through the park toward the garden; admission varies by season.
 leg 3: Continue east through Flushing Meadows Corona Park; check the garden entrance and admission before you go.",Needs human verification
 Admission and reservations,outing:bronx,https://www.nybg.org/visit/ | https://arthuravenuebronx.com/,1,stop 1: Check garden admission and timed programs.,Needs human verification
@@ -279,7 +282,7 @@ Admission and reservations,outing:bronx-short,https://www.nybg.org/visit/how-to-
 Admission and reservations,outing:chelsea-art,https://littleisland.org/getting-here/ | https://www.chelseamarket.com/visit | https://www.thehighline.org/ | https://whitney.org/visit,1,stop 4: Finish at the Whitney; book or check admission before relying on a gallery visit.,Needs human verification
 Admission and reservations,outing:coney-seaside,https://www.nycgovparks.org/parks/coney-island-beach-and-boardwalk | https://nyaquarium.com/plan-your-visit/getting-here | https://lunaparknyc.com/,2,"stop 2: Check aquarium admission and current exhibits.
 stop 3: Finish by the amusement area; rides depend on operating dates and tickets.",Needs human verification
-Admission and reservations,outing:manhattan-short,https://www.thebattery.org/get-directions/ | https://www.nps.gov/feha/planyourvisit/directions.htm | https://www.tenement.org/public-tours/ | https://www.mta.info/,2,"summary: Follow the harbor and Wall Street to a reserved Tenement Museum tour. This short version skips the deli stop.
+Admission and reservations,outing:manhattan-short,https://www.thebattery.org/get-directions/ | https://www.nps.gov/feha/planyourvisit/directions.htm | https://www.tenement.org/faqs/ | https://www.mta.info/,2,"summary: Follow the harbor and Wall Street to a reserved Tenement Museum tour. This short version skips the deli stop.
 stop 3: Go to the visitor center at 103 Orchard Street for your booked tour. Check the tour’s access information before booking.",Needs human verification
 Admission and reservations,outing:museum-mile,https://www.centralparknyc.org/locations/obelisk | https://www.metmuseum.org/plan-your-visit | https://www.guggenheim.org/plan-your-visit,1,stop 3: Finish at the spiral building; check exhibition access before booking.,Needs human verification
 Admission and reservations,outing:st-george-waterfront,https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml | https://lighthousemuseum.org/plan-your-visit/ | https://www.friendsofpostcards.org/about-1,1,stop 2: Check the museum’s opening days and admission.,Needs human verification
@@ -321,7 +324,7 @@ entrance: Main visitor entrance: 2900 Southern Boulevard. Metro-North visitors c
 Venue operations,place:bronx-museum-of-arts,https://bronxmuseum.org/visit/,1,"address: 1040 Grand Concourse, Bronx, NY 10456",Needs human verification
 Venue operations,outing:staten-island,https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml | https://snug-harbor.org/visit/directions-parking/,2,"leg time 1: Check current schedule
 stop 3: Finish in Port Richmond. Check the restaurant’s current hours before setting out.",Needs human verification
-Venue operations,outing:manhattan,https://www.nps.gov/feha/planyourvisit/ | https://www.tenement.org/visit/,2,"stop 2: Head northeast to Wall Street and check the National Park Service opening schedule.
+Venue operations,outing:manhattan,https://www.nps.gov/feha/planyourvisit/ | https://www.tenement.org/faqs/,2,"stop 2: Head northeast to Wall Street and check the National Park Service opening schedule.
 leg 4: Walk north to Katz’s; check opening hours and queue conditions.",Needs human verification
 Venue operations,outing:brooklyn,https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml | https://brooklynbridgepark.org/plan-your-visit/maps-and-directions/,3,"start: Manhattan bridge entrance at Centre Street and Park Row, by City Hall Park
 stop 1: Cross from Manhattan to Brooklyn on the pedestrian promenade; use the signed Centre Street entrance.
@@ -497,6 +500,8 @@ paragraph 3: For the next verification pass, use the borough research checklist 
 paragraph 5: Codex also helped replace broad borough history passages with claims linked to the National Park Service, NYC agencies, Queens Museum, the Smithsonian and Snug Harbor. The claim audit distinguishes checked claims from open review items.
 paragraph 11: Some listings include a “Sources for this listing” section linking individual facts to the agency or museum that published them. A checked date records our review, rather than guaranteeing future opening hours. Where photo reuse rights are not documented, cards show our labeled skyline illustration.
 paragraph 17: Enable JavaScript to browse the individual photo credits and venue links.",Needs human verification
+Venue operations,page:walks.html,,2,"paragraph 5: about 4–5½ hours · 3 stops
+paragraph 8: Enable JavaScript to browse and filter the full collection, or open the signature outing above.",Needs human verification
 History and culture,place:snug-harbor,https://snug-harbor.org/,1,"description: A waterfront campus of historic buildings, gardens, galleries, and cultural programs.",Needs human verification
 History and culture,place:federal-hall,https://www.nps.gov/feha/,1,description: A historic site on Wall Street where George Washington took the presidential oath of office.,Needs human verification
 History and culture,outing:staten-island,https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml | https://snug-harbor.org/visit/directions-parking/,1,"summary: Cross the harbor, explore Snug Harbor’s historic grounds, then finish with a Staten Island pizza stop.",Needs human verification
@@ -538,8 +543,9 @@ paragraph 23: Explore the historic grounds and gardens. Check current building a
 History and culture,page:index.html,https://nycgovparks.org/parks/flushing-meadows-corona-park/highlights/12761,1,"paragraph 12: The Trylon and Perisphere in this photograph were symbols of the 1939 fair. The Unisphere , seen on today’s Queens outing, was built for the 1964–65 fair.",Needs human verification
 History and culture,page:stay.html,,1,"paragraph 4: For: Lower Manhattan history, harbor outings, and the Brooklyn Bridge. Quieter on some evenings.",Needs human verification
 History and culture,page:walk-staten-island.html,,1,"paragraph 1: Cross the harbor, explore Snug Harbor’s historic grounds, then finish with a Staten Island pizza stop.",Needs human verification
+History and culture,page:walks.html,,1,"paragraph 4: Cross the harbor, explore Snug Harbor’s historic grounds, then finish with a Staten Island pizza stop.",Needs human verification
 Photo rights,page:home-hero,https://commons.wikimedia.org/wiki/File:Staten_Island_Ferry_1905.jpg,1,"Whitehall terminal, circa 1905; Detroit Publishing Co., Library of Congress; public domain. Check file record and caption.",Needs human verification
-Photo rights,place:staten-island-ferry,https://commons.wikimedia.org/wiki/File:Staten_Island_Ferry_terminal.jpg,1,Subject: Staten Island Ferry terminal in Lower Manhattan; creator: Daniel Schwen; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
+Photo rights,place:staten-island-ferry,https://commons.wikimedia.org/wiki/File:Staten_Island_Ferry_terminal.jpg,1,Subject: Whitehall terminal in Lower Manhattan; creator: Daniel Schwen; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
 Photo rights,place:snug-harbor,"https://commons.wikimedia.org/wiki/File:Covered_path_at_Snug_Harbor_Cultural_Center_%26_Botanical_Garden,_Staten_Island,_NYC.jpg",1,Subject: Covered path at Snug Harbor Cultural Center and Botanical Garden; creator: Ysmp bkln; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
 Photo rights,place:queens-museum,https://commons.wikimedia.org/wiki/File:Queens_Museum-1.jpg,1,Subject: Exterior of the Queens Museum; creator: Leo Chiou; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
 Photo rights,place:federal-hall,https://commons.wikimedia.org/wiki/File:Federal_Hall_National_Memorial.jpg,1,Subject: The columned front of Federal Hall National Memorial; creator: Upstateherd; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
@@ -709,7 +715,7 @@ General descriptions,place:bronx-museum-of-arts,https://bronxmuseum.org/visit/,1
 General descriptions,outing:staten-island,https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml | https://snug-harbor.org/visit/directions-parking/,3,"start: Whitehall Terminal, 1 Whitehall Street at South Street, Manhattan
 stop 2: From St. George, board the S40 at Ramp D. Get off at Sailors’ Snug Harbor Gate for the North Gate.
 leg 2: Follow the signs to Ramp D and take the S40 to Sailors’ Snug Harbor Gate.",Needs human verification
-General descriptions,outing:manhattan,https://www.nps.gov/feha/planyourvisit/ | https://www.tenement.org/visit/,5,"summary: Follow the city’s shoreline and civic beginnings toward immigrant stories on the Lower East Side.
+General descriptions,outing:manhattan,https://www.nps.gov/feha/planyourvisit/ | https://www.tenement.org/faqs/,5,"summary: Follow the city’s shoreline and civic beginnings toward immigrant stories on the Lower East Side.
 start: The Battery, near Battery Place and State Street
 leg 1: Enter The Battery from Battery Place or State Street.
 leg 2: Walk north through the Financial District to Federal Hall on Wall Street.
@@ -765,7 +771,7 @@ General descriptions,place:herald-square,https://www.macys.com/stores/ny/new-yor
 General descriptions,place:high-rock-park,https://sigreenbelt.org/landmarks/high-rock-park/,1,description: A wooded part of the Staten Island Greenbelt with trails and ponds.,Needs human verification
 General descriptions,place:hoxton-williamsburg,https://thehoxton.com/brooklyn/williamsburg/,1,"description: A Williamsburg hotel near local restaurants, shops, and the East River.",Needs human verification
 General descriptions,place:intrepid-museum,https://intrepidmuseum.org/,1,"description: A museum aboard the aircraft carrier Intrepid, with aviation, space, and naval exhibits.",Needs human verification
-General descriptions,place:jackson-diner,https://www.jacksondiner.com/,1,description: A Jackson Heights restaurant serving Indian dishes and a lunch buffet.,Needs human verification
+General descriptions,place:jackson-diner,https://www.jacksondiner.com/,1,description: A Jackson Heights restaurant serving North and South Indian dishes.,Needs human verification
 General descriptions,place:joes-pizza,https://www.joespizzanyc.com/,1,description: A Greenwich Village pizzeria serving slices on Carmine Street.,Needs human verification
 General descriptions,place:joyce-kilmer-park,https://www.nycgovparks.org/parks/joyce-kilmer-park,1,description: A public park along the Grand Concourse near the Bronx County Courthouse.,Needs human verification
 General descriptions,place:juniors-brooklyn,https://www.juniorscheesecake.com/,1,description: A Brooklyn restaurant known for cheesecake and diner-style meals.,Needs human verification
@@ -793,7 +799,7 @@ General descriptions,place:new-york-edition,https://www.editionhotels.com/new-yo
 General descriptions,place:new-york-hall-of-science,https://nysci.org/,1,description: A science museum with interactive exhibits beside Flushing Meadows Corona Park.,Needs human verification
 General descriptions,place:park-hyatt-new-york,https://www.hyatt.com/park-hyatt/en-US/nycph-park-hyatt-new-york,1,description: A hotel near Carnegie Hall and Central Park; compare current rates and room details directly.,Needs human verification
 General descriptions,place:pelham-bay-park,https://www.nycgovparks.org/parks/pelham-bay-park,1,"description: New York City's largest park, with trails, shoreline, and Orchard Beach.",Needs human verification
-General descriptions,place:prince-street-pizza,https://princestreetpizzanyc.com/,1,description: A small Nolita pizzeria serving Sicilian-style slices; lines can form at busy times.,Needs human verification
+General descriptions,place:prince-street-pizza,https://locations.princestreetpizza.com/,1,description: A small Nolita pizzeria serving Sicilian-style slices; lines can form at busy times.,Needs human verification
 General descriptions,place:prospect-park,https://www.prospectpark.org/,1,"description: A large Brooklyn park with meadows, trails, and a lake.",Needs human verification
 General descriptions,place:pugsley-pizza,https://www.pugsleypizza.com/,1,dish: Pepperoni pizza,Needs human verification
 General descriptions,place:queens-center,https://www.queenscenter.com/,1,"description: A large indoor shopping center in Elmhurst, just off Queens Boulevard.",Needs human verification
@@ -830,7 +836,8 @@ General descriptions,place:shop-vernon-boulevard,https://www.openstreetmap.org/s
 status: shopping-area",Needs human verification
 General descriptions,place:socrates-sculpture-park,https://socratessculpturepark.org/,1,description: An outdoor waterfront park for contemporary sculpture and public art.,Needs human verification
 General descriptions,place:soho-broadway,https://www.sohobroadway.org/,1,"description: Designer flagships, independent labels, and cast-iron architecture.",Needs human verification
-General descriptions,place:sripraphai-woodside,https://www.sripraphai.com/,1,description: A Thai restaurant in Woodside.,Needs human verification
+General descriptions,place:sripraphai-woodside,https://sripraphai.com/about,1,research: The Woodside restaurant grew from an Elmhurst bakery and Thai takeout; its menu draws on several regions of Thailand.,Needs human verification
+General descriptions,place:sripraphai-woodside,https://sripraphai.com/locations,1,description: The Woodside restaurant grew from an Elmhurst bakery and Thai takeout; its menu now draws on several regions of Thailand.,Needs human verification
 General descriptions,place:standard-high-line,https://www.standardhotels.com/new-york/properties/high-line,1,description: A hotel above the High Line near the Meatpacking District and Hudson River.,Needs human verification
 General descriptions,place:staten-island-memorial,https://www.friendsofpostcards.org/about-1,1,description: A waterfront memorial on the St. George Esplanade.,Needs human verification
 General descriptions,place:the-beekman,https://www.thebeekman.com/,1,"description: A landmark-hotel option downtown, convenient to the Financial District and Brooklyn Bridge.",Needs human verification
@@ -900,7 +907,7 @@ returnPlan: Finish at Gantry Plaza State Park. Check current MTA directions from
 stop 1: Start with the current exhibitions in the former school.
 leg time 1: At the start
 stop 3: Finish by the river and gantries.",Needs human verification
-General descriptions,outing:manhattan-short,https://www.thebattery.org/get-directions/ | https://www.nps.gov/feha/planyourvisit/directions.htm | https://www.tenement.org/public-tours/ | https://www.mta.info/,7,"start: The Battery, near State Street and Battery Place
+General descriptions,outing:manhattan-short,https://www.thebattery.org/get-directions/ | https://www.nps.gov/feha/planyourvisit/directions.htm | https://www.tenement.org/faqs/ | https://www.mta.info/,7,"start: The Battery, near State Street and Battery Place
 stop 1: Start with the harbor view at The Battery.
 leg 1: Enter The Battery near State Street and Battery Place.
 leg time 1: Within the first stop
@@ -1040,8 +1047,7 @@ paragraph 50: Look for: Fashion, essentials, family shopping
 paragraph 51: New Dorp Lane pairs neighborhood storefronts with places to eat; choose it for a street-level browse.
 paragraph 52: Look for: Local boutiques, gifts, everyday shops
 paragraph 53: No shopping areas match these filters.",Needs human verification
-General descriptions,page:sources.html,,7,"paragraph 1: Find the sources behind the timeline, visitor guides, event listings, and place photos.
-paragraph 4: Codex also assisted with the December 24 search and recovery fixes and the December 25 editorial layouts, performance changes, security checks and research checklist. The layouts reuse credited photographs and existing guide material. The team should review the wording and make its own choices about which local stories to tell.
+General descriptions,page:sources.html,,6,"paragraph 1: Find the sources behind the timeline, visitor guides, event listings, and place photos.
 paragraph 6: Codex also assisted with the homepage composition, borough source checks, research queue and release testing. The citation audit identifies what still needs review.
 paragraph 7: The team has said AI assistance is allowed for this project. Registered competitors should make the original cultural research and editorial decisions and describe assistance accurately under the applicable event rules.
 paragraph 14: Place photos are resized as WebP and link to their original source and license. Context photos are labeled. Where a suitable, reusable place photo has not been verified, the guide uses a labeled illustration.
@@ -1054,3 +1060,5 @@ General descriptions,page:walk-manhattan-short.html,,1,paragraph 1: A short walk
 General descriptions,page:walk-manhattan.html,,1,paragraph 1: Follow the city’s shoreline and civic beginnings toward immigrant stories on the Lower East Side.,Needs human verification
 General descriptions,page:walk-queens.html,,1,"paragraph 1: See the Unisphere and the city in miniature, then continue toward Flushing for soup dumplings.",Needs human verification
 General descriptions,page:walk-staten-island.html,,1,paragraph 3: Board at Whitehall Terminal in Manhattan. Return to Manhattan ↓,Needs human verification
+General descriptions,page:walks.html,,2,"paragraph 2: Five starting points, one for each borough.
+paragraph 3: Staten Island · Signature",Needs human verification

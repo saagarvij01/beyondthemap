@@ -4,7 +4,8 @@
 
 - [Technical overview](PROJECT-TECHNICAL-OVERVIEW.md): architecture and service limits.
 - [Website scorecard](FBLA-JUDGING-SCORECARD.md): authoritative current internal estimate.
-- [Release review](NATIONAL-RELEASE-REVIEW.md): design changes, visual comparisons and test results.
+- [Final quality review](FINAL-QUALITY-REVIEW-2026-12-25.md): latest design changes, visual comparisons and test results.
+- [Earlier release review](NATIONAL-RELEASE-REVIEW.md): previous release measurements.
 - [Citation audit](CLAIM-SPECIFIC-CITATION-AUDIT.md): checked sources and remaining work.
 - [Research priorities](docs/audit/research-priorities.csv): 40 groups for student review; [complete grouped queue](docs/audit/research-queue.csv) and [original inventory](docs/audit/claim-review-inventory.csv).
 - [Research method](STUDENT-RESEARCH-METHODOLOGY.md): voluntary collection and privacy workflow.

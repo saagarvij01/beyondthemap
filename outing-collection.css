@@ -6,6 +6,8 @@
 }
 .collection-section, .outing-collection .short-outings { margin-block: 2.5rem 3.5rem; }
 .collection-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr)); gap: 1.1rem; align-items: stretch; }
+/* Reserve the same column widths while the other signature cards load. */
+#signature-outings .collection-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr)); }
 .collection-card { display: flex; flex-direction: column; overflow: hidden; padding: 0; min-width: 0; }
 /* Keep offscreen cards available to keyboard and find-in-page without laying
    out every route during the first paint. */

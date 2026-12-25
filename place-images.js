@@ -351,6 +351,8 @@ window.NYC_VERIFIED_PLACE_IMAGES = {
         "title": "Pier 1 promenade in Brooklyn Bridge Park",
         "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_Park_td_(2019-08-23)_056_-_Pier_1.jpg",
         "fit": "contain",
+        "representative": true,
+        "label": "Pier 1, Brooklyn Bridge Park, near DUMBO",
         "width": 960,
         "height": 640,
         "smallWidth": 480
@@ -1238,9 +1240,11 @@ window.NYC_VERIFIED_PLACE_IMAGES = {
     "staten-island-ferry": {
         "url": "images/places/staten-island-ferry-800.webp",
         "small": "images/places/staten-island-ferry-480.webp",
-        "title": "Staten Island Ferry terminal in Lower Manhattan",
+        "title": "Whitehall terminal in Lower Manhattan",
         "source": "https://commons.wikimedia.org/wiki/File:Staten_Island_Ferry_terminal.jpg",
         "fit": "contain",
+        "representative": true,
+        "label": "Whitehall terminal, Manhattan; the Staten Island stop is St. George",
         "width": 960,
         "height": 568,
         "smallWidth": 480
