@@ -17,6 +17,8 @@ The [23-route worksheet](docs/audit/outing-route-review.csv) lists starts, finis
 
 The [189-place evidence inventory](docs/audit/place-evidence-matrix.csv) and [claim inventory](docs/audit/claim-review-inventory.csv) distinguish recorded evidence from work still needing a person. There are 162 documented photo records and 27 labeled illustrations. Photo metadata alone does not prove the subject. A request to each listing URL returned 144 HTTP 200, 40 HTTP 403, three HTTP 429 and two connection failures. The official Prince Street location page was found separately; Jackson Diner's site was available through its indexed official page. Blocks and rate limits do not establish closure. The queue contains 900 claim units grouped into 606 review groups, with 40 priorities. These are not 900 verified claims.
 
+The 61 distinct outing source URLs returned 45 HTTP 200, 14 HTTP 403 and two HTTP 429. Check the blocked sources and current service with the operator before travel. The London benchmark returned a challenge in Chrome, so its published guide text was reviewed through search instead. The other six benchmark sites loaded; some initial views included consent dialogs.
+
 ## Benchmark notes
 
 These public pages informed the review; no assets or layouts were copied. The observations concern their published content and navigation, not a full accessibility audit.
@@ -48,9 +50,10 @@ Lighthouse mobile simulation, same local server and Chrome settings, three runs 
 | Local baseline | 76, 77, 77 | 77 | 5855 | 0.008 |
 | Local final | 84, 84, 84 | 84 | 4507 | 0.015 |
 | Cloudflare before | 87, 85, 85 | 85 | 4010 | 0.008 |
+| Cloudflare after | 92, 94, 93 | 93 | 3151 | 0.017 |
 
-The initial portrait no longer requests a large image based on the full screen width, and later cards defer their image requests. A local-only notice now reserves its space before scripts run. The local median improved, but it did not reach 90. The public result is measured separately after deployment.
+The initial portrait no longer requests a large image based on the full screen width, and later cards defer their image requests. A local-only notice now reserves its space before scripts run. The local median did not reach 90; the public median reached 93, with LCP still above 2.5 seconds. Chrome loaded the first row of live signature photos and opened the Staten Island outing in the planner.
 
 ### Backup
 
-The release tree is exported with `git archive` and tested from a fresh directory in a new Chrome context with network access disabled. The local guide, planner, saved places and source pages work; map tiles, current permits, external directions and shared public links need internet. See the release results in the final handoff for the actual test outcome.
+The release tree was exported with `git archive` and extracted into a fresh directory. In a new Chrome context with network access disabled and `navigator.onLine` false, the home and outing photos, collection images, planner generation and editing, saved search results and sources passed. Map and permit fallback messages appeared. Map tiles, current permits, external directions and shared public links need internet. No page errors were recorded.
