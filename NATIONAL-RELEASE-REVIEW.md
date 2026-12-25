@@ -73,7 +73,17 @@ Local Chrome Lighthouse mobile runs used the same tool and local HTTP servers fo
 
 The first outing image was discovered through JavaScript; a matching preload now makes it discoverable in the document. Font preloads on Outings and Map address shifts attributed to font swaps. Local runs did not meet the 90 performance or 2500ms LCP targets. The full-width hero increases the image's displayed area and can select a larger WebP. The public deployment is measured separately.
 
-Before deployment, the same mobile Lighthouse procedure on Cloudflare gave Home 96 / 2282 / 0, Outings (three-run median) 77 / 5717 / 0.019 and Map 96 / 2304 / 0.002. Outings runs scored 92, 77 and 77, illustrating the variation. Live release measurements are reported with the deployment results.
+### Cloudflare measurements
+
+The same mobile Lighthouse procedure was run before and after deployment. Home and Map have one run each; Outings has three. Values are score / LCP in milliseconds / CLS.
+
+| Page | Before | Deployed release |
+| --- | --- | --- |
+| Home | 96 / 2282 / 0 | 97 / 2446 / 0.004 |
+| Outings, median | 77 / 5717 / 0.019 | 86 / 3846 / 0.008 |
+| Map | 96 / 2304 / 0.002 | 98 / 2121 / 0.013 |
+
+Outings scores were 92, 77, 77 before and 86, 85, 88 after. The release improved the median but did not reach 90 or a 2500ms LCP for Outings in these runs. The canonical homepage was also rendered in Chrome at 390, 1280 and 1440px: the archive decoded, the full-width background and discovery heading appeared, and the primary action worked.
 
 ### Release files and backup
 
