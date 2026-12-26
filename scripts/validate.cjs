@@ -16,6 +16,9 @@ for (const file of ["place-images.js", "photo-credits.js", "places.js", "walks.j
 const {NYC_PLACES:places, NYC_ALL_WALKS:walks, NYC_VERIFIED_PLACE_IMAGES:images,
     NYC_PHOTO_CREDITS:credits, NYC_OUTING_QUERY:query} = context.window;
 const byId = new Map(places.map(p => [p.id, p]));
+const activePlaceCount = places.filter(place => place.status !== "closed").length;
+check(read("places.html").includes(`id="places-total">${activePlaceCount}</span>`), "Places static total is out of date");
+check(read("map.html").includes(`id="map-total">${activePlaceCount}</span>`), "Map static total is out of date");
 const stories = JSON.parse(read('data/discovery-stories.json'));
 for (const story of stories) {
     const pair = [byId.get(story.anchor), byId.get(story.local)];

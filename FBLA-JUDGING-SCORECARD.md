@@ -2,7 +2,7 @@
 
 The [FBLA rating sheet](https://greektrack-fbla-public.s3.us-east-1.amazonaws.com/files/1/Middle%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Exploring-Website-Design.pdf) is the source for the six website criteria. This is an internal estimate, not an official score. The full event is 110 points, including 30 for delivery and questions and 10 for protocol. Judges determine all scores.
 
-The December 26 review retains 59/70. A venue homepage or photo credit does not substantiate every claim. The [national visitor review](NATIONAL-VISITOR-REVIEW-2026-12-26.md) records the latest handoff fixes, measured performance and limitations; the [design and quality review](DESIGN-QUALITY-REVIEW-2026-12-26.md) records the editorial changes. The [national differentiation review](NATIONAL-DIFFERENTIATION-REVIEW.md) explains the earlier point gaps and landmark pairings. The earlier 60/70 estimate remains a historical record.
+The December 26 review retains 59/70. A venue homepage or photo credit does not substantiate every claim. The [advanced quality audit](ADVANCED-QUALITY-AUDIT-2026-12-26.md) records the current evidence gaps, measured performance, browser limits, and point-by-point rationale; the [release checklist](NATIONAL-RELEASE-CHECKLIST-2026-12-26.md) lists the remaining team checks. The [national visitor review](NATIONAL-VISITOR-REVIEW-2026-12-26.md) records the earlier handoff fixes. The earlier 60/70 estimate remains a historical record.
 
 | Criterion | Max / estimate | Evidence and implemented improvement | Remaining weakness / evidence needed for a higher estimate |
 | --- | --- | --- | --- |
