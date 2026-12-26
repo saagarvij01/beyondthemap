@@ -1,39 +1,37 @@
+/* Two plates, one local connection. Images retain their full frame. */
 .discovery-page { max-width: 1320px; }
-.discovery-intro { max-width: 760px; margin-bottom: 1.75rem; }
-.discovery-intro .section-label { margin-bottom: .5rem; }
-.discovery-intro > p:last-child, .discovery-footnote { color: #b8c7d8; line-height: 1.6; }
-.discovery-picker { border-top: 1px solid #38506e; border-bottom: 1px solid #38506e; padding: 1rem 0; margin-bottom: 2rem; }
-.discovery-picker > span { display: block; color: #b8c7d8; font-size: .85rem; margin-bottom: .55rem; }
-.discovery-picker > div { display: flex; flex-wrap: wrap; gap: .5rem; }
-.discovery-picker a { display: inline-flex; align-items: center; min-height: 44px; padding: .45rem .9rem; border: 1px solid #38506e; border-radius: .3rem; color: #f5f1e8; text-decoration: none; }
-.discovery-picker a[aria-current] { background: #f2c94c; border-color: #f2c94c; color: #0c1930; font-weight: 700; }
+.discovery-intro { display: grid; grid-template-columns: 1fr minmax(260px, .65fr); align-items: end; gap: 1rem 3rem; margin-bottom: 1.4rem; }
+.discovery-intro .section-label { grid-column: 1 / -1; margin: 0; }
+.discovery-intro h1 { margin: 0; }
+.discovery-intro > p:last-child, .discovery-footnote { color: #b8c7d8; line-height: 1.55; margin: 0; }
+.discovery-picker { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.5rem; border-block: 1px solid #38506e; padding: .65rem 0; margin-bottom: 1.7rem; }
+.discovery-picker > span { color: #b8c7d8; font-size: .85rem; }
+.discovery-picker > div { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; }
+.discovery-picker a { display: inline-flex; align-items: center; min-height: 44px; border-bottom: 2px solid transparent; color: #f5f1e8; text-decoration: none; }
+.discovery-picker a[aria-current] { border-color: #f2c94c; color: #ffe17a; font-weight: 700; }
 .discovery-page :focus-visible, .borough-connection a:focus-visible { outline: 3px solid #f2c94c; outline-offset: 4px; }
 .discovery-story[hidden] { display: none; }
-.discovery-story { border-top: 3px solid #f2c94c; padding-top: 1.25rem; }
-.discovery-story-heading { margin-bottom: 1rem; }
-.discovery-story-heading .section-label { margin: 0 0 .4rem; }
-.discovery-story-heading h2 { width: fit-content; color: #f5f1e8; font-family: Georgia, serif; font-size: clamp(1.8rem, 3.5vw, 3rem); line-height: 1.12; margin: 0; }
-.discovery-story-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(1.2rem, 3vw, 3rem); align-items: start; }
-.discovery-photo { margin: 0; min-width: 0; }
-.discovery-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #172b49; border: 1px solid #38506e; border-radius: .35rem; }
-.discovery-photo figcaption { color: #b8c7d8; font-size: .78rem; line-height: 1.5; margin-top: .45rem; }
-.discovery-story-copy { color: #f5f1e8; line-height: 1.55; }
-.discovery-story-copy p { margin: 0 0 .9rem; }
+.discovery-story-heading h2 { width: fit-content; color: #f5f1e8; font-family: var(--serif, Georgia, serif); font-size: clamp(1.9rem, 3.6vw, 3.3rem); line-height: 1.12; margin: 0; }
+.discovery-story-heading .section-label { margin: 0 0 .35rem; }
+.discovery-reason { max-width: 78ch; color: #d4deea; font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.55; margin: .7rem 0 1.2rem; }
+.discovery-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.4vw, 2.5rem); }
+.discovery-photo { margin: 0; min-width: 0; border-top: 2px solid #f2c94c; padding-top: .55rem; }
+.discovery-photo:not(.discovery-photo--lead) { border-color: #658eaa; }
+.discovery-photo img { display: block; width: 100%; height: clamp(210px, 24vw, 390px); object-fit: contain; background: #142454; }
+.discovery-photo figcaption { display: grid; gap: .3rem; padding: .7rem 0; }
+.discovery-plate-label { color: #ffe17a; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.discovery-photo figcaption strong { color: #f5f1e8; font: 600 clamp(1.3rem, 2.2vw, 2rem)/1.2 var(--serif, Georgia, serif); }
+.discovery-photo-credit, .discovery-sources { color: #b8c7d8; font-size: .82rem; line-height: 1.5; }
 .discovery-page a:not(.discovery-picker a) { color: #ffe17a; text-decoration: underline; text-underline-offset: 3px; }
-.discovery-reason { font-size: clamp(1.06rem, 1.6vw, 1.35rem); }
-.discovery-place-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 1rem 0; }
-.discovery-local { max-width: 240px; margin: 1.25rem 0; }
-.discovery-sources { font-size: .9rem; color: #b8c7d8; }
+.discovery-map-link { width: fit-content; min-height: 36px; display: inline-flex; align-items: center; }
+.discovery-next { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 1.5rem 3rem; border-top: 1px solid #38506e; margin-top: 1rem; padding-top: 1.2rem; color: #f5f1e8; line-height: 1.55; }
+.discovery-next h3 { font-size: 1.15rem; margin: 0 0 .4rem; }
+.discovery-next p { margin: 0 0 .55rem; }
+.discovery-next-links { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; }
+.discovery-next-links a { display: inline-flex; align-items: center; min-height: 36px; }
 .discovery-footnote { border-top: 1px solid #38506e; padding-top: 1rem; margin-top: 2rem; }
 .borough-connection { border-left: 3px solid #f2c94c; padding: .2rem 0 .2rem .85rem; margin: 1rem 0; }
 .borough-connection p { margin: .25rem 0; }
-.home-field-note { background: #172b49; border-block: 1px solid #38506e; }
-.home-field-note-inner { max-width: 1400px; margin: auto; padding: 1.2rem clamp(1.25rem, 5vw, 5rem); display: grid; grid-template-columns: max-content minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: center; }
-.home-field-note .section-label { margin: 0 0 .25rem; }
-.home-field-note h2 { font: 600 clamp(1.5rem, 2.4vw, 2.25rem)/1.15 Georgia, serif; color: #f5f1e8; margin: 0; }
-.home-field-note p:not(.section-label) { color: #b8c7d8; line-height: 1.5; margin: 0; max-width: 58ch; }
-.home-field-note a { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .55rem .9rem; border: 1px solid #f2c94c; border-radius: .3rem; color: #f2c94c; font-weight: 700; text-decoration: none; }
-.home-field-note a:focus-visible { outline: 3px solid #f2c94c; outline-offset: 4px; }
 @media (min-width: 1000px) {
     .borough-list #brooklyn.borough-history { grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); }
     .borough-list #queens.borough-history { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
@@ -41,15 +39,14 @@
     .borough-list #staten.borough-history { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
 }
 @media (max-width: 760px) {
-    .discovery-story-body { grid-template-columns: minmax(0, 1fr); }
-    .discovery-picker { margin-bottom: 1.4rem; }
-    .home-field-note-inner { grid-template-columns: 1fr; gap: .65rem; }
-    .home-field-note a { justify-self: start; }
+    .discovery-intro, .discovery-pair, .discovery-next { grid-template-columns: 1fr; }
+    .discovery-intro .section-label { grid-column: auto; }
+    .discovery-picker { margin-bottom: 1.2rem; }
+    .discovery-photo img { height: clamp(180px, 56vw, 300px); }
 }
 @media print {
     .discovery-picker { display: none; }
     .discovery-story[hidden] { display: block; }
     .discovery-story { break-before: page; }
-    .discovery-story-body { display: block; }
-    .discovery-photo img { max-height: 3in; }
+    .discovery-photo img { height: 2.5in; }
 }

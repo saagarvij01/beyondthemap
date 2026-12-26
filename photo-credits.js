@@ -370,9 +370,9 @@ window.NYC_PHOTO_CREDITS = {
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
     },
     "museum-moving-image": {
-        "credit": "Jason \"Textfiles\" Scott",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        "credit": "Engrigg22",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
     },
     "museum-of-city-of-new-york": {
         "credit": "Mcparis27",

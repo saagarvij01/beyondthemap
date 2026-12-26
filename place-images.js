@@ -760,11 +760,11 @@ window.NYC_VERIFIED_PLACE_IMAGES = {
     "museum-moving-image": {
         "url": "images/places/museum-moving-image-800.webp",
         "small": "images/places/museum-moving-image-480.webp",
-        "title": "Museum of the Moving Image during a 2012 visit",
-        "source": "https://commons.wikimedia.org/wiki/File:Museum_of_the_Moving_Image_-_8283026826.jpg",
+        "title": "Museum of the Moving Image entrance marquee in Astoria",
+        "source": "https://commons.wikimedia.org/wiki/File:Museum_of_the_Moving_Image_Marquee.jpg",
         "fit": "contain",
-        "width": 960,
-        "height": 640,
+        "width": 800,
+        "height": 532,
         "smallWidth": 480
     },
     "museum-of-city-of-new-york": {

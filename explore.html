@@ -16,6 +16,7 @@
 
     <meta property="og:url" content="https://beyondthemap.pages.dev/explore">
     <meta property="og:image" content="https://beyondthemap.pages.dev/images/history-staten-ferry.jpg">
+    <link rel="stylesheet" href="editorial.css?v=20261226">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -49,26 +50,37 @@
     <main id="main" class="container guide-page">
         <div class="guide-page-heading">
             <h1 class="section-heading">Explore NYC</h1>
-            <p>Start with a borough outing. Compare walking and ferry travel, then use the free-experience guide to see which stops may fit your budget.</p>
+            <p>Choose a borough outing first. Then check travel, free stops and the practical details for your visit.</p>
         </div>
         <section id="choose-outing" class="explore-walk-hub" aria-labelledby="outings-title">
-            <div class="section-label">Choose your outing</div>
             <h2 class="section-heading" id="outings-title">Five signature outings.</h2>
-            <p>Three walking routes, one with inbound Metro-North, and one ferry-and-bus outing. See the mode and estimated time before choosing.</p>
-            <nav class="explore-quick-links" aria-label="Explore guide links">
-                <a href="beyond-the-landmark.html">Beyond the landmark →</a>
-                <a href="#getting-around">Travel guidance ↓</a>
-                <a href="#budget-experiences">Free experiences ↓</a>
-            </nav>
+            <p>Compare the time and travel notes, then open a route for its stops and directions.</p>
             <div class="home-walk-grid">
-                <a class="home-walk-card" href="walk-manhattan.html"><span>Manhattan · Walking route</span><strong>Lower Manhattan stories</strong><small class="home-walk-meta"><span data-walk-time>See outing time</span><span data-walk-travel>See travel notes</span></small><small>The Battery to civic history and the Lower East Side.</small><em>Open Manhattan outing →</em></a>
-                <a class="home-walk-card" href="walk-brooklyn.html"><span>Brooklyn · Walking route</span><strong>Bridge to the waterfront</strong><small class="home-walk-meta"><span data-walk-time>See outing time</span><span data-walk-travel>See travel notes</span></small><small>Cross the bridge, then explore the Brooklyn waterfront.</small><em>Open Brooklyn outing →</em></a>
-                <article class="home-walk-card explore-feature-card" data-walk-id="queens">
-                    <figure class="home-walk-photo"><img src="images/outings/queens-unisphere-480.jpg" srcset="images/outings/queens-unisphere-480.jpg 480w, images/outings/queens-unisphere-960.jpg 960w" sizes="(max-width: 760px) 90vw, 42vw" alt="The Unisphere framed by trees in Flushing Meadows Corona Park" width="960" height="720" loading="lazy" decoding="async"><figcaption>Unisphere, 2021 · Kidfly182 · <a href="https://commons.wikimedia.org/wiki/File:Flushing_Meadows_Corona_Park_Unisphere.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
-                    <div class="home-walk-copy"><span>Queens · Walking route</span><strong>World’s Fair to Flushing food</strong><small class="home-walk-meta"><span data-walk-time>See outing time</span><span data-walk-travel>See travel notes</span></small><small>See the Unisphere and Queens Museum before exploring downtown Flushing.</small><a href="walk-queens.html">Open Queens outing →</a></div>
-                </article>
-                <a class="home-walk-card" href="walk-bronx.html"><span>The Bronx · Metro-North and walking</span><strong>Garden and Arthur Avenue</strong><small class="home-walk-meta"><span data-walk-time>See outing time</span><span data-walk-travel>See travel notes</span></small><small>New York Botanical Garden to Belmont’s food shops.</small><em>Open Bronx outing →</em></a>
-                <a class="home-walk-card" href="walk-staten-island.html"><span>Staten Island · Ferry, bus &amp; walking</span><strong>Harbor to gardens</strong><small class="home-walk-meta"><span data-walk-time>See outing time</span><span data-walk-travel>See travel notes</span></small><small>Free ferry, S40 bus to Snug Harbor, and a Port Richmond finish.</small><em>Open Staten Island outing →</em></a>
+                <a class="home-walk-card" data-walk-id="manhattan" href="walk-manhattan.html">
+                    <span>Manhattan · Walking</span><strong>Lower Manhattan stories</strong>
+                    <small>The Battery, civic history and the Lower East Side.</small><small class="home-walk-meta"><span data-walk-time>See outing time</span><span data-walk-travel>See travel notes</span></small>
+                    <em>Open outing →</em>
+                </a>
+                <a class="home-walk-card" data-walk-id="brooklyn" href="walk-brooklyn.html">
+                    <span>Brooklyn · Walking</span><strong>Bridge to the waterfront</strong>
+                    <small>Cross the bridge, then follow the waterfront in DUMBO.</small><small class="home-walk-meta"><span data-walk-time>See outing time</span><span data-walk-travel>See travel notes</span></small>
+                    <em>Open outing →</em>
+                </a>
+                <a class="home-walk-card" data-walk-id="queens" href="walk-queens.html">
+                    <span>Queens · Walking</span><strong>World’s Fair to Flushing food</strong>
+                    <small>The Unisphere and Queens Museum, then downtown Flushing.</small><small class="home-walk-meta"><span data-walk-time>See outing time</span><span data-walk-travel>See travel notes</span></small>
+                    <em>Open outing →</em>
+                </a>
+                <a class="home-walk-card" data-walk-id="bronx" href="walk-bronx.html">
+                    <span>The Bronx · Metro-North and walking</span><strong>Garden and Arthur Avenue</strong>
+                    <small>The New York Botanical Garden and Belmont’s food shops.</small><small class="home-walk-meta"><span data-walk-time>See outing time</span><span data-walk-travel>See travel notes</span></small>
+                    <em>Open outing →</em>
+                </a>
+                <a class="home-walk-card" data-walk-id="staten-island" href="walk-staten-island.html">
+                    <span>Staten Island · Ferry, bus and walking</span><strong>Harbor to gardens</strong>
+                    <small>Cross to St. George and continue to the island’s historic grounds.</small><small class="home-walk-meta"><span data-walk-time>See outing time</span><span data-walk-travel>See travel notes</span></small>
+                    <em>Open outing →</em>
+                </a>
             </div>
             <div class="outing-quick-links">
                 <a class="learn-more" href="walks.html">Compare all outings →</a>

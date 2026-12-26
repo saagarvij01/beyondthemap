@@ -14,6 +14,7 @@
 
     <meta property="og:url" content="https://beyondthemap.pages.dev/eat">
     <meta property="og:image" content="https://beyondthemap.pages.dev/images/history-staten-ferry.jpg">
+    <link rel="stylesheet" href="editorial.css?v=20261226">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -47,11 +48,17 @@
     <main id="main">
         <div class="container explore-breadcrumb"><a class="learn-more" href="explore.html">&larr; Explore NYC</a></div>
         <section class="container page-intro">
-            <div class="section-label">Food and drink / <span id="guide-total"></span> neighborhood picks</div>
             <h1 class="section-heading">Food and drink.</h1>
-            <p>Browse delis, pizzerias, bakeries, food halls, and restaurants by borough, area, or cuisine. Hours, menus, prices, and availability can change; check the venue before visiting. Listing review dates appear when available.</p>
+            <p>Find a Lower East Side deli, a Queens food hall, or a slice by borough and cuisine. Hours, menus, prices, and availability can change; check the venue before visiting.</p>
             <a class="place-category-map-link" href="map.html?category=eat">Browse food on the map &rarr;</a>
         </section>
+        <aside class="container food-field-note" aria-labelledby="food-field-title">
+            <figure>
+                <img src="images/places/katzs-delicatessen-480.webp" width="480" height="320" alt="Katz’s Delicatessen storefront on East Houston Street" loading="lazy" decoding="async">
+                <figcaption>ajay_suresh · <a href="https://commons.wikimedia.org/wiki/File:Katz%27s_Delicatessen_(51623899326).jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · Resized</figcaption>
+            </figure>
+            <div><p class="section-label">Lower East Side / Deli</p><h2 id="food-field-title">Katz’s Delicatessen</h2><p>Look for the pastrami sandwich at this East Houston Street deli. The listing notes that lines can form at busy times.</p><a href="map.html?place=katzs-delicatessen">Find Katz’s on the map →</a> · <a href="https://katzsdelicatessen.com/location">Venue information ↗</a></div>
+        </aside>
         <section class="place-guide"><div class="container filter-row guide-filter-row"><label class="filter-field" for="guide-borough">Borough<select id="guide-borough"><option value="">Everything</option><option value="Manhattan">Manhattan</option><option value="Brooklyn">Brooklyn</option><option value="Queens">Queens</option><option value="The Bronx">The Bronx</option><option value="Staten Island">Staten Island</option></select></label><label class="filter-field" for="guide-area">Area<select id="guide-area"><option value="">Every area</option></select></label><label class="filter-field" for="guide-cuisine">Cuisine<select id="guide-cuisine"><option value="">All cuisines</option><option value="Pizza">Pizza</option><option value="Bakery">Bakery</option><option value="Deli">Deli</option><option value="Chinese">Chinese</option><option value="Thai">Thai</option><option value="Indian">Indian</option><option value="Middle Eastern">Middle Eastern</option><option value="Italian">Italian</option><option value="Mexican">Mexican</option><option value="American & European">American &amp; European</option><option value="Markets">Markets &amp; food halls</option></select></label><label class="filter-field" for="guide-price">Price tier<select id="guide-price"><option value="">Any price</option><option value="1">Budget</option><option value="2">Moderate</option><option value="3">Higher</option></select></label><label class="filter-field" for="guide-menu">Menu choice<select id="guide-menu"><option value="">Any menu</option><option value="Quick bite">Quick bite</option><option value="Sit-down meal">Sit-down meal</option><option value="Sweets & coffee">Sweets & coffee</option></select></label></div><p class="container" id="guide-count" aria-live="polite"></p>
             <div class="container">
                 <div class="place-guide-grid" id="food-places"></div>

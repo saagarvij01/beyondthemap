@@ -1,15 +1,6 @@
 // Motion is an enhancement: the index and every outing link work without it.
 const motionAllowed = window.matchMedia("(prefers-reduced-motion: no-preference)");
-const indexLabel = document.querySelector(".home-walks .section-label");
-
-if (indexLabel && "IntersectionObserver" in window && motionAllowed.matches) {
-    const observer = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-index-visible");
-        observer.disconnect();
-    });
-    observer.observe(indexLabel);
-}
+const indexLabel = document.querySelector(".home-walks h2");
 
 // Mark only the visible card title immediately before the browser captures it.
 // Other navigation, unsupported browsers, and reduced motion stay static.
@@ -30,7 +21,7 @@ window.addEventListener("pageswap", event => {
         const routePath = path => path.replace(/\.html$/, "").replace(/\/$/, "");
         if (url.origin === location.origin && match &&
             routePath(url.pathname) === routePath(new URL(`walk-${match[1]}.html`, location.href).pathname)) {
-            title = document.querySelector(`.home-walk-card[href="walk-${match[1]}.html"] strong`);
+            title = document.querySelector(`.home-walk-card[data-walk-id="${match[1]}"] strong`);
         }
     }
     const rect = title?.getBoundingClientRect();
