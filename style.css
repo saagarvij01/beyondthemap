@@ -3423,6 +3423,7 @@ main>section[aria-labelledby="featured-events-title"] .event-grid>.event-card:fi
 .planner-settings:not([open])>summary{border-left:4px solid var(--gold)}
 .planner-settings .planner-layout{margin-inline:0}
 .planner-side-note .planner-disclaimer{color:var(--text-muted);font-size:12px}
+.planner-side-note .planner-disclaimer a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
 .planner-results-heading{scroll-margin-top:24px}
 .planner-day-quick,.planner-next-stop,.planner-route-status,.planner-original-route,.planner-stop-details,.planner-day-tools,.planner-undo-banner{grid-column:1/-1}
 .planner-day-quick{padding:16px 18px;border-left:3px solid var(--gold);background:var(--surface-raised)}

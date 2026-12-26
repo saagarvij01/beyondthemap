@@ -27,6 +27,12 @@ const panels = stories.map(s => {
     const outing = data.NYC_ALL_WALKS.find(w => w.id === s.outing);
     if (!outing || !outing.steps.some(step => step.id === s.anchor)) throw Error("Missing landmark outing: " + s.id);
     const outingUrl = data.NYC_WALK_URL(outing.id);
+    const pair = [s.anchor, s.local].map(id => data.NYC_PLACES.find(p => p.id === id));
+    const canPlanPair = pair.every(p => p && p.status !== 'closed' && ['visit', 'eat'].includes(p.type)) &&
+        pair[0].borough === pair[1].borough && pair.filter(p => p.type === 'eat').length <= 1;
+    const planLink = canPlanPair
+        ? '<a href="planner.html?saved=' + esc(pair.map(p => p.id).join(',')) + '&amp;from=landmark&amp;story=' + esc(s.id) + '">Plan both stops →</a>'
+        : '<a href="planner.html?place=' + esc(s.local) + '">Start a plan with ' + esc(s.localName) + ' →</a>';
     return (
     '<section class="discovery-story" id="story-' + s.id + '" aria-labelledby="title-' + s.id + '">' +
     '<div class="discovery-story-heading"><p class="section-label">' + esc(s.borough) + ' · ' + esc(s.angle) + '</p>' +
@@ -38,7 +44,7 @@ const panels = stories.map(s => {
     '<p class="discovery-sources">Official information: ' + s.sources.map(([label, url]) => '<a href="' + esc(url) + '">' + esc(label) + '</a>').join(' · ') + '</p></div>' +
     '<div><h3>Continue exploring</h3><p>' + esc(s.routeNote) + '</p>' +
     '<div class="discovery-next-links"><a href="' + esc(outingUrl) + '">Open ' + esc(outing.title) + ' →</a>' +
-    '<a href="planner.html?place=' + esc(s.local) + '">Start a plan with ' + esc(s.localName) + ' →</a>' +
+    planLink +
     '<a href="boroughs.html#' + esc(s.history) + '">Read the borough history →</a></div></div></div></section>'
     );
 }).join("\n        ");

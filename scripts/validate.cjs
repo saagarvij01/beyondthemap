@@ -16,6 +16,15 @@ for (const file of ["place-images.js", "photo-credits.js", "places.js", "walks.j
 const {NYC_PLACES:places, NYC_ALL_WALKS:walks, NYC_VERIFIED_PLACE_IMAGES:images,
     NYC_PHOTO_CREDITS:credits, NYC_OUTING_QUERY:query} = context.window;
 const byId = new Map(places.map(p => [p.id, p]));
+const stories = JSON.parse(read('data/discovery-stories.json'));
+for (const story of stories) {
+    const pair = [byId.get(story.anchor), byId.get(story.local)];
+    check(pair.every(p => p && p.status !== 'closed' && ['visit', 'eat'].includes(p.type)) &&
+        pair[0].borough === pair[1].borough && pair.filter(p => p.type === 'eat').length <= 1 &&
+        pair[0].id !== pair[1].id, 'Landmark pair cannot form a draft: ' + story.id);
+    check(read('beyond-the-landmark.html').includes(`saved=${story.anchor},${story.local}&amp;from=landmark&amp;story=${story.id}`),
+        'Missing landmark draft handoff: ' + story.id);
+}
 check(byId.size === places.length, "Duplicate place IDs");
 check(new Set(walks.map(w => w.id)).size === walks.length, "Duplicate outing IDs");
 const searchContext = vm.createContext({window:{}});
@@ -273,6 +282,11 @@ planner.saved = {v:2, plans:[{borough:"Manhattan", stops:["javascript:alert(1)",
 const filteredShared = vm.runInContext("readSharedTrip(saved)", planner);
 check(filteredShared.plans[0].stops.length === 1 && filteredShared.plans[0].stops[0].id === "times-square" &&
     !filteredShared.plans[0].meal && !filteredShared.stayOptions.length, "Shared plan accepted unrecognized IDs");
+planner.saved = {v:2, plans:[{borough:'Manhattan',stops:['moma','moma','queens-museum','retired-place']},
+    {borough:'Manhattan',stops:['moma','times-square']}]};
+const cleanedShared = vm.runInContext('readSharedTrip(saved)', planner);
+check(cleanedShared.plans.map(day => day.stops.map(p => p.id).join(',')).join('|') === 'moma|times-square' &&
+    cleanedShared.summaryBase.includes('left out'), 'Shared plan did not explain omitted or duplicate stops');
 for (const invalid of [{v:3,plans:[]},{v:2,plans:[{borough:"<script>",stops:[]}]},
     {v:2,plans:Array(15).fill({borough:"Queens",stops:[]})}]) {
     planner.saved = invalid;

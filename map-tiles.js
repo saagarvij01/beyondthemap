@@ -34,7 +34,8 @@ window.attachNYCMapTiles = function (map) {
             if (!container.querySelector(".leaflet-tile-loaded")) unavailable();
         }, 8000);
         if (tiles) { tiles.redraw(); return; }
-        tiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        // OSMF specifies the single HTTPS host; it also permits HTTP/2 multiplexing.
+        tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
             maxZoom: 19,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
         });

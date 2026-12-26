@@ -496,9 +496,11 @@ if (typeof L === "undefined") {
             directionsLink.target = "_blank";
             directionsLink.rel = "noopener noreferrer";
             popup.append(directionsLink);
-            const planLink = makeElement("a", "", "Start a plan here →");
-            planLink.href = "planner.html?place=" + encodeURIComponent(place.id);
-            popup.append(planLink);
+            if (['visit', 'eat'].includes(place.type) && place.status !== 'closed') {
+                const planLink = makeElement("a", "", "Start a plan here →");
+                planLink.href = "planner.html?place=" + encodeURIComponent(place.id);
+                popup.append(planLink);
+            }
             return popup;
         });
         marker.on("click", () => {

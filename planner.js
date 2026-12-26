@@ -760,6 +760,18 @@ document.getElementById("planner-capacity-custom").addEventListener("click", () 
 });
 
 document.getElementById("planner-print").addEventListener("click", () => window.print());
+// The itinerary's stop list is normally collapsed. Expand it for printing,
+// then restore the reader's view when the print dialog closes.
+let printOpenedStops = [];
+window.addEventListener('beforeprint', () => {
+    if (printOpenedStops.length) return;
+    printOpenedStops = [...document.querySelectorAll('.planner-stop-details:not([open])')];
+    printOpenedStops.forEach(details => { details.open = true; });
+});
+window.addEventListener('afterprint', () => {
+    printOpenedStops.forEach(details => { details.open = false; });
+    printOpenedStops = [];
+});
 
 function directionsFor(stops, mode = "walking") {
     const coordinates = stops.map(place => `${place.lat},${place.lng}`);
@@ -1039,14 +1051,28 @@ function readSharedTrip(saved) {
     if (![1, 2].includes(saved?.v) || !Array.isArray(saved.plans) || !saved.plans.length ||
         saved.plans.length > 14 || (saved.stays !== undefined && !Array.isArray(saved.stays))) throw Error("Invalid plan");
     const lookup = id => plannerPlaces.find(place => place.id === id && place.status !== "closed");
+    const seen = new Set();
+    let omitted = false;
     const plans = saved.plans.map(day => {
         if (!day || !tripEventBoroughs.includes(day.borough) || !Array.isArray(day.stops)) {
             throw Error("Invalid day");
         }
         const savedWalk = getWalkRoute(day.walkId);
-        const stops = [...new Set(day.stops)].slice(0, 8).map(lookup).filter(place =>
-            place?.type === "visit" || (savedWalk?.collection && place && savedWalk.steps.some(step => step.id === place.id)));
-        const meal = lookup(day.meal);
+        const inWalk = place => Boolean(place && savedWalk?.steps.some(step => step.id === place.id));
+        function accept(id, isMeal = false) {
+            const place = lookup(id);
+            const correctType = isMeal ? place?.type === 'eat' :
+                place?.type === 'visit' || (savedWalk?.collection && inWalk(place));
+            if (!place || !correctType || (place.borough !== day.borough && !inWalk(place)) || seen.has(place.id)) {
+                omitted = true;
+                return null;
+            }
+            seen.add(place.id);
+            return place;
+        }
+        if (day.stops.length > 8) omitted = true;
+        const stops = day.stops.slice(0, 8).map(id => accept(id)).filter(Boolean);
+        const meal = day.meal ? accept(day.meal, true) : null;
         const date = typeof day.date === "number" && Number.isFinite(day.date) &&
             day.date % millisecondsPerDay === 0 && !Number.isNaN(new Date(day.date).getTime()) ? day.date : null;
         const event = readTripEvent(new URLSearchParams({event: JSON.stringify(day.event)}), "0001-01-01");
@@ -1063,15 +1089,21 @@ function readSharedTrip(saved) {
                 ? Math.min(day.nextStopIndex, stops.length + Number(meal?.type === "eat")) : 0
         };
     });
+    const stayOptions = [...new Set(saved.stays || [])].map(lookup).filter(place => {
+        if (place?.type === 'stay') return true;
+        omitted = true;
+        return false;
+    }).slice(0, 3);
     return {
         plans,
-        stayOptions: [...new Set(saved.stays || [])].map(lookup).filter(place => place?.type === "stay").slice(0, 3),
+        stayOptions,
         // Version 1 counted sightseeing separately from meals. Keep its stops intact
         // without presenting its old pace as a count of all stops.
         requestedStops: saved.v === 2 && Number.isInteger(saved.requestedStops) && saved.requestedStops >= 1 && saved.requestedStops <= 8
             ? saved.requestedStops : null,
         customDays: saved.customDays === true,
-        summaryBase: "Shared trip outline. Edit any stop, then copy a new link."
+        summaryBase: "Shared trip outline. Edit any stop, then copy a new link." +
+            (omitted ? " Some stops were missing, duplicated or outside the day’s borough and were left out. Review each day." : "")
     };
 }
 document.getElementById('planner-share').addEventListener('click',async()=>{
@@ -1091,6 +1123,12 @@ if (incomingParams.has('saved')) {
     const preview = document.getElementById('saved-plan-preview');
     const description = document.getElementById('saved-plan-description');
     const confirm = document.getElementById('saved-plan-confirm');
+    const story = incomingParams.get('story');
+    if (incomingParams.get('from') === 'landmark' && ['manhattan','brooklyn','queens','bronx','staten'].includes(story)) {
+        const back = preview.querySelector('a');
+        back.href = `beyond-the-landmark.html#story-${story}`;
+        back.textContent = 'Back to the landmark story';
+    }
     const ids = [...new Set((incomingParams.get('saved') || '').split(',').filter(Boolean))];
     const places = ids.map(id => plannerPlaces.find(p => p.id === id && p.status !== 'closed'));
     const valid = places.length > 0 && places.length <= 4 && places.every(p => p && ['visit','eat'].includes(p.type) && p.borough === places[0]?.borough) && places.filter(p => p?.type === 'eat').length <= 1;
@@ -1115,8 +1153,8 @@ if (incomingWalk) {
 } else if (incomingParams.has('place')) {
     plannerSettings.open=false;
     const place=plannerPlaces.find(p=>p.id===incomingParams.get('place')&&p.status!=='closed');
-    if(place){currentTrip={plans:[{borough:place.borough,stops:place.type==='visit'?[place]:[],meal:place.type==='eat'?place:null,date:null,event:null,expanded:false}],stayOptions:[],requestedStops:null};document.getElementById('planner-summary').textContent='Start with this place. Add or replace stops using the controls below.';renderCurrentTrip();}
-    else showInputError('That place was not found. Use the trip settings below to start a new plan.');
+    if(place && ['visit','eat'].includes(place.type)){currentTrip={plans:[{borough:place.borough,stops:place.type==='visit'?[place]:[],meal:place.type==='eat'?place:null,date:null,event:null,expanded:false}],stayOptions:[],requestedStops:null};document.getElementById('planner-summary').textContent='Start with this place. Add or replace stops using the controls below.';renderCurrentTrip();}
+    else showInputError(place ? 'This type of place cannot be added as a day stop. Use the trip settings below to start a new plan.' : 'That place was not found. Use the trip settings below to start a new plan.');
 } else if (incomingParams.has('walk')) {
     showInputError('That outing was not found. Use the trip settings below to start a new plan.');
 } else if (incomingParams.has('plan')) {

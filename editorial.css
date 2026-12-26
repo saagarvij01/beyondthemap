@@ -33,6 +33,7 @@
         grid-column: 1; grid-row: 1 / 5; display: flex; padding: .8rem 0 0; border-top: 2px solid #f2c94c;
     }
     .home-walk-grid--editorial .home-walk-photo { min-width: 0; background: transparent; }
+    .home-walk-grid--editorial .home-walk-photo picture { display: block; }
     .home-walk-grid--editorial .home-walk-photo img { height: clamp(75px,7vw,110px); object-fit: contain; background: #0c1930; transform: none; }
     .home-walk-grid--editorial .home-walk-card--lead .home-walk-photo img { height: clamp(250px,24vw,380px); }
     .home-walk-grid--editorial .home-walk-photo figcaption { padding: .3rem .2rem; font-size: .68rem; }
