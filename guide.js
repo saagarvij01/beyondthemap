@@ -46,7 +46,7 @@ function renderGuidePlaces(type, containerId) {
         details.className = "place-guide-details";
         details.textContent = type === "eat"
             ? `${foodCuisine(place)} · ${foodMenu(place)} · ${["Free", "Budget", "Moderate", "Higher"][place.costLevel] || "Price varies"} tier`
-            : `${["Free", "Budget", "Moderate", "Higher"][place.costLevel] || "Price varies"} tier`;
+            : `${place.neighborhood} · ${["Free", "Budget", "Moderate", "Higher"][place.costLevel] || "Price varies"} tier`;
         const description = document.createElement("p");
         description.className = "place-guide-description";
         description.textContent = place.description;
@@ -73,11 +73,10 @@ function renderGuidePlaces(type, containerId) {
             seasonal.textContent = "Seasonal listing. Confirm current dates.";
             practical.append(seasonal);
         }
-        if (place.research?.some(reference => reference.reviewedAt)) {
-            const checked = document.createElement("p");
-            checked.className = "place-guide-checked";
-            checked.textContent = "Specific claims checked · See sources for details.";
-            practical.append(checked);
+        if (place.visitorGuidance) {
+            const guidance = document.createElement("p");
+            guidance.textContent = place.visitorGuidance.note;
+            practical.append(guidance);
         }
 
         const actions = document.createElement("div");
@@ -86,7 +85,8 @@ function renderGuidePlaces(type, containerId) {
         const website = document.createElement("a");
         website.className = "learn-more";
         website.href = place.website;
-        const websiteLabel = place.website.includes("openstreetmap.org/search") ? "Find this area" : "Venue details";
+        const websiteLabel = place.visitorGuidance?.url === place.website ? place.visitorGuidance.label :
+            place.website.includes("openstreetmap.org/search") ? "Find this area" : type === "stay" ? "Hotel website" : "Venue details";
         website.setAttribute("aria-label", `${websiteLabel} for ${place.name}`);
         website.textContent = websiteLabel + " →";
 
@@ -95,23 +95,12 @@ function renderGuidePlaces(type, containerId) {
         mapLink.href = `map.html?place=${encodeURIComponent(place.id)}`;
         mapLink.textContent = "Map →";
 
-        const menu = place.menuUrl && type === "eat" ? document.createElement("a") : null;
-        if (menu) {
-            menu.className = "place-map-link";
-            menu.href = place.menuUrl;
-            menu.textContent = "Menu ↗";
-        }
-
         const visitorSources = [];
-        for (const [url, label] of [
-            [place.accessUrl, "Visitor access ↗"],
-            [place.ticketsUrl, "Tickets & admission ↗"]
-        ]) {
-            if (!url || url === place.website) continue;
+        for (const [url, label] of window.NYC_VISITOR_LINKS(place)) {
             const link = document.createElement("a");
             link.className = "place-map-link";
             link.href = url;
-            link.textContent = label;
+            link.textContent = label + " ↗";
             visitorSources.push(link);
         }
 
@@ -129,7 +118,6 @@ function renderGuidePlaces(type, containerId) {
             photoByline.textContent = "Original site illustration";
         }
         actions.append(window.BTMSaved.button(place), website, mapLink);
-        if (menu) actions.append(menu);
         actions.append(...visitorSources);
         actions.append(credit);
         card.append(image, areaView, location, heading, details, description, practical, actions, photoByline);
@@ -138,29 +126,20 @@ function renderGuidePlaces(type, containerId) {
 }
 
 function foodCuisine(place) {
-    const id=place.id;
-    if (/pizza|pizzeria|lucali|robertas|deninos/.test(id)) return "Pizza";
-    if (/bakery|magnolia|levain|ices/.test(id)) return "Bakery";
-    if (/katzs|russ-and-daughters|barney-greengrass/.test(id)) return "Deli";
-    if (/xian|nan-xiang/.test(id)) return "Chinese";
-    if (/sripraphai/.test(id)) return "Thai";
-    if (/jackson-diner/.test(id)) return "Indian";
-    if (/mamouns|halal-guys|cafe-mogador/.test(id)) return "Middle Eastern";
-    if (/arthur-avenue|enoteca-maria|eataly|lilia/.test(id)) return "Italian";
-    if (/tacos|casa-enrique/.test(id)) return "Mexican";
-    if (/market-hall|night-market/.test(id)) return "Markets";
-    return "American & European";
+    return place.cuisine || "Not specified";
 }
 function foodMenu(place) {
-    const value = (place.name + " " + place.description).toLowerCase();
-    if (/bakery|baker|coffee|dessert|pastr|cafe/.test(value)) return "Sweets & coffee";
-    if (/pizza|slice|bagel|deli|sandwich|quick/.test(value)) return "Quick bite";
-    return "Sit-down meal";
+    return place.menuStyle || "Not specified";
 }
 function setupGuide(type, id) {
     const borough = document.getElementById("guide-borough");
     if (!borough) return;
     const area = document.getElementById("guide-area");
+    const cuisine = document.getElementById("guide-cuisine");
+    if (cuisine) {
+        const cuisines = [...new Set(window.NYC_PLACES.filter(p => p.type === "eat" && p.status !== "closed").map(foodCuisine))].sort();
+        cuisine.replaceChildren(new Option("All cuisines", ""), ...cuisines.map(value => new Option(value, value)));
+    }
     function updateAreas() {
         const current = area.value;
         const areas = [...new Set(window.NYC_PLACES.filter(p => p.type === type && p.status !== "closed" && (!borough.value || p.borough === borough.value)).map(p => p.neighborhood))].sort();

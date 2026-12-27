@@ -135,9 +135,6 @@ function selectPlace(place, focusPanel = false, returnFocus = document.activeEle
     const area = makeElement("p", "map-selected-area", `${place.neighborhood} · ${place.borough}`);
     const description = makeElement("p", "", place.description);
     const where = makeElement("p", "", `Where to go: ${place.entrance || place.address || "Pin is approximate; check the venue for its exact entrance."}`);
-    const tip = makeElement("p", "", `Visit tip: ${place.visitTip || (place.status === "seasonal" ? "Confirm current dates before you go." : "Check current hours and admission with the venue.")}`);
-    const checked = makeElement("p", "map-selected-checked",
-        "Check current hours, admission and access with the venue before traveling.");
     const close = makeElement("button", "map-selected-close", "Close details");
     close.type = "button";
     close.addEventListener("click", () => {
@@ -170,32 +167,28 @@ function selectPlace(place, focusPanel = false, returnFocus = document.activeEle
     const reference = makeElement("a", "", place.websiteLabel ? place.websiteLabel + " ↗" :
         place.website.includes("openstreetmap.org/search") ? "Area map reference ↗" : "Operator details ↗");
     reference.href = place.website;
-    const plan = makeElement("a", "", "Start a plan here →");
+    const plan = makeElement("a", "", "Add this place to a draft →");
     plan.href = `planner.html?place=${encodeURIComponent(place.id)}`;
     const source = makeElement("a", "", "Source & photo credit →");
     source.href = `sources.html#${encodeURIComponent(place.id)}`;
     actions.append(reference);
     if (['visit','eat'].includes(place.type)) actions.append(plan);
     actions.append(source, window.BTMSaved.shareButton(`map.html?place=${encodeURIComponent(place.id)}`));
-    const visitorSources = new Set([place.website]);
-    for (const [url, label] of [
-        [place.accessUrl, "Visitor access information ↗"],
-        [place.ticketsUrl, "Tickets and admission ↗"],
-        [place.menuUrl, "Menu and ordering ↗"]
-    ]) {
-        if (!url || visitorSources.has(url)) continue;
-        const link = makeElement("a", "", label);
+    for (const [url, label] of window.NYC_VISITOR_LINKS(place)) {
+        const link = makeElement("a", "", label + " ↗");
         link.href = url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         actions.append(link);
-        visitorSources.add(url);
     }
     reference.target = "_blank";
     reference.rel = "noopener noreferrer";
     moreActions.append(actions);
     const information = makeElement("details", "map-selected-information");
-    information.append(makeElement("summary", "", "Place details and visitor notes"), description, where, tip, checked);
+    information.append(makeElement("summary", "", "Place details and visitor notes"), description, where);
+    if (place.visitorGuidance) information.append(makeElement("p", "", place.visitorGuidance.note));
+    if (place.type === "eat") information.append(makeElement("p", "", "Cuisine: " + (place.cuisine || "Not specified")));
+    if (place.visitTip) information.append(makeElement("p", "", place.visitTip));
     information.open = true;
     const outings = (window.NYC_ALL_WALKS || []).filter(w => w.steps.some(step => step.id === place.id));
     const connections = makeElement('section', 'map-selected-related');
@@ -260,6 +253,18 @@ function selectPlace(place, focusPanel = false, returnFocus = document.activeEle
     }
     selectedPanel.replaceChildren(title, area, close, directions, window.BTMSaved.button(place),
         window.createNYCPlacePhoto(place, "map-selected-photo"), information, moreActions);
+    const returnPath = query.get("return");
+    if (returnPath) {
+        try {
+            const destination = new URL(returnPath, window.location.href);
+            const allowed = ["places.html", "saved.html"].map(path => new URL(path, window.location.href));
+            if (allowed.some(page => destination.origin === page.origin && destination.pathname === page.pathname)) {
+                const back = makeElement("a", "map-outbound", destination.pathname.endsWith("saved.html") ? "Return to saved places →" : "Return to filtered Places →");
+                back.href = destination.href;
+                selectedPanel.prepend(back);
+            }
+        } catch { /* Ignore malformed return links. */ }
+    }
     if (window.NYC_HAS_DOCUMENTED_PHOTO?.(place)) {
         const credit = window.NYC_PHOTO_CREDITS[place.id];
         information.append(makeElement("p", "map-selected-credit", `Photo: ${credit.credit} · ${credit.license}`));

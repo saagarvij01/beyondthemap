@@ -856,7 +856,6 @@ for (const place of window.NYC_PLACES) {
     const reference = placeClaimChecks[place.id];
     if (!reference) continue;
     place.research = [reference];
-    place.description = reference.claim;
 }
 
 // Operator addresses paired with NYC Planning address points. These are map
@@ -897,8 +896,7 @@ for (const place of window.NYC_PLACES) {
     const check = localOperatorChecks[place.id];
     if (check) {
         const [claim, publisher, url] = check;
-        place.research = [{claim, publisher, url, reviewedAt:"2026-12-26"}];
-        place.description = claim;
+        place.research = [{claim, publisher, url}];
     }
     if (place.id === "pugsley-pizza") place.website = "https://www.pugsleypizza.com/";
     if (place.id === "cafe-mogador-williamsburg") place.website = "https://www.cafemogador.com/contact";
@@ -956,7 +954,7 @@ for (const place of window.NYC_PLACES) {
     const check = additionalChecks[place.id];
     if (check) {
         const [claim, publisher, url] = check;
-        place.research = [{claim, publisher, url, reviewedAt:"2026-12-26"}];
+        place.research = [{claim, publisher, url}];
     }
     if (placeIntroductions[place.id]) place.description = placeIntroductions[place.id];
     if (place.id === "arthur-avenue-market") place.website = "https://edc.nyc/arthur-avenue-market";
@@ -1162,17 +1160,77 @@ for (const review of reviewedPlaceClaims) {
     if (!place) throw new Error("Unknown reviewed place: " + review.id);
     const {id, ...reference} = review;
     place.research = [...(place.research || []).filter(item => item.url !== reference.url || item.claim !== reference.claim),
-        {...reference, reviewedAt: "2026-12-26"}];
-    // Keep the previous description's search vocabulary when editing display copy.
-    place.searchTerms = place.description;
-    place.description = reference.claim;
+        reference];
 }
-// Display copy keeps the cited facts while giving visitors a clearer point of entry.
+// Editorial copy is independent of the claims above. Citations describe the
+// specific evidence reviewed; they do not certify every sentence on a card.
 const visitorIntroductions = {
+    "greenbelt-trail-bridge": "The Nature Center Trail starts near Mitchell Crossing. The map pin marks the center, not the bridge; use the Greenbelt’s trail map to find it.",
+    "metropolitan-museum": "The Met’s Fifth Avenue galleries bring art from many periods and places together. Choose a collection to explore before tackling the whole museum.",
+    "flushing-meadows": "The Unisphere and surviving World’s Fair sites give this Queens park its distinctive landscape, with open lawns between the landmarks.",
+    "historic-richmond-town": "Historic Richmond Town preserves a village of historic buildings. The courthouse and Voorlezer’s House tell different parts of its story.",
+    "brooklyn-museum": "Explore art from around the world at the Brooklyn Museum, on Eastern Parkway beside the botanic garden.",
+    "prospect-park": "Brooklyn’s Prospect Park brings together broad meadows, wooded paths and a lake. Pick one section for a shorter walk.",
+    "herald-square": "Herald Square brings Macy’s and other Midtown shops together around a busy public square.",
+    "natural-history-museum": "The American Museum of Natural History pairs its natural history halls with the science exhibits of the Rose Center.",
+    "moma": "The Museum of Modern Art brings modern and contemporary works together in Midtown. Pick a collection or exhibition to start with.",
+    "brooklyn-botanic-garden": "The garden’s seasonal collections include the Japanese Hill-and-Pond Garden, completed by landscape designer Takeo Shiota in 1915.",
+    "yankee-stadium": "Yankee Stadium is the Bronx home of the New York Yankees. Games and stadium tours have separate schedules.",
+    "the-cloisters": "The Met’s medieval art museum sits within Fort Tryon Park, where the building and garden setting are part of the visit.",
+    "russ-and-daughters-cafe": "Russ & Daughters Cafe serves appetizing classics on the Lower East Side, a sit-down alternative to a deli counter.",
+    "joes-pizza": "At Joe’s Carmine Street shop in Greenwich Village, the focus is New York pizza by the slice.",
+    "levain-bakery": "Levain Bakery is a bakery stop on the Upper West Side. Check the operator’s locations for the branch you want.",
+    "lindustrie-pizzeria": "L’Industrie’s Williamsburg shop serves pizza by the slice, including its burrata pizza.",
+    "bronx-zoo": "The Bronx Zoo combines animal exhibits with a large wooded setting. Check the zoo’s program information for seasonal activities.",
+    "magnolia-bakery-bleecker": "Magnolia Bakery’s Bleecker Street shop is a Greenwich Village stop for baked sweets.",
+    "lucali": "Lucali serves pizza and calzones on Henry Street in Carroll Gardens. Its Brooklyn location posts its menu and waitlist information.",
+    "di-fara-pizza": "Di Fara’s Midwood pizzeria dates its first pizza there to 1965. Visit for a slice or a whole pie.",
+    "pugsley-pizza": "Pugsley Pizza serves pies with a choice of toppings on East 191st Street in the Bronx.",
+    "the-plaza-hotel": "The Plaza stands at the southeast corner of Central Park. Its Fifth Avenue setting puts the park and Midtown nearby.",
+    "the-peninsula-new-york": "The Peninsula’s Midtown address is on Fifth Avenue, near the shopping corridor and Central Park.",
+    "archer-hotel-new-york": "Archer Hotel is a Midtown base near Bryant Park and the Empire State Building.",
+    "twa-hotel": "The TWA Hotel occupies the landmark TWA Flight Center at JFK Airport, an option for stays at the airport.",
+    "moma-ps1": "MoMA PS1 brings contemporary art into a former public school in Long Island City.",
+    "van-cortlandt-house": "The 1748 Van Cortlandt House stands inside Van Cortlandt Park. Its rooms introduce the people who lived and worked on the property.",
+    "staten-island-memorial": "The waterfront memorial on the St. George Esplanade commemorates Staten Islanders lost in the September 11 attacks.",
+    "third-county-courthouse": "The 1837 courthouse once housed county business. It now serves as the Historic Richmond Town visitor center.",
+    "voorlezers-house": "The surviving house at Historic Richmond Town dates to about 1769; the site interprets it as a 1695 Dutch school and meeting house.",
+    "times-square": "Broadway marquees frame the pedestrian plazas of Times Square. The Theater District begins around the surrounding streets.",
+    "central-park": "The park’s paths connect lawns, lakes and bridges. Choose a section rather than trying to cross the whole park in one visit.",
+    "statue-of-liberty": "The Statue of Liberty stands on Liberty Island. The official ferry operator handles reservations for island visits.",
+    "brooklyn-bridge": "The pedestrian path crosses the East River between Manhattan and Brooklyn, with views of the harbor and waterfront.",
+    "empire-state-building": "The Art Deco tower’s visitor experience includes a museum and observation decks. Entry is ticketed.",
+    "ellis-island": "The immigration museum on Ellis Island explores the history of the island, reached by ferry from the mainland.",
+    "high-line": "The High Line follows a former elevated freight railway through Manhattan’s West Side, with planted paths above street level.",
+    "federal-hall": "Federal Hall on Wall Street marks the site of George Washington’s first presidential inauguration.",
+    "tenement-museum": "Guided tours of the Lower East Side’s preserved tenement buildings explore immigrant and working class life.",
+    "central-park-obelisk": "The Egyptian Obelisk stands in Central Park between the Great Lawn and the Metropolitan Museum of Art.",
+    "guggenheim-museum": "Frank Lloyd Wright’s spiral building houses the Guggenheim’s modern art museum on Fifth Avenue.",
+    "washington-square-park": "The arch and fountain anchor Washington Square Park, a neighborhood gathering place in Greenwich Village.",
+    "little-island": "Little Island is a public park over the Hudson River, with planted paths and spaces for performances.",
+    "chelsea-market": "Chelsea Market brings food counters and shops into the former Nabisco factory.",
+    "whitney-museum": "The Whitney’s galleries focus on American art. The museum sits beside the High Line in the Meatpacking District.",
+    "williamsburg-bedford": "Bedford Avenue’s Williamsburg shops include vintage clothing, records and independent boutiques.",
+    "domino-park": "The five-acre East River park follows the Williamsburg waterfront on the former Domino Sugar refinery site.",
+    "soldiers-sailors-arch": "The memorial arch at Grand Army Plaza stands by the northern entrance to Prospect Park.",
+    "new-york-aquarium": "The aquarium brings marine exhibits to the Coney Island boardwalk. Its site lists current animal programs.",
+    "luna-park": "Coney Island’s Luna Park is an amusement park beside the boardwalk. Rides have their own operating dates and charges.",
+    "flushing-town-hall": "Flushing Town Hall is a cultural venue on Northern Boulevard. Its program calendar lists current performances and events.",
+    "new-world-mall": "New World Mall’s food court brings a range of vendor counters together in downtown Flushing.",
+    "gantry-plaza-state-park": "The restored gantries on the Long Island City waterfront once moved cargo between railcar floats and barges.",
+    "museum-moving-image": "The Museum of the Moving Image explores film, television and digital media through exhibits and screenings.",
+    "bronx-museum-of-arts": "The Bronx Museum presents contemporary art with a focus on artists and communities in the borough.",
+    "joyce-kilmer-park": "Joyce Kilmer Park runs along the Grand Concourse near the Bronx County Courthouse.",
+    "city-island-bridge": "The bridge crosses Eastchester Bay between City Island and the Bronx mainland.",
+    "wave-hill": "Wave Hill combines gardens and cultural programs above the Hudson River, looking toward the Palisades.",
+    "van-cortlandt-park": "Woodland trails and fields share this Bronx park with the historic Van Cortlandt House.",
+    "snug-harbor": "The former sailors’ home at Snug Harbor is now a campus of gardens, galleries and performance spaces.",
+    "greenbelt-nature-center": "The Greenbelt Nature Center is a base for nature education on Rockland Avenue. Check the center’s visitor information for indoor access.",
+    "hotel-chelsea": "Hotel Chelsea is on West 23rd Street in Chelsea. The hotel’s site lists rooms and booking options.",
     "city-island-nautical-museum": "A former school building houses the City Island Nautical Museum and its account of the island’s maritime history.",
     "national-lighthouse-museum": "The National Lighthouse Museum occupies grounds of the former U.S. Lighthouse Service depot on Staten Island’s North Shore.",
     "new-york-botanical-garden": "The Enid A. Haupt Conservatory brings plants from different habitats together in its glasshouse galleries.",
-    "high-rock-park": "On Nevada Avenue, High Rock Park is home to the Greenbelt’s environmental education department."
+    "high-rock-park": "On Nevada Avenue, High Rock Park is home to the Greenbelt’s environmental education department, with wooded trails on Staten Island."
 };
 for (const place of window.NYC_PLACES) {
     if (visitorIntroductions[place.id]) place.description = visitorIntroductions[place.id];
@@ -1197,3 +1255,98 @@ window.NYC_PLACES.find(place => place.id === "union-square-greenmarket").website
 window.NYC_PLACES.find(place => place.id === "the-pierre").research.find(
     reference => reference.claim === "The Pierre dates its New York opening to 1930."
 ).url = "https://www.thepierreny.com/through-the-years";
+
+// Practical links are selected for the specific venue, not inferred from its category.
+// The review date applies to the linked statement only.
+const visitorGuidance = {
+    "metropolitan-museum": ["Admission varies by residency and ticket type. See the Met’s current terms.", "https://www.metmuseum.org/plan-your-visit", "Admission and tickets", "The Met publishes different admission terms for eligible residents and students.", "The Metropolitan Museum of Art"],
+    "queens-museum": ["The museum invites visitors to reserve a timed entry ticket. See its pay-what-you-wish terms.", "https://queensmuseum.org/visit/", "Visit and tickets", "The museum offers timed entry and describes pay-what-you-wish admission.", "Queens Museum"],
+    "new-york-transit-museum": ["Timed tickets are available in advance; the museum lists limited walk-up tickets.", "https://www.nytransitmuseum.org/know-before-you-visit/", "Tickets and visit information", "The museum lists advance tickets and a limited number of walk-up tickets.", "New York Transit Museum"],
+    "bronx-museum-of-arts": ["The museum lists free exhibition admission. Check its visitor guide for closures.", "https://bronxmuseum.org/visit/", "Visitor guide", "The Bronx Museum lists free admission to its exhibitions.", "The Bronx Museum"],
+    "new-york-botanical-garden": ["Ticket types cover different parts of the Garden. See the Garden’s admission page.", "https://www.nybg.org/visit/admission/", "Tickets and hours", "The Garden describes ticket options and what they include.", "New York Botanical Garden"],
+    "joes-pizza": ["The Carmine Street menu lists slices and pies.", "https://www.joespizzanyc.com/menus", "Carmine Street menu", "Joe’s Pizza publishes a Carmine Street menu.", "Joe’s Pizza"],
+    "lucali": ["The Brooklyn location lists a first come, first served waitlist and no reservations.", "https://www.lucali.com/location/lucali-brooklyn/", "Brooklyn menu and waitlist", "Lucali’s Brooklyn page states that it uses a waitlist and takes no reservations.", "Lucali"],
+    "central-park": ["Use the Conservancy’s map to choose an entrance near the part of the park you want to visit.", "https://www.centralparknyc.org/downloadable-maps", "Park maps", "The Conservancy provides a downloadable official Central Park map.", "Central Park Conservancy"],
+    "brooklyn-bridge-park": ["The park’s accessibility page describes entrances, paths and facilities.", "https://brooklynbridgepark.org/about/accessibility/", "Park access information", "The park publishes access information for its entrances and pathways.", "Brooklyn Bridge Park"],
+    "hotel-chelsea": ["The hotel’s booking page lets you check rooms for your dates.", "https://hotelchelsea.com/book-now", "Check hotel rooms", "Hotel Chelsea provides a booking form for dates and rooms.", "Hotel Chelsea"],
+    "union-square-greenmarket": ["GrowNYC lists this market as year round; check its calendar for changes.", "https://grownyc.org/locations/union-square-greenmarket/", "Market calendar", "GrowNYC lists Union Square Greenmarket as year round.", "GrowNYC"],
+    "arthur-avenue-market": ["This is an indoor retail market. Check the city’s listing for visitor information.", "https://edc.nyc/arthur-avenue-market", "Market information", "NYCEDC describes the Arthur Avenue Market and its vendors.", "NYC Economic Development Corporation"],
+    "queens-night-market": ["The organizer describes a seasonal outdoor market. Check for this year’s dates.", "https://queensnightmarket.com/faq", "Organizer FAQ", "The organizer describes the market’s seasonal operation.", "Queens Night Market"]
+};
+for (const place of window.NYC_PLACES) {
+    const guidance = visitorGuidance[place.id];
+    if (!guidance) continue;
+    const [note, url, label, claim, publisher] = guidance;
+    place.visitorGuidance = {note, url, label};
+    place.research = [...(place.research || []).filter(r => r.claim !== claim),
+        {claim, publisher, url, reviewedAt:"2026-12-27", category:"visitor information",
+         changeRate:"changes", uncertainty:"Check the linked page for current terms before visiting.",
+         reviewMethod:"Official page or indexed official excerpt"}];
+}
+// Return distinct links for use on directory, map and source pages.
+window.NYC_VISITOR_LINKS = place => {
+    const links = [
+        [place.visitorGuidance?.url, place.visitorGuidance?.label],
+        [place.accessUrl, "Visitor access"], [place.ticketsUrl, "Tickets and admission"],
+        [place.menuUrl, "Menu"], [place.bookingUrl, "Booking"]
+    ];
+    const seen = new Set([place.website]);
+    return links.filter(([url, label]) => {
+        if (!url || !label || seen.has(url)) return false;
+        seen.add(url);
+        return true;
+    });
+};
+
+// Guide filters use editorial labels rather than guessing from description text.
+const foodGuideLabels = [
+    ["Pizza", "Quick bite", ["joes-pizza","lindustrie-pizzeria","di-fara-pizza","pugsley-pizza","deninos-staten-island","prince-street-pizza"]],
+    ["Pizza", "Sit-down meal", ["lucali","robertas-bushwick"]],
+    ["Bakery", "Sweets & coffee", ["levain-bakery","magnolia-bakery-bleecker","ralphs-famous-ices"]],
+    ["Deli", "Quick bite", ["katzs-delicatessen","barney-greengrass"]],
+    ["Deli", "Sit-down meal", ["russ-and-daughters-cafe"]],
+    ["Chinese", "Sit-down meal", ["nan-xiang-flushing"]],
+    ["Chinese", "Quick bite", ["xian-famous-foods"]],
+    ["Thai", "Sit-down meal", ["sripraphai-woodside"]],
+    ["Indian", "Sit-down meal", ["jackson-diner"]],
+    ["Middle Eastern", "Quick bite", ["mamouns-falafel","halal-guys-53rd"]],
+    ["Middle Eastern", "Sit-down meal", ["cafe-mogador-williamsburg"]],
+    ["Italian", "Sit-down meal", ["lilia","enoteca-maria"]],
+    ["Mexican", "Quick bite", ["los-tacos-no-1"]],
+    ["Mexican", "Sit-down meal", ["casa-enrique"]],
+    ["French", "Sit-down meal", ["balthazar"]],
+    ["Greek", "Sit-down meal", ["ovelias"]],
+    ["Seafood", "Sit-down meal", ["city-island-lobster-house"]],
+    ["American", "Sit-down meal", ["gramercy-tavern","keens-steakhouse","juniors-brooklyn","red-rooster-harlem","sardis-restaurant","peter-luger-steak-house","toms-restaurant-prospect-heights","the-modern-restaurant"]],
+    ["Markets", "Not specified", ["eataly-flatiron","dekalb-market-hall","queens-night-market","new-world-mall","arthur-avenue-eats"]]
+];
+for (const [cuisine, menuStyle, ids] of foodGuideLabels) {
+    for (const id of ids) {
+        const place = window.NYC_PLACES.find(p => p.id === id && p.type === "eat");
+        if (place) Object.assign(place, {cuisine, menuStyle});
+    }
+}
+const checkedMenuLinks = {
+    "the-modern-restaurant": "https://www.themodernnyc.com/menu/dinner/",
+    "gramercy-tavern": "https://www.gramercytavern.com/tavern-menu/",
+    "balthazar": "https://balthazarny.com/menus/brunch-menu/",
+    "keens-steakhouse": "https://keens.com/pub/",
+    "peter-luger-steak-house": "https://peterluger.com/pages/menus",
+    "jackson-diner": "https://www.jacksondiner.com/restaurant-menu.html",
+    "mamouns-falafel": "https://www.mamouns.com/menu/",
+    "lilia": "https://www.lilianewyork.com/menu/"
+};
+for (const place of window.NYC_PLACES) {
+    if (checkedMenuLinks[place.id]) place.menuUrl = checkedMenuLinks[place.id];
+}
+const hotelRoomLinks = {
+    "hotel-chelsea": "https://hotelchelsea.com/book-now",
+    "the-beekman": "https://www.thebeekman.com/rooms/",
+    "hilton-garden-inn-staten-island": "https://www.hilton.com/en/hotels/ewrsigi-hilton-garden-inn-new-york-staten-island/",
+    "hyatt-place-flushing": "https://www.hyatt.com/hyatt-place/en-US/nyczf-hyatt-place-flushing-laguardia-airport/rooms",
+    "new-york-marriott-marquis": "https://www.marriott.com/en-us/hotels/nycmq-new-york-marriott-marquis/rooms/",
+    "ace-hotel-brooklyn": "https://acehotel.com/brooklyn/rooms/"
+};
+for (const place of window.NYC_PLACES) {
+    if (hotelRoomLinks[place.id]) place.bookingUrl = hotelRoomLinks[place.id];
+}

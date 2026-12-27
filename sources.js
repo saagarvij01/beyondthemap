@@ -71,11 +71,7 @@ const sourceEntries = [...window.NYC_PLACES]
         const venueLabel = place.websiteLabel || (place.status === "closed" ? "Venue history" : place.website.includes("openstreetmap.org/search") ? "Area map reference" : "Venue or operator source");
         links.append(sourceLink(place.website, venueLabel));
         sourceUrls.add(place.website);
-        for (const [url, label] of [
-            [place.accessUrl, "Visitor access information"],
-            [place.ticketsUrl, "Tickets and admission"],
-            [place.menuUrl, "Menu and ordering"]
-        ]) {
+        for (const [url, label] of window.NYC_VISITOR_LINKS(place)) {
             if (!url || sourceUrls.has(url)) continue;
             links.append(sourceLink(url, label));
             sourceUrls.add(url);
@@ -121,7 +117,8 @@ const sourceEntries = [...window.NYC_PLACES]
             for (const reference of place.research) {
                 const claim = document.createElement("li");
                 claim.append(reference.claim + " ", sourceLink(reference.url, reference.publisher));
-                if (reference.reviewedAt) claim.append(` · Claim checked ${reference.reviewedAt}`);
+                claim.append(reference.reviewedAt ? ` · Claim checked ${reference.reviewedAt}` : " · Review date not recorded");
+                if (reference.reviewMethod) claim.append(" · " + reference.reviewMethod);
                 if (reference.category || reference.changeRate || reference.uncertainty) {
                     const note = document.createElement("small");
                     note.className = "source-review-note";

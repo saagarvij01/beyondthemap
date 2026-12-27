@@ -41,7 +41,7 @@ function renderSaved() {
             } else {
                 const text = document.createElement('span'); text.textContent = `${p.name} · Hotel, not a day stop`; item.append(text);
             }
-            const map = document.createElement('a'); map.href = `map.html?place=${encodeURIComponent(p.id)}`; map.textContent = 'View on map';
+            const map = document.createElement('a'); map.href = `map.html?place=${encodeURIComponent(p.id)}&return=saved.html`; map.textContent = 'View on map';
             item.append(map, BTMSaved.button(p, savedFeedback)); list.append(item);
         }
         section.append(list); savedList.append(section);

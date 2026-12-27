@@ -100,6 +100,38 @@ check(new Set(walks.map(w => w.id)).size === walks.length, "Duplicate outing IDs
 const searchContext = vm.createContext({window:{}});
 vm.runInContext(read('search-core.js'), searchContext);
 const search = searchContext.window.BTMSearch;
+for (const [term, id] of [
+    ["MoMA","moma"], ["AMNH","natural-history-museum"], ["NYBG","new-york-botanical-garden"],
+    ["Statue of Libery","statue-of-liberty"], ["Queens Musem","queens-museum"]
+]) {
+    const results = search.findPlaces(term, places);
+    check(results[0]?.id === id, "Places search ranking failed: " + term + " → " + results[0]?.id);
+    const global = search.find(term, places.map(search.placeRecord));
+    check(global[0]?.place?.id === results[0]?.id, "Search and Places disagree: " + term);
+}
+check(search.findPlaces("LIC", places).some(p => p.neighborhood === "Long Island City"), "LIC expansion failed");
+check(search.findPlaces("DUMBO", places).some(p => /dumbo/i.test(p.neighborhood)), "DUMBO search failed");
+const freeDirectory = search.findPlaces("free museums", places);
+const freeSearch = search.find("free museums", places.map(search.placeRecord));
+check(freeDirectory.length > 0 && freeDirectory.map(p => p.id).join() === freeSearch.map(r => r.place.id).join(),
+    "Free museum search and Places disagree");
+const artPlaces = places.filter(p => p.status !== "closed" && search.matchesInterest(p, "art-culture"));
+for (const id of ["metropolitan-museum","moma","queens-museum","high-line"]) {
+    check(artPlaces.some(p => p.id === id), "Missing art and culture result: " + id);
+}
+for (const id of ["the-beekman","hotel-chelsea","high-rock-park","joes-pizza"]) {
+    check(!artPlaces.some(p => p.id === id), "Unrelated art and culture result: " + id);
+}
+check(read("index.html").includes("places.html?interest=art-culture"), "Homepage art filter missing");
+check(places.every(p => p.status === "closed" || p.description?.length >= 65), "Short visitor description");
+check(places.every(p => !(p.research || []).some(r => r.claim === p.description)), "Research claim copied as visitor description");
+for (const p of places) {
+    if (p.visitorGuidance) {
+        check(/^https:\/\//.test(p.visitorGuidance.url) &&
+            p.research.some(r => r.url === p.visitorGuidance.url && r.reviewMethod),
+            "Visitor guidance lacks claim evidence: " + p.id);
+    }
+}
 check(search.score('MoMA', 'Museum of Modern Art') > 0, 'Search abbreviation failed');
 check(search.score('Statue of Libery', 'Statue of Liberty') > 0, 'Search spelling correction failed');
 check(search.score('Queens Museum', 'Queens Museum') > search.score('Queens Museum', 'Other museum', 'Queens'), 'Exact search ranking failed');
