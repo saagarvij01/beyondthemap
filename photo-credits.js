@@ -829,6 +829,7 @@ Object.assign(window.NYC_PHOTO_CREDITS, {
 });
 
 Object.assign(window.NYC_PHOTO_CREDITS, {
+  "high-rock-park": {credit:"Suzanne Szasz / U.S. EPA, National Archives", license:"Public domain", licenseUrl:"https://commons.wikimedia.org/wiki/Commons:Public_domain", changes:"Resized for web"},
   "weeksville-heritage-center": {credit:"Epicgenius", license:"CC BY-SA 4.0", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/", changes:"Resized for web"},
   "alice-austen-house": {credit:"Elisa.rolle", license:"CC BY-SA 4.0", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/", changes:"Resized for web"},
   "noguchi-museum": {credit:"Wmpearl", license:"Public domain", licenseUrl:"https://commons.wikimedia.org/wiki/Commons:Public_domain", changes:"Resized for web"},

@@ -609,21 +609,22 @@ window.NYC_PLACES.push(...[
   },
   {
     "id": "greenbelt-trail-bridge",
-    "name": "Greenbelt trail bridge",
+    "name": "Greenbelt Nature Center Trail",
     "borough": "Staten Island",
     "neighborhood": "Greenbelt",
     "type": "visit",
     "category": "parks",
-    "lat": 40.579708,
-    "lng": -74.128158,
-    "description": "A trail viewpoint in the Greenbelt; use the official trail map to locate the marked path.",
+    "lat": 40.588384,
+    "lng": -74.139132,
+    "description": "The Nature Center Trail begins at Mitchell Crossing, a wooden footbridge on the east side of the center grounds. The map pin marks the center, not the bridge.",
     "interests": [
       "outdoors",
       "views"
     ],
     "costLevel": 1,
-    "website": "https://sigreenbelt.org/",
-    "address": "Staten Island Greenbelt, Staten Island, NY"
+    "website": "https://sigreenbelt.org/landmarks/hiking-trails/",
+    "address": "Map reference: Greenbelt Nature Center, 700 Rockland Avenue, Staten Island, NY",
+    "research": [{"claim":"The Nature Center Trail begins at Mitchell Crossing, a wooden footbridge on the east side of the center grounds. The map pin marks the center, not the bridge.","publisher":"Greenbelt Conservancy","url":"https://sigreenbelt.org/landmarks/hiking-trails/","reviewedAt":"2026-12-26","category":"geography","changeRate":"changes","uncertainty":"The official page does not give bridge coordinates. Check the current trail map and conditions."}]
   },
   {
     "id": "greenbelt-nature-center",
@@ -719,9 +720,9 @@ const placeClaimChecks = {
         "reviewedAt": "2026-12-26"
     },
     "fort-wadsworth": {
-        "claim": "Fort Wadsworth’s Battery Weed was rebuilt in the nineteenth century as part of the defenses of the Narrows.",
+        "claim": "The structure now called Battery Weed was once known as Fort Richmond, below Fort Tompkins on the Narrows.",
         "publisher": "National Park Service",
-        "url": "https://home.nps.gov/gate/learn/historyculture/ftwad.htm",
+        "url": "https://www.nps.gov/places/fort-wadsworth-overlook.htm",
         "reviewedAt": "2026-12-26"
     },
     "crotona-park": {
@@ -827,9 +828,9 @@ const placeClaimChecks = {
         "reviewedAt": "2026-12-26"
     },
     "new-york-botanical-garden": {
-        "claim": "The garden’s Bronx grounds include the Enid A. Haupt Conservatory and the Thain Family Forest.",
+        "claim": "The Enid A. Haupt Conservatory is a glasshouse with galleries of plants from different habitats.",
         "publisher": "New York Botanical Garden",
-        "url": "https://www.nybg.org/",
+        "url": "https://www.nybg.org/garden/conservatory/",
         "reviewedAt": "2026-12-26"
     },
     "staten-island-ferry": {
@@ -972,7 +973,7 @@ window.NYC_PLACES.push(
         visitTip:"Center admission is free. Check separate tour arrangements and current hours with Weeksville.",
         description:"The Hunterfly Road Houses tell the story of Weeksville, a free Black community founded in 1838.",
         research:[{claim:"Weeksville was founded in 1838 as a free Black community; the Hunterfly Road Houses preserve part of its history.",
-            publisher:"Weeksville Heritage Center", url:"https://www.weeksvillesociety.org/fall-events-updates-at-weeksville-heritage-center/", reviewedAt:"2026-12-26"},
+            publisher:"Weeksville Heritage Center", url:"https://www.weeksvillesociety.org/about-us/join-us/the-oral-history-digital-archives-intern/", reviewedAt:"2026-12-26"},
             {claim:"The center lists general admission as free and provides separate information about tours.",
             publisher:"Weeksville Heritage Center", url:"https://www.weeksvillesociety.org/visit/", reviewedAt:"2026-12-26"}]
     },
@@ -1021,7 +1022,7 @@ const reviewedPlaceClaims = [
     {"id": "rockefeller-center", "claim": "Workers raised a Christmas tree at the center in 1931, beginning a lasting tradition.", "publisher": "Rockefeller Center", "url": "https://www.rockefellercenter.com/christmas-tree/", "category": "history", "changeRate": "stable", "uncertainty": "This claim does not establish current hours, admission or access; check the venue before visiting."},
     {"id": "brooklyn-museum", "claim": "The Brooklyn Institute of Arts & Sciences opened the first section of the Central Museum in 1897.", "publisher": "Brooklyn Museum", "url": "https://archives.brooklynmuseum.org/repositories/2/resources/33", "category": "history", "changeRate": "stable", "uncertainty": "This claim does not establish current hours, admission or access; check the venue before visiting."},
     {"id": "flushing-meadows", "claim": "The park’s land was once used as an ash dump before the World’s Fairs.", "publisher": "NYC Parks", "url": "https://nycgovparks.org/parks/flushing-meadows-corona-park/history", "category": "history", "changeRate": "stable", "uncertainty": "This claim does not establish current hours, admission or access; check the venue before visiting."},
-    {"id": "queens-botanical-garden", "claim": "The garden grew from the Gardens on Parade exhibit at the 1939–40 World’s Fair.", "publisher": "Queens Botanical Garden", "url": "https://queensbotanical.org/wp-content/uploads/2015/11/QBG-VisitorGuideWeb.pdf", "category": "history", "changeRate": "stable", "uncertainty": "This claim does not establish current hours, admission or access; check the venue before visiting."},
+    {"id": "queens-botanical-garden", "claim": "The garden grew from the Gardens on Parade exhibit at the 1939–40 World’s Fair.", "publisher": "Queens Botanical Garden", "url": "https://queensbotanical.org/about/", "category": "history", "changeRate": "stable", "uncertainty": "This claim does not establish current hours, admission or access; check the venue before visiting."},
     {"id": "tenement-museum", "claim": "The five-story building at 97 Orchard Street housed an estimated 7,000 people from over 20 nations between 1863 and 1935.", "publisher": "Tenement Museum", "url": "https://www.tenement.org/explore/97-orchard-street/", "category": "history", "changeRate": "stable", "uncertainty": "This claim does not establish current hours, admission or access; check the venue before visiting."},
     {"id": "katzs-delicatessen", "claim": "Katz’s lists its deli at 205 East Houston Street, at Ludlow Street, and dates it to 1888.", "publisher": "Katz's Delicatessen", "url": "https://katzsdelicatessen.com/", "category": "location", "changeRate": "changes", "uncertainty": "Check the operator’s current visitor information before traveling."},
     {"id": "joes-pizza", "claim": "Joe’s Pizza dates its Greenwich Village business to 1975.", "publisher": "Joe's Pizza / Carmine Street", "url": "https://www.joespizzanyc.com/", "category": "history", "changeRate": "stable", "uncertainty": "This claim does not establish current hours, admission or access; check the venue before visiting."},
@@ -1126,7 +1127,7 @@ const reviewedPlaceClaims = [
     {"id": "new-york-marriott-marquis", "claim": "Marriott lists the Marquis at 1535 Broadway.", "publisher": "Marriott", "url": "https://www.marriott.com/en-us/hotels/nycmq-new-york-marriott-marquis/overview/", "category": "location", "changeRate": "changes", "uncertainty": "Check the operator’s current visitor information before traveling."},
     {"id": "the-peninsula-new-york", "claim": "The Peninsula lists its New York hotel at 700 Fifth Avenue at 55th Street.", "publisher": "The Peninsula Hotels", "url": "https://www.peninsula.com/en/new-york/5-star-luxury-hotel-midtown-nyc", "category": "location", "changeRate": "changes", "uncertainty": "Check the operator’s current visitor information before traveling."},
     {"id": "bowery-hotel", "claim": "The Bowery Hotel lists its address as 335 Bowery.", "publisher": "The Bowery Hotel", "url": "https://theboweryhotel.com/contact/", "category": "location", "changeRate": "changes", "uncertainty": "Check the operator’s current visitor information before traveling."},
-    {"id": "hotel-chelsea", "claim": "Hotel Chelsea dates its building to 1883–85 and lists its address as 222 West 23rd Street.", "publisher": "Hotel Chelsea", "url": "https://hotelchelsea.com/", "category": "architecture", "changeRate": "stable", "uncertainty": "This claim does not establish current hours, admission or access; check the venue before visiting."},
+    {"id": "hotel-chelsea", "claim": "Hotel Chelsea lists its address as 222 West 23rd Street.", "publisher": "Hotel Chelsea", "url": "https://hotelchelsea.com/contact", "category": "architecture", "changeRate": "stable", "uncertainty": "This claim does not establish current hours, admission or access; check the venue before visiting."},
     {"id": "virgin-hotels-new-york-city", "claim": "Virgin Hotels lists its New York property at 1227 Broadway.", "publisher": "Virgin Hotels", "url": "https://virginhotels.com/new-york/find-us/", "category": "location", "changeRate": "changes", "uncertainty": "Check the operator’s current visitor information before traveling."},
     {"id": "conrad-new-york-downtown", "claim": "Hilton lists Conrad New York Downtown at 102 North End Avenue.", "publisher": "Hilton", "url": "https://www.hilton.com/en/hotels/nyccici-conrad-new-york-downtown/", "category": "location", "changeRate": "changes", "uncertainty": "Check the operator’s current visitor information before traveling."},
     {"id": "1-hotel-central-park", "claim": "1 Hotel Central Park identifies its property as being near Central Park South.", "publisher": "1 Hotels", "url": "https://www.1hotels.com/central-park", "category": "location", "changeRate": "changes", "uncertainty": "Check the operator’s current visitor information before traveling."},
@@ -1165,6 +1166,16 @@ for (const review of reviewedPlaceClaims) {
     // Keep the previous description's search vocabulary when editing display copy.
     place.searchTerms = place.description;
     place.description = reference.claim;
+}
+// Display copy keeps the cited facts while giving visitors a clearer point of entry.
+const visitorIntroductions = {
+    "city-island-nautical-museum": "A former school building houses the City Island Nautical Museum and its account of the island’s maritime history.",
+    "national-lighthouse-museum": "The National Lighthouse Museum occupies grounds of the former U.S. Lighthouse Service depot on Staten Island’s North Shore.",
+    "new-york-botanical-garden": "The Enid A. Haupt Conservatory brings plants from different habitats together in its glasshouse galleries.",
+    "high-rock-park": "On Nevada Avenue, High Rock Park is home to the Greenbelt’s environmental education department."
+};
+for (const place of window.NYC_PLACES) {
+    if (visitorIntroductions[place.id]) place.description = visitorIntroductions[place.id];
 }
 // Older claim checks retain their dates; their freshness was not assessed in this pass.
 for (const place of window.NYC_PLACES) {

@@ -216,17 +216,16 @@ const collectionRoutes = [
   },
   {
     id:"greenbelt-trails", title:"Staten Island Greenbelt trail day", borough:"Staten Island",
-    coverId:"greenbelt-trail-bridge", interests:["outdoors","views","family"], costBand:"free-space",
-    summary:"Explore wooded Greenbelt paths from High Rock Park toward the nature center, using the official trail map.",
+    coverId:"high-rock-park", interests:["outdoors","views","family"], costBand:"paid-possible",
+    summary:"Visit High Rock Park and the Greenbelt Nature Center as separate stops. Check travel between them and the current trail map before leaving.",
     start:"High Rock Park, 200 Nevada Avenue", finish:"Greenbelt Nature Center, 700 Rockland Avenue",
-    costNote:"The outdoor trail is public; travel to the start is extra. Check the nature center’s current hours if you plan to enter.",
+    costNote:"Travel is extra. Check the nature center’s opening information and any program fees before visiting.",
     access:"This is a wooded trail outing with uneven ground. Consult the official trail map and current closures; do not rely on street walking directions for trail access.",
     returnPlan:"Finish at the Greenbelt Nature Center. Arrange your return using current MTA directions; travel is extra. Check the trail map before setting out.",
-    sources:[["High Rock Park visitor information","https://sigreenbelt.org/landmarks/high-rock-park/"],["Greenbelt trail map","https://www.nycgovparks.org/sub_your_park/vt_the_greenbelt/images/trailmap_brochure.pdf"],["Greenbelt Conservancy","https://sigreenbelt.org/"],["MTA trip planning","https://www.mta.info/"]],
+    sources:[["High Rock Park visitor information","https://sigreenbelt.org/landmarks/high-rock-park/"],["Greenbelt trail map","https://www.nycgovparks.org/sub_your_park/vt_the_greenbelt/images/trailmap_brochure.pdf"],["Nature Center Trail description","https://sigreenbelt.org/landmarks/hiking-trails/"],["Greenbelt Nature Center","https://sigreenbelt.org/rentals/greenbelt-nature-center/"],["MTA trip planning","https://www.mta.info/"]],
     stops:[
       ["high-rock-park",20,35,0,0,"Trail","Start at High Rock Park and review the official trail map.","Enter at Nevada Avenue; check current trail conditions before walking."],
-      ["greenbelt-trail-bridge",15,25,25,45,"Trail","Use the official trail map to identify the marked path; the bridge is a trail viewpoint, not a street stop.","Follow a current marked Greenbelt trail only where open. Consult the official map rather than a street shortcut."],
-      ["greenbelt-nature-center",20,35,35,60,"Trail","Finish at the nature center; check opening information for indoor exhibits.","Use the official trail map to plan the remaining walk toward the nature center. Turn back if the marked route is closed."]
+      ["greenbelt-nature-center",20,35,35,60,"Transit","Finish at the nature center; check opening information for indoor exhibits.","Plan travel between the two sites with MTA. The Nature Center Trail starts at Mitchell Crossing on the east side of the grounds; check the official trail map."]
     ]
   }
 ];

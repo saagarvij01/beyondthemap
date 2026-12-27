@@ -1675,6 +1675,19 @@ Object.assign(window.NYC_VERIFIED_PLACE_IMAGES, {
 Object.assign(window.NYC_VERIFIED_PLACE_IMAGES["luna-park"], {representative:true, label:"Opening weekend, 2010"});
 Object.assign(window.NYC_VERIFIED_PLACE_IMAGES["third-county-courthouse"], {representative:true, label:"Historic postcard"});
 
+// EPA DOCUMERICA photograph; the date distinguishes it from a current trail view.
+window.NYC_VERIFIED_PLACE_IMAGES["high-rock-park"] = {
+    url:"images/places/high-rock-park-960.jpg",
+    small:"images/places/high-rock-park-480.jpg",
+    title:"Schoolchildren at the Garden for the Blind at High Rock Park in October 1973",
+    source:"https://commons.wikimedia.org/wiki/File:HIGH_ROCK_PARK,_IN_STATEN_ISLAND,_HAS_NATURE_TRAILS,_WILDLIFE_PRESERVES,_AND_A_GARDEN_FOR_THE_BLIND._SCHOOL_CHILDREN..._-_NARA_-_551761.jpg",
+    representative:true, label:"High Rock Park, October 1973",
+    fit:"contain", width:960, height:651, smallWidth:480
+};
+Object.assign(window.NYC_VERIFIED_PLACE_IMAGES["greenbelt-trail-bridge"], {
+    representative:true, label:"Greenbelt bridge, 2025; exact trail unconfirmed"
+});
+
 // Licensed photographs for the expanded outing collection.
 Object.assign(window.NYC_VERIFIED_PLACE_IMAGES, {
   "central-park-obelisk": {

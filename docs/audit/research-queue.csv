@@ -126,13 +126,13 @@ returnPlan: Finish in downtown Flushing near the Main Street transit area. Check
 returnTravel: extra; see return guidance below
 leg time 2: 15–20 min
 leg time 3: 5–10 min",Needs human verification
-Transportation,outing:greenbelt-trails,,1,estimated minutes: 115–200,Needs human verification
-Transportation,outing:greenbelt-trails,https://sigreenbelt.org/landmarks/high-rock-park/ | https://www.nycgovparks.org/sub_your_park/vt_the_greenbelt/images/trailmap_brochure.pdf | https://sigreenbelt.org/ | https://www.mta.info/,3,"durationScope: Includes the listed visits and travel between stops. Travel to the start and from the finish is extra; waits and conditions can change the estimate.
+Transportation,outing:greenbelt-trails,,1,estimated minutes: 75–130,Needs human verification
+Transportation,outing:greenbelt-trails,https://sigreenbelt.org/landmarks/high-rock-park/ | https://www.nycgovparks.org/sub_your_park/vt_the_greenbelt/images/trailmap_brochure.pdf | https://sigreenbelt.org/landmarks/hiking-trails/ | https://sigreenbelt.org/rentals/greenbelt-nature-center/ | https://www.mta.info/,6,"summary: Visit High Rock Park and the Greenbelt Nature Center as separate stops. Check travel between them and the current trail map before leaving.
+durationScope: Includes the listed visits and travel between stops. Travel to the start and from the finish is extra; waits and conditions can change the estimate.
 returnPlan: Finish at the Greenbelt Nature Center. Arrange your return using current MTA directions; travel is extra. Check the trail map before setting out.
-returnTravel: extra; see return guidance below",Needs human verification
-Transportation,outing:greenbelt-trails,https://www.nycgovparks.org/sub_your_park/vt_the_greenbelt/images/trailmap_brochure.pdf,3,"leg time 2: 25–45 min
-leg 3: Use the official trail map to plan the remaining walk toward the nature center. Turn back if the marked route is closed.
-leg time 3: 35–60 min",Needs human verification
+returnTravel: extra; see return guidance below
+leg 2: Plan travel between the two sites with MTA. The Nature Center Trail starts at Mitchell Crossing on the east side of the grounds; check the official trail map.
+leg time 2: 35–60 min",Needs human verification
 Transportation,outing:lic-art-waterfront,,1,estimated minutes: 115–180,Needs human verification
 Transportation,outing:lic-art-waterfront,https://www.moma.org/visit/?location=ps1 | https://parks.ny.gov/visit/state-parks/gantry-plaza-state-park,4,"durationScope: Includes the listed visits and travel between stops. Travel to the start and from the finish is extra; waits and conditions can change the estimate.
 returnTravel: extra; see return guidance below
@@ -278,7 +278,7 @@ Admission and reservations,place:pugsley-pizza,https://www.pugsleypizza.com/,1,b
 Admission and reservations,place:shop-orchard-street,https://6tocelebrate.org/site/orchard-street-between-delancey-street-and-canal-street/,1,research: The Historic Districts Council describes Orchard Street between Delancey and Canal streets as a historic commercial thoroughfare.,Needs human verification
 Admission and reservations,place:shop-orchard-street,https://www.openstreetmap.org/search?query=Orchard%20Street%20Manhattan%20New%20York,1,description: The Historic Districts Council describes Orchard Street between Delancey and Canal streets as a historic commercial thoroughfare.,Needs human verification
 Admission and reservations,place:staten-island-museum,https://www.statenislandmuseum.org/visit/,1,visitTip: Museum admission and opening days are separate from access to the Snug Harbor grounds. Check the museum's current visitor page.,Needs human verification
-Admission and reservations,place:weeksville-heritage-center,https://www.weeksvillesociety.org/fall-events-updates-at-weeksville-heritage-center/,1,research: Weeksville was founded in 1838 as a free Black community; the Hunterfly Road Houses preserve part of its history.,Needs human verification
+Admission and reservations,place:weeksville-heritage-center,https://www.weeksvillesociety.org/about-us/join-us/the-oral-history-digital-archives-intern/,1,research: Weeksville was founded in 1838 as a free Black community; the Hunterfly Road Houses preserve part of its history.,Needs human verification
 Admission and reservations,place:weeksville-heritage-center,https://www.weeksvillesociety.org/visit/,3,"description: The Hunterfly Road Houses tell the story of Weeksville, a free Black community founded in 1838.
 visitTip: Center admission is free. Check separate tour arrangements and current hours with Weeksville.
 research: The center lists general admission as free and provides separate information about tours.",Needs human verification
@@ -414,17 +414,17 @@ research: Gramercy Tavern distinguishes its dining room’s tasting menus from i
 Venue operations,place:greenbelt-nature-center,https://sigreenbelt.org/rentals/greenbelt-nature-center/,3,"description: The Greenbelt Nature Center is at 700 Rockland Avenue.
 address: 700 Rockland Avenue, Staten Island, NY
 research: The Greenbelt Nature Center is at 700 Rockland Avenue.",Needs human verification
-Venue operations,place:greenbelt-trail-bridge,https://sigreenbelt.org/,1,"address: Staten Island Greenbelt, Staten Island, NY",Needs human verification
+Venue operations,place:greenbelt-trail-bridge,https://sigreenbelt.org/landmarks/hiking-trails/,1,"address: Map reference: Greenbelt Nature Center, 700 Rockland Avenue, Staten Island, NY",Needs human verification
 Venue operations,place:greenwich-hotel,https://www.thegreenwichhotel.com/,2,"description: The Greenwich Hotel lists its address as 377 Greenwich Street.
 research: The Greenwich Hotel lists its address as 377 Greenwich Street.",Needs human verification
-Venue operations,place:high-rock-park,https://sigreenbelt.org/landmarks/high-rock-park/,3,"description: High Rock Park is at 200 Nevada Avenue and houses the Greenbelt’s environmental education department.
+Venue operations,place:high-rock-park,https://sigreenbelt.org/landmarks/high-rock-park/,3,"description: On Nevada Avenue, High Rock Park is home to the Greenbelt’s environmental education department.
 address: 200 Nevada Avenue, Staten Island, NY
 research: High Rock Park is at 200 Nevada Avenue and houses the Greenbelt’s environmental education department.",Needs human verification
 Venue operations,place:hilton-garden-inn-staten-island,https://www.hilton.com/en/hotels/ewrsigi-hilton-garden-inn-new-york-staten-island/,2,"description: Hilton lists its Staten Island Garden Inn at 1100 South Avenue.
 address: 1100 South Avenue, Staten Island, NY 10314",Needs human verification
 Venue operations,place:hilton-garden-inn-staten-island,https://www.hilton.com/en/hotels/nycsigi-hilton-garden-inn-staten-island/,1,research: Hilton lists its Staten Island Garden Inn at 1100 South Avenue.,Needs human verification
-Venue operations,place:hotel-chelsea,https://hotelchelsea.com/,2,"description: Hotel Chelsea dates its building to 1883–85 and lists its address as 222 West 23rd Street.
-research: Hotel Chelsea dates its building to 1883–85 and lists its address as 222 West 23rd Street.",Needs human verification
+Venue operations,place:hotel-chelsea,https://hotelchelsea.com/,1,description: Hotel Chelsea lists its address as 222 West 23rd Street.,Needs human verification
+Venue operations,place:hotel-chelsea,https://hotelchelsea.com/contact,1,research: Hotel Chelsea lists its address as 222 West 23rd Street.,Needs human verification
 Venue operations,place:hoxton-williamsburg,https://thehoxton.com/williamsburg/contact/,3,"description: The Hoxton lists its Williamsburg address at 97 Wythe Avenue.
 address: 97 Wythe Avenue, Brooklyn, NY 11249
 research: The Hoxton lists its Williamsburg address at 97 Wythe Avenue.",Needs human verification
@@ -456,7 +456,7 @@ Venue operations,place:museum-of-city-of-new-york,https://www.mcny.org/,1,descri
 Venue operations,place:museum-of-city-of-new-york,https://www.mcny.org/visit,1,research: The Museum of the City of New York lists its entrance on Fifth Avenue at 103rd Street.,Needs human verification
 Venue operations,place:nan-xiang-flushing,https://nanxiangxiaolongbao.com/locations/,1,"address: 39-16 Prince Street #104, Flushing, NY 11354",Needs human verification
 Venue operations,place:national-lighthouse-museum,https://lighthousemuseum.org/about/,1,research: The museum occupies grounds of the former U.S. Lighthouse Service depot on Staten Island’s North Shore.,Needs human verification
-Venue operations,place:national-lighthouse-museum,https://lighthousemuseum.org/plan-your-visit/,2,"description: On Staten Island’s North Shore, the museum occupies grounds once used by the U.S. Lighthouse Service.
+Venue operations,place:national-lighthouse-museum,https://lighthousemuseum.org/plan-your-visit/,2,"description: The National Lighthouse Museum occupies grounds of the former U.S. Lighthouse Service depot on Staten Island’s North Shore.
 address: 200 The Promenade at Lighthouse Point, Staten Island, NY",Needs human verification
 Venue operations,place:natural-history-museum,https://www.amnh.org/,1,description: The completed Rose Center for Earth and Space opened to the public in 2000.,Needs human verification
 Venue operations,place:natural-history-museum,https://www.amnh.org/about/historical-timeline,1,research: The completed Rose Center for Earth and Space opened to the public in 2000.,Needs human verification
@@ -558,10 +558,9 @@ leg 3: Return west along the boardwalk toward Luna Park and Surf Avenue.",Needs 
 Venue operations,outing:flushing-culture-food,https://www.flushingtownhall.org/visitorinfo | https://www.newworldmallnyc.com/food-court | https://nanxiangxiaolongbao.com/locations/,3,"leg 1: Start at the Northern Boulevard entrance.
 leg 2: Walk south toward Roosevelt Avenue and enter New World Mall.
 leg 3: Walk toward Prince Street and confirm the branch address before visiting.",Needs human verification
-Venue operations,outing:greenbelt-trails,https://sigreenbelt.org/landmarks/high-rock-park/ | https://www.nycgovparks.org/sub_your_park/vt_the_greenbelt/images/trailmap_brochure.pdf | https://sigreenbelt.org/ | https://www.mta.info/,2,"start: High Rock Park, 200 Nevada Avenue
-stop 3: Finish at the nature center; check opening information for indoor exhibits.",Needs human verification
-Venue operations,outing:greenbelt-trails,https://www.nycgovparks.org/sub_your_park/vt_the_greenbelt/images/trailmap_brochure.pdf,2,"leg 1: Enter at Nevada Avenue; check current trail conditions before walking.
-leg 2: Follow a current marked Greenbelt trail only where open. Consult the official map rather than a street shortcut.",Needs human verification
+Venue operations,outing:greenbelt-trails,https://sigreenbelt.org/landmarks/high-rock-park/ | https://www.nycgovparks.org/sub_your_park/vt_the_greenbelt/images/trailmap_brochure.pdf | https://sigreenbelt.org/landmarks/hiking-trails/ | https://sigreenbelt.org/rentals/greenbelt-nature-center/ | https://www.mta.info/,2,"start: High Rock Park, 200 Nevada Avenue
+stop 2: Finish at the nature center; check opening information for indoor exhibits.",Needs human verification
+Venue operations,outing:greenbelt-trails,https://www.nycgovparks.org/sub_your_park/vt_the_greenbelt/images/trailmap_brochure.pdf,1,leg 1: Enter at Nevada Avenue; check current trail conditions before walking.,Needs human verification
 Venue operations,outing:lic-art-waterfront,https://www.moma.org/visit/?location=ps1 | https://parks.ny.gov/visit/state-parks/gantry-plaza-state-park,5,"start: MoMA PS1, 22-25 Jackson Avenue
 leg 1: Enter from Jackson Avenue.
 stop 2: Explore the storefronts along Vernon Boulevard around 50th Avenue.
@@ -647,7 +646,7 @@ research: The museum dates its work with children to 1899.",Needs human verifica
 History and culture,place:central-park,https://www.centralparknyc.org/,1,description: The Central Park Conservancy describes the park as created in 1858.,Needs human verification
 History and culture,place:central-park,https://www.centralparknyc.org/park-history,1,research: The Central Park Conservancy describes the park as created in 1858.,Needs human verification
 History and culture,place:city-island-nautical-museum,https://www.cityislandmuseum.org/about-3,1,research: The City Island Nautical Museum is housed in a historic school building.,Needs human verification
-History and culture,place:city-island-nautical-museum,https://www.cityislandmuseum.org/general-4,1,description: A historic school building houses the museum’s account of City Island’s maritime past.,Needs human verification
+History and culture,place:city-island-nautical-museum,https://www.cityislandmuseum.org/general-4,1,description: A former school building houses the City Island Nautical Museum and its account of the island’s maritime history.,Needs human verification
 History and culture,place:conference-house-park,https://nycgovparks.org/parks/conference-house-park,1,visitTip: The park grounds and historic-house tours are different visits. Confirm building access and allow for the trip to Tottenville.,Needs human verification
 History and culture,place:crotona-park,https://nycgovparks.org/parks/crotona-park,1,description: Indian Lake and the boathouse built during the 1930s give a starting point for exploring the park’s history.,Needs human verification
 History and culture,place:di-fara-pizza,https://www.difarapizzany.com/restaurant,1,description: Di Fara dates its first pizza in Midwood to 1965.,Needs human verification
@@ -656,8 +655,6 @@ History and culture,place:flushing-meadows,https://nycgovparks.org/parks/flushin
 History and culture,place:flushing-meadows,https://www.nycgovparks.org/parks/flushing-meadows-corona-park,1,description: The park’s land was once used as an ash dump before the World’s Fairs.,Needs human verification
 History and culture,place:fort-tryon-park,https://nycgovparks.org/parks/M029,1,research: The Olmsted Brothers firm was enlisted to plan the park in 1927.,Needs human verification
 History and culture,place:fort-tryon-park,https://www.nycgovparks.org/parks/fort-tryon-park,1,description: The Olmsted Brothers firm was enlisted to plan the park in 1927.,Needs human verification
-History and culture,place:fort-wadsworth,https://home.nps.gov/gate/learn/historyculture/ftwad.htm,1,research: Fort Wadsworth’s Battery Weed was rebuilt in the nineteenth century as part of the defenses of the Narrows.,Needs human verification
-History and culture,place:fort-wadsworth,https://www.nps.gov/gate/learn/historyculture/fort-wadsworth.htm,1,description: Fort Wadsworth’s Battery Weed was rebuilt in the nineteenth century as part of the defenses of the Narrows.,Needs human verification
 History and culture,place:governors-island,https://www.govisland.com/,1,description: Governors Island has historic buildings and is served by ferries from Manhattan and Brooklyn waterfront locations.,Needs human verification
 History and culture,place:governors-island,https://www.govisland.com/about,1,research: Governors Island has historic buildings and is served by ferries from Manhattan and Brooklyn waterfront locations.,Needs human verification
 History and culture,place:grand-central,https://grandcentralterminal.com/history/,1,research: Grand Central Terminal’s history traces the present terminal to the redevelopment of the railway tracks beneath Midtown.,Needs human verification
@@ -687,7 +684,7 @@ History and culture,place:opera-house-hotel,https://operahousehotel.com/,1,descr
 History and culture,place:opera-house-hotel,https://www.operahousehotel.com/history-nyc-hotel,1,research: The hotel’s history traces the Bronx Opera House project to 1911.,Needs human verification
 History and culture,place:peter-luger-steak-house,https://peterluger.com/,1,research: Peter Luger dates its Brooklyn steak house to 1887.,Needs human verification
 History and culture,place:queens-botanical-garden,https://queensbotanical.org/,1,description: The garden grew from the Gardens on Parade exhibit at the 1939–40 World’s Fair.,Needs human verification
-History and culture,place:queens-botanical-garden,https://queensbotanical.org/wp-content/uploads/2015/11/QBG-VisitorGuideWeb.pdf,1,research: The garden grew from the Gardens on Parade exhibit at the 1939–40 World’s Fair.,Needs human verification
+History and culture,place:queens-botanical-garden,https://queensbotanical.org/about/,1,research: The garden grew from the Gardens on Parade exhibit at the 1939–40 World’s Fair.,Needs human verification
 History and culture,place:ralphs-famous-ices,https://ralphsices.com/,2,"description: Ralph’s lists Italian ices and ice cream and dates its business to 1928.
 research: Ralph’s lists Italian ices and ice cream and dates its business to 1928.",Needs human verification
 History and culture,place:riverside-park,https://nycgovparks.org/parks/M071,1,research: NYC Parks dates Frederick Law Olmsted’s Riverside Park landscapes to 1875.,Needs human verification
@@ -787,6 +784,7 @@ Photo rights,place:guggenheim-museum,"https://commons.wikimedia.org/wiki/File:NY
 Photo rights,place:halal-guys-53rd,https://commons.wikimedia.org/wiki/File:53rd_St_6th_Av_td_14_-_1301_6th_Avenue.jpg,1,Subject: Food truck and carts near 53rd Street and Sixth Avenue; creator: Tdorante10; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
 Photo rights,place:herald-square,https://commons.wikimedia.org/wiki/File:Herald_Square_wts.jpg,1,Subject: Herald Square in Manhattan; creator: User: (WT-shared) Ypsilonatshared at wts wikivoyage; license: Public domain https://commons.wikimedia.org/wiki/Commons:Public_domain,Needs human verification
 Photo rights,place:high-line,https://commons.wikimedia.org/wiki/File:High_Line_New_York_August_2013.jpg,1,Subject: Buildings and tracks seen along the High Line; creator: King of Hearts; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
+Photo rights,place:high-rock-park,"https://commons.wikimedia.org/wiki/File:HIGH_ROCK_PARK,_IN_STATEN_ISLAND,_HAS_NATURE_TRAILS,_WILDLIFE_PRESERVES,_AND_A_GARDEN_FOR_THE_BLIND._SCHOOL_CHILDREN..._-_NARA_-_551761.jpg",1,"Subject: Schoolchildren at the Garden for the Blind at High Rock Park in October 1973; creator: Suzanne Szasz / U.S. EPA, National Archives; license: Public domain https://commons.wikimedia.org/wiki/Commons:Public_domain",Needs human verification
 Photo rights,place:historic-richmond-town,https://commons.wikimedia.org/wiki/File:RIchmondTownSI.jpg,1,Subject: Historic Richmond Town building above a grassy lawn; creator: GK tramrunner229; license: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/,Needs human verification
 Photo rights,place:hotel-chelsea,https://commons.wikimedia.org/wiki/File:Hotel_Chelsea_lobby.jpg,1,Subject: Hotel Chelsea’s lobby in 2013; creator: Nickvud; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
 Photo rights,place:intrepid-museum,https://commons.wikimedia.org/wiki/File:Intrepid_Museum_Jun_2026_56.jpg,1,Subject: Interior of the USS Intrepid at the Intrepid Museum; creator: Epicgenius; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
@@ -892,8 +890,8 @@ General descriptions,place:snug-harbor,https://snug-harbor.org/,1,"description: 
 General descriptions,place:brooklyn-bridge,https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml,3,"description: The Brooklyn Bridge connects Lower Manhattan and Brooklyn Heights and has a pedestrian promenade.
 visitTip: Cross toward DUMBO and continue to the waterfront instead of turning around at the midpoint.
 research: The Brooklyn Bridge connects Lower Manhattan and Brooklyn Heights and has a pedestrian promenade.",Needs human verification
-General descriptions,place:new-york-botanical-garden,https://www.nybg.org/,2,"description: The garden’s Bronx grounds include the Enid A. Haupt Conservatory and the Thain Family Forest.
-research: The garden’s Bronx grounds include the Enid A. Haupt Conservatory and the Thain Family Forest.",Needs human verification
+General descriptions,place:new-york-botanical-garden,https://www.nybg.org/,1,description: The Enid A. Haupt Conservatory brings plants from different habitats together in its glasshouse galleries.,Needs human verification
+General descriptions,place:new-york-botanical-garden,https://www.nybg.org/garden/conservatory/,1,research: The Enid A. Haupt Conservatory is a glasshouse with galleries of plants from different habitats.,Needs human verification
 General descriptions,outing:staten-island,https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml | https://snug-harbor.org/visit/directions-parking/,3,"start: Whitehall Terminal, 4 South Street, Manhattan
 stop 2: From St. George, board the S40 at Ramp D. Get off at Sailors’ Snug Harbor Gate for the North Gate.
 leg 2: Follow the signs to Ramp D and take the S40 to Sailors’ Snug Harbor Gate.",Needs human verification
@@ -973,11 +971,14 @@ research: Flushing Town Hall presents music and other arts programs in downtown 
 General descriptions,place:fort-greene-park,https://nycgovparks.org/parks/fort-greene-park,2,"description: The Prison Ship Martyrs Monument rises above the park’s paths, marking a crypt for people who died aboard prison ships.
 visitTip: Expect slopes and steps around the monument. Check NYC Parks for facility conditions and current access.",Needs human verification
 General descriptions,place:fort-greene-park,https://nycgovparks.org/parks/fort-greene-park/monuments/1222,1,research: The Prison Ship Martyrs Monument marks the site of a crypt for people who died aboard prison ships.,Needs human verification
+General descriptions,place:fort-wadsworth,https://www.nps.gov/gate/learn/historyculture/fort-wadsworth.htm,1,"description: The structure now called Battery Weed was once known as Fort Richmond, below Fort Tompkins on the Narrows.",Needs human verification
+General descriptions,place:fort-wadsworth,https://www.nps.gov/places/fort-wadsworth-overlook.htm,1,"research: The structure now called Battery Weed was once known as Fort Richmond, below Fort Tompkins on the Narrows.",Needs human verification
 General descriptions,place:frick-collection,https://www.frick.org/,1,"description: The Frick Collection includes Old Master paintings, European sculpture and decorative arts.",Needs human verification
 General descriptions,place:frick-collection,https://www.frick.org/about,1,"research: The Frick Collection includes Old Master paintings, European sculpture and decorative arts.",Needs human verification
 General descriptions,place:gantry-plaza-state-park,https://parks.ny.gov/visit/state-parks/gantry-plaza-state-park,2,"description: The restored waterfront gantries once moved cargo between railcar floats and barges.
 research: The restored gantries once loaded and unloaded railcar floats and barges.",Needs human verification
-General descriptions,place:greenbelt-trail-bridge,https://sigreenbelt.org/,1,description: A trail viewpoint in the Greenbelt; use the official trail map to locate the marked path.,Needs human verification
+General descriptions,place:greenbelt-trail-bridge,https://sigreenbelt.org/landmarks/hiking-trails/,2,"description: The Nature Center Trail begins at Mitchell Crossing, a wooden footbridge on the east side of the center grounds. The map pin marks the center, not the bridge.
+research: The Nature Center Trail begins at Mitchell Crossing, a wooden footbridge on the east side of the center grounds. The map pin marks the center, not the bridge.",Needs human verification
 General descriptions,place:guggenheim-museum,https://www.guggenheim.org/,1,description: Frank Lloyd Wright designed the New York museum’s distinctive building.,Needs human verification
 General descriptions,place:guggenheim-museum,https://www.guggenheim.org/artwork/site/solomon-r-guggenheim-museum,1,research: Frank Lloyd Wright designed the New York museum’s distinctive building.,Needs human verification
 General descriptions,place:herald-square,https://www.macys.com/stores/ny/new-york/heraldsquare_3.html,1,description: Herald Square Plaza lies on Broadway between West 34th and 35th streets.,Needs human verification
@@ -1137,9 +1138,7 @@ stop 1: See the building or check the calendar for a program.
 leg time 1: At the start
 stop 2: Explore the food court; vendors set their own menus.
 stop 3: Finish at the Prince Street branch; check current seating and the menu.",Needs human verification
-General descriptions,outing:greenbelt-trails,https://sigreenbelt.org/landmarks/high-rock-park/ | https://www.nycgovparks.org/sub_your_park/vt_the_greenbelt/images/trailmap_brochure.pdf | https://sigreenbelt.org/ | https://www.mta.info/,3,"summary: Explore wooded Greenbelt paths from High Rock Park toward the nature center, using the official trail map.
-stop 1: Start at High Rock Park and review the official trail map.
-stop 2: Use the official trail map to identify the marked path; the bridge is a trail viewpoint, not a street stop.",Needs human verification
+General descriptions,outing:greenbelt-trails,https://sigreenbelt.org/landmarks/high-rock-park/ | https://www.nycgovparks.org/sub_your_park/vt_the_greenbelt/images/trailmap_brochure.pdf | https://sigreenbelt.org/landmarks/hiking-trails/ | https://sigreenbelt.org/rentals/greenbelt-nature-center/ | https://www.mta.info/,1,stop 1: Start at High Rock Park and review the official trail map.,Needs human verification
 General descriptions,outing:greenbelt-trails,https://www.nycgovparks.org/sub_your_park/vt_the_greenbelt/images/trailmap_brochure.pdf,1,leg time 1: At the start,Needs human verification
 General descriptions,outing:lic-art-waterfront,https://www.moma.org/visit/?location=ps1 | https://parks.ny.gov/visit/state-parks/gantry-plaza-state-park,5,"summary: See contemporary art at MoMA PS1, walk Vernon Boulevard and finish on the East River.
 returnPlan: Finish at Gantry Plaza State Park. Check current MTA directions from the waterfront; the return trip is extra.

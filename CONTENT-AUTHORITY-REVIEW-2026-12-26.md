@@ -1,5 +1,17 @@
 # Content authority and reliability review
 
+## Independent release review
+
+Starting at `3286a2d`, the [40-place sample](docs/audit/independent-source-sample-2026-12-26.csv) checked historical sites, museums, parks, cultural institutions, restaurants and lodging in all five boroughs. The source-text review used direct HTTP where possible and official indexed excerpts for restricted pages. A successful response alone was not treated as proof of the claim. The sample is not a complete factual audit of all 192 active listings.
+
+The review narrowed Hotel Chelsea to its verified address, replaced broad links for Queens Botanical Garden and the Haupt Conservatory, retargeted Fort Wadsworth to a working NPS page, and attached Weeksville's historical claim to an official history passage rather than its admission page. The Greenbelt bridge is no longer an exact route waypoint: the trail listing points to the center as a reference, with the official description and remaining location uncertainty visible. Its old ID is retained for shared links. The outing now requires separate travel planning between High Rock and the center.
+
+The [illustration inventory](docs/audit/illustration-review.csv) now contains 25 labeled fallbacks. High Rock uses a public-domain EPA photograph by Suzanne Szasz, October 1973, from the National Archives via Commons. The caption dates the photograph; it is not a current trail view. Other fallbacks remain where exact branch identity and reuse rights have not been established. The [release checklist](COMPETITION-RELEASE-FREEZE.md) records journey traces, reference comparisons and limits.
+
+The validator checks all records and generated plans, but does not render pages, measure current performance, establish live accessibility or replace a device test. Review dates refer to the specific cited claim only. Current service, hours and admission need a fresh check with the operator.
+
+## Earlier review (historical)
+
 ## Research completeness pass
 
 Baseline: `81b9fe3035c455bbdb00cca2475795549575e309`. Reviewed December 26, 2026 using source pages and indexed excerpts. This is assisted desk research, not an in-person visit or independent student research.

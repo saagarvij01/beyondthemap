@@ -61,6 +61,29 @@ for (const place of places) for (const reference of place.research || []) {
         "Missing claim review context: " + place.id);
 }
 const activePlaceCount = places.filter(place => place.status !== "closed").length;
+// First-visit decisions: exercise the shared data and handoffs without a browser.
+const matching = filter => walks.filter(walk => query.matches(walk, filter));
+check(matching({minutes:180}).length > 0 && matching({minutes:180}).every(w => w.timing.maxMinutes <= 180),
+    "Three-hour results exceed their stated budget");
+check(matching({cost:"free-space"}).every(w => w.costBand === "free-space") &&
+    read("explore.html").includes("does not make a whole outing free"), "Budget cost caveat missing");
+check(matching({borough:"Queens"}).every(w => w.borough === "Queens") &&
+    matching({borough:"Queens"}).length > 0, "Borough discovery failed");
+check(matching({interests:["indoors"]}).every(w => w.interests?.includes("indoors")) &&
+    matching({interests:["indoors"]}).length > 0, "Indoor results must be tagged at route level");
+for (const target of ["walks.html?time=3#day-picker", "explore.html#budget-experiences", "beyond-the-landmark.html"]) {
+    check(read("index.html").includes(target), "Missing homepage discovery path: " + target);
+}
+const greenbelt = walks.find(w => w.id === "greenbelt-trails");
+const trail = byId.get("greenbelt-trail-bridge"), center = byId.get("greenbelt-nature-center");
+check(greenbelt && !greenbelt.steps.some(s => s.id === trail?.id) && greenbelt.routeType === "mixed",
+    "Greenbelt must not route through an unverified bridge");
+check(trail && center && trail.lat === center.lat && trail.lng === center.lng &&
+    trail.description.includes("not the bridge"), "Greenbelt trail pin must identify its reference point");
+check(images["high-rock-park"]?.representative && images["high-rock-park"]?.label.includes("1973"),
+    "High Rock archival photo needs a visible date");
+check(read("saved.html").includes("planner") && read("planner.js").includes("window.print()") &&
+    read("planner.js").includes("sharedPlanUrl"), "Saved, share or print handoff missing");
 check(read("places.html").includes(`id="places-total">${activePlaceCount}</span>`), "Places static total is out of date");
 check(read("map.html").includes(`id="map-total">${activePlaceCount}</span>`), "Map static total is out of date");
 const stories = JSON.parse(read('data/discovery-stories.json'));
