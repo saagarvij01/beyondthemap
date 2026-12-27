@@ -136,10 +136,10 @@ function createPlaceCard(place) {
     const tier = place.freeAdmission ? "Free admission (operator confirmed)" : ["Free or public space", "Lower cost tier", "Moderate cost tier", "Higher cost tier"][place.costLevel] || "Check admission";
     practical.textContent = [place.address || place.neighborhood, tier, place.status === "seasonal" ? "Seasonal · confirm dates" : ""].filter(Boolean).join(" · ");
 
-    const verified = place.checkedAt ? document.createElement("p") : null;
+    const verified = place.research?.some(reference => reference.reviewedAt) ? document.createElement("p") : null;
     if (verified) {
         verified.className = "place-index-verified";
-        verified.textContent = `Visitor details checked ${place.checkedAt}.`;
+        verified.textContent = "Specific claims checked · See sources for details.";
     }
 
     const category = document.createElement("span");
@@ -173,8 +173,10 @@ function createPlaceCard(place) {
     const credit = document.createElement("a");
     credit.className = "place-map-link";
     credit.href = `sources.html#${encodeURIComponent(place.id)}`;
-    credit.textContent = window.NYC_HAS_DOCUMENTED_PHOTO(place) ? "Photo credit" : "Venue source";
-    credit.setAttribute("aria-label", `${window.NYC_HAS_DOCUMENTED_PHOTO(place) ? "Photo credit" : "Venue source"} for ${place.name}`);
+    const creditLabel = place.research?.length ? "Claims & credits" :
+        window.NYC_HAS_DOCUMENTED_PHOTO(place) ? "Photo credit" : "Venue source";
+    credit.textContent = creditLabel;
+    credit.setAttribute("aria-label", `${creditLabel} for ${place.name}`);
     const visitorSources = new Set([place.website]);
     const sourceLinks = [];
     for (const [url, label] of [

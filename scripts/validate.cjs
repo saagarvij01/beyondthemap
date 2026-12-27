@@ -16,6 +16,36 @@ for (const file of ["place-images.js", "photo-credits.js", "places.js", "walks.j
 const {NYC_PLACES:places, NYC_ALL_WALKS:walks, NYC_VERIFIED_PLACE_IMAGES:images,
     NYC_PHOTO_CREDITS:credits, NYC_OUTING_QUERY:query} = context.window;
 const byId = new Map(places.map(p => [p.id, p]));
+const tileLifecycle = spawnSync(process.execPath, [path.join(root, "scripts/test-map-tiles.cjs")], {encoding:"utf8"});
+check(tileLifecycle.status === 0, "Map tile lifecycle failed: " + (tileLifecycle.stderr || tileLifecycle.error || ""));
+for (const place of places) {
+    for (const reference of place.research || []) {
+        check(Boolean(reference.claim && reference.publisher && /^https:\/\//.test(reference.url || "")),
+            "Incomplete claim citation: " + place.id);
+        if (reference.reviewedAt) check(/^\d{4}-\d{2}-\d{2}$/.test(reference.reviewedAt),
+            "Invalid claim review date: " + place.id);
+    }
+}
+// Address points checked against NYC Planning; these are not entrance guarantees.
+for (const [id, lat, lng] of [
+    ["weeksville-heritage-center", 40.674092, -73.925595],
+    ["alice-austen-house", 40.615145, -74.06303],
+    ["noguchi-museum", 40.766809, -73.938091],
+    ["bronx-documentary-center", 40.81802, -73.918673],
+    ["deninos-staten-island", 40.630176, -74.140353],
+    ["pugsley-pizza", 40.85877, -73.884832],
+    ["cafe-mogador-williamsburg", 40.71973, -73.95995],
+    ["lilia", 40.717549, -73.952465],
+    ["1-hotel-brooklyn-bridge", 40.70228, -73.995519]
+]) {
+    const place = byId.get(id);
+    check(place && Math.abs(place.lat - lat) < 0.0001 && Math.abs(place.lng - lng) < 0.0001,
+        "Reviewed address point changed: " + id);
+}
+for (const id of ["weeksville-heritage-center", "alice-austen-house", "noguchi-museum", "bronx-documentary-center"]) {
+    check(byId.get(id)?.research?.some(r => r.reviewedAt) && images[id]?.source && credits[id]?.changes,
+        "Missing dated claim or photo attribution: " + id);
+}
 const activePlaceCount = places.filter(place => place.status !== "closed").length;
 check(read("places.html").includes(`id="places-total">${activePlaceCount}</span>`), "Places static total is out of date");
 check(read("map.html").includes(`id="map-total">${activePlaceCount}</span>`), "Map static total is out of date");

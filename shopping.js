@@ -19,12 +19,6 @@ for (const card of shoppingCards) {
         practical.textContent = note;
         card.querySelector("h2")?.after(practical);
     }
-    if (place.checkedAt) {
-        const checked = document.createElement("p");
-        checked.className = "place-photo-byline";
-        checked.textContent = `Visitor details checked ${place.checkedAt}. Recheck before traveling.`;
-        card.append(checked);
-    }
     if (place.website && !place.website.includes("openstreetmap.org/search") && ![...card.querySelectorAll("a")].some(link => link.href === place.website)) {
         const official = document.createElement("a");
         official.className = "learn-more";

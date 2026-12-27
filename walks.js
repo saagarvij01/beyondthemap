@@ -8,7 +8,7 @@ window.NYC_WALKS = [
         borough: "Staten Island",
         timing: {cardTravel: "Return to Whitehall included"},
         returnTravel: "included to Whitehall Terminal",
-        start: "Whitehall Terminal, 1 Whitehall Street at South Street, Manhattan",
+        start: "Whitehall Terminal, 4 South Street, Manhattan",
         summary: "Cross the harbor, explore Snug Harbor’s historic grounds, then finish with a Staten Island pizza stop.",
         timeBudget: [
             {label: "Whitehall to St. George ferry, boarding and wait", time: "35–45 min"},
@@ -40,7 +40,7 @@ window.NYC_WALKS = [
         timingFact: "NYC DOT provides current ferry information, and Snug Harbor lists the S40 ride from St. George at about 10 minutes. Ferry, bus, waiting, and full-outing times are planning estimates; check live service before traveling.",
         fallback: "If a Snug Harbor gallery is closed, explore the open campus gardens. If the food stop is closed, return toward St. George and choose a currently open restaurant there.",
         transit: "The ferry is free; the S40 bus has a separate fare. Check the return bus and ferry schedules. This is a ferry-and-bus outing, not a continuous walking route.",
-        access: "Ferry boarding is accessible; confirm the bus and individual Snug Harbor buildings or gardens before traveling.",
+        access: "Check current ferry boarding conditions, bus access and the entrances to individual Snug Harbor buildings before traveling.",
         sources: [
             ["NYC DOT ferry information", "https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml"],
             ["Snug Harbor directions and gates", "https://snug-harbor.org/visit/directions-parking/"]

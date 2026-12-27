@@ -55,7 +55,7 @@ const sourceEntries = [...window.NYC_PLACES]
             byline.append(details.credit === "Creator not identified" ? details.credit : "Photo by " + details.credit);
             byline.append(" · ");
             byline.append(details.license);
-            byline.append(" · Resized and converted to WebP");
+            byline.append(" · " + (details.changes || "Resized and converted to WebP"));
         } else {
             byline.textContent = "Original site illustration · no place photograph shown.";
         }
@@ -81,9 +81,7 @@ const sourceEntries = [...window.NYC_PLACES]
         }
         const checked = document.createElement("p");
         checked.className = "source-check-date";
-        checked.textContent = place.checkedAt
-            ? `Visitor details last checked ${place.checkedAt}. Hours, menus, and access can change.`
-            : "Current hours and operating status have not been independently checked; use the linked source before traveling.";
+        checked.textContent = "Listing links are starting points. Check current hours, menus, admission and access with the operator before traveling.";
         const disclosure = document.createElement("details");
         const summary = document.createElement("summary");
         summary.append(document.createTextNode(place.name), byline);
@@ -122,6 +120,7 @@ const sourceEntries = [...window.NYC_PLACES]
             for (const reference of place.research) {
                 const claim = document.createElement("li");
                 claim.append(reference.claim + " ", sourceLink(reference.url, reference.publisher));
+                if (reference.reviewedAt) claim.append(` · Claim checked ${reference.reviewedAt}`);
                 claims.append(claim);
             }
             content.append(heading, claims);

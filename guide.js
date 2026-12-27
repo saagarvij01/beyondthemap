@@ -73,10 +73,10 @@ function renderGuidePlaces(type, containerId) {
             seasonal.textContent = "Seasonal listing. Confirm current dates.";
             practical.append(seasonal);
         }
-        if (place.checkedAt) {
+        if (place.research?.some(reference => reference.reviewedAt)) {
             const checked = document.createElement("p");
             checked.className = "place-guide-checked";
-            checked.textContent = "Listing reviewed " + place.checkedAt + ".";
+            checked.textContent = "Specific claims checked · See sources for details.";
             practical.append(checked);
         }
 

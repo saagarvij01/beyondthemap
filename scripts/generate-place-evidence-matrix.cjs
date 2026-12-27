@@ -12,7 +12,8 @@ const {NYC_PLACES, NYC_VERIFIED_PLACE_IMAGES, NYC_PHOTO_CREDITS, NYC_PLACE_PHOTO
 const csvCell = value => `"${String(value ?? "").replaceAll('"', '""')}"`;
 const rows = [[
     "ID", "Place", "Borough", "Category", "Listing status", "Listing reference",
-    "Last review date in data", "Claim-specific source entries", "Photo record", "Fallback reason", "Team follow-up"
+    "Legacy listing date (not claim verification)", "Claim-specific source entries", "Dated claim checks",
+    "Photo record", "Fallback reason", "Team follow-up"
 ]];
 for (const place of [...NYC_PLACES].sort((a, b) => a.borough.localeCompare(b.borough) || a.name.localeCompare(b.name))) {
     const image = NYC_VERIFIED_PLACE_IMAGES[place.id];
@@ -24,7 +25,7 @@ for (const place of [...NYC_PLACES].sort((a, b) => a.borough.localeCompare(b.bor
     ].join(" ");
     rows.push([
         place.id, place.name, place.borough, place.category, place.status || "listed", place.website,
-        place.checkedAt || "Not recorded", researchCount,
+        place.checkedAt || "Not recorded", researchCount, (place.research || []).filter(r => r.reviewedAt).length,
         image ? `Documented photo (${NYC_PHOTO_CREDITS[place.id]?.license || "license metadata recorded"})` : "Labeled illustration",
         image ? "" : NYC_PLACE_PHOTO_FALLBACKS[place.id] || "No verified reusable place photograph recorded.", followUp
     ]);

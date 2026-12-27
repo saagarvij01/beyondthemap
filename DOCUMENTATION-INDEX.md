@@ -2,6 +2,7 @@
 
 ## Current records
 
+- [Content authority review](CONTENT-AUTHORITY-REVIEW-2026-12-26.md): dated claim checks, geographic coverage, photo decisions and remaining work.
 - [Advanced quality audit](ADVANCED-QUALITY-AUDIT-2026-12-26.md): map, content, image, geography, coverage, planner, accessibility, benchmark, and scoring findings for the current release.
 - [National release checklist](NATIONAL-RELEASE-CHECKLIST-2026-12-26.md): verified release items and remaining competitor checks.
 - [Technical overview](PROJECT-TECHNICAL-OVERVIEW.md): architecture and service limits.

@@ -24,7 +24,7 @@ window.NYC_PLACES = [
     {id:"chelsea-market", name:"Chelsea Market", borough:"Manhattan", neighborhood:"Chelsea", type:"visit", category:"markets", lat:40.7424, lng:-74.0061, description:"A food hall and shopping destination in the former Nabisco factory.", interests:["food","shopping","architecture"], costLevel:1, website:"https://www.chelseamarket.com/"},
     {id:"chelsea-flea", name:"Chelsea Flea", borough:"Manhattan", neighborhood:"Chelsea", type:"visit", category:"markets", lat:40.74382, lng:-73.990336, description:"A weekend market for vintage clothing, antiques, and collectibles.", interests:["shopping","history"], costLevel:1, website:"https://www.brooklynflea.com/chelseaflea"},
     {id:"arthur-avenue-market", name:"Arthur Avenue Retail Market", borough:"The Bronx", neighborhood:"Belmont", type:"visit", category:"markets", lat:40.8547, lng:-73.8883, description:"An indoor market in the Belmont neighborhood with specialty food vendors.", interests:["food","shopping","culture"], costLevel:1, website:"https://arthuravenuebronx.com/"},
-    {id:"staten-island-ferry", name:"Staten Island Ferry Terminal", borough:"Staten Island", neighborhood:"St. George", type:"visit", category:"sights", lat:40.6436, lng:-74.0764, description:"The St. George terminal is the Staten Island end of the free ferry crossing. Check service updates before boarding.", interests:["views","outdoors","architecture"], costLevel:0, website:"https://www.nyc.gov/site/dot/about/staten-island-ferry.page"},
+    {id:"staten-island-ferry", name:"Staten Island Ferry Terminal", borough:"Staten Island", neighborhood:"St. George", type:"visit", category:"sights", lat:40.6436, lng:-74.0764, description:"The St. George terminal is the Staten Island end of the free ferry crossing. Check service updates before boarding.", interests:["views","outdoors","architecture"], costLevel:0, website:"https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml"},
     {id:"911-memorial", name:"9/11 Memorial & Museum", borough:"Manhattan", neighborhood:"Financial District", type:"visit", category:"museums", lat:40.7115, lng:-74.0134, description:"A memorial and museum documenting the September 11 attacks and their aftermath.", interests:["history","architecture"], costLevel:2, website:"https://www.911memorial.org/"},
     {id:"natural-history-museum", name:"American Museum of Natural History", borough:"Manhattan", neighborhood:"Upper West Side", type:"visit", category:"museums", lat:40.7813, lng:-73.974, description:"Natural history halls, science exhibits, and the Rose Center.", interests:["science","family","history"], costLevel:2, website:"https://www.amnh.org/"},
     {id:"moma", name:"Museum of Modern Art", borough:"Manhattan", neighborhood:"Midtown", type:"visit", category:"museums", lat:40.7614, lng:-73.9776, description:"Modern and contemporary art in the heart of Midtown.", interests:["art","architecture"], costLevel:2, website:"https://www.moma.org/"},
@@ -337,7 +337,7 @@ window.createNYCPlacePhoto = function (place, className, options = {}) {
 // Visitor details checked against the linked operator pages on 2026-12-13.
 // A missing checkedAt means this guide has not independently checked current hours or status.
 window.NYC_PLACE_FACTS = {
-    "staten-island-ferry": {address:"St. George Terminal, 1 Bay Street, Staten Island", entrance:"Arrive via Whitehall Terminal, 1 Whitehall Street at South Street in Manhattan.", visitTip:"The Staten Island Ferry is free. Check current service before boarding, then connect to the S40 bus for Snug Harbor.", checkedAt:"2026-12-13", accessUrl:"https://portal.311.nyc.gov/article/?kanumber=KA-02299"},
+    "staten-island-ferry": {address:"St. George Terminal, 1 Bay Street, Staten Island", entrance:"In Manhattan, board at Whitehall Terminal, 4 South Street.", visitTip:"The Staten Island Ferry is free. Check current service before boarding, then connect to the S40 bus for Snug Harbor.", checkedAt:"2026-12-13", accessUrl:"https://portal.311.nyc.gov/article/?kanumber=KA-02299"},
     "snug-harbor": {address:"1000 Richmond Terrace, Staten Island, NY 10301", entrance:"For the North Gate, take the S40 bus from St. George Ramp D to Sailor’s Snug Harbor Gate.", visitTip:"Gardens and galleries have different hours. The outdoor grounds are a useful alternative if a building is closed.", checkedAt:"2026-12-13", accessUrl:"https://snug-harbor.org/visit/directions-parking/"},
     "deninos-staten-island": {address:"524 Port Richmond Avenue, Staten Island, NY 10302", dish:"Thin-crust pizza", bookingNote:"Call the restaurant to confirm seating and current hours.", menuUrl:"https://www.deninos.com/menu?menu=our-menu", checkedAt:"2026-12-13"},
     "nan-xiang-flushing": {address:"39-16 Prince Street #104, Flushing, NY 11354", dish:"Soup dumplings", bookingNote:"The Flushing location lists walk-in service and a waitlist.", menuUrl:"https://nanxiangxiaolongbao.com/order/", checkedAt:"2026-12-13", website:"https://nanxiangxiaolongbao.com/locations/"},
@@ -691,3 +691,319 @@ window.NYC_PLACES.push({
   interests:["views","architecture","history"], costLevel:0,
   website:"https://www.nyc.gov/html/dot/html/infrastructure/bridges.shtml", address:"City Island Bridge, Bronx, NY"
 });
+
+// Claim-level checks: dates apply only to the statement and linked source.
+const placeClaimChecks = {
+    "van-cortlandt-house": {
+        "claim": "The museum dates the Georgian house to 1748 and interprets the lives of people who lived and worked on the property.",
+        "publisher": "Van Cortlandt House Museum",
+        "url": "https://vchm.org/the-house/",
+        "reviewedAt": "2026-12-26"
+    },
+    "national-lighthouse-museum": {
+        "claim": "The museum occupies grounds of the former U.S. Lighthouse Service depot on Staten Island’s North Shore.",
+        "publisher": "National Lighthouse Museum",
+        "url": "https://lighthousemuseum.org/about/",
+        "reviewedAt": "2026-12-26"
+    },
+    "snug-harbor": {
+        "claim": "The former sailors’ charitable campus became a public cultural center and botanical garden in 1976.",
+        "publisher": "Snug Harbor",
+        "url": "https://snug-harbor.org/about-us/our-story/",
+        "reviewedAt": "2026-12-26"
+    },
+    "third-county-courthouse": {
+        "claim": "Built in 1837, the courthouse served as the county’s center of judicial and public business.",
+        "publisher": "Historic Richmond Town",
+        "url": "https://www.historicrichmondtown.org/third-county-court-house",
+        "reviewedAt": "2026-12-26"
+    },
+    "fort-wadsworth": {
+        "claim": "Fort Wadsworth’s Battery Weed was rebuilt in the nineteenth century as part of the defenses of the Narrows.",
+        "publisher": "National Park Service",
+        "url": "https://www.nps.gov/gate/learn/historyculture/ftwad.htm",
+        "reviewedAt": "2026-12-26"
+    },
+    "crotona-park": {
+        "claim": "NYC Parks dates the present boathouse beside Indian Lake to the 1930s WPA work.",
+        "publisher": "NYC Parks",
+        "url": "https://nycgovparks.org/parks/crotona-park/history",
+        "reviewedAt": "2026-12-26"
+    },
+    "bartow-pell-mansion": {
+        "claim": "The museum describes a late Federal style exterior, Greek Revival rooms and a terraced garden.",
+        "publisher": "Bartow-Pell Mansion Museum",
+        "url": "https://www.bartowpellmansionmuseum.org/visit/",
+        "reviewedAt": "2026-12-26"
+    },
+    "gantry-plaza-state-park": {
+        "claim": "The restored gantries once loaded and unloaded railcar floats and barges.",
+        "publisher": "New York State Parks",
+        "url": "https://parks.ny.gov/visit/state-parks/gantry-plaza-state-park",
+        "reviewedAt": "2026-12-26"
+    },
+    "fort-greene-park": {
+        "claim": "The Prison Ship Martyrs Monument marks a crypt for people who died aboard prison ships.",
+        "publisher": "NYC Parks",
+        "url": "https://nycgovparks.org/parks/fort-greene-park/history",
+        "reviewedAt": "2026-12-26"
+    },
+    "new-york-transit-museum": {
+        "claim": "The Brooklyn museum occupies a decommissioned subway station at 99 Schermerhorn Street.",
+        "publisher": "New York Transit Museum",
+        "url": "https://www.nytransitmuseum.org/know-before-you-visit/",
+        "reviewedAt": "2026-12-26"
+    },
+    "louis-armstrong-house": {
+        "claim": "Louis and Lucille Armstrong moved to their Corona home in 1943; the museum preserves it and operates a center across the street.",
+        "publisher": "Louis Armstrong House Museum",
+        "url": "https://www.louisarmstronghouse.org/about/",
+        "reviewedAt": "2026-12-26"
+    },
+    "city-island-nautical-museum": {
+        "claim": "The City Island Nautical Museum is housed in a historic school building.",
+        "publisher": "City Island Nautical Museum",
+        "url": "https://www.cityislandmuseum.org/about-3",
+        "reviewedAt": "2026-12-26"
+    },
+    "pelham-bay-park": {
+        "claim": "Pelham Bay Park includes Orchard Beach and the Bartow-Pell Mansion.",
+        "publisher": "NYC Parks",
+        "url": "https://nycgovparks.org/parks/pelham-bay-park",
+        "reviewedAt": "2026-12-26"
+    },
+    "van-cortlandt-park": {
+        "claim": "Van Cortlandt Park includes woodland, Tibbets Brook and the Van Cortlandt House.",
+        "publisher": "NYC Parks",
+        "url": "https://nycgovparks.org/parks/vancortlandtpark",
+        "reviewedAt": "2026-12-26"
+    },
+    "wave-hill": {
+        "claim": "Wave Hill’s entrance is at 4900 Independence Avenue in the Riverdale section of the Bronx.",
+        "publisher": "Wave Hill",
+        "url": "https://www.wavehill.org/",
+        "reviewedAt": "2026-12-26"
+    },
+    "queens-museum": {
+        "claim": "The Panorama was built as New York City’s display at the 1964–65 World’s Fair.",
+        "publisher": "Queens Museum",
+        "url": "https://www.queensmuseum.org/wp-content/uploads/2016/10/Panorama%20Brochure_Web.pdf",
+        "reviewedAt": "2026-12-26"
+    },
+    "astoria-park": {
+        "claim": "Astoria Pool was one of eleven outdoor public pools the Parks Department opened in 1936.",
+        "publisher": "NYC Parks",
+        "url": "https://nycgovparks.org/parks/astoria-park/highlights/8892",
+        "reviewedAt": "2026-12-26"
+    },
+    "brooklyn-bridge-park": {
+        "claim": "Brooklyn Bridge Park’s promenades and gardens occupy formerly deteriorated industrial waterfront space.",
+        "publisher": "Brooklyn Bridge Park",
+        "url": "https://brooklynbridgepark.org/about/",
+        "reviewedAt": "2026-12-26"
+    },
+    "conference-house-park": {
+        "claim": "NYC Parks identifies the Conference House as a seventeenth-century stone manor at the southern tip of Staten Island.",
+        "publisher": "NYC Parks",
+        "url": "https://nycgovparks.org/parks/conference-house-park/facilities/historichouses",
+        "reviewedAt": "2026-12-26"
+    },
+    "chelsea-market": {
+        "claim": "Chelsea Market gives its visitor address as 75 Ninth Avenue, between 15th and 16th streets.",
+        "publisher": "Chelsea Market",
+        "url": "https://www.chelseamarket.com/visit",
+        "reviewedAt": "2026-12-26"
+    },
+    "brooklyn-botanic-garden": {
+        "claim": "The garden’s visitor site lists plant collections and seasonal displays.",
+        "publisher": "Brooklyn Botanic Garden",
+        "url": "https://www.bbg.org/",
+        "reviewedAt": "2026-12-26"
+    },
+    "prospect-park": {
+        "claim": "Prospect Park Alliance identifies the Long Meadow as a mile-long stretch of parkland.",
+        "publisher": "Prospect Park Alliance",
+        "url": "https://www.prospectpark.org/",
+        "reviewedAt": "2026-12-26"
+    },
+    "new-york-botanical-garden": {
+        "claim": "The garden’s Bronx grounds include the Enid A. Haupt Conservatory and the Thain Family Forest.",
+        "publisher": "New York Botanical Garden",
+        "url": "https://www.nybg.org/",
+        "reviewedAt": "2026-12-26"
+    },
+    "staten-island-ferry": {
+        "claim": "NYC DOT operates the free ferry between Whitehall and St. George terminals.",
+        "publisher": "NYC DOT",
+        "url": "https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml",
+        "reviewedAt": "2026-12-26"
+    },
+    "bronx-museum-of-arts": {
+        "claim": "The Bronx Museum says admission to its exhibitions is free; check the visitor guide for closures.",
+        "publisher": "The Bronx Museum",
+        "url": "https://bronxmuseum.org/visit/",
+        "reviewedAt": "2026-12-26"
+    },
+    "federal-hall": {
+        "claim": "NPS lists no entrance fee for Federal Hall National Memorial; guided tours have separate reservation information.",
+        "publisher": "National Park Service",
+        "url": "https://www.nps.gov/feha/planyourvisit/fees.htm",
+        "reviewedAt": "2026-12-26"
+    }
+};
+for (const place of window.NYC_PLACES) {
+    const reference = placeClaimChecks[place.id];
+    if (!reference) continue;
+    place.research = [reference];
+    place.description = reference.claim;
+}
+
+// Operator addresses paired with NYC Planning address points. These are map
+// reference points, not verified accessible entrances.
+const addressCorrections = {
+    "brooklyn-bridge": [40.697031, -73.989411, "29 Tillary Street, Brooklyn, NY", "Brooklyn approach near Tillary Street; pin is an approximate starting point."],
+    "brooklyn-bridge-park": [40.703189, -73.994707, "1 Water Street, Brooklyn, NY", "Pier 1 entrance reference at Water and Old Fulton streets; the park extends along the waterfront."],
+    "1-hotel-brooklyn-bridge": [40.70228, -73.995519, "60 Furman Street, Brooklyn, NY 11201"],
+    "pugsley-pizza": [40.85877, -73.884832, "590 East 191st Street, Bronx, NY 10458"],
+    "deninos-staten-island": [40.630176, -74.140353, "524 Port Richmond Avenue, Staten Island, NY 10302"],
+    "lilia": [40.717549, -73.952465, "567 Union Avenue, Brooklyn, NY 11222"],
+    "cafe-mogador-williamsburg": [40.71973, -73.95995, "133 Wythe Avenue, Brooklyn, NY 11249"],
+    "wythe-hotel": [40.72205, -73.95804, "80 Wythe Avenue, Brooklyn, NY 11249"],
+    "hoxton-williamsburg": [40.720781, -73.958752, "97 Wythe Avenue, Brooklyn, NY 11249"],
+    "william-vale": [40.722298, -73.956734, "111 North 12th Street, Brooklyn, NY 11249"],
+    "fort-wadsworth": [40.6015, -74.05841, "Fort Wadsworth, Staten Island, NY",
+        "Approximate site point. NPS directs visitors to the Bay Street entrance; check its directions before traveling."]
+};
+const localOperatorChecks = {
+    "pugsley-pizza": ["Pugsley Pizza lists its shop at 590 East 191st Street and offers a choice of pizza toppings.", "Pugsley Pizza", "https://www.pugsleypizza.com/"],
+    "city-island-lobster-house": ["City Island Lobster House lists its address at 691 Bridge Street.", "City Island Lobster House", "https://cilobsterhouse.com/contact/"],
+    "deninos-staten-island": ["Denino’s describes its pizza as New York style thin crust and lists its Staten Island shop on Port Richmond Avenue.", "Denino’s", "https://www.deninos.com/"],
+    "shop-industry-city": ["Industry City describes its Brooklyn waterfront campus as a mix of design, manufacturing, food and retail businesses.", "Industry City", "https://industrycity.com/about-us/"],
+    "lilia": ["Lilia lists its Brooklyn location at 567 Union Avenue, at North 10th Street.", "Lilia", "https://www.lilianewyork.com/location/lilia/"],
+    "peter-luger-steak-house": ["Peter Luger dates its Brooklyn steak house to 1887.", "Peter Luger", "https://peterluger.com/"],
+    "cafe-mogador-williamsburg": ["Cafe Mogador lists its Williamsburg location at 133 Wythe Avenue.", "Cafe Mogador", "https://www.cafemogador.com/contact"],
+    "wythe-hotel": ["Wythe Hotel lists its address at 80 Wythe Avenue in Brooklyn.", "Wythe Hotel", "https://www.wythehotel.com/contact"],
+    "hoxton-williamsburg": ["The Hoxton lists its Williamsburg address at 97 Wythe Avenue.", "The Hoxton", "https://thehoxton.com/williamsburg/contact/"],
+    "william-vale": ["The William Vale lists its Williamsburg address at 111 North 12th Street.", "The William Vale", "https://www.thewilliamvale.com/"],
+    "1-hotel-brooklyn-bridge": ["1 Hotel Brooklyn Bridge lists its address at 60 Furman Street, by Pier 1.", "1 Hotels", "https://www.1hotels.com/brooklyn-bridge/contact-us"]
+};
+for (const place of window.NYC_PLACES) {
+    const address = addressCorrections[place.id];
+    if (address) {
+        [place.lat, place.lng, place.address] = address;
+        if (address[3]) place.entrance = address[3];
+    }
+    const check = localOperatorChecks[place.id];
+    if (check) {
+        const [claim, publisher, url] = check;
+        place.research = [{claim, publisher, url, reviewedAt:"2026-12-26"}];
+        place.description = claim;
+    }
+    if (place.id === "pugsley-pizza") place.website = "https://www.pugsleypizza.com/";
+    if (place.id === "cafe-mogador-williamsburg") place.website = "https://www.cafemogador.com/contact";
+    if (place.id === "wythe-hotel") place.website = "https://www.wythehotel.com/contact";
+    if (place.id === "hoxton-williamsburg") place.website = "https://thehoxton.com/williamsburg/contact/";
+    if (place.id === "city-island-bridge") {
+        place.entrance = "Pin marks the crossing approximately. Start from the island end of the pedestrian sidewalk.";
+    }
+}
+
+// These checks cover only the linked statement, not current hours or access.
+const additionalChecks = {
+    "arthur-avenue-market": ["NYC Economic Development Corporation dates the market to 1940 and lists butchers, cheesemongers and produce vendors.", "NYC Economic Development Corporation", "https://edc.nyc/arthur-avenue-market"],
+    "union-square-greenmarket": ["GrowNYC dates the Union Square Greenmarket to 1976.", "GrowNYC", "https://grownyc.org/locations/union-square-greenmarket/"],
+    "shop-staten-island-mall": ["Staten Island Mall lists its address as 2655 Richmond Avenue.", "Staten Island Mall", "https://www.statenislandmall.com/en/contact-us/"],
+    "brooklyn-botanic-garden": ["The Japanese Hill-and-Pond Garden was completed in 1915 by landscape designer Takeo Shiota.", "Brooklyn Botanic Garden", "https://www.bbg.org/about/history"],
+    "staten-island-museum": ["The museum brings together natural science, art and history at Building A, Snug Harbor.", "Staten Island Museum", "https://www.statenislandmuseum.org/about/"],
+    "sripraphai-woodside": ["SriPraPhai traces its Woodside restaurant to a small bakery in Elmhurst.", "SriPraPhai", "https://sripraphai.com/about"],
+    "fort-greene-park": ["The Prison Ship Martyrs Monument marks the site of a crypt for people who died aboard prison ships.", "NYC Parks", "https://nycgovparks.org/parks/fort-greene-park/monuments/1222"]
+};
+const placeIntroductions = {
+    "arthur-avenue-market": "The indoor Belmont market dates to 1940. Look for butchers, cheesemongers and produce vendors.",
+    "union-square-greenmarket": "The Union Square market dates to 1976. Check GrowNYC for the current market days and vendor list.",
+    "shop-staten-island-mall": "The mall is at 2655 Richmond Avenue in New Springville. Check the directory for individual store hours.",
+    "van-cortlandt-house": "The Bronx house dates to the 1740s. Its rooms introduce the people who lived and worked on the property.",
+    "national-lighthouse-museum": "On Staten Island’s North Shore, the museum occupies grounds once used by the U.S. Lighthouse Service.",
+    "snug-harbor": "A former charitable home for sailors, Snug Harbor is now a campus of gardens, galleries and performance spaces.",
+    "third-county-courthouse": "The 1837 courthouse served as Richmond County’s center of public business. The building now houses the village visitor center.",
+    "crotona-park": "Indian Lake and the boathouse built during the 1930s give a starting point for exploring the park’s history.",
+    "bartow-pell-mansion": "The house pairs a late Federal style exterior with Greek Revival rooms and a terraced garden.",
+    "gantry-plaza-state-park": "The restored waterfront gantries once moved cargo between railcar floats and barges.",
+    "new-york-transit-museum": "A decommissioned subway station at 99 Schermerhorn Street is the setting for the museum’s transit exhibits.",
+    "louis-armstrong-house": "Louis and Lucille Armstrong made their home on 107th Street in Corona in 1943. The museum’s center is across the street.",
+    "city-island-nautical-museum": "A historic school building houses the museum’s account of City Island’s maritime past.",
+    "pelham-bay-park": "Orchard Beach and the Bartow-Pell Mansion are two very different stops in this expansive park.",
+    "van-cortlandt-park": "Woodland and Tibbets Brook sit within a park that also contains the historic Van Cortlandt House.",
+    "queens-museum": "The museum’s Panorama began as New York City’s display at the 1964–65 World’s Fair.",
+    "astoria-park": "Astoria Pool opened in 1936 as part of a citywide program of outdoor public pools. Check seasonal opening information before going.",
+    "brooklyn-bridge-park": "Gardens and riverfront promenades now line a stretch of Brooklyn’s former industrial waterfront.",
+    "conference-house-park": "At Staten Island’s southern tip, the park includes the Conference House, a seventeenth-century stone manor.",
+    "staten-island-ferry": "The free Staten Island Ferry connects Whitehall in Lower Manhattan with St. George. Check service before each crossing.",
+    "brooklyn-botanic-garden": "Take a closer look at the Japanese Hill-and-Pond Garden, completed by landscape designer Takeo Shiota in 1915.",
+    "pugsley-pizza": "Pugsley Pizza on East 191st Street offers pies with a choice of toppings. Check the menu before ordering.",
+    "city-island-lobster-house": "City Island Lobster House is on Bridge Street. Check its menu and reservations before making the trip.",
+    "deninos-staten-island": "Denino’s serves New York style thin crust pizza on Port Richmond Avenue.",
+    "shop-industry-city": "Brooklyn’s waterfront campus brings design studios, manufacturing, food and retail into the same complex.",
+    "lilia": "Lilia is at Union Avenue and North 10th Street. Check the restaurant’s current menu and reservation options.",
+    "peter-luger-steak-house": "Peter Luger dates its Brooklyn steak house to 1887. Check its reservation information before visiting.",
+    "cafe-mogador-williamsburg": "The Williamsburg branch of Cafe Mogador is on Wythe Avenue, distinct from its East Village location.",
+    "sripraphai-woodside": "SriPraPhai grew out of a small Elmhurst bakery before opening its Thai restaurant in Woodside.",
+    "staten-island-museum": "At Building A in Snug Harbor, the museum brings together art, natural science and Staten Island history.",
+    "fort-greene-park": "The Prison Ship Martyrs Monument rises above the park’s paths, marking a crypt for people who died aboard prison ships."
+};
+for (const place of window.NYC_PLACES) {
+    const check = additionalChecks[place.id];
+    if (check) {
+        const [claim, publisher, url] = check;
+        place.research = [{claim, publisher, url, reviewedAt:"2026-12-26"}];
+    }
+    if (placeIntroductions[place.id]) place.description = placeIntroductions[place.id];
+    if (place.id === "arthur-avenue-market") place.website = "https://edc.nyc/arthur-avenue-market";
+}
+
+// Additions selected for gaps in neighborhood history and cultural venues.
+// Review dates apply only to the quoted claim, not current access or hours.
+window.NYC_PLACES.push(
+    {
+        id:"weeksville-heritage-center", name:"Weeksville Heritage Center", borough:"Brooklyn",
+        neighborhood:"Crown Heights", type:"visit", category:"museums", lat:40.674092, lng:-73.925595,
+        address:"158 Buffalo Avenue, Brooklyn, NY 11213", interests:["history","culture","architecture"],
+        costLevel:0, freeAdmission:true, website:"https://www.weeksvillesociety.org/visit/",
+        visitTip:"Center admission is free. Check separate tour arrangements and current hours with Weeksville.",
+        description:"The Hunterfly Road Houses tell the story of Weeksville, a free Black community founded in 1838.",
+        research:[{claim:"Weeksville was founded in 1838 as a free Black community; the Hunterfly Road Houses preserve part of its history.",
+            publisher:"Weeksville Heritage Center", url:"https://www.weeksvillesociety.org/fall-events-updates-at-weeksville-heritage-center/", reviewedAt:"2026-12-26"},
+            {claim:"The center lists general admission as free and provides separate information about tours.",
+            publisher:"Weeksville Heritage Center", url:"https://www.weeksvillesociety.org/visit/", reviewedAt:"2026-12-26"}]
+    },
+    {
+        id:"alice-austen-house", name:"Alice Austen House", borough:"Staten Island",
+        neighborhood:"Rosebank", type:"visit", category:"museums", lat:40.615145, lng:-74.06303,
+        address:"2 Hylan Boulevard, Staten Island, NY 10305", interests:["history","culture","architecture"],
+        costLevel:1, website:"https://aliceausten.org/planyourvisit/",
+        visitTip:"Check current admission and opening information with the museum.",
+        description:"The waterfront house known as Clear Comfort was home to photographer Alice Austen. It began as a one-room Dutch farmhouse.",
+        research:[{claim:"Clear Comfort began as a one-room Dutch farmhouse and was the home of photographer Alice Austen.",
+            publisher:"Alice Austen House", url:"https://aliceausten.org/home-and-museum/", reviewedAt:"2026-12-26"}]
+    },
+    {
+        id:"noguchi-museum", name:"The Noguchi Museum", borough:"Queens",
+        neighborhood:"Long Island City", type:"visit", category:"museums", lat:40.766809, lng:-73.938091,
+        address:"9-01 33rd Road, Long Island City, NY 11106", interests:["culture","architecture","history"],
+        costLevel:2, website:"https://www.noguchi.org/",
+        visitTip:"Check current admission and garden access with the museum before visiting.",
+        description:"The museum pairs galleries in a former industrial building with a sculpture garden.",
+        research:[{claim:"The museum opened in 1985 in a converted industrial building with a sculpture garden.",
+            publisher:"The Noguchi Museum", url:"https://www.noguchi.org/wp-content/uploads/2025/04/The-Noguchi-Museum-Celebrates-40th-Anniversary.pdf", reviewedAt:"2026-12-26"}]
+    },
+    {
+        id:"bronx-documentary-center", name:"Bronx Documentary Center", borough:"The Bronx",
+        neighborhood:"Melrose", type:"visit", category:"museums", lat:40.81802, lng:-73.918673,
+        address:"614 Courtlandt Avenue, Bronx, NY 10451", interests:["culture","history"],
+        costLevel:0, freeAdmission:true, website:"https://www.bronxdoc.org/bronx-documentary-center/exhibits/",
+        visitTip:"Exhibitions rotate between locations. Check which gallery is showing and its current access information.",
+        description:"The Courtlandt Avenue gallery exhibits documentary photography. Check the exhibition listing for the venue.",
+        research:[{claim:"The center lists free admission to its documentary exhibitions and identifies its gallery locations.",
+            publisher:"Bronx Documentary Center", url:"https://www.bronxdoc.org/bronx-documentary-center/exhibits/", reviewedAt:"2026-12-26"}]
+    }
+);

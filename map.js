@@ -136,9 +136,8 @@ function selectPlace(place, focusPanel = false, returnFocus = document.activeEle
     const description = makeElement("p", "", place.description);
     const where = makeElement("p", "", `Where to go: ${place.entrance || place.address || "Pin is approximate; check the venue for its exact entrance."}`);
     const tip = makeElement("p", "", `Visit tip: ${place.visitTip || (place.status === "seasonal" ? "Confirm current dates before you go." : "Check current hours and admission with the venue.")}`);
-    const checked = makeElement("p", "map-selected-checked", place.checkedAt
-        ? `Visitor details checked ${place.checkedAt}. Recheck before traveling.`
-        : "Current hours and operating status have not been independently checked.");
+    const checked = makeElement("p", "map-selected-checked",
+        "Check current hours, admission and access with the venue before traveling.");
     const close = makeElement("button", "map-selected-close", "Close details");
     close.type = "button";
     close.addEventListener("click", () => {

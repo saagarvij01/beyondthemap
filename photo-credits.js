@@ -827,3 +827,10 @@ Object.assign(window.NYC_PHOTO_CREDITS, {
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
 });
+
+Object.assign(window.NYC_PHOTO_CREDITS, {
+  "weeksville-heritage-center": {credit:"Epicgenius", license:"CC BY-SA 4.0", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/", changes:"Resized for web"},
+  "alice-austen-house": {credit:"Elisa.rolle", license:"CC BY-SA 4.0", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/", changes:"Resized for web"},
+  "noguchi-museum": {credit:"Wmpearl", license:"Public domain", licenseUrl:"https://commons.wikimedia.org/wiki/Commons:Public_domain", changes:"Resized for web"},
+  "bronx-documentary-center": {credit:"Jim.henderson", license:"CC BY-SA 3.0", licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0/", changes:"Resized for web"}
+});

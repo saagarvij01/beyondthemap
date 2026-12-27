@@ -1722,3 +1722,35 @@ Object.assign(window.NYC_VERIFIED_PLACE_IMAGES, {
     "smallWidth": 480
   }
 });
+
+// Resized local copies of the original Commons photographs.
+Object.assign(window.NYC_VERIFIED_PLACE_IMAGES, {
+  "weeksville-heritage-center": {
+    url:"images/places/weeksville-heritage-center-960.jpg",
+    small:"images/places/weeksville-heritage-center-480.jpg",
+    title:"Weeksville Heritage Center in Brooklyn, photographed in 2019",
+    source:"https://commons.wikimedia.org/wiki/File:Weeksville_Heritage_Brooklyn_NY_01.jpg",
+    fit:"contain", width:960, height:720, smallWidth:480
+  },
+  "alice-austen-house": {
+    url:"images/places/alice-austen-house-960.jpg",
+    small:"images/places/alice-austen-house-480.jpg",
+    title:"Alice Austen House on Staten Island, photographed in 2014",
+    source:"https://commons.wikimedia.org/wiki/File:Alice_Austen_House_01.JPG",
+    fit:"contain", width:960, height:642, smallWidth:480
+  },
+  "noguchi-museum": {
+    url:"images/places/noguchi-museum-960.jpg",
+    small:"images/places/noguchi-museum-480.jpg",
+    title:"Entrance to the Noguchi Museum in Queens, photographed in 2010",
+    source:"https://commons.wikimedia.org/wiki/File:Noguchi_Museum.JPG",
+    fit:"contain", width:960, height:720, smallWidth:480
+  },
+  "bronx-documentary-center": {
+    url:"images/places/bronx-documentary-center-960.jpg",
+    small:"images/places/bronx-documentary-center-480.jpg",
+    title:"Bronx Documentary Center exterior at Courtlandt Avenue and East 151st Street, 2026",
+    source:"https://commons.wikimedia.org/wiki/File:Bronx_Documentary_Center_exterior_2026_jeh.jpg",
+    fit:"contain", width:720, height:960, smallWidth:360
+  }
+});

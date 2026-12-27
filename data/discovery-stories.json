@@ -60,9 +60,9 @@
     "localCaption": "Queens Museum exterior",
     "title": "From the Unisphere to the Queens Museum",
     "angle": "Read the World’s Fair landscape",
-    "reason": "The Unisphere recalls the 1964–65 World’s Fair. Nearby, the Queens Museum occupies the former New York City Building, another surviving fair structure. The museum adds an indoor view of the park’s history.",
+    "reason": "The Unisphere recalls the 1964–65 World’s Fair. Inside the Queens Museum, the Panorama began as the city’s display for that fair. The model offers a different way to see the five boroughs.",
     "note": "The park is outdoors. Check the museum’s current visitor information and exhibition availability separately.",
-    "sources": [["NYC Parks: Unisphere", "https://nycgovparks.org/parks/flushing-meadows-corona-park/highlights/12761"], ["Queens Museum: history", "https://queensmuseum.org/history/"], ["Queens Museum: visit", "https://queensmuseum.org/visit/"]],
+    "sources": [["NYC Parks: Unisphere", "https://nycgovparks.org/parks/flushing-meadows-corona-park/highlights/12761"], ["Queens Museum: Panorama history", "https://www.queensmuseum.org/wp-content/uploads/2016/10/Panorama%20Brochure_Web.pdf"], ["Queens Museum: visit", "https://queensmuseum.org/visit/"]],
     "history": "queens"
   },
   {
@@ -79,8 +79,8 @@
     "title": "From Yankee Stadium to the Grand Concourse",
     "angle": "A neighborhood’s other cultural stage",
     "reason": "The stadium draws attention to the South Bronx. On the Grand Concourse, the Bronx Museum of the Arts offers a different introduction to the borough through contemporary art and its neighborhood programs.",
-    "note": "The museum is a separate stop from the stadium. Check its current visitor information and any game-day travel changes.",
-    "sources": [["Yankees: stadium information", "https://www.mlb.com/yankees/ballpark"], ["Bronx Museum: community", "https://bronxmuseum.org/community/"], ["Bronx Museum: visit", "https://bronxmuseum.org/visit/"]],
+    "note": "The museum lists free admission; a stadium game or tour is a separate expense. Check the museum’s visitor guide and any game day travel changes.",
+    "sources": [["Yankees: stadium information", "https://www.mlb.com/yankees/ballpark"], ["Bronx Museum: community", "https://bronxmuseum.org/community/"], ["Bronx Museum: visit and admission", "https://bronxmuseum.org/visit/"]],
     "history": "bronx"
   },
   {
@@ -96,7 +96,7 @@
     "localCaption": "National Lighthouse Museum Educational Resource Center",
     "title": "From the ferry to Staten Island’s lighthouse story",
     "angle": "Look past the harbor view",
-    "reason": "The Staten Island Ferry brings you to St. George. The National Lighthouse Museum is based at the former US Lighthouse Service General Depot, connecting the harbor crossing to the work of maintaining navigation lights.",
+    "reason": "The ferry brings you to St. George. The National Lighthouse Museum occupies the former U.S. Lighthouse Service depot grounds, a chance to learn how the lights that guided ships were maintained.",
     "note": "Check NYC DOT’s ferry service before both crossings and the museum’s own visitor information. NYC Ferry is a separate service.",
     "sources": [["NYC DOT: Staten Island Ferry", "https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml"], ["National Lighthouse Museum: history and visits", "https://lighthousemuseum.org/"]],
     "history": "staten"

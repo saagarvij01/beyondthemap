@@ -4,10 +4,11 @@ Accessibility,place:new-york-botanical-garden,https://www.nybg.org/,1,visitTip: 
 Accessibility,page:explore.html,,2,"paragraph 7: Use MTA trip planning for subway and bus legs. Check service changes, elevator status, and route access for your specific trip.
 paragraph 9: Access varies by station, stop, vehicle, and route. Check the official information for every leg; this guide does not certify an entire outing as accessible.",Needs human verification
 Accessibility,page:index.html,,1,"paragraph 35: Check station access, elevator status, and accessible travel options for your route.",Needs human verification
-Accessibility,page:map.html,https://www.openstreetmap.org/copyright,1,"paragraph 4: Map tiles &copy; OpenStreetMap contributors . Pins show approximate locations; check the venue for the exact entrance, hours, tickets, and accessibility details.",Needs human verification
-Accessibility,page:planner.html,,1,"paragraph 5: These hotels match your selected budget tier. Check current prices, location, accessibility, and cancellation terms before booking.",Needs human verification
-Transportation,place:staten-island-ferry,https://www.nyc.gov/site/dot/about/staten-island-ferry.page,2,"description: The St. George terminal is the Staten Island end of the free ferry crossing. Check service updates before boarding.
-visitTip: The Staten Island Ferry is free. Check current service before boarding, then connect to the S40 bus for Snug Harbor.",Needs human verification
+Accessibility,page:map.html,https://www.openstreetmap.org/copyright,1,"paragraph 5: Map tiles &copy; OpenStreetMap contributors . Pins show approximate locations; check the venue for the exact entrance, hours, tickets, and accessibility details.",Needs human verification
+Accessibility,page:planner.html,,1,"paragraph 7: These hotels match your selected budget tier. Check current prices, location, accessibility, and cancellation terms before booking.",Needs human verification
+Transportation,place:staten-island-ferry,https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml,3,"description: The free Staten Island Ferry connects Whitehall in Lower Manhattan with St. George. Check service before each crossing.
+visitTip: The Staten Island Ferry is free. Check current service before boarding, then connect to the S40 bus for Snug Harbor.
+research: NYC DOT operates the free ferry between Whitehall and St. George terminals.",Needs human verification
 Transportation,place:snug-harbor,https://snug-harbor.org/,1,"entrance: For the North Gate, take the S40 bus from St. George Ramp D to Sailor’s Snug Harbor Gate.",Needs human verification
 Transportation,place:queens-museum,https://queensmuseum.org/,2,"entrance: From Mets–Willets Point on the 7 train, follow the park boardwalk and path past the Unisphere. The museum has a park-facing entrance.
 visitTip: The museum advises allowing about 15 minutes from the station; check gallery days before traveling.",Needs human verification
@@ -58,10 +59,13 @@ leg time 1: About 30–40 minutes, depending on service
 leg 2: Walk west toward Belmont using the garden’s recommended exit; a local bus can shorten this leg.
 leg time 2: About 25–35 minutes
 leg time 3: About 5–10 minutes",Needs human verification
-Transportation,page:boroughs.html,,3,"paragraph 13: Where to begin: The Bronx Museum on the Grand Concourse is a starting point for the borough’s cultural life. The garden and Arthur Avenue outing visits a different part of the Bronx; allow for travel between them.
-paragraph 15: See the harbor connection at the St. George ferry terminal and continue on the Snug Harbor outing .
-paragraph 16: Where to begin: Take the ferry to St. George, then explore Historic Richmond Town for another view of the island’s past.",Needs human verification
-Transportation,page:boroughs.html,https://www.nytransitmuseum.org/subway-day/,1,paragraph 22: The city’s first underground rapid transit network opens under the Interborough Rapid Transit Company. New York Transit Museum,Needs human verification
+Transportation,page:boroughs.html,,6,"paragraph 10: Beyond the landmark: See how a river crossing connects to the story of the city’s trains.
+paragraph 11: Brooklyn Bridge and the Transit Museum →
+paragraph 19: Where to begin: The Bronx Museum on the Grand Concourse is a starting point for the borough’s cultural life. The garden and Arthur Avenue outing visits a different part of the Bronx; allow for travel between them.
+paragraph 23: See the harbor connection at the St. George ferry terminal and continue on the Snug Harbor outing .
+paragraph 24: Where to begin: Take the ferry to St. George, then explore Historic Richmond Town for another view of the island’s past.
+paragraph 26: The ferry and National Lighthouse Museum →",Needs human verification
+Transportation,page:boroughs.html,https://www.nytransitmuseum.org/subway-day/,1,paragraph 32: The city’s first underground rapid transit network opens under the Interborough Rapid Transit Company. New York Transit Museum,Needs human verification
 Transportation,place:ace-hotel-brooklyn,https://acehotel.com/brooklyn/,1,description: A Brooklyn hotel base near Downtown Brooklyn and subway connections.,Needs human verification
 Transportation,place:aloft-long-island-city,https://www.marriott.com/en-us/hotels/ispva-aloft-long-island-city-manhattan-view/overview/,1,description: A Long Island City hotel near Queens Plaza and subway links to Manhattan.,Needs human verification
 Transportation,place:arlo-midtown,https://arlohotels.com/midtown/,1,description: A Midtown hotel base within reach of Penn Station and the Theater District.,Needs human verification
@@ -69,15 +73,16 @@ Transportation,place:boro-hotel,https://www.borohotel.com/,1,description: A Long
 Transportation,place:brooklyn-marriott,https://www.marriott.com/en-us/hotels/nycbk-new-york-marriott-at-the-brooklyn-bridge/overview/,1,"description: A hotel near Downtown Brooklyn, Brooklyn Heights, and subway connections.",Needs human verification
 Transportation,place:ellis-island,https://www.nps.gov/elis/,1,description: Immigration history museum reached by ferry from Battery Park or New Jersey.,Needs human verification
 Transportation,place:even-hotel-brooklyn,https://www.ihg.com/evenhotels/hotels/us/en/brooklyn/bkyny/hoteldetail,1,description: A Downtown Brooklyn hotel with subway access to neighborhoods across the city.,Needs human verification
-Transportation,place:fort-wadsworth,https://www.nps.gov/gate/learn/historyculture/fort-wadsworth.htm,1,visitTip: Plan around the outdoor grounds. Indoor buildings and ranger programs have separate schedules; check NPS before traveling.,Needs human verification
+Transportation,place:fort-wadsworth,https://www.nps.gov/gate/learn/historyculture/fort-wadsworth.htm,2,"entrance: Approximate site point. NPS directs visitors to the Bay Street entrance; check its directions before traveling.
+visitTip: Plan around the outdoor grounds. Indoor buildings and ranger programs have separate schedules; check NPS before traveling.",Needs human verification
 Transportation,place:governors-island,https://www.govisland.com/,1,"description: Harbor-side green space, historic buildings, and public art reached by ferry.",Needs human verification
 Transportation,place:hilton-garden-inn-staten-island,https://www.hilton.com/en/hotels/ewrsigi-hilton-garden-inn-new-york-staten-island/,1,"description: A Staten Island hotel option; compare transit, shuttle, and parking details for your trip.",Needs human verification
 Transportation,place:hyatt-place-flushing,https://www.hyatt.com/hyatt-place/en-US/nyczf-hyatt-place-flushing-laguardia-airport,1,description: A Flushing hotel near restaurants and transit; check current airport transfer details directly.,Needs human verification
 Transportation,place:hyatt-place-long-island-city,https://www.hyatt.com/hyatt-place/en-US/lgazl-hyatt-place-long-island-city-new-york-city/hotel-info,1,description: A hotel in Long Island City with subway connections into Manhattan.,Needs human verification
 Transportation,place:moxy-nyc-times-square,https://www.marriott.com/en-us/hotels/nycox-moxy-nyc-times-square/overview/,1,"description: A centrally located hotel near Times Square, Herald Square, and Penn Station.",Needs human verification
-Transportation,place:national-lighthouse-museum,https://lighthousemuseum.org/plan-your-visit/,1,description: A museum about lighthouse history near the ferry terminal.,Needs human verification
 Transportation,place:new-york-marriott-marquis,https://www.marriott.com/en-us/hotels/nycmq-new-york-marriott-marquis/overview/,1,description: A hotel in Times Square with easy access to Broadway and Midtown transit.,Needs human verification
-Transportation,place:new-york-transit-museum,https://www.nytransitmuseum.org/,1,description: Explore the city's transit history inside a decommissioned subway station.,Needs human verification
+Transportation,place:new-york-transit-museum,https://www.nytransitmuseum.org/,1,description: A decommissioned subway station at 99 Schermerhorn Street is the setting for the museum’s transit exhibits.,Needs human verification
+Transportation,place:new-york-transit-museum,https://www.nytransitmuseum.org/know-before-you-visit/,1,research: The Brooklyn museum occupies a decommissioned subway station at 99 Schermerhorn Street.,Needs human verification
 Transportation,place:opera-house-hotel,https://operahousehotel.com/,1,"description: A hotel in a restored Bronx theater, near Yankee Stadium and subway lines.",Needs human verification
 Transportation,place:ralphs-famous-ices,https://ralphsices.com/,1,visitTip: Seasonal service varies by location and time of year; confirm before traveling.,Needs human verification
 Transportation,place:rockaway-hotel,https://www.therockawayhotel.com/,1,description: A beachside hotel in the Rockaways; consider travel time into Manhattan.,Needs human verification
@@ -203,12 +208,21 @@ returnPlan: Finish on Broadway near the Williamsburg Bridge. Check current MTA d
 returnTravel: extra; see return guidance below
 leg time 2: 15–20 min
 leg time 3: 10–15 min",Needs human verification
+Transportation,page:beyond-the-landmark.html,,7,"paragraph 9: The bridge is one way to read Brooklyn’s transport history. Downtown Brooklyn’s Transit Museum tells another story inside a former subway station. It is a separate stop, not part of the bridge walkway.
+paragraph 12: The waterfront outing crosses the bridge and finishes in DUMBO. The Transit Museum is a separate Downtown Brooklyn visit.
+paragraph 20: The museum lists free admission; a stadium game or tour is a separate expense. Check the museum’s visitor guide and any game day travel changes.
+paragraph 24: The ferry brings you to St. George. The National Lighthouse Museum occupies the former U.S. Lighthouse Service depot grounds, a chance to learn how the lights that guided ships were maintained.
+paragraph 25: Check NYC DOT’s ferry service before both crossings and the museum’s own visitor information. NYC Ferry is a separate service.
+paragraph 27: The St. George waterfront outing includes the ferry, lighthouse museum and a memorial stop. Check both ferry crossings.
+paragraph 28: These are editorial pairings, not timed routes. Check travel between stops and each venue’s current visitor information. Compare full outings →",Needs human verification
+Transportation,page:beyond-the-landmark.html,https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml | https://lighthousemuseum.org/,1,paragraph 26: Official information: NYC DOT: Staten Island Ferry · National Lighthouse Museum: history and visits,Needs human verification
+Transportation,page:beyond-the-landmark.html,https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml | https://www.nytransitmuseum.org/know-before-you-visit/,1,paragraph 11: Official information: NYC DOT: Brooklyn Bridge · Transit Museum: before you visit,Needs human verification
 Transportation,page:events.html,,4,"paragraph 6: Model trains wind through miniature New York landmarks made with plant materials.
 paragraph 10: Spend the evening moving between live jazz sets. The organizer lists venues and set times from 6 p.m. to 4 a.m.; choose a venue before traveling.
 paragraph 25: Route through all five boroughs
 paragraph 26: Ride through the city on a route without car traffic. Check registration and route details with Bike New York.",Needs human verification
-Transportation,page:explore.html,,10,"paragraph 1: Start with a borough outing. Compare walking and ferry travel, then use the free-experience guide to see which stops may fit your budget.
-paragraph 2: Three walking routes, one with inbound Metro-North, and one ferry-and-bus outing. See the mode and estimated time before choosing.
+Transportation,page:explore.html,,10,"paragraph 1: Choose a borough outing first. Then check travel, free stops and the practical details for your visit.
+paragraph 2: Compare the time and travel notes, then open a route for its stops and directions.
 paragraph 3: This loose layout shows where the boroughs sit in relation to one another. It is not to scale and does not show boundaries or travel times.
 paragraph 5: Choose a route style, then check today’s service and access details before you leave.
 paragraph 6: Every outing includes walking; some also use transit or a ferry. Check each outing for its start, distance, and stop-by-stop directions.
@@ -219,17 +233,17 @@ paragraph 15: NYC DOT confirms the harbor crossing is free. The S40 bus, food, a
 paragraph 16: Admission policies, openings, and service can change. Confirm the official venue or agency details linked above before traveling; this list does not make a whole outing free.",Needs human verification
 Transportation,page:explore.html,https://www.nyc.gov/content/planning/pages/resources/datasets/borough-boundaries | https://www.mta.info/maps | https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml,1,"paragraph 4: The borough arrangement follows the NYC Department of City Planning boundary data ; the cards are illustrative, not a map. For an actual trip, check the official MTA maps and, for the Staten Island crossing, NYC DOT’s Staten Island Ferry information . That ferry is separate from NYC Ferry.",Needs human verification
 Transportation,page:index.html,,4,"paragraph 1: Compare borough outings by time and travel mode. Open one for its starting point, stops, and directions.
-paragraph 4: Compare travel modes and estimated times, then open an outing for its start and stops.
+paragraph 4: Compare the starting point, travel mode and time before opening a route.
 paragraph 33: Use these official resources while planning. Hours, fares, access, and tickets can change, so check again on the day you travel.
 paragraph 34: Use the MTA trip planner and service alerts before taking the subway or bus.",Needs human verification
-Transportation,page:map.html,,1,"paragraph 2: Stops are shown in sequence, and pin numbers follow this list. Directions and travel times can change; confirm your route before leaving.",Needs human verification
+Transportation,page:map.html,,1,"paragraph 3: Stops are shown in sequence, and pin numbers follow this list. Directions and travel times can change; confirm your route before leaving.",Needs human verification
 Transportation,page:outing.html,,1,paragraph 1: Times are estimates; check venue hours and transit before leaving. Compare outings →,Needs human verification
-Transportation,page:planner.html,,2,"paragraph 3: Before you go, verify venue hours, transit, prices, and availability with official sources.
-paragraph 6: Suggestions are drawn from this site’s place directory. Travel times, schedules, ticket costs, menus, and room availability can change; confirm details with the linked official sites.",Needs human verification
+Transportation,page:planner.html,,3,"paragraph 4: Before you go, verify venue hours, transit, prices, and availability with official sources.
+paragraph 5: Arriving late or short on time? Compare outings around three hours and check the travel notes. For rain, browse indoor stops ; travel between them may be outdoors.
+paragraph 8: Suggestions are drawn from this site’s place directory. Travel times, schedules, ticket costs, menus, and room availability can change; confirm details with the linked official sites.",Needs human verification
 Transportation,page:shopping.html,,1,paragraph 8: Use Macy’s as the department-store stop; Herald Square also puts you near subway connections and the Empire State Building.,Needs human verification
-Transportation,page:sources.html,,3,"paragraph 4: Codex also assisted with the December 24 search and recovery fixes and the December 25 editorial layouts, performance changes, security checks and research checklist. The final review aligned the homepage links, adjusted outing image loading, corrected Manhattan walking estimates and clarified a ferry photo caption. The layouts reuse credited photographs and existing guide material. The team should review the wording and make its own choices about which local stories to tell.
-paragraph 10: Research links are grouped by the claims they support. Open the linked organizer or agency before traveling: event dates, prices, hours, and service conditions can change. The place directory links each listing to its venue or an authoritative reference.
-paragraph 12: Each outing links to the venue and transit sources used for its stops. Time budgets are estimates for the listed visits and travel between them; check current service, access, tickets and opening days before leaving.",Needs human verification
+Transportation,page:sources.html,,2,"paragraph 6: Research links are grouped by the claims they support. Open the linked organizer or agency before traveling: event dates, prices, hours, and service conditions can change. The place directory links each listing to its venue or an authoritative reference.
+paragraph 8: Each outing links to the venue and transit sources used for its stops. Time budgets are estimates for the listed visits and travel between them; check current service, access, tickets and opening days before leaving.",Needs human verification
 Transportation,page:stay.html,,3,"paragraph 2: For: first visits, Broadway, and train connections. Expect busy streets and compare room size carefully.
 paragraph 6: For: a Brooklyn base with several subway choices and access to DUMBO.
 paragraph 8: For: Queens museums and a shorter subway trip into Manhattan than many outer borough bases.",Needs human verification
@@ -246,36 +260,46 @@ Transportation,page:walk-staten-island.html,,1,paragraph 2: Times are estimates;
 Transportation,page:walks.html,,3,"paragraph 1: Compare borough routes by time, travel and stops. Open an outing for its starting point, directions and return guidance.
 paragraph 6: Ferry, bus & walking outing
 paragraph 7: Return travel: included to Whitehall Terminal.",Needs human verification
-Admission and reservations,place:federal-hall,https://www.nps.gov/feha/,1,visitTip: The NPS confirms free weekday access and self-guided exploration; check its page for current visitor hours.,Needs human verification
-Admission and reservations,place:bronx-museum-of-arts,https://bronxmuseum.org/visit/,1,visitTip: Admission is free. The North Wing remains open during South Wing renovation; check current gallery access.,Needs human verification
+Admission and reservations,place:federal-hall,https://www.nps.gov/feha/,2,"description: NPS lists no entrance fee for Federal Hall National Memorial; guided tours have separate reservation information.
+visitTip: The NPS confirms free weekday access and self-guided exploration; check its page for current visitor hours.",Needs human verification
+Admission and reservations,place:federal-hall,https://www.nps.gov/feha/planyourvisit/fees.htm,1,research: NPS lists no entrance fee for Federal Hall National Memorial; guided tours have separate reservation information.,Needs human verification
+Admission and reservations,place:bronx-museum-of-arts,https://bronxmuseum.org/visit/,3,"description: The Bronx Museum says admission to its exhibitions is free; check the visitor guide for closures.
+visitTip: Admission is free. The North Wing remains open during South Wing renovation; check current gallery access.
+research: The Bronx Museum says admission to its exhibitions is free; check the visitor guide for closures.",Needs human verification
 Admission and reservations,outing:manhattan,https://www.nps.gov/feha/planyourvisit/ | https://www.tenement.org/faqs/,1,stop 3: Continue to the Lower East Side. Guided building tours require a booking.,Needs human verification
 Admission and reservations,outing:queens,https://queensmuseum.org/visit/ | https://queensbotanical.org/visit/,2,"stop 3: Continue east through the park toward the garden; admission varies by season.
 leg 3: Continue east through Flushing Meadows Corona Park; check the garden entrance and admission before you go.",Needs human verification
 Admission and reservations,outing:bronx,https://www.nybg.org/visit/ | https://arthuravenuebronx.com/,1,stop 1: Check garden admission and timed programs.,Needs human verification
-Admission and reservations,page:boroughs.html,https://archaeology.cityofnewyork.us/collection/nyc-timeline,2,"paragraph 19: English forces take control of New Amsterdam and rename it New York. NYC Landmarks Preservation Commission
-paragraph 21: The five boroughs consolidate into Greater New York City. NYC Landmarks Preservation Commission",Needs human verification
-Admission and reservations,page:boroughs.html,https://snug-harbor.org/about-us/our-story/ | https://snug-harbor.org/about-us/historic-site/,1,"paragraph 14: Snug Harbor began in the early 1800s as a charitable home for sailors. According to Snug Harbor’s history , local artists and preservationists helped save its buildings; the site became a public cultural center and botanical garden in 1976. The historic site guide describes the Greek Revival buildings among the campus’s early structures.",Needs human verification
-Admission and reservations,page:boroughs.html,https://www.911memorial.org/,1,paragraph 25: The September 11 attacks profoundly change Lower Manhattan and the city. The memorial and museum preserve stories of those affected. 9/11 Memorial & Museum,Needs human verification
+Admission and reservations,page:boroughs.html,https://archaeology.cityofnewyork.us/collection/nyc-timeline,2,"paragraph 29: English forces take control of New Amsterdam and rename it New York. NYC Landmarks Preservation Commission
+paragraph 31: The five boroughs consolidate into Greater New York City. NYC Landmarks Preservation Commission",Needs human verification
+Admission and reservations,page:boroughs.html,https://snug-harbor.org/about-us/our-story/ | https://snug-harbor.org/about-us/historic-site/,1,"paragraph 22: Snug Harbor began in the early 1800s as a charitable home for sailors. According to Snug Harbor’s history , local artists and preservationists helped save its buildings; the site became a public cultural center and botanical garden in 1976. The historic site guide describes the Greek Revival buildings among the campus’s early structures.",Needs human verification
+Admission and reservations,page:boroughs.html,https://www.911memorial.org/,1,paragraph 35: The September 11 attacks profoundly change Lower Manhattan and the city. The memorial and museum preserve stories of those affected. 9/11 Memorial & Museum,Needs human verification
+Admission and reservations,place:alice-austen-house,https://aliceausten.org/planyourvisit/,1,visitTip: Check current admission and opening information with the museum.,Needs human verification
 Admission and reservations,place:bartow-pell-mansion,https://www.bartowpellmansionmuseum.org/visit/,1,"visitTip: Confirm tour availability, admission, and garden access directly with the museum before visiting.",Needs human verification
+Admission and reservations,place:bronx-documentary-center,https://www.bronxdoc.org/bronx-documentary-center/exhibits/,1,research: The center lists free admission to its documentary exhibitions and identifies its gallery locations.,Needs human verification
 Admission and reservations,place:casa-enrique,https://casaenriquelic.com/,1,description: A Long Island City restaurant serving Mexican dishes; reservations and menus are on its site.,Needs human verification
-Admission and reservations,place:city-island-lobster-house,https://cilobsterhouse.com/contact/,1,description: A seafood restaurant on City Island; confirm current menus and reservations directly.,Needs human verification
-Admission and reservations,place:deninos-staten-island,https://www.deninos.com/,2,"description: A Staten Island pizzeria and tavern serving pies and Italian-American fare.
-bookingNote: Call the restaurant to confirm seating and current hours.",Needs human verification
+Admission and reservations,place:city-island-lobster-house,https://cilobsterhouse.com/contact/,1,description: City Island Lobster House is on Bridge Street. Check its menu and reservations before making the trip.,Needs human verification
+Admission and reservations,place:deninos-staten-island,https://www.deninos.com/,1,bookingNote: Call the restaurant to confirm seating and current hours.,Needs human verification
 Admission and reservations,place:empire-state-building,https://www.esbnyc.com/,1,description: Art Deco landmark with an observation deck; tickets are required for entry.,Needs human verification
 Admission and reservations,place:enoteca-maria,https://www.nonnasoftheworld.org/,1,description: A neighborhood restaurant with a changing menu; confirm current service and reservations.,Needs human verification
 Admission and reservations,place:historic-richmond-town,https://www.historicrichmondtown.org/,1,description: A historic village with preserved buildings and scheduled tours.,Needs human verification
 Admission and reservations,place:katzs-delicatessen,https://katzsdelicatessen.com/location,1,bookingNote: Groups over ten can request a reservation; smaller groups should expect a line.,Needs human verification
-Admission and reservations,place:lilia,https://www.lilianewyork.com/location/lilia/,1,description: An Italian restaurant in a former auto-body shop; reservations are recommended.,Needs human verification
+Admission and reservations,place:lilia,https://www.lilianewyork.com/location/lilia/,1,description: Lilia is at Union Avenue and North 10th Street. Check the restaurant’s current menu and reservation options.,Needs human verification
 Admission and reservations,place:lindustrie-pizzeria,https://www.lindustriebk.com/s/store-locator,1,bookingNote: Check the Williamsburg location for current service and lines.,Needs human verification
+Admission and reservations,place:louis-armstrong-house,https://www.louisarmstronghouse.org/about/,1,research: Louis and Lucille Armstrong moved to their Corona home in 1943; the museum preserves it and operates a center across the street.,Needs human verification
 Admission and reservations,place:nan-xiang-flushing,https://nanxiangxiaolongbao.com/locations/,1,bookingNote: The Flushing location lists walk-in service and a waitlist.,Needs human verification
+Admission and reservations,place:noguchi-museum,https://www.noguchi.org/,1,visitTip: Check current admission and garden access with the museum before visiting.,Needs human verification
 Admission and reservations,place:one-world-observatory,https://www.oneworldobservatory.com/,1,description: Indoor observatory at One World Trade Center; admission is ticketed.,Needs human verification
-Admission and reservations,place:peter-luger-steak-house,https://peterluger.com/,1,description: A Williamsburg steakhouse established in 1887; check its official site for reservations.,Needs human verification
-Admission and reservations,place:pugsley-pizza,https://pugsleypizza.com/,1,bookingNote: Check the current menu and hours before visiting.,Needs human verification
-Admission and reservations,place:staten-island-museum,https://www.statenislandmuseum.org/visit/,2,"visitTip: Museum admission and opening days are separate from access to the Snug Harbor grounds. Check the museum's current visitor page.
-research: The visitor page gives the Building A address, admission information, and opening schedule.",Needs human verification
+Admission and reservations,place:peter-luger-steak-house,https://peterluger.com/,1,description: Peter Luger dates its Brooklyn steak house to 1887. Check its reservation information before visiting.,Needs human verification
+Admission and reservations,place:pugsley-pizza,https://www.pugsleypizza.com/,1,bookingNote: Check the current menu and hours before visiting.,Needs human verification
+Admission and reservations,place:staten-island-museum,https://www.statenislandmuseum.org/visit/,1,visitTip: Museum admission and opening days are separate from access to the Snug Harbor grounds. Check the museum's current visitor page.,Needs human verification
 Admission and reservations,place:tenement-museum,https://www.tenement.org/,1,description: Guided tours explore immigrant and working-class life in preserved Lower East Side buildings.,Needs human verification
 Admission and reservations,place:the-modern-restaurant,https://www.themodernnyc.com/,1,description: A contemporary restaurant at the Museum of Modern Art; reservations and service options vary.,Needs human verification
 Admission and reservations,place:toms-restaurant-prospect-heights,https://tomsrestaurant.net/,1,description: A neighborhood diner near Prospect Park serving breakfast and classic diner fare.,Needs human verification
+Admission and reservations,place:weeksville-heritage-center,https://www.weeksvillesociety.org/fall-events-updates-at-weeksville-heritage-center/,1,research: Weeksville was founded in 1838 as a free Black community; the Hunterfly Road Houses preserve part of its history.,Needs human verification
+Admission and reservations,place:weeksville-heritage-center,https://www.weeksvillesociety.org/visit/,3,"description: The Hunterfly Road Houses tell the story of Weeksville, a free Black community founded in 1838.
+visitTip: Center admission is free. Check separate tour arrangements and current hours with Weeksville.
+research: The center lists general admission as free and provides separate information about tours.",Needs human verification
 Admission and reservations,outing:astoria-culture,https://movingimage.org/visit/ | https://www.ovelianyc.com/contact | https://www.nycgovparks.org/parks/astoria-park,1,stop 1: Begin with a current exhibition; screenings can have separate tickets.,Needs human verification
 Admission and reservations,outing:bronx-estates,https://www.wavehill.org/visit/ | https://vchm.org/visit/ | https://nycgovparks.org/parks/vancortlandtpark | https://www.mta.info/,1,stop 1: Start with the gardens and river views; check admission.,Needs human verification
 Admission and reservations,outing:bronx-short,https://www.nybg.org/visit/how-to-get-here/ | https://www.nybg.org/visit/map/ | https://www.nybg.org/visit/ | https://edc.nyc/arthur-avenue-market | https://www.mta.info/,1,stop 1: Choose a small area near the entrance using the garden’s visitor map; check admission before going.,Needs human verification
@@ -286,7 +310,10 @@ Admission and reservations,outing:manhattan-short,https://www.thebattery.org/get
 stop 3: Go to the visitor center at 103 Orchard Street for your booked tour. Check the tour’s access information before booking.",Needs human verification
 Admission and reservations,outing:museum-mile,https://www.centralparknyc.org/locations/obelisk | https://www.metmuseum.org/plan-your-visit | https://www.guggenheim.org/plan-your-visit,1,stop 3: Finish at the spiral building; check exhibition access before booking.,Needs human verification
 Admission and reservations,outing:st-george-waterfront,https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml | https://lighthousemuseum.org/plan-your-visit/ | https://www.friendsofpostcards.org/about-1,1,stop 2: Check the museum’s opening days and admission.,Needs human verification
-Admission and reservations,page:eat.html,,1,"paragraph 1: Browse delis, pizzerias, bakeries, food halls, and restaurants by borough, area, or cuisine. Hours, menus, prices, and availability can change; check the venue before visiting. Listing review dates appear when available.",Needs human verification
+Admission and reservations,page:beyond-the-landmark.html,,2,"paragraph 5: The Obelisk stands on a rocky knoll. Check park path conditions and the Met’s admission information before setting out.
+paragraph 22: The Concourse outing includes the stadium, museum and Joyce Kilmer Park. A game ticket is not included.",Needs human verification
+Admission and reservations,page:beyond-the-landmark.html,https://www.mlb.com/yankees/ballpark | https://bronxmuseum.org/community/ | https://bronxmuseum.org/visit/,1,paragraph 21: Official information: Yankees: stadium information · Bronx Museum: community · Bronx Museum: visit and admission,Needs human verification
+Admission and reservations,page:eat.html,,1,"paragraph 1: Find a Lower East Side deli, a Queens food hall, or a slice by borough and cuisine. Hours, menus, prices, and availability can change; check the venue before visiting.",Needs human verification
 Admission and reservations,page:events.html,,9,"paragraph 1: Find seasonal events across the five boroughs. Check the organizer for current hours, tickets, and any schedule changes.
 paragraph 3: Organizer-linked listings with published dates. Date ranges may include closed days; confirm public hours and tickets with the organizer.
 paragraph 7: Ticketed exhibition
@@ -303,22 +330,23 @@ paragraph 14: The museum confirms free admission for everyone. Our garden outing
 Admission and reservations,page:index.html,,3,"paragraph 15: Guided building tours require a booking. Check available tours before visiting.
 paragraph 36: Open a place’s official details from its listing for current opening hours, admission, and reservations.
 paragraph 37: For the Statue of Liberty and Ellis Island, check departure points and ticket instructions from the National Park Service.",Needs human verification
-Admission and reservations,page:places.html,,1,"paragraph 1: Browse sights, restaurants, hotels, markets, and shopping areas by name, neighborhood, or borough. Hours, admission, and availability can change; check the linked venue or organizer’s site before visiting.",Needs human verification
-Admission and reservations,page:sources.html,,3,"paragraph 8: Attraction operators and public agencies provide the visitor facts below. Event organizers provide the details for featured listings. For the live calendar, the city publishes the permit dates and locations. Organizers are the source for public hours and admission.
-paragraph 9: The trip planner uses the local place directory, budget tiers, and distance between map coordinates. Check each venue for current prices and opening hours.
-paragraph 13: Open a place entry to see its listing reference, photo credit and reuse terms, and any claim-specific research that has been added. A venue link identifies the destination; it does not verify every description, price, hour, or access note.",Needs human verification
+Admission and reservations,page:places.html,,1,"paragraph 2: Browse sights, restaurants, hotels, markets, and shopping areas by name, neighborhood, or borough. Hours, admission, and availability can change; check the linked venue or organizer’s site before visiting.",Needs human verification
+Admission and reservations,page:sources.html,,3,"paragraph 4: Attraction operators and public agencies provide the visitor facts below. Event organizers provide the details for featured listings. For the live calendar, the city publishes the permit dates and locations. Organizers are the source for public hours and admission.
+paragraph 5: The trip planner uses the local place directory, budget tiers, and distance between map coordinates. Check each venue for current prices and opening hours.
+paragraph 9: Open a place entry to see its listing reference, photo credit and reuse terms, and any claim-specific research that has been added. A venue link identifies the destination; it does not verify every description, price, hour, or access note.",Needs human verification
 Admission and reservations,page:stay.html,,5,"paragraph 1: Compare hotel bases by neighborhood. Price tiers are editorial estimates; rates and room availability change by date. Check each hotel for current rates and booking terms.
 paragraph 3: Price tier: moderate in this guide.
 paragraph 5: Price tier: higher in this guide.
 paragraph 7: Price tier: moderate in this guide.
 paragraph 9: Price tier: moderate in this guide.",Needs human verification
-Venue operations,place:staten-island-ferry,https://www.nyc.gov/site/dot/about/staten-island-ferry.page,2,"address: St. George Terminal, 1 Bay Street, Staten Island
-entrance: Arrive via Whitehall Terminal, 1 Whitehall Street at South Street in Manhattan.",Needs human verification
+Venue operations,place:staten-island-ferry,https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml,2,"address: St. George Terminal, 1 Bay Street, Staten Island
+entrance: In Manhattan, board at Whitehall Terminal, 4 South Street.",Needs human verification
 Venue operations,place:snug-harbor,https://snug-harbor.org/,2,"address: 1000 Richmond Terrace, Staten Island, NY 10301
 visitTip: Gardens and galleries have different hours. The outdoor grounds are a useful alternative if a building is closed.",Needs human verification
 Venue operations,place:queens-museum,https://queensmuseum.org/,1,"address: New York City Building, Flushing Meadows Corona Park, Queens, NY 11368",Needs human verification
 Venue operations,place:federal-hall,https://www.nps.gov/feha/,1,"address: 15 Pine Street, New York, NY 10005",Needs human verification
-Venue operations,place:brooklyn-bridge,https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml,1,entrance: Manhattan pedestrian entrance at Centre Street and Park Row; Brooklyn approach at Tillary Street and Adams Street.,Needs human verification
+Venue operations,place:brooklyn-bridge,https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml,2,"address: 29 Tillary Street, Brooklyn, NY
+entrance: Brooklyn approach near Tillary Street; pin is an approximate starting point.",Needs human verification
 Venue operations,place:new-york-botanical-garden,https://www.nybg.org/,2,"address: 2900 Southern Boulevard, Bronx, NY 10458
 entrance: Main visitor entrance: 2900 Southern Boulevard. Metro-North visitors can use the Mosholu Entrance at 2950 Southern Boulevard.",Needs human verification
 Venue operations,place:bronx-museum-of-arts,https://bronxmuseum.org/visit/,1,"address: 1040 Grand Concourse, Bronx, NY 10456",Needs human verification
@@ -334,54 +362,72 @@ leg 2: Follow the signed paths west to the Queens Museum entrance.",Needs human 
 Venue operations,outing:bronx,https://www.nybg.org/visit/ | https://arthuravenuebronx.com/,3,"stop 2: Browse the indoor market in Belmont; confirm vendor hours.
 stop 3: Choose a bakery or trattoria around Arthur Avenue rather than assuming one fixed menu.
 leg 3: Explore the nearby Arthur Avenue food shops on foot.",Needs human verification
-Venue operations,page:boroughs.html,https://www.nps.gov/articles/000/immigration-and-nationality-act-of-1965.htm,1,"paragraph 23: The Immigration and Nationality Act changes who can immigrate to the United States, helping shape the city’s global communities. National Park Service",Needs human verification
-Venue operations,page:boroughs.html,https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm,1,paragraph 20: The Statue of Liberty is dedicated on October 28 in New York Harbor. National Park Service,Needs human verification
+Venue operations,page:boroughs.html,,1,paragraph 5: Beyond the landmark: Compare the museum’s Fifth Avenue entrance with the monument in the park.,Needs human verification
+Venue operations,page:boroughs.html,https://www.nps.gov/articles/000/immigration-and-nationality-act-of-1965.htm,1,"paragraph 33: The Immigration and Nationality Act changes who can immigrate to the United States, helping shape the city’s global communities. National Park Service",Needs human verification
+Venue operations,page:boroughs.html,https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm,1,paragraph 30: The Statue of Liberty is dedicated on October 28 in New York Harbor. National Park Service,Needs human verification
 Venue operations,page:boroughs.html,https://www.nyc.gov/site/cchr/about/cchr-land-acknowledgment.page | https://www.nps.gov/feha/faqs.htm | https://www.metmuseum.org/art/collection/search/381127,1,"paragraph 2: Manhattan is part of Lenapehoking, the homeland of the Lenape . At Federal Hall, look for the site of Washington’s presidential oath. The National Park Service explains that the original building was demolished in 1812; the structure standing today dates to 1842. The Metropolitan Museum’s collection guide identifies it as a former Custom House designed by Town & Davis.",Needs human verification
+Venue operations,place:1-hotel-brooklyn-bridge,https://www.1hotels.com/brooklyn-bridge,2,"description: 1 Hotel Brooklyn Bridge lists its address at 60 Furman Street, by Pier 1.
+address: 60 Furman Street, Brooklyn, NY 11201",Needs human verification
+Venue operations,place:1-hotel-brooklyn-bridge,https://www.1hotels.com/brooklyn-bridge/contact-us,1,"research: 1 Hotel Brooklyn Bridge lists its address at 60 Furman Street, by Pier 1.",Needs human verification
 Venue operations,place:1-hotel-central-park,https://www.1hotels.com/central-park,1,description: A hotel near Central Park and Fifth Avenue; compare room options and amenities directly.,Needs human verification
+Venue operations,place:alice-austen-house,https://aliceausten.org/planyourvisit/,1,"address: 2 Hylan Boulevard, Staten Island, NY 10305",Needs human verification
 Venue operations,place:aloft-long-island-city,https://www.marriott.com/en-us/hotels/ispva-aloft-long-island-city-manhattan-view/overview/,1,"address: 27-45 Jackson Avenue, Long Island City, NY 11101",Needs human verification
 Venue operations,place:apollo-theater,https://www.apollotheater.org/,1,description: A celebrated Harlem performance venue with concerts and community programs.,Needs human verification
 Venue operations,place:arthur-avenue-eats,https://arthuravenuebronx.com/,1,"description: Browse independent bakeries, cafes, and Italian restaurants around Belmont's Arthur Avenue.",Needs human verification
-Venue operations,place:astoria-park,https://www.nycgovparks.org/parks/astoria-park,1,"description: A waterfront park with river views, walking paths, and a public pool in season.",Needs human verification
-Venue operations,place:bartow-pell-mansion,https://www.bartowpellmansionmuseum.org/visit/,2,"address: 895 Shore Road, Bronx, NY 10464
-research: The museum describes its Federal-style exterior, Greek Revival rooms, terraced garden, and Shore Road address.",Needs human verification
+Venue operations,place:astoria-park,https://nycgovparks.org/parks/astoria-park/highlights/8892,1,research: Astoria Pool was one of eleven outdoor public pools the Parks Department opened in 1936.,Needs human verification
+Venue operations,place:astoria-park,https://www.nycgovparks.org/parks/astoria-park,1,description: Astoria Pool opened in 1936 as part of a citywide program of outdoor public pools. Check seasonal opening information before going.,Needs human verification
+Venue operations,place:bartow-pell-mansion,https://www.bartowpellmansionmuseum.org/visit/,1,"address: 895 Shore Road, Bronx, NY 10464",Needs human verification
 Venue operations,place:bowery-hotel,https://www.theboweryhotel.com/,1,"description: A downtown hotel near the East Village, Lower East Side, and local music venues.",Needs human verification
+Venue operations,place:bronx-documentary-center,https://www.bronxdoc.org/bronx-documentary-center/exhibits/,2,"description: The Courtlandt Avenue gallery exhibits documentary photography. Check the exhibition listing for the venue.
+address: 614 Courtlandt Avenue, Bronx, NY 10451",Needs human verification
 Venue operations,place:bronx-zoo,https://bronxzoo.com/,1,description: A large wildlife park with exhibits and seasonal programs.,Needs human verification
-Venue operations,place:brooklyn-botanic-garden,https://www.bbg.org/,1,"description: A garden with seasonal blooms, collections, and walking paths.",Needs human verification
-Venue operations,place:brooklyn-bridge-park,https://www.brooklynbridgepark.org/,1,"entrance: Choose a waterfront entrance near Old Fulton Street for the northern piers, or 360 Furman Street for the southern end.",Needs human verification
+Venue operations,place:brooklyn-bridge-park,https://www.brooklynbridgepark.org/,2,"address: 1 Water Street, Brooklyn, NY
+entrance: Pier 1 entrance reference at Water and Old Fulton streets; the park extends along the waterfront.",Needs human verification
 Venue operations,place:brooklyn-flea-dumbo,https://www.brooklynflea.com/dumboflea,2,"address: DUMBO Archway, 80 Pearl Street, Brooklyn
 schedule: Check the organizer’s page for current market dates and hours.",Needs human verification
 Venue operations,place:bryant-park,https://bryantpark.org/,1,"description: A compact Midtown park with seasonal programming, lawns, and places to sit.",Needs human verification
+Venue operations,place:cafe-mogador-williamsburg,https://www.cafemogador.com/contact,3,"description: The Williamsburg branch of Cafe Mogador is on Wythe Avenue, distinct from its East Village location.
+address: 133 Wythe Avenue, Brooklyn, NY 11249
+research: Cafe Mogador lists its Williamsburg location at 133 Wythe Avenue.",Needs human verification
 Venue operations,place:central-park-obelisk,https://www.centralparknyc.org/locations/obelisk,1,"address: Central Park, west of the Metropolitan Museum of Art",Needs human verification
-Venue operations,place:chelsea-market,https://www.chelseamarket.com/visit,2,"address: 75 Ninth Avenue between West 15th and 16th Streets
-schedule: Market lists daily hours of 7 a.m.–10 p.m.; individual vendors set their own hours.",Needs human verification
-Venue operations,place:city-island-bridge,https://www.nyc.gov/html/dot/html/infrastructure/bridges.shtml,1,"address: City Island Bridge, Bronx, NY",Needs human verification
-Venue operations,place:city-island-lobster-house,https://cilobsterhouse.com/contact/,1,"address: 691 Bridge Street, Bronx, NY 10464",Needs human verification
+Venue operations,place:chelsea-market,https://www.chelseamarket.com/visit,4,"description: Chelsea Market gives its visitor address as 75 Ninth Avenue, between 15th and 16th streets.
+address: 75 Ninth Avenue between West 15th and 16th Streets
+schedule: Market lists daily hours of 7 a.m.–10 p.m.; individual vendors set their own hours.
+research: Chelsea Market gives its visitor address as 75 Ninth Avenue, between 15th and 16th streets.",Needs human verification
+Venue operations,place:city-island-bridge,https://www.nyc.gov/html/dot/html/infrastructure/bridges.shtml,2,"address: City Island Bridge, Bronx, NY
+entrance: Pin marks the crossing approximately. Start from the island end of the pedestrian sidewalk.",Needs human verification
+Venue operations,place:city-island-lobster-house,https://cilobsterhouse.com/contact/,2,"address: 691 Bridge Street, Bronx, NY 10464
+research: City Island Lobster House lists its address at 691 Bridge Street.",Needs human verification
 Venue operations,place:city-island-nautical-museum,https://www.cityislandmuseum.org/general-4,1,"address: 190 Fordham Street, Bronx, NY",Needs human verification
 Venue operations,place:coney-island-boardwalk,https://www.coneyisland.com/,1,description: A seaside promenade beside the beach and amusement district; rides operate seasonally.,Needs human verification
 Venue operations,place:conference-house-park,https://nycgovparks.org/parks/conference-house-park,1,"address: Hylan Boulevard and Satterlee Street, Staten Island",Needs human verification
 Venue operations,place:crotona-park,https://nycgovparks.org/parks/crotona-park,2,"address: Crotona Park North to South, between Fulton Avenue and Southern Boulevard, Bronx
 visitTip: Pool service and organized recreation are seasonal or scheduled; use the park's linked facility pages before planning an activity.",Needs human verification
-Venue operations,place:deninos-staten-island,https://www.deninos.com/,1,"address: 524 Port Richmond Avenue, Staten Island, NY 10302",Needs human verification
+Venue operations,place:deninos-staten-island,https://www.deninos.com/,3,"description: Denino’s serves New York style thin crust pizza on Port Richmond Avenue.
+address: 524 Port Richmond Avenue, Staten Island, NY 10302
+research: Denino’s describes its pizza as New York style thin crust and lists its Staten Island shop on Port Richmond Avenue.",Needs human verification
 Venue operations,place:flushing-meadows,https://www.nycgovparks.org/parks/flushing-meadows-corona-park,1,"description: World's Fair landmarks, open lawns, and the Unisphere.",Needs human verification
 Venue operations,place:flushing-town-hall,https://www.flushingtownhall.org/visitorinfo,2,"description: A cultural venue on Northern Boulevard; check the program calendar.
 address: 137-35 Northern Boulevard, Queens, NY",Needs human verification
 Venue operations,place:fort-greene-park,https://nycgovparks.org/parks/fort-greene-park,1,"address: Between Myrtle and DeKalb avenues, Fort Greene, Brooklyn",Needs human verification
-Venue operations,place:fort-greene-park,https://nycgovparks.org/parks/fort-greene-park/monuments/1222,1,research: NYC Parks locates the Prison Ship Martyrs Monument in Fort Greene Park between Myrtle and DeKalb avenues.,Needs human verification
-Venue operations,place:fort-wadsworth,https://www.nps.gov/gate/learn/historyculture/fort-wadsworth.htm,2,"address: Fort Wadsworth, Bay Street entrance, Staten Island
-research: The grounds include harbor overlooks and walking paths; the S51 serves the Bay Street entrance.",Needs human verification
+Venue operations,place:fort-wadsworth,https://www.nps.gov/gate/learn/historyculture/fort-wadsworth.htm,1,"address: Fort Wadsworth, Staten Island, NY",Needs human verification
 Venue operations,place:frick-collection,https://www.frick.org/,1,description: European paintings and decorative arts in a historic mansion on Fifth Avenue.,Needs human verification
-Venue operations,place:gantry-plaza-state-park,https://parks.ny.gov/visit/state-parks/gantry-plaza-state-park,3,"address: 4-44 47th Road, Long Island City, NY 11101
-visitTip: Use the state park's current entrance and amenities information; waterfront conditions and individual facilities can vary.
-research: The state park page identifies the waterfront setting, skyline views, restored gantries, and current 47th Road address.",Needs human verification
+Venue operations,place:gantry-plaza-state-park,https://parks.ny.gov/visit/state-parks/gantry-plaza-state-park,2,"address: 4-44 47th Road, Long Island City, NY 11101
+visitTip: Use the state park's current entrance and amenities information; waterfront conditions and individual facilities can vary.",Needs human verification
 Venue operations,place:gramercy-tavern,https://www.gramercytavern.com/,1,description: A long-running American restaurant with a seasonal menu and a casual tavern room.,Needs human verification
 Venue operations,place:greenbelt-nature-center,https://sigreenbelt.org/rentals/greenbelt-nature-center/,2,"description: The Greenbelt’s nature education center; check current opening information.
 address: 700 Rockland Avenue, Staten Island, NY",Needs human verification
 Venue operations,place:greenbelt-trail-bridge,https://sigreenbelt.org/,1,"address: Staten Island Greenbelt, Staten Island, NY",Needs human verification
 Venue operations,place:high-rock-park,https://sigreenbelt.org/landmarks/high-rock-park/,1,"address: 200 Nevada Avenue, Staten Island, NY",Needs human verification
 Venue operations,place:hilton-garden-inn-staten-island,https://www.hilton.com/en/hotels/ewrsigi-hilton-garden-inn-new-york-staten-island/,1,"address: 1100 South Avenue, Staten Island, NY 10314",Needs human verification
+Venue operations,place:hoxton-williamsburg,https://thehoxton.com/williamsburg/contact/,3,"description: The Hoxton lists its Williamsburg address at 97 Wythe Avenue.
+address: 97 Wythe Avenue, Brooklyn, NY 11249
+research: The Hoxton lists its Williamsburg address at 97 Wythe Avenue.",Needs human verification
 Venue operations,place:hyatt-place-flushing,https://www.hyatt.com/hyatt-place/en-US/nyczf-hyatt-place-flushing-laguardia-airport,1,"address: 133-42 39th Avenue, Flushing, NY 11354",Needs human verification
 Venue operations,place:joyce-kilmer-park,https://www.nycgovparks.org/parks/joyce-kilmer-park,1,"address: Grand Concourse and East 161st Street, Bronx, NY",Needs human verification
 Venue operations,place:katzs-delicatessen,https://katzsdelicatessen.com/location,1,"address: 205 East Houston Street at Ludlow Street, New York, NY 10002",Needs human verification
+Venue operations,place:lilia,https://www.lilianewyork.com/location/lilia/,2,"address: 567 Union Avenue, Brooklyn, NY 11222
+research: Lilia lists its Brooklyn location at 567 Union Avenue, at North 10th Street.",Needs human verification
 Venue operations,place:lindustrie-pizzeria,https://www.lindustriebk.com/s/store-locator,1,"address: 254 South 2nd Street, Brooklyn, NY 11211",Needs human verification
 Venue operations,place:los-tacos-no-1,https://www.lostacos1.com/,1,description: Popular tacos inside Chelsea Market; lines can be long at peak lunch hours.,Needs human verification
 Venue operations,place:luna-park,https://lunaparknyc.com/,1,"address: 1000 Surf Avenue, Brooklyn, NY",Needs human verification
@@ -391,14 +437,17 @@ Venue operations,place:mamouns-falafel,https://mamouns.com/,1,description: A lon
 Venue operations,place:metropolitan-museum,https://www.metmuseum.org/,1,description: A wide-ranging collection on Fifth Avenue.,Needs human verification
 Venue operations,place:moma-ps1,https://www.moma.org/visit/?location=ps1,1,"address: 22-25 Jackson Avenue, Queens, NY",Needs human verification
 Venue operations,place:nan-xiang-flushing,https://nanxiangxiaolongbao.com/locations/,1,"address: 39-16 Prince Street #104, Flushing, NY 11354",Needs human verification
-Venue operations,place:national-lighthouse-museum,https://lighthousemuseum.org/plan-your-visit/,1,"address: 200 The Promenade at Lighthouse Point, Staten Island, NY",Needs human verification
+Venue operations,place:national-lighthouse-museum,https://lighthousemuseum.org/about/,1,research: The museum occupies grounds of the former U.S. Lighthouse Service depot on Staten Island’s North Shore.,Needs human verification
+Venue operations,place:national-lighthouse-museum,https://lighthousemuseum.org/plan-your-visit/,2,"description: On Staten Island’s North Shore, the museum occupies grounds once used by the U.S. Lighthouse Service.
+address: 200 The Promenade at Lighthouse Point, Staten Island, NY",Needs human verification
 Venue operations,place:new-world-mall,https://www.newworldmallnyc.com/food-court,2,"description: A shopping center with a food court; vendors set their own menus and hours.
 address: 136-20 Roosevelt Avenue, Queens, NY",Needs human verification
 Venue operations,place:new-york-hilton-midtown,https://www.hilton.com/en/hotels/nycnhhh-new-york-hilton-midtown/,1,description: A large Midtown hotel within walking distance of Central Park and Fifth Avenue.,Needs human verification
+Venue operations,place:noguchi-museum,https://www.noguchi.org/,1,"address: 9-01 33rd Road, Long Island City, NY 11106",Needs human verification
+Venue operations,place:noguchi-museum,https://www.noguchi.org/wp-content/uploads/2025/04/The-Noguchi-Museum-Celebrates-40th-Anniversary.pdf,1,research: The museum opened in 1985 in a converted industrial building with a sculpture garden.,Needs human verification
 Venue operations,place:ovelias,https://www.ovelianyc.com/contact,2,"description: A Greek restaurant on 30th Avenue; check the current menu and seating.
 address: 34-01 30th Avenue, Queens, NY",Needs human verification
-Venue operations,place:pugsley-pizza,https://pugsleypizza.com/,2,"description: A casual pizzeria in Belmont near Arthur Avenue.
-address: 590 East 191st Street, Bronx, NY 10458",Needs human verification
+Venue operations,place:pugsley-pizza,https://www.pugsleypizza.com/,1,"address: 590 East 191st Street, Bronx, NY 10458",Needs human verification
 Venue operations,place:queens-botanical-garden,https://queensbotanical.org/,1,"description: A 39-acre garden with themed plant collections, walking paths, and seasonal events.",Needs human verification
 Venue operations,place:queens-night-market,https://queensnightmarket.com/,3,"description: A seasonal outdoor night market with independent food vendors; dates and vendors change.
 visitTip: Check the organizer's current season dates before making this your meal stop.
@@ -408,10 +457,13 @@ status: seasonal",Needs human verification
 Venue operations,place:rockefeller-center,https://www.rockefellercenter.com/,1,"description: Art Deco buildings, public spaces, and seasonal events in Midtown.",Needs human verification
 Venue operations,place:shop-fifth-avenue-park-slope,https://www.openstreetmap.org/search?query=Fifth%20Avenue%2C%20Park%20Slope%20Brooklyn%20New%20York,1,description: A neighborhood avenue of independent stores and places to pause for a meal.,Needs human verification
 Venue operations,place:shop-industry-city,https://industrycity.com/,1,"address: 238 36th Street, Brooklyn, NY 11232",Needs human verification
-Venue operations,place:shop-staten-island-mall,https://www.statenislandmall.com/en/visit/,1,"address: 2655 Richmond Avenue, Staten Island, NY 10314",Needs human verification
+Venue operations,place:shop-staten-island-mall,https://www.statenislandmall.com/en/contact-us/,1,research: Staten Island Mall lists its address as 2655 Richmond Avenue.,Needs human verification
+Venue operations,place:shop-staten-island-mall,https://www.statenislandmall.com/en/visit/,2,"description: The mall is at 2655 Richmond Avenue in New Springville. Check the directory for individual store hours.
+address: 2655 Richmond Avenue, Staten Island, NY 10314",Needs human verification
 Venue operations,place:shop-the-shops-at-columbus-circle,https://www.theshopsatcolumbuscircle.com/directory-and-map/,1,"address: 10 Columbus Circle, New York, NY 10019",Needs human verification
 Venue operations,place:soldiers-sailors-arch,https://www.prospectpark.org/,2,"description: The memorial arch at Grand Army Plaza, by the northern entrance to Prospect Park.
 address: Grand Army Plaza, Brooklyn, NY",Needs human verification
+Venue operations,place:sripraphai-woodside,https://sripraphai.com/locations,1,description: SriPraPhai grew out of a small Elmhurst bakery before opening its Thai restaurant in Woodside.,Needs human verification
 Venue operations,place:staten-island-memorial,https://www.friendsofpostcards.org/about-1,1,"address: St. George Esplanade, Staten Island, NY",Needs human verification
 Venue operations,place:staten-island-museum,https://www.statenislandmuseum.org/visit/,1,"address: 1000 Richmond Terrace, Building A, Staten Island, NY 10301",Needs human verification
 Venue operations,place:the-langham-new-york,https://www.langhamhotels.com/en/the-langham/new-york/,1,description: A hotel on Fifth Avenue between Bryant Park and the Empire State Building.,Needs human verification
@@ -421,6 +473,15 @@ Venue operations,place:third-county-courthouse,https://www.historicrichmondtown.
 Venue operations,place:union-square-greenmarket,https://grownyc.org/locations/union-square-greenmarket/,1,address: Union Square West near West 17th Street,Needs human verification
 Venue operations,place:van-cortlandt-house,https://vchm.org/visit/,1,"address: Van Cortlandt Park, Bronx, NY",Needs human verification
 Venue operations,place:voorlezers-house,https://www.historicrichmondtown.org/voorlezers-house,1,"address: Historic Richmond Town, Staten Island, NY",Needs human verification
+Venue operations,place:wave-hill,https://www.wavehill.org/,2,"description: Wave Hill’s entrance is at 4900 Independence Avenue in the Riverdale section of the Bronx.
+research: Wave Hill’s entrance is at 4900 Independence Avenue in the Riverdale section of the Bronx.",Needs human verification
+Venue operations,place:weeksville-heritage-center,https://www.weeksvillesociety.org/visit/,1,"address: 158 Buffalo Avenue, Brooklyn, NY 11213",Needs human verification
+Venue operations,place:william-vale,https://www.thewilliamvale.com/,3,"description: The William Vale lists its Williamsburg address at 111 North 12th Street.
+address: 111 North 12th Street, Brooklyn, NY 11249
+research: The William Vale lists its Williamsburg address at 111 North 12th Street.",Needs human verification
+Venue operations,place:wythe-hotel,https://www.wythehotel.com/contact,3,"description: Wythe Hotel lists its address at 80 Wythe Avenue in Brooklyn.
+address: 80 Wythe Avenue, Brooklyn, NY 11249
+research: Wythe Hotel lists its address at 80 Wythe Avenue in Brooklyn.",Needs human verification
 Venue operations,place:yankee-stadium,https://www.mlb.com/yankees/ballpark,1,description: Home of the New York Yankees; tours and game schedules vary.,Needs human verification
 Venue operations,outing:astoria-culture,https://movingimage.org/visit/ | https://www.ovelianyc.com/contact | https://www.nycgovparks.org/parks/astoria-park,4,"start: Museum of the Moving Image, 36-01 35th Avenue
 leg 1: Enter the museum on 35th Avenue.
@@ -472,11 +533,12 @@ Venue operations,outing:williamsburg-waterfront,https://www.nyc.gov/assets/plann
 start: Bedford Avenue at North 7th Street
 stop 1: Begin around Bedford Avenue and North 7th Street; browse the street frontage.
 leg 1: Meet at Bedford Avenue and North 7th Street.",Needs human verification
+Venue operations,page:beyond-the-landmark.html,,2,"paragraph 10: Decide which bridge entrance to use and check the museum’s visiting information before heading downtown.
+paragraph 15: The park is outdoors. Check the museum’s current visitor information and exhibition availability separately.",Needs human verification
 Venue operations,page:events.html,,3,"paragraph 2: Borough and date filters also apply to permit windows. Undated seasonal listings appear under All upcoming.
 paragraph 9: Multiple venues in Williamsburg · Brooklyn
 paragraph 33: Seasonal · confirm dates with the organizer",Needs human verification
-Venue operations,page:index.html,,7,"paragraph 2: An independent student-created guide. Check our sources and the linked venue information before visiting.
-paragraph 3: Discover experiences that fit your interests, schedule and budget.
+Venue operations,page:index.html,,6,"paragraph 2: An independent student-created guide. Check our sources and the linked venue information before visiting.
 paragraph 5: Pair an outing with local food and shops, a borough story, or a seasonal event. Market schedules and event dates can change; confirm with the organizer before you go.
 paragraph 10: Seasonal experience · Queens
 paragraph 11: A seasonal market at Flushing Meadows Corona Park. This guide has no current Night Market dates; confirm dates and visitor details with its organizer.
@@ -488,53 +550,67 @@ paragraph 6: Bedford Avenue is the starting point here for vintage, records, and
 paragraph 12: DUMBO Archway, 80 Pearl Street. Check the organizer’s page for current market dates and hours.
 paragraph 17: Astoria is an area to browse for local boutiques and everyday goods; open the map to locate the neighborhood.
 paragraph 19: Check GrowNYC for current market dates, hours, and vendors before visiting.
-paragraph 22: 75 Ninth Avenue between West 15th and 16th Streets. The market lists daily hours of 7 a.m.–10 p.m.; individual vendors set their own hours.
+paragraph 22: 75 Ninth Avenue between West 15th and 16th Streets. Check the market and individual vendors for current hours.
 paragraph 29: This is the Brooklyn Fifth Avenue, in Park Slope. The street also has places to stop for a meal.
 paragraph 31: Atlantic Avenue is a long corridor; this listing points to Boerum Hill.
 paragraph 35: Despite its name, this stretch of Manhattan Avenue is in Greenpoint, Brooklyn.
-paragraph 45: Start inside the market for specialty food; the surrounding Arthur Avenue shops are a separate browse.
+paragraph 45: Open since 1940, the market houses butchers, cheesemongers and produce vendors. The surrounding Arthur Avenue shops are a separate browse.
 paragraph 47: Choose Fordham Road for everyday retailers; Arthur Avenue is the separate market and specialty-food stop.",Needs human verification
 Venue operations,page:shopping.html,https://www.nyc.gov/site/sbs/neighborhoods/commercial-district-needs-assessments.page,1,"paragraph 54: For more on neighborhood commercial corridors, see NYC Small Business Services .",Needs human verification
-Venue operations,page:sources.html,,5,"paragraph 2: OpenAI Codex helped review the site’s code and source coverage, correct a confirmed listing link, improve source filters, add a borough-orientation guide, and prepare the audit inventory. It did not verify every place claim or research local culture on the team’s behalf. See the quality audit , 189-place evidence inventory , and student local-story research checklist for work completed and still open.
-paragraph 3: For the next verification pass, use the borough research checklist . It records open questions, not completed student research.
-paragraph 5: Codex also helped replace broad borough history passages with claims linked to the National Park Service, NYC agencies, Queens Museum, the Smithsonian and Snug Harbor. The claim audit distinguishes checked claims from open review items.
-paragraph 11: Some listings include a “Sources for this listing” section linking individual facts to the agency or museum that published them. A checked date records our review, rather than guaranteeing future opening hours. Where photo reuse rights are not documented, cards show our labeled skyline illustration.
-paragraph 17: Enable JavaScript to browse the individual photo credits and venue links.",Needs human verification
+Venue operations,page:sources.html,,4,"paragraph 2: OpenAI Codex assisted with code, layouts, source and photo checks, testing, and the selection and presentation of the Beyond the landmark pairings. The work included earlier search, planner, borough history and performance improvements.
+paragraph 3: The quality audit , place evidence inventory , and claim audit record the checks and open questions. The student research checklist identifies work still to do. The team should make its own editorial decisions and describe the assistance accurately under the applicable event rules.
+paragraph 7: Some listings include a “Sources for this listing” section linking individual facts to the agency or museum that published them. A checked date records our review, rather than guaranteeing future opening hours. Where photo reuse rights are not documented, cards show our labeled skyline illustration.
+paragraph 13: Enable JavaScript to browse the individual photo credits and venue links.",Needs human verification
 Venue operations,page:walks.html,,2,"paragraph 5: about 4–5½ hours · 3 stops
 paragraph 8: Enable JavaScript to browse and filter the full collection, or open the signature outing above.",Needs human verification
-History and culture,place:snug-harbor,https://snug-harbor.org/,1,"description: A waterfront campus of historic buildings, gardens, galleries, and cultural programs.",Needs human verification
-History and culture,place:federal-hall,https://www.nps.gov/feha/,1,description: A historic site on Wall Street where George Washington took the presidential oath of office.,Needs human verification
+History and culture,place:snug-harbor,https://snug-harbor.org/about-us/our-story/,1,research: The former sailors’ charitable campus became a public cultural center and botanical garden in 1976.,Needs human verification
+History and culture,place:queens-museum,https://queensmuseum.org/,1,description: The museum’s Panorama began as New York City’s display at the 1964–65 World’s Fair.,Needs human verification
+History and culture,place:queens-museum,https://www.queensmuseum.org/wp-content/uploads/2016/10/Panorama%20Brochure_Web.pdf,1,research: The Panorama was built as New York City’s display at the 1964–65 World’s Fair.,Needs human verification
 History and culture,outing:staten-island,https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml | https://snug-harbor.org/visit/directions-parking/,1,"summary: Cross the harbor, explore Snug Harbor’s historic grounds, then finish with a Staten Island pizza stop.",Needs human verification
-History and culture,page:boroughs.html,,5,"paragraph 3: See this history at Federal Hall and continue on the Lower Manhattan walk .
+History and culture,page:boroughs.html,,7,"paragraph 3: See this history at Federal Hall and continue on the Lower Manhattan walk .
 paragraph 4: Where to begin: Start at Federal Hall on Wall Street for the civic story. The Lower Manhattan outing continues to the Tenement Museum, where booked tours explore a different side of the city’s history.
-paragraph 6: See this history at the Brooklyn Bridge , then follow the waterfront walk .
-paragraph 7: Where to begin: Explore Brooklyn Heights, the waterfront, and Downtown Brooklyn to see layers of civic and industrial history.
-paragraph 9: Visit Queens Museum in the World’s Fair park, then follow the Flushing walk .",Needs human verification
-History and culture,page:boroughs.html,https://nmaahc.si.edu/explore/stories/hip-hop-bronx,1,"paragraph 11: In the 1970s, the Bronx helped shape the emerging hip-hop scene. The National Museum of African American History and Culture highlights Bronx DJ Angelo “DJ Tony Tone” King and the turntable he used to make music.",Needs human verification
-History and culture,page:boroughs.html,https://queensmuseum.org/exhibition/worlds-fair-collection/ | https://queensmuseum.org/exhibition/the-worlds-we-speak/,1,"paragraph 8: The Queens Museum occupies the New York City Building, the city’s pavilion for the 1939–40 and 1964–65 World’s Fairs. The museum’s collection guide also notes that the building housed the United Nations General Assembly from 1946 to 1950. In its The Worlds We Speak project, the museum presents an artist’s response to the region’s many languages.",Needs human verification
+paragraph 8: See this history at the Brooklyn Bridge , then follow the waterfront walk .
+paragraph 9: Where to begin: Explore Brooklyn Heights, the waterfront, and Downtown Brooklyn to see layers of civic and industrial history.
+paragraph 13: Visit Queens Museum in the World’s Fair park, then follow the Flushing walk .
+paragraph 15: Beyond the landmark: Read the World’s Fair landscape through the globe and the former city pavilion.
+paragraph 25: Beyond the landmark: Follow the harbor crossing to the history of the people who supplied the lights.",Needs human verification
+History and culture,page:boroughs.html,https://nmaahc.si.edu/explore/stories/hip-hop-bronx,1,"paragraph 17: In the 1970s, the Bronx helped shape the emerging hip-hop scene. The National Museum of African American History and Culture highlights Bronx DJ Angelo “DJ Tony Tone” King and the turntable he used to make music.",Needs human verification
+History and culture,page:boroughs.html,https://queensmuseum.org/exhibition/worlds-fair-collection/ | https://queensmuseum.org/exhibition/the-worlds-we-speak/,1,"paragraph 12: The Queens Museum occupies the New York City Building, the city’s pavilion for the 1939–40 and 1964–65 World’s Fairs. The museum’s collection guide also notes that the building housed the United Nations General Assembly from 1946 to 1950. In its The Worlds We Speak project, the museum presents an artist’s response to the region’s many languages.",Needs human verification
 History and culture,page:boroughs.html,https://www.nyc.gov/site/dcas/about/green-book-important-nyc-dates.page,1,"paragraph 1: New York’s five boroughs became one city in 1898, but each kept a distinct past. Choose a borough to follow its history and find a place to start exploring. NYC historical dates",Needs human verification
-History and culture,page:boroughs.html,https://www.nyc.gov/site/dcas/business/dcasmanagedbuildings/brooklyn-borough-hall.page | https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml | https://brooklynbridgepark.org/press-releases/brooklyn-bridge-park-completes-maritime-maintenance-work/,1,"paragraph 5: Brooklyn’s Borough Hall once served as the city’s City Hall. The city’s building history dates the change of name to the 1898 consolidation. Nearby, the Brooklyn Bridge connected the borough to Manhattan when construction was completed in 1883. Brooklyn Bridge Park traces its parkland to former industrial piers; the waterfront walk lets you see that reuse.",Needs human verification
-History and culture,page:boroughs.html,https://www.nypl.org/blog/2023/08/07/hip-hop-beginnings-bronx,1,paragraph 24: Hip-hop takes shape at block parties in the Bronx and grows into a global culture. New York Public Library,Needs human verification
-History and culture,place:bartow-pell-mansion,https://www.bartowpellmansionmuseum.org/visit/,1,description: A historic country house with period interiors and a terraced garden within Pelham Bay Park.,Needs human verification
-History and culture,place:city-island-nautical-museum,https://www.cityislandmuseum.org/general-4,1,description: A museum of City Island’s maritime history in the former public school.,Needs human verification
-History and culture,place:conference-house-park,https://nycgovparks.org/parks/conference-house-park,3,"description: A waterfront park with Raritan Bay views, trails, and historic buildings at the southern end of Staten Island.
-visitTip: The park grounds and historic-house tours are different visits. Confirm building access and allow for the trip to Tottenville.
-research: NYC Parks identifies four historic buildings, waterfront views, and hiking and biking trails in this park.",Needs human verification
+History and culture,page:boroughs.html,https://www.nyc.gov/site/dcas/business/dcasmanagedbuildings/brooklyn-borough-hall.page | https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml | https://brooklynbridgepark.org/press-releases/brooklyn-bridge-park-completes-maritime-maintenance-work/,1,"paragraph 7: Brooklyn’s Borough Hall once served as the city’s City Hall. The city’s building history dates the change of name to the 1898 consolidation. Nearby, the Brooklyn Bridge connected the borough to Manhattan when construction was completed in 1883. Brooklyn Bridge Park traces its parkland to former industrial piers; the waterfront walk lets you see that reuse.",Needs human verification
+History and culture,page:boroughs.html,https://www.nypl.org/blog/2023/08/07/hip-hop-beginnings-bronx,1,paragraph 34: Hip-hop takes shape at block parties in the Bronx and grows into a global culture. New York Public Library,Needs human verification
+History and culture,place:arthur-avenue-market,https://edc.nyc/arthur-avenue-market,2,"description: The indoor Belmont market dates to 1940. Look for butchers, cheesemongers and produce vendors.
+research: NYC Economic Development Corporation dates the market to 1940 and lists butchers, cheesemongers and produce vendors.",Needs human verification
+History and culture,place:brooklyn-botanic-garden,https://www.bbg.org/,1,"description: Take a closer look at the Japanese Hill-and-Pond Garden, completed by landscape designer Takeo Shiota in 1915.",Needs human verification
+History and culture,place:brooklyn-botanic-garden,https://www.bbg.org/about/history,1,research: The Japanese Hill-and-Pond Garden was completed in 1915 by landscape designer Takeo Shiota.,Needs human verification
+History and culture,place:city-island-nautical-museum,https://www.cityislandmuseum.org/about-3,1,research: The City Island Nautical Museum is housed in a historic school building.,Needs human verification
+History and culture,place:city-island-nautical-museum,https://www.cityislandmuseum.org/general-4,1,description: A historic school building houses the museum’s account of City Island’s maritime past.,Needs human verification
+History and culture,place:conference-house-park,https://nycgovparks.org/parks/conference-house-park,1,visitTip: The park grounds and historic-house tours are different visits. Confirm building access and allow for the trip to Tottenville.,Needs human verification
+History and culture,place:crotona-park,https://nycgovparks.org/parks/crotona-park,1,description: Indian Lake and the boathouse built during the 1930s give a starting point for exploring the park’s history.,Needs human verification
 History and culture,place:di-fara-pizza,https://www.difarapizzany.com/restaurant,1,description: A Midwood pizzeria with a long neighborhood history.,Needs human verification
 History and culture,place:domino-park,https://www.dominopark.com/,1,description: A five-acre East River park built on the former Domino Sugar refinery site.,Needs human verification
-History and culture,place:fort-wadsworth,https://www.nps.gov/gate/learn/historyculture/fort-wadsworth.htm,1,"description: Harbor overlooks, coastal-defense history, and walking paths near the Verrazzano-Narrows Bridge.",Needs human verification
+History and culture,place:fort-wadsworth,https://www.nps.gov/gate/learn/historyculture/fort-wadsworth.htm,1,description: Fort Wadsworth’s Battery Weed was rebuilt in the nineteenth century as part of the defenses of the Narrows.,Needs human verification
+History and culture,place:fort-wadsworth,https://www.nps.gov/gate/learn/historyculture/ftwad.htm,1,research: Fort Wadsworth’s Battery Weed was rebuilt in the nineteenth century as part of the defenses of the Narrows.,Needs human verification
 History and culture,place:high-line,https://www.thehighline.org/,1,description: An elevated park built along a former rail line on Manhattan's west side.,Needs human verification
 History and culture,place:hotel-chelsea,https://hotelchelsea.com/,1,description: A historic Chelsea hotel with an arts and literary legacy; view current room details directly.,Needs human verification
 History and culture,place:keens-steakhouse,https://www.keens.com/,1,description: A historic Midtown steakhouse known for its mutton chops and club room.,Needs human verification
+History and culture,place:louis-armstrong-house,https://www.louisarmstronghouse.org/,1,description: Louis and Lucille Armstrong made their home on 107th Street in Corona in 1943. The museum’s center is across the street.,Needs human verification
 History and culture,place:museum-of-city-of-new-york,https://www.mcny.org/,1,"description: Exhibitions explore New York City's history, communities, and changing culture.",Needs human verification
 History and culture,place:natural-history-museum,https://www.amnh.org/,1,"description: Natural history halls, science exhibits, and the Rose Center.",Needs human verification
+History and culture,place:peter-luger-steak-house,https://peterluger.com/,1,research: Peter Luger dates its Brooklyn steak house to 1887.,Needs human verification
 History and culture,place:sardis-restaurant,https://www.sardis.com/,1,description: A Theater District restaurant with a long Broadway history and caricatures on its walls.,Needs human verification
 History and culture,place:shop-orchard-street,https://www.openstreetmap.org/search?query=Orchard%20Street%20Manhattan%20New%20York,1,"description: A compact walk of small stores where fashion, vintage, and neighborhood history meet.",Needs human verification
-History and culture,place:staten-island-museum,https://www.statenislandmuseum.org/about/,1,"research: The museum explores art, natural science, and history.",Needs human verification
-History and culture,place:staten-island-museum,https://www.statenislandmuseum.org/visit/,1,"description: Art, natural science, and local history exhibitions at Snug Harbor's Building A.",Needs human verification
-History and culture,place:third-county-courthouse,https://www.historicrichmondtown.org/third-county-court-house,1,description: The courthouse and visitor center at Historic Richmond Town.,Needs human verification
-History and culture,place:van-cortlandt-house,https://vchm.org/visit/,1,description: Historic house museum within Van Cortlandt Park.,Needs human verification
+History and culture,place:staten-island-museum,https://www.statenislandmuseum.org/about/,1,"research: The museum brings together natural science, art and history at Building A, Snug Harbor.",Needs human verification
+History and culture,place:staten-island-museum,https://www.statenislandmuseum.org/visit/,1,"description: At Building A in Snug Harbor, the museum brings together art, natural science and Staten Island history.",Needs human verification
+History and culture,place:third-county-courthouse,https://www.historicrichmondtown.org/third-county-court-house,2,"description: The 1837 courthouse served as Richmond County’s center of public business. The building now houses the village visitor center.
+research: Built in 1837, the courthouse served as the county’s center of judicial and public business.",Needs human verification
+History and culture,place:union-square-greenmarket,https://grownyc.org/locations/union-square-greenmarket/,2,"description: The Union Square market dates to 1976. Check GrowNYC for the current market days and vendor list.
+research: GrowNYC dates the Union Square Greenmarket to 1976.",Needs human verification
+History and culture,place:van-cortlandt-park,https://www.nycgovparks.org/parks/van-cortlandt-park,1,description: Woodland and Tibbets Brook sit within a park that also contains the historic Van Cortlandt House.,Needs human verification
 History and culture,place:voorlezers-house,https://www.historicrichmondtown.org/voorlezers-house,1,description: A historic house on the grounds of Historic Richmond Town.,Needs human verification
+History and culture,page:beyond-the-landmark.html,,2,"paragraph 13: Queens · Read the World’s Fair landscape
+paragraph 14: The Unisphere recalls the 1964–65 World’s Fair. Inside the Queens Museum, the Panorama began as the city’s display for that fair. The model offers a different way to see the five boroughs.",Needs human verification
+History and culture,page:beyond-the-landmark.html,https://nycgovparks.org/parks/flushing-meadows-corona-park/highlights/12761 | https://www.queensmuseum.org/wp-content/uploads/2016/10/Panorama%20Brochure_Web.pdf | https://queensmuseum.org/visit/,1,paragraph 16: Official information: NYC Parks: Unisphere · Queens Museum: Panorama history · Queens Museum: visit,Needs human verification
 History and culture,page:events.html,,1,paragraph 18: The museum’s Black History Month program includes hands-on art and short films from the New York International Children’s Film Festival.,Needs human verification
 History and culture,page:index.html,,4,"paragraph 8: City culture · The Bronx
 paragraph 9: Explore the borough story and the New York Public Library’s account of hip-hop’s beginnings in the Bronx.
@@ -554,6 +630,7 @@ Photo rights,place:new-york-botanical-garden,https://commons.wikimedia.org/wiki/
 Photo rights,place:bronx-museum-of-arts,https://commons.wikimedia.org/wiki/File:Grimanesa-Amoros-Bronx-Museum-of-the-Arts.jpg,1,Subject: Grimanesa Amorós’s light installation at the Bronx Museum of the Arts; creator: Grimanesa Amoros; license: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/,Needs human verification
 Photo rights,place:1-hotel-brooklyn-bridge,"https://commons.wikimedia.org/wiki/File:1_Hotel_Brooklyn_Bridge,_Sept_2017.jpg",1,Subject: 1 Hotel Brooklyn Bridge in September 2017; creator: Thomson200; license: CC0 https://creativecommons.org/publicdomain/zero/1.0/,Needs human verification
 Photo rights,place:911-memorial,https://commons.wikimedia.org/wiki/File:9-11_Memorial_and_Museum_(28815276064).jpg,1,Subject: The 9/11 Memorial and Museum in Lower Manhattan; creator: Paul Sableman; license: CC BY 2.0 https://creativecommons.org/licenses/by/2.0/,Needs human verification
+Photo rights,place:alice-austen-house,https://commons.wikimedia.org/wiki/File:Alice_Austen_House_01.JPG,1,"Subject: Alice Austen House on Staten Island, photographed in 2014; creator: Elisa.rolle; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",Needs human verification
 Photo rights,place:aloft-long-island-city,https://commons.wikimedia.org/wiki/File:Aloft_Hotel_Long_Island_City.jpg,1,Subject: Exterior of Aloft Hotel in Long Island City; creator: Kidfly182; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
 Photo rights,place:apollo-theater,https://commons.wikimedia.org/wiki/File:Harlem_-_Apollo_Theater_(48555309512).jpg,1,"Subject: Apollo Theater’s marquee on West 125th Street in Harlem; creator: Ajay Suresh from New York, NY, USA; license: CC BY 2.0 https://creativecommons.org/licenses/by/2.0/",Needs human verification
 Photo rights,place:arlo-midtown,https://commons.wikimedia.org/wiki/File:Arlo_Midtown_2024_jeh.jpg,1,Subject: Arlo Midtown hotel in Manhattan; creator: Jim.henderson; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
@@ -565,6 +642,7 @@ Photo rights,place:barney-greengrass,https://commons.wikimedia.org/wiki/File:Bar
 Photo rights,place:bartow-pell-mansion,https://commons.wikimedia.org/wiki/File:Bartow-pell-mansion.jpg,1,Subject: Exterior of the Bartow-Pell Mansion; creator: Dmadeo; license: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/,Needs human verification
 Photo rights,place:boro-hotel,https://commons.wikimedia.org/wiki/File:Boro_Hotel_now_Vista_Lic_HDR_2022_jeh.jpg,1,Subject: The Boro Hotel building in Long Island City in 2022; creator: Jim.henderson; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
 Photo rights,place:bowery-hotel,https://commons.wikimedia.org/wiki/File:Bowery_Hotel.jpg,1,Subject: The Bowery Hotel between East 2nd and 3rd Streets; creator: Beyond My Ken; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
+Photo rights,place:bronx-documentary-center,https://commons.wikimedia.org/wiki/File:Bronx_Documentary_Center_exterior_2026_jeh.jpg,1,"Subject: Bronx Documentary Center exterior at Courtlandt Avenue and East 151st Street, 2026; creator: Jim.henderson; license: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/",Needs human verification
 Photo rights,place:bronx-zoo,https://commons.wikimedia.org/wiki/File:Bronx_Zoo_Asia_Gate_entrance_August_2026.jpg,1,Subject: Asia Gate entrance to the Bronx Zoo; creator: SnowFire; license: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/,Needs human verification
 Photo rights,place:brooklyn-botanic-garden,https://commons.wikimedia.org/wiki/File:Brooklyn_Botanic_Garden_-_20200911_-_02_-_Pathway_near_Osborne_Garden.jpg,1,Subject: Wooden arbor over a path near Osborne Garden at Brooklyn Botanic Garden; creator: Andre Carrotflower; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
 Photo rights,place:brooklyn-bridge-park,https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_Park_and_Manhattan.jpg,1,Subject: Brooklyn Bridge Park with Manhattan across the river; creator: Wusel007; license: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/,Needs human verification
@@ -575,7 +653,7 @@ Photo rights,place:brooklyn-museum,https://commons.wikimedia.org/wiki/File:Brook
 Photo rights,place:bryant-park,https://commons.wikimedia.org/wiki/File:Bryant_Park_jeh.JPG,1,Subject: Bryant Park’s lawn and stage on a sunny afternoon; creator: Jim.henderson; license: Public domain https://commons.wikimedia.org/wiki/Commons:Public_domain,Needs human verification
 Photo rights,place:casa-enrique,https://commons.wikimedia.org/wiki/File:Casa_Enrique_NYC.jpg,1,Subject: Casa Enrique at 5-48 49th Avenue in Long Island City; creator: Transpoman; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
 Photo rights,place:central-park,"https://commons.wikimedia.org/wiki/File:Bow_Bridge_with_the_Central_Park_South_skyline,_Central_Park,_Manhattan,_New_York.jpg",1,"Subject: Bow Bridge over the Lake in Central Park, with buildings beyond; creator: Christian David; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",Needs human verification
-Photo rights,place:central-park-obelisk,https://commons.wikimedia.org/wiki/File:Cleopatra%27s_Needle_in_CP_(40538p).jpg,1,Subject: Cleopatra's Needle in Central Park (panorama); creator: Rhododendrites; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0,Needs human verification
+Photo rights,place:central-park-obelisk,https://commons.wikimedia.org/wiki/File:Cleopatra%27s_Needle_in_CP_(40538p).jpg,1,Subject: The Central Park Obelisk on Greywacke Knoll; creator: Rhododendrites; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0,Needs human verification
 Photo rights,place:chelsea-market,https://commons.wikimedia.org/wiki/File:Chelsea_Market_entrance.jpg,1,Subject: Ninth Avenue entrance to Chelsea Market; creator: Beyond My Ken; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
 Photo rights,place:city-island-bridge,https://commons.wikimedia.org/wiki/File:New_City_Island_Bridge_Bronx_20180530-jag9889.jpg,1,"Subject: New City Island Bridge over Eastchester Bay, Rodman's Neck - City Island, Bronx, New York City; creator: Jag9889; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0",Needs human verification
 Photo rights,place:city-island-nautical-museum,https://commons.wikimedia.org/wiki/File:City_Island_Nautical_Museum.JPG,1,"Subject: City Island Nautical Museum on City Island in Bronx, NY; creator: Bigtimepeace; license: Public domain https://creativecommons.org/publicdomain/mark/1.0/",Needs human verification
@@ -604,7 +682,7 @@ Photo rights,place:governors-island,https://commons.wikimedia.org/wiki/File:Gove
 Photo rights,place:gramercy-tavern,https://commons.wikimedia.org/wiki/File:Gramercy_Tavern.jpg,1,Subject: Inside Gramercy Tavern in 2007; creator: Doug Letterman; license: CC BY 2.0 https://creativecommons.org/licenses/by/2.0/,Needs human verification
 Photo rights,place:grand-central,https://commons.wikimedia.org/wiki/File:Image-Grand_central_Station_Outside_Night_2.jpg,1,Subject: Grand Central Terminal’s illuminated exterior at night; creator: Fcb981 ; Eric Baetscher (attribution required); license: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/,Needs human verification
 Photo rights,place:greenbelt-trail-bridge,"https://commons.wikimedia.org/wiki/File:Staten_Island_Greenbelt_Bridge,_NYC,_December_2025.jpg",1,"Subject: Greenbelt bridge, December 2025; creator: CastIronSeasoner; license: CC BY 4.0 https://creativecommons.org/licenses/by/4.0",Needs human verification
-Photo rights,place:guggenheim-museum,"https://commons.wikimedia.org/wiki/File:NYC,_Solomon_R._Guggenheim_Museum.jpg",1,Subject: The rounded exterior of the Solomon R. Guggenheim Museum; creator: Alessandra Boccone; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
+Photo rights,place:guggenheim-museum,"https://commons.wikimedia.org/wiki/File:NYC,_Solomon_R._Guggenheim_Museum.jpg",1,Subject: The spiral ramp inside the Solomon R. Guggenheim Museum; creator: Alessandra Boccone; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
 Photo rights,place:halal-guys-53rd,https://commons.wikimedia.org/wiki/File:53rd_St_6th_Av_td_14_-_1301_6th_Avenue.jpg,1,Subject: Food truck and carts near 53rd Street and Sixth Avenue; creator: Tdorante10; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
 Photo rights,place:herald-square,https://commons.wikimedia.org/wiki/File:Herald_Square_wts.jpg,1,Subject: Herald Square in Manhattan; creator: User: (WT-shared) Ypsilonatshared at wts wikivoyage; license: Public domain https://commons.wikimedia.org/wiki/Commons:Public_domain,Needs human verification
 Photo rights,place:high-line,https://commons.wikimedia.org/wiki/File:High_Line_New_York_August_2013.jpg,1,Subject: Buildings and tracks seen along the High Line; creator: King of Hearts; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
@@ -631,7 +709,7 @@ Photo rights,place:metropolitan-museum,https://commons.wikimedia.org/wiki/File:M
 Photo rights,place:moma,https://commons.wikimedia.org/wiki/File:MoMa_NY_USA_1.jpg,1,Subject: The Museum of Modern Art’s New York building; creator: hibino; license: CC BY 2.0 https://creativecommons.org/licenses/by/2.0/,Needs human verification
 Photo rights,place:moma-ps1,https://commons.wikimedia.org/wiki/File:MoMA_PS1.jpg,1,"Subject: MoMA PS1 in Long Island City, Queens; creator: Kidfly182; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0",Needs human verification
 Photo rights,place:moxy-nyc-times-square,https://commons.wikimedia.org/wiki/File:Moxy_Times_Square_2020-03-04.jpg,1,"Subject: Moxy Times Square hotel in 2020; creator: Eden, Janine and Jim; license: CC BY 2.0 https://creativecommons.org/licenses/by/2.0/",Needs human verification
-Photo rights,place:museum-moving-image,https://commons.wikimedia.org/wiki/File:Museum_of_the_Moving_Image_Marquee.jpg,1,"Subject: Museum of the Moving Image entrance marquee; creator: Engrigg22; license: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",Needs human verification
+Photo rights,place:museum-moving-image,https://commons.wikimedia.org/wiki/File:Museum_of_the_Moving_Image_Marquee.jpg,1,Subject: Museum of the Moving Image entrance marquee in Astoria; creator: Engrigg22; license: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/,Needs human verification
 Photo rights,place:museum-of-city-of-new-york,https://commons.wikimedia.org/wiki/File:Museum_City_of_New_York.jpg,1,Subject: Side of the Museum of the City of New York; creator: Mcparis27; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
 Photo rights,place:nan-xiang-flushing,https://commons.wikimedia.org/wiki/File:Nan_Xiang_Xiao_Long_Bao_Sign_(53770698556).jpg,1,"Subject: Nan Xiang Xiao Long Bao sign in Flushing; creator: Eden, Janine and Jim from New York City; license: CC BY 2.0 https://creativecommons.org/licenses/by/2.0/",Needs human verification
 Photo rights,place:national-lighthouse-museum,https://commons.wikimedia.org/wiki/File:National_Lighthouse_Museum_Educational_Resource_Center.jpg,1,Subject: National Lighthouse Museum Educational Resource Center; creator: Hamza Qureshi; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0,Needs human verification
@@ -642,6 +720,7 @@ Photo rights,place:new-york-hall-of-science,https://commons.wikimedia.org/wiki/F
 Photo rights,place:new-york-hilton-midtown,https://commons.wikimedia.org/wiki/File:New_York_Hilton_Midtown_(55283614971).jpg,1,Subject: New York Hilton Midtown in Manhattan; creator: Ajay Suresh; license: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/,Needs human verification
 Photo rights,place:new-york-marriott-marquis,https://commons.wikimedia.org/wiki/File:Ny-marriott-marquis.jpg,1,Subject: New York Marriott Marquis in Times Square; creator: Americasroof (talk); license: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/,Needs human verification
 Photo rights,place:new-york-transit-museum,https://commons.wikimedia.org/wiki/File:Court_St_signage_at_New_York_Transit_Museum.jpg,1,Subject: Court Street platform signage inside the New York Transit Museum; creator: wctaiwan; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
+Photo rights,place:noguchi-museum,https://commons.wikimedia.org/wiki/File:Noguchi_Museum.JPG,1,"Subject: Entrance to the Noguchi Museum in Queens, photographed in 2010; creator: Wmpearl; license: Public domain https://commons.wikimedia.org/wiki/Commons:Public_domain",Needs human verification
 Photo rights,place:one-world-observatory,https://commons.wikimedia.org/wiki/File:One_World_Observatory_entrance.jpg,1,Subject: Entrance to One World Observatory; creator: Kai Brinker; license: CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/,Needs human verification
 Photo rights,place:opera-house-hotel,https://commons.wikimedia.org/wiki/File:Bronx_Opera_House_2013.jpg,1,Subject: Bronx Opera House in May 2013; creator: Vincehardy; license: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/,Needs human verification
 Photo rights,place:park-hyatt-new-york,https://commons.wikimedia.org/wiki/File:Park_Hyatt_New_York_(55283755158).jpg,1,Subject: Park Hyatt New York in Manhattan; creator: Ajay Suresh; license: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/,Needs human verification
@@ -702,17 +781,18 @@ Photo rights,place:virgin-hotels-new-york-city,https://commons.wikimedia.org/wik
 Photo rights,place:voorlezers-house,https://commons.wikimedia.org/wiki/File:Vorleezer-house.jpg,1,"Subject: Voorlezer's House, Staten Island, NY; creator: Dmadeo; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0",Needs human verification
 Photo rights,place:washington-square-park,https://commons.wikimedia.org/wiki/File:Washington_Square_Park_November_2024.jpg,1,Subject: Washington Square Park in November 2024; creator: Knima04; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
 Photo rights,place:wave-hill,https://commons.wikimedia.org/wiki/File:Wave_Hill_entrance.jpg,1,Subject: Entrance to Wave Hill in the Bronx; creator: Anthony22; license: Public domain https://commons.wikimedia.org/wiki/Commons:Public_domain,Needs human verification
+Photo rights,place:weeksville-heritage-center,https://commons.wikimedia.org/wiki/File:Weeksville_Heritage_Brooklyn_NY_01.jpg,1,"Subject: Weeksville Heritage Center in Brooklyn, photographed in 2019; creator: Epicgenius; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",Needs human verification
 Photo rights,place:whitney-museum,https://commons.wikimedia.org/wiki/File:Whitney_Museum_of_American_Art_(49051573133).jpg,1,"Subject: Whitney Museum of American Art in Chelsea; creator: Ajay Suresh from New York, NY, USA; license: CC BY 2.0 https://creativecommons.org/licenses/by/2.0/",Needs human verification
 Photo rights,place:william-vale,https://commons.wikimedia.org/wiki/File:The_William_Vale.jpg,1,Subject: The William Vale hotel in Williamsburg; creator: Mikeyfrecks; license: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/,Needs human verification
 Photo rights,place:williamsburg-bedford,"https://commons.wikimedia.org/wiki/File:North_Williamsburg,_Greenpoint,_and_Long_Island_City_skylines_as_seen_from_building_at_424_Bedford_Avenue,_Williamsburg,_Brooklyn_-_20200906.jpg",1,Subject: North Williamsburg seen from a building on Bedford Avenue; creator: Andre Carrotflower; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
 Photo rights,place:wythe-hotel,https://commons.wikimedia.org/wiki/File:Wythe_Hotel.jpg,1,Subject: Wythe Hotel in Williamsburg; creator: Mikeyfrecks; license: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/,Needs human verification
 Photo rights,place:yankee-stadium,https://commons.wikimedia.org/wiki/File:New_Yankee_Stadium.JPG,1,Subject: Yankee Stadium in the Bronx; creator: BuickCenturyDriver; license: Public domain https://commons.wikimedia.org/wiki/Commons:Public_domain,Needs human verification
-General descriptions,place:queens-museum,https://queensmuseum.org/,1,description: Art and the Panorama of the City of New York at Flushing Meadows.,Needs human verification
+General descriptions,place:snug-harbor,https://snug-harbor.org/,1,"description: A former charitable home for sailors, Snug Harbor is now a campus of gardens, galleries and performance spaces.",Needs human verification
 General descriptions,place:brooklyn-bridge,https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml,2,"description: Walk the pedestrian path between Manhattan and Brooklyn above the East River.
 visitTip: Cross toward DUMBO and continue to the waterfront instead of turning around at the midpoint.",Needs human verification
-General descriptions,place:new-york-botanical-garden,https://www.nybg.org/,1,"description: Gardens, conservatory, and forest trails.",Needs human verification
-General descriptions,place:bronx-museum-of-arts,https://bronxmuseum.org/visit/,1,description: Contemporary art and programs centered on artists and communities in the Bronx.,Needs human verification
-General descriptions,outing:staten-island,https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml | https://snug-harbor.org/visit/directions-parking/,3,"start: Whitehall Terminal, 1 Whitehall Street at South Street, Manhattan
+General descriptions,place:new-york-botanical-garden,https://www.nybg.org/,2,"description: The garden’s Bronx grounds include the Enid A. Haupt Conservatory and the Thain Family Forest.
+research: The garden’s Bronx grounds include the Enid A. Haupt Conservatory and the Thain Family Forest.",Needs human verification
+General descriptions,outing:staten-island,https://www.nyc.gov/html/dot/html/ferrybus/sif-traveler-info.shtml | https://snug-harbor.org/visit/directions-parking/,3,"start: Whitehall Terminal, 4 South Street, Manhattan
 stop 2: From St. George, board the S40 at Ramp D. Get off at Sailors’ Snug Harbor Gate for the North Gate.
 leg 2: Follow the signs to Ramp D and take the S40 to Sailors’ Snug Harbor Gate.",Needs human verification
 General descriptions,outing:manhattan,https://www.nps.gov/feha/planyourvisit/ | https://www.tenement.org/faqs/,5,"summary: Follow the city’s shoreline and civic beginnings toward immigrant stories on the Lower East Side.
@@ -729,39 +809,48 @@ General descriptions,outing:queens,https://queensmuseum.org/visit/ | https://que
 stop 1: Enter from the Mets–Willets Point boardwalk and find the Unisphere.
 stop 4: Walk into downtown Flushing for a meal; confirm the current branch and menu.",Needs human verification
 General descriptions,outing:bronx,https://www.nybg.org/visit/ | https://arthuravenuebronx.com/,1,"summary: Visit the garden, then head to Belmont’s market and food shops.",Needs human verification
-General descriptions,page:boroughs.html,,3,"paragraph 10: Where to begin: Compare Long Island City, Flushing, and Jamaica: each tells a different part of the borough’s story.
-paragraph 12: Start with the Bronx Museum on the Grand Concourse; the garden and market walk explores a different part of the borough.
-paragraph 17: After exploring each borough, follow a few moments that shaped New York City as a whole.",Needs human verification
-General descriptions,page:boroughs.html,https://www.govisland.com/history,1,paragraph 18: Settlers arriving under the Dutch West India Company establish a base on what is now Governors Island. Trust for Governors Island,Needs human verification
-General descriptions,place:1-hotel-brooklyn-bridge,https://www.1hotels.com/brooklyn-bridge,1,description: A waterfront hotel beside Brooklyn Bridge Park with views across the East River.,Needs human verification
+General descriptions,page:boroughs.html,,7,"paragraph 6: The Met and the Obelisk →
+paragraph 14: Where to begin: Compare Long Island City, Flushing, and Jamaica: each tells a different part of the borough’s story.
+paragraph 16: The Unisphere and Queens Museum →
+paragraph 18: Start with the Bronx Museum on the Grand Concourse; the garden and market walk explores a different part of the borough.
+paragraph 20: Beyond the landmark: Pair the ballpark with contemporary art on the Grand Concourse.
+paragraph 21: Yankee Stadium and the Bronx Museum →
+paragraph 27: After exploring each borough, follow a few moments that shaped New York City as a whole.",Needs human verification
+General descriptions,page:boroughs.html,https://www.govisland.com/history,1,paragraph 28: Settlers arriving under the Dutch West India Company establish a base on what is now Governors Island. Trust for Governors Island,Needs human verification
 General descriptions,place:911-memorial,https://www.911memorial.org/,1,description: A memorial and museum documenting the September 11 attacks and their aftermath.,Needs human verification
+General descriptions,place:alice-austen-house,https://aliceausten.org/home-and-museum/,1,research: Clear Comfort began as a one-room Dutch farmhouse and was the home of photographer Alice Austen.,Needs human verification
+General descriptions,place:alice-austen-house,https://aliceausten.org/planyourvisit/,1,description: The waterfront house known as Clear Comfort was home to photographer Alice Austen. It began as a one-room Dutch farmhouse.,Needs human verification
 General descriptions,place:archer-hotel-new-york,https://archerhotel.com/new-york/,1,description: A Midtown hotel near Bryant Park and the Empire State Building.,Needs human verification
-General descriptions,place:arthur-avenue-market,https://arthuravenuebronx.com/,1,description: An indoor market in the Belmont neighborhood with specialty food vendors.,Needs human verification
 General descriptions,place:balthazar,https://balthazarny.com/,1,description: A busy SoHo brasserie serving French-inspired meals from breakfast through dinner.,Needs human verification
 General descriptions,place:barney-greengrass,https://barneygreengrass.com/,1,description: A longtime appetizing shop and restaurant known for smoked fish and classic breakfasts.,Needs human verification
-General descriptions,place:brooklyn-bridge-park,https://www.brooklynbridgepark.org/,2,"description: A waterfront park with piers, lawns, playgrounds, and Manhattan skyline views.
+General descriptions,place:bartow-pell-mansion,https://www.bartowpellmansionmuseum.org/visit/,2,"description: The house pairs a late Federal style exterior with Greek Revival rooms and a terraced garden.
+research: The museum describes a late Federal style exterior, Greek Revival rooms and a terraced garden.",Needs human verification
+General descriptions,place:bronx-documentary-center,https://www.bronxdoc.org/bronx-documentary-center/exhibits/,1,visitTip: Exhibitions rotate between locations. Check which gallery is showing and its current access information.,Needs human verification
+General descriptions,place:brooklyn-bridge-park,https://brooklynbridgepark.org/about/,1,research: Brooklyn Bridge Park’s promenades and gardens occupy formerly deteriorated industrial waterfront space.,Needs human verification
+General descriptions,place:brooklyn-bridge-park,https://www.brooklynbridgepark.org/,2,"description: Gardens and riverfront promenades now line a stretch of Brooklyn’s former industrial waterfront.
 visitTip: The park spans several piers; choose one section to match your available time.",Needs human verification
 General descriptions,place:brooklyn-childrens-museum,https://www.brooklynkids.org/,1,description: A hands-on museum with exhibits and programs designed for children and families.,Needs human verification
 General descriptions,place:brooklyn-flea-dumbo,https://www.brooklynflea.com/dumboflea,1,"description: Market vendors sell vintage goods, collectibles, and food near the Manhattan Bridge. Check the organizer’s site for dates.",Needs human verification
 General descriptions,place:brooklyn-museum,https://www.brooklynmuseum.org/,1,description: Art from around the world beside Prospect Park.,Needs human verification
-General descriptions,place:cafe-mogador-williamsburg,https://www.cafemogador.com/,1,description: A Williamsburg cafe serving Moroccan and Mediterranean-inspired dishes.,Needs human verification
 General descriptions,place:central-park,https://www.centralparknyc.org/,1,"description: Paths, lawns, lakes, and bridges; pick one area to explore rather than trying to cross the whole park.",Needs human verification
 General descriptions,place:central-park-obelisk,https://www.centralparknyc.org/locations/obelisk,1,description: The Obelisk stands in Central Park between the Great Lawn and the Metropolitan Museum of Art.,Needs human verification
 General descriptions,place:chelsea-flea,https://www.brooklynflea.com/chelseaflea,1,"description: A weekend market for vintage clothing, antiques, and collectibles.",Needs human verification
-General descriptions,place:chelsea-market,https://www.chelseamarket.com/visit,1,description: A food hall and shopping destination in the former Nabisco factory.,Needs human verification
 General descriptions,place:city-island-bridge,https://www.nyc.gov/html/dot/html/infrastructure/bridges.shtml,1,description: The bridge crosses Eastchester Bay between the mainland and City Island.,Needs human verification
+General descriptions,place:conference-house-park,https://nycgovparks.org/parks/conference-house-park,1,"description: At Staten Island’s southern tip, the park includes the Conference House, a seventeenth-century stone manor.",Needs human verification
+General descriptions,place:conference-house-park,https://nycgovparks.org/parks/conference-house-park/facilities/historichouses,1,research: NYC Parks identifies the Conference House as a seventeenth-century stone manor at the southern tip of Staten Island.,Needs human verification
 General descriptions,place:conrad-new-york-downtown,https://www.hilton.com/en/hotels/nyccici-conrad-new-york-downtown/,1,"description: A downtown hotel near the Hudson River, One World Trade Center, and the 9/11 Memorial.",Needs human verification
-General descriptions,place:crotona-park,https://nycgovparks.org/parks/crotona-park,2,"description: A Bronx neighborhood park with a lake, mature trees, playgrounds, and recreation areas.
-research: NYC Parks documents the lake, tree collection, playgrounds, and recreation facilities.",Needs human verification
+General descriptions,place:crotona-park,https://nycgovparks.org/parks/crotona-park/history,1,research: NYC Parks dates the present boathouse beside Indian Lake to the 1930s WPA work.,Needs human verification
 General descriptions,place:dekalb-market-hall,https://www.dekalbmarkethall.com/,1,description: An indoor food hall with a mix of local vendors and cuisines in Downtown Brooklyn.,Needs human verification
 General descriptions,place:deninos-staten-island,https://www.deninos.com/menu?menu=our-menu,1,dish: Thin-crust pizza,Needs human verification
 General descriptions,place:dumbo-waterfront,https://www.brooklynbridgepark.org/,1,"description: Cobblestone streets, waterfront parks, and a well-known Manhattan Bridge view.",Needs human verification
 General descriptions,place:eataly-flatiron,https://www.eataly.com/us_en/stores/nyc-flatiron,1,"description: An Italian marketplace with counters, cafes, and restaurants near Madison Square Park.",Needs human verification
 General descriptions,place:fifth-avenue,https://fifthavenue.nyc/,1,description: Department stores and notable brand flagships along Midtown's main shopping corridor.,Needs human verification
-General descriptions,place:fort-greene-park,https://nycgovparks.org/parks/fort-greene-park,2,"description: A hilly neighborhood park with mature trees and the Prison Ship Martyrs Monument.
+General descriptions,place:fort-greene-park,https://nycgovparks.org/parks/fort-greene-park,2,"description: The Prison Ship Martyrs Monument rises above the park’s paths, marking a crypt for people who died aboard prison ships.
 visitTip: Expect slopes and steps around the monument. Check NYC Parks for facility conditions and current access.",Needs human verification
+General descriptions,place:fort-greene-park,https://nycgovparks.org/parks/fort-greene-park/monuments/1222,1,research: The Prison Ship Martyrs Monument marks the site of a crypt for people who died aboard prison ships.,Needs human verification
 General descriptions,place:fort-tryon-park,https://www.nycgovparks.org/parks/fort-tryon-park,1,"description: A hilltop park with Hudson River views, gardens, and access to The Met Cloisters.",Needs human verification
-General descriptions,place:gantry-plaza-state-park,https://parks.ny.gov/visit/state-parks/gantry-plaza-state-park,1,"description: An East River waterfront park with skyline views, piers, and restored industrial gantries.",Needs human verification
+General descriptions,place:gantry-plaza-state-park,https://parks.ny.gov/visit/state-parks/gantry-plaza-state-park,2,"description: The restored waterfront gantries once moved cargo between railcar floats and barges.
+research: The restored gantries once loaded and unloaded railcar floats and barges.",Needs human verification
 General descriptions,place:grand-central,https://www.grandcentralterminal.com/,1,description: A working rail terminal known for its landmark main concourse and architecture.,Needs human verification
 General descriptions,place:greenbelt-trail-bridge,https://sigreenbelt.org/,1,description: A trail viewpoint in the Greenbelt; use the official trail map to locate the marked path.,Needs human verification
 General descriptions,place:greenwich-hotel,https://www.thegreenwichhotel.com/,1,description: A Tribeca hotel close to Hudson River Park and neighborhood restaurants.,Needs human verification
@@ -769,7 +858,6 @@ General descriptions,place:guggenheim-museum,https://www.guggenheim.org/,1,descr
 General descriptions,place:halal-guys-53rd,https://thehalalguys.com/,1,description: A popular Midtown street-food stop serving platters and sandwiches.,Needs human verification
 General descriptions,place:herald-square,https://www.macys.com/stores/ny/new-york/heraldsquare_3.html,1,description: Macy's Herald Square and a busy cluster of everyday retailers.,Needs human verification
 General descriptions,place:high-rock-park,https://sigreenbelt.org/landmarks/high-rock-park/,1,description: A wooded part of the Staten Island Greenbelt with trails and ponds.,Needs human verification
-General descriptions,place:hoxton-williamsburg,https://thehoxton.com/brooklyn/williamsburg/,1,"description: A Williamsburg hotel near local restaurants, shops, and the East River.",Needs human verification
 General descriptions,place:intrepid-museum,https://intrepidmuseum.org/,1,"description: A museum aboard the aircraft carrier Intrepid, with aviation, space, and naval exhibits.",Needs human verification
 General descriptions,place:jackson-diner,https://www.jacksondiner.com/,1,description: A Jackson Heights restaurant serving North and South Indian dishes.,Needs human verification
 General descriptions,place:joes-pizza,https://www.joespizzanyc.com/,1,description: A Greenwich Village pizzeria serving slices on Carmine Street.,Needs human verification
@@ -783,7 +871,6 @@ General descriptions,place:lindustrie-pizzeria,https://www.lindustriebk.com/,1,d
 General descriptions,place:lindustrie-pizzeria,https://www.lindustriebk.com/s/store-locator,1,description: A busy Williamsburg pizzeria known for its slices.,Needs human verification
 General descriptions,place:little-island,https://littleisland.org/,1,"description: A public park over the Hudson River with paths, gardens, and performance spaces.",Needs human verification
 General descriptions,place:lotte-new-york-palace,https://www.lottenypalace.com/,1,description: A Midtown East hotel near St. Patrick's Cathedral and Rockefeller Center; compare current room rates directly.,Needs human verification
-General descriptions,place:louis-armstrong-house,https://www.louisarmstronghouse.org/,1,description: Guided tours share the home and story of jazz musician Louis Armstrong.,Needs human verification
 General descriptions,place:lucali,https://www.lucali.com/location/lucali-brooklyn/,1,description: A Carroll Gardens pizzeria known for pies and calzones.,Needs human verification
 General descriptions,place:ludlow-hotel,https://www.ludlowhotel.com/,1,"description: A Lower East Side hotel near restaurants, galleries, and nightlife.",Needs human verification
 General descriptions,place:luna-park,https://lunaparknyc.com/,1,description: Coney Island amusement park; rides have separate operating dates and charges.,Needs human verification
@@ -797,11 +884,16 @@ General descriptions,place:nan-xiang-flushing,https://nanxiangxiaolongbao.com/or
 General descriptions,place:new-york-aquarium,https://nyaquarium.com/,1,description: An aquarium on the Coney Island boardwalk with marine exhibits and animal programs.,Needs human verification
 General descriptions,place:new-york-edition,https://www.editionhotels.com/new-york/,1,description: A hotel in the landmark Metropolitan Life Insurance Company clock tower by Madison Square Park.,Needs human verification
 General descriptions,place:new-york-hall-of-science,https://nysci.org/,1,description: A science museum with interactive exhibits beside Flushing Meadows Corona Park.,Needs human verification
+General descriptions,place:noguchi-museum,https://www.noguchi.org/,1,description: The museum pairs galleries in a former industrial building with a sculpture garden.,Needs human verification
 General descriptions,place:park-hyatt-new-york,https://www.hyatt.com/park-hyatt/en-US/nycph-park-hyatt-new-york,1,description: A hotel near Carnegie Hall and Central Park; compare current rates and room details directly.,Needs human verification
-General descriptions,place:pelham-bay-park,https://www.nycgovparks.org/parks/pelham-bay-park,1,"description: New York City's largest park, with trails, shoreline, and Orchard Beach.",Needs human verification
+General descriptions,place:pelham-bay-park,https://nycgovparks.org/parks/pelham-bay-park,1,research: Pelham Bay Park includes Orchard Beach and the Bartow-Pell Mansion.,Needs human verification
+General descriptions,place:pelham-bay-park,https://www.nycgovparks.org/parks/pelham-bay-park,1,description: Orchard Beach and the Bartow-Pell Mansion are two very different stops in this expansive park.,Needs human verification
 General descriptions,place:prince-street-pizza,https://locations.princestreetpizza.com/,1,description: A small Nolita pizzeria serving Sicilian-style slices; lines can form at busy times.,Needs human verification
-General descriptions,place:prospect-park,https://www.prospectpark.org/,1,"description: A large Brooklyn park with meadows, trails, and a lake.",Needs human verification
-General descriptions,place:pugsley-pizza,https://www.pugsleypizza.com/,1,dish: Pepperoni pizza,Needs human verification
+General descriptions,place:prospect-park,https://www.prospectpark.org/,2,"description: Prospect Park Alliance identifies the Long Meadow as a mile-long stretch of parkland.
+research: Prospect Park Alliance identifies the Long Meadow as a mile-long stretch of parkland.",Needs human verification
+General descriptions,place:pugsley-pizza,https://www.pugsleypizza.com/,3,"description: Pugsley Pizza on East 191st Street offers pies with a choice of toppings. Check the menu before ordering.
+dish: Pepperoni pizza
+research: Pugsley Pizza lists its shop at 590 East 191st Street and offers a choice of pizza toppings.",Needs human verification
 General descriptions,place:queens-center,https://www.queenscenter.com/,1,"description: A large indoor shopping center in Elmhurst, just off Queens Boulevard.",Needs human verification
 General descriptions,place:ravel-hotel,https://www.ravelhotel.com/,1,description: A Long Island City hotel close to the Queensboro Bridge and East River views.,Needs human verification
 General descriptions,place:red-rooster-harlem,https://redroosterharlem.com/,1,description: A Harlem restaurant serving comfort food and hosting live music and community events.,Needs human verification
@@ -821,23 +913,22 @@ General descriptions,place:shop-flushing,https://www.openstreetmap.org/search?qu
 status: shopping-area",Needs human verification
 General descriptions,place:shop-fordham-road,https://www.openstreetmap.org/search?query=Fordham%20Road%20The%20Bronx%20New%20York,2,"description: A major Bronx shopping corridor with a wide mix of everyday retailers.
 status: shopping-area",Needs human verification
-General descriptions,place:shop-industry-city,https://industrycity.com/,2,"description: A former industrial complex with maker shops, food, and rotating events.
+General descriptions,place:shop-industry-city,https://industrycity.com/,2,"description: Brooklyn’s waterfront campus brings design studios, manufacturing, food and retail into the same complex.
 status: shopping-area",Needs human verification
+General descriptions,place:shop-industry-city,https://industrycity.com/about-us/,1,"research: Industry City describes its Brooklyn waterfront campus as a mix of design, manufacturing, food and retail businesses.",Needs human verification
 General descriptions,place:shop-manhattan-avenue-greenpoint,https://www.openstreetmap.org/search?query=Manhattan%20Avenue%2C%20Greenpoint%20Brooklyn%20New%20York,2,"description: A walkable street of neighborhood shops with vintage and small independent stores nearby.
 status: shopping-area",Needs human verification
 General descriptions,place:shop-new-dorp-lane,https://www.openstreetmap.org/search?query=New%20Dorp%20Lane%20Staten%20Island%20New%20York,2,"description: A neighborhood shopping street with local storefronts and places to eat.
 status: shopping-area",Needs human verification
 General descriptions,place:shop-orchard-street,https://www.openstreetmap.org/search?query=Orchard%20Street%20Manhattan%20New%20York,1,status: shopping-area,Needs human verification
-General descriptions,place:shop-staten-island-mall,https://www.statenislandmall.com/en/visit/,2,"description: An indoor shopping center for broad retail choices on the island.
-status: shopping-area",Needs human verification
+General descriptions,place:shop-staten-island-mall,https://www.statenislandmall.com/en/visit/,1,status: shopping-area,Needs human verification
 General descriptions,place:shop-the-shops-at-columbus-circle,https://www.theshopsatcolumbuscircle.com/directory-and-map/,2,"description: An indoor stop near Central Park with fashion and specialty retail.
 status: shopping-area",Needs human verification
 General descriptions,place:shop-vernon-boulevard,https://www.openstreetmap.org/search?query=Vernon%20Boulevard%20Queens%20New%20York,2,"description: A neighborhood corridor with small shops and restaurants near the waterfront.
 status: shopping-area",Needs human verification
 General descriptions,place:socrates-sculpture-park,https://socratessculpturepark.org/,1,description: An outdoor waterfront park for contemporary sculpture and public art.,Needs human verification
 General descriptions,place:soho-broadway,https://www.sohobroadway.org/,1,"description: Designer flagships, independent labels, and cast-iron architecture.",Needs human verification
-General descriptions,place:sripraphai-woodside,https://sripraphai.com/about,1,research: The Woodside restaurant grew from an Elmhurst bakery and Thai takeout; its menu draws on several regions of Thailand.,Needs human verification
-General descriptions,place:sripraphai-woodside,https://sripraphai.com/locations,1,description: The Woodside restaurant grew from an Elmhurst bakery and Thai takeout; its menu now draws on several regions of Thailand.,Needs human verification
+General descriptions,place:sripraphai-woodside,https://sripraphai.com/about,1,research: SriPraPhai traces its Woodside restaurant to a small bakery in Elmhurst.,Needs human verification
 General descriptions,place:standard-high-line,https://www.standardhotels.com/new-york/properties/high-line,1,description: A hotel above the High Line near the Meatpacking District and Hudson River.,Needs human verification
 General descriptions,place:staten-island-memorial,https://www.friendsofpostcards.org/about-1,1,description: A waterfront memorial on the St. George Esplanade.,Needs human verification
 General descriptions,place:the-beekman,https://www.thebeekman.com/,1,"description: A landmark-hotel option downtown, convenient to the Financial District and Brooklyn Bridge.",Needs human verification
@@ -848,15 +939,13 @@ General descriptions,place:the-mark-hotel,https://www.themarkhotel.com/,1,descri
 General descriptions,place:the-plaza-hotel,https://www.theplazany.com/,1,description: A landmark hotel at the southeast corner of Central Park.,Needs human verification
 General descriptions,place:times-square,https://www.timessquarenyc.org/,1,"description: See the Broadway marquees and pedestrian plazas, then head toward the Theater District.",Needs human verification
 General descriptions,place:twa-hotel,https://www.twahotel.com/,1,description: A hotel inside the landmark TWA Flight Center at JFK Airport.,Needs human verification
-General descriptions,place:union-square-greenmarket,https://grownyc.org/locations/union-square-greenmarket/,1,description: A farmers market in Union Square; check GrowNYC for current market days and vendors.,Needs human verification
-General descriptions,place:van-cortlandt-park,https://www.nycgovparks.org/parks/van-cortlandt-park,1,"description: A large Bronx park with woodland trails, fields, and the Van Cortlandt House Museum.",Needs human verification
+General descriptions,place:van-cortlandt-house,https://vchm.org/the-house/,1,research: The museum dates the Georgian house to 1748 and interprets the lives of people who lived and worked on the property.,Needs human verification
+General descriptions,place:van-cortlandt-house,https://vchm.org/visit/,1,description: The Bronx house dates to the 1740s. Its rooms introduce the people who lived and worked on the property.,Needs human verification
+General descriptions,place:van-cortlandt-park,https://nycgovparks.org/parks/vancortlandtpark,1,"research: Van Cortlandt Park includes woodland, Tibbets Brook and the Van Cortlandt House.",Needs human verification
 General descriptions,place:virgin-hotels-new-york-city,https://virginhotels.com/new-york-city/,1,description: A hotel in NoMad near the Flatiron District and Madison Square Park.,Needs human verification
 General descriptions,place:washington-square-park,https://www.nycgovparks.org/parks/washington-square-park,1,"description: A lively neighborhood park known for its arch, fountain, and street performances.",Needs human verification
-General descriptions,place:wave-hill,https://www.wavehill.org/,1,description: A public garden and cultural center overlooking the Hudson River and Palisades.,Needs human verification
 General descriptions,place:whitney-museum,https://whitney.org/,1,"description: American art from the twentieth century to today, beside the High Line.",Needs human verification
-General descriptions,place:william-vale,https://www.thewilliamvale.com/,1,description: A Williamsburg hotel with skyline views; compare dates and room rates directly.,Needs human verification
 General descriptions,place:williamsburg-bedford,https://www.nyc.gov/site/planning/plans/williamsburg/williamsburg.page,1,"description: Vintage shops, local designers, records, and neighborhood boutiques.",Needs human verification
-General descriptions,place:wythe-hotel,https://wythehotel.com/,1,description: A hotel in a converted Williamsburg factory near the East River waterfront.,Needs human verification
 General descriptions,place:xian-famous-foods,https://www.xianfoods.com/,1,description: Hand-pulled noodles and regional Chinese dishes; check the official site for its current locations.,Needs human verification
 General descriptions,outing:astoria-culture,https://movingimage.org/visit/ | https://www.ovelianyc.com/contact | https://www.nycgovparks.org/parks/astoria-park,3,"summary: Visit the moving-image museum, pause for a Greek meal and finish at the East River in Astoria Park.
 leg time 1: At the start
@@ -947,7 +1036,20 @@ stop 3: Finish at the Broadway restaurant; arrange seating in advance if needed.
 leg 3: Walk south from the park toward Broadway, then east to the restaurant.",Needs human verification
 General descriptions,page:404.html,,2,"paragraph 1: Beyond the Map · 404
 paragraph 2: The link may have changed. Start again with an outing or browse the places directory.",Needs human verification
-General descriptions,page:eat.html,,1,paragraph 2: No places match these filters. Try another area or choice.,Needs human verification
+General descriptions,page:beyond-the-landmark.html,,10,"paragraph 1: Five borough field notes
+paragraph 2: Start with a familiar sight. See what a second stop can tell you about the neighborhood, then check the details before you go.
+paragraph 3: Manhattan · Art and an older story in stone
+paragraph 4: Across from the Met, the Obelisk stands on Greywacke Knoll. It offers a different way to encounter an Egyptian monument outside a museum gallery.
+paragraph 7: The Museum Mile walk visits both the Obelisk and the Met, then continues to the Guggenheim.
+paragraph 8: Brooklyn · The crossings that shaped the city
+paragraph 17: The Queens outing starts with the Unisphere and museum before continuing to the garden and Flushing.
+paragraph 18: The Bronx · A neighborhood’s other cultural stage
+paragraph 19: The stadium draws attention to the South Bronx. On the Grand Concourse, the Bronx Museum of the Arts offers a different introduction to the borough through contemporary art and its neighborhood programs.
+paragraph 23: Staten Island · Look past the harbor view",Needs human verification
+General descriptions,page:beyond-the-landmark.html,https://www.metmuseum.org/plan-your-visit | https://www.centralparknyc.org/locations/obelisk,1,paragraph 6: Official information: Met visitor information · Central Park Conservancy: Obelisk,Needs human verification
+General descriptions,page:eat.html,,3,"paragraph 2: Lower East Side / Deli
+paragraph 3: Look for the pastrami sandwich at this East Houston Street deli. The listing notes that lines can form at busy times.
+paragraph 4: No places match these filters. Try another area or choice.",Needs human verification
 General descriptions,page:events.html,,20,"paragraph 4: Nov 14, 2026 – Jan 10, 2027
 paragraph 5: New York Botanical Garden · The Bronx
 paragraph 8: Jan 16, 2027
@@ -975,7 +1077,8 @@ paragraph 20: Follow the city timeline and see how each borough grew.
 paragraph 21: See standout parks, museums, landmarks, and neighborhood stops across the five boroughs.",Needs human verification
 General descriptions,page:features.html,,2,"paragraph 1: Browse landmarks, parks, museums, and food markets by borough or type.
 paragraph 2: No featured places match these filters. Try another borough or type.",Needs human verification
-General descriptions,page:index.html,,13,"paragraph 6: Local businesses · The Bronx
+General descriptions,page:index.html,,14,"paragraph 3: Pick a question to narrow the city down.
+paragraph 6: Local businesses · The Bronx
 paragraph 7: An indoor Belmont market with specialty food vendors, included in the Bronx garden-and-market outing.
 paragraph 13: The Queens Museum’s building served as the city pavilion at both fairs. Its collection connects the photograph to the park visitors see today.
 paragraph 14: Take a closer look at one stop from each outing.
@@ -993,14 +1096,17 @@ General descriptions,page:index.html,https://snug-harbor.org/visit/directions-pa
 General descriptions,page:index.html,https://www.nybg.org/visit/,1,paragraph 22: Map this stop · NYBG visitor information,Needs human verification
 General descriptions,page:index.html,https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml,1,paragraph 18: Map this stop · NYC DOT bridge information,Needs human verification
 General descriptions,page:index.html,https://www.tenement.org/visit/,1,paragraph 16: Map this stop · Tenement Museum visit,Needs human verification
-General descriptions,page:map.html,,3,"paragraph 1: Search 170 places across five boroughs. Choose a category or area, then select a pin or result.
-paragraph 3: Loading the map…
-paragraph 5: No places match that search. Try another name or filter.",Needs human verification
-General descriptions,page:places.html,,2,"paragraph 2: Save places to compare later. Saved places stay in this browser and are not added to a trip automatically. Review saved places →
-paragraph 3: No places match that search. Try another name, neighborhood, or type.",Needs human verification
-General descriptions,page:planner.html,,3,"paragraph 1: Choose your days, pace, and interests to get an outline you can edit.
-paragraph 2: Choose what matters most. You can change any stop later, and the map links make it easy to explore each neighborhood.
-paragraph 4: Choose a day for a saved place. Each day stays in its borough and follows its stop limit. Check directions after adding a stop.",Needs human verification
+General descriptions,page:map.html,,4,"paragraph 1: Search 192 places across five boroughs. Choose a category or area, then select a pin or result.
+paragraph 2: The interactive map needs JavaScript. Compare outings or read the landmark stories instead.
+paragraph 4: Loading the map…
+paragraph 6: No places match that search. Try another name or filter.",Needs human verification
+General descriptions,page:places.html,,3,"paragraph 1: The searchable directory needs JavaScript. Compare outings or read the landmark stories instead.
+paragraph 3: Save places to compare later. Saved places stay in this browser and are not added to a trip automatically. Review saved places →
+paragraph 4: No places match that search. Try another name, neighborhood, or type.",Needs human verification
+General descriptions,page:planner.html,,4,"paragraph 1: Choose your days, pace, and interests to get an outline you can edit.
+paragraph 2: The trip planner needs JavaScript. You can still compare outings or read the landmark stories .
+paragraph 3: Choose what matters most. You can change any stop later, and the map links make it easy to explore each neighborhood.
+paragraph 6: Choose a day for a saved place. Each day stays in its borough and follows its stop limit. Check directions after adding a stop.",Needs human verification
 General descriptions,page:saved.html,,3,"paragraph 1: Your browser
 paragraph 2: Compare places before planning. Select up to four day stops in one borough, including at most one meal. Hotels can be saved for reference.
 paragraph 3: Browse all places →",Needs human verification
@@ -1047,12 +1153,10 @@ paragraph 50: Look for: Fashion, essentials, family shopping
 paragraph 51: New Dorp Lane pairs neighborhood storefronts with places to eat; choose it for a street-level browse.
 paragraph 52: Look for: Local boutiques, gifts, everyday shops
 paragraph 53: No shopping areas match these filters.",Needs human verification
-General descriptions,page:sources.html,,6,"paragraph 1: Find the sources behind the timeline, visitor guides, event listings, and place photos.
-paragraph 6: Codex also assisted with the homepage composition, borough source checks, research queue and release testing. The citation audit identifies what still needs review.
-paragraph 7: The team has said AI assistance is allowed for this project. Registered competitors should make the original cultural research and editorial decisions and describe assistance accurately under the applicable event rules.
-paragraph 14: Place photos are resized as WebP and link to their original source and license. Context photos are labeled. Where a suitable, reusable place photo has not been verified, the guide uses a labeled illustration.
-paragraph 15: Each image credits its creator and links to its source and license; some images use different licenses or are in the public domain.
-paragraph 16: No place entries match. Try a shorter search or clear one of the filters.",Needs human verification
+General descriptions,page:sources.html,,4,"paragraph 1: Find the sources behind the timeline, visitor guides, event listings, and place photos.
+paragraph 10: Place photos are resized as WebP and link to their original source and license. Context photos are labeled. Where a suitable, reusable place photo has not been verified, the guide uses a labeled illustration.
+paragraph 11: Each image credits its creator and links to its source and license; some images use different licenses or are in the public domain.
+paragraph 12: No place entries match. Try a shorter search or clear one of the filters.",Needs human verification
 General descriptions,page:stay.html,,1,paragraph 10: No places match these filters. Try another area or choice.,Needs human verification
 General descriptions,page:walk-bronx.html,,1,"paragraph 1: Visit the garden, then head to Belmont’s market and food shops.",Needs human verification
 General descriptions,page:walk-brooklyn.html,,1,"paragraph 1: Cross the bridge from Manhattan, then explore DUMBO and the Brooklyn waterfront.",Needs human verification

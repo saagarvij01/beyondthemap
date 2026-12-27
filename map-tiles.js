@@ -29,11 +29,12 @@ window.attachNYCMapTiles = function (map) {
     function start() {
         if (!navigator.onLine) { unavailable(); return; }
         if (!nearViewport) return;
+        // Repeated start events should not refetch tiles already on the map.
+        if (tiles) return;
         clearTimeout(timeout);
         timeout = setTimeout(() => {
             if (!container.querySelector(".leaflet-tile-loaded")) unavailable();
         }, 8000);
-        if (tiles) { tiles.redraw(); return; }
         // OSMF specifies the single HTTPS host; it also permits HTTP/2 multiplexing.
         tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
             maxZoom: 19,
