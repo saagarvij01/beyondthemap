@@ -17,8 +17,9 @@ Venue operations,place:snug-harbor,https://snug-harbor.org/,2,"address: 1000 Ric
 visitTip: Gardens and galleries have different hours. The outdoor grounds are a useful alternative if a building is closed.",Needs human verification
 History and culture,place:queens-museum,https://queensmuseum.org/,1,description: The museum’s Panorama began as New York City’s display at the 1964–65 World’s Fair.,Needs human verification
 Photo rights,place:staten-island-ferry,https://commons.wikimedia.org/wiki/File:Staten_Island_Ferry_terminal.jpg,1,Subject: Whitehall terminal in Lower Manhattan; creator: Daniel Schwen; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
-General descriptions,place:brooklyn-bridge,https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml,2,"description: Walk the pedestrian path between Manhattan and Brooklyn above the East River.
-visitTip: Cross toward DUMBO and continue to the waterfront instead of turning around at the midpoint.",Needs human verification
+General descriptions,place:brooklyn-bridge,https://www.nyc.gov/html/dot/html/infrastructure/brooklyn-bridge.shtml,3,"description: The Brooklyn Bridge connects Lower Manhattan and Brooklyn Heights and has a pedestrian promenade.
+visitTip: Cross toward DUMBO and continue to the waterfront instead of turning around at the midpoint.
+research: The Brooklyn Bridge connects Lower Manhattan and Brooklyn Heights and has a pedestrian promenade.",Needs human verification
 Accessibility,page:explore.html,,2,"paragraph 7: Use MTA trip planning for subway and bus legs. Check service changes, elevator status, and route access for your specific trip.
 paragraph 9: Access varies by station, stop, vehicle, and route. Check the official information for every leg; this guide does not certify an entire outing as accessible.",Needs human verification
 Transportation,place:queens-museum,https://queensmuseum.org/,2,"entrance: From Mets–Willets Point on the 7 train, follow the park boardwalk and path past the Unisphere. The museum has a park-facing entrance.
@@ -27,7 +28,7 @@ Admission and reservations,place:bronx-museum-of-arts,https://bronxmuseum.org/vi
 visitTip: Admission is free. The North Wing remains open during South Wing renovation; check current gallery access.
 research: The Bronx Museum says admission to its exhibitions is free; check the visitor guide for closures.",Needs human verification
 Venue operations,place:queens-museum,https://queensmuseum.org/,1,"address: New York City Building, Flushing Meadows Corona Park, Queens, NY 11368",Needs human verification
-History and culture,place:queens-museum,https://www.queensmuseum.org/wp-content/uploads/2016/10/Panorama%20Brochure_Web.pdf,1,research: The Panorama was built as New York City’s display at the 1964–65 World’s Fair.,Needs human verification
+History and culture,place:queens-museum,https://queensmuseum.org/history/,1,research: The Panorama was built as New York City’s display at the 1964–65 World’s Fair.,Needs human verification
 Photo rights,place:snug-harbor,"https://commons.wikimedia.org/wiki/File:Covered_path_at_Snug_Harbor_Cultural_Center_%26_Botanical_Garden,_Staten_Island,_NYC.jpg",1,Subject: Covered path at Snug Harbor Cultural Center and Botanical Garden; creator: Ysmp bkln; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
 General descriptions,place:new-york-botanical-garden,https://www.nybg.org/,2,"description: The garden’s Bronx grounds include the Enid A. Haupt Conservatory and the Thain Family Forest.
 research: The garden’s Bronx grounds include the Enid A. Haupt Conservatory and the Thain Family Forest.",Needs human verification
@@ -55,11 +56,11 @@ Venue operations,place:brooklyn-bridge,https://www.nyc.gov/html/dot/html/infrast
 entrance: Brooklyn approach near Tillary Street; pin is an approximate starting point.",Needs human verification
 History and culture,page:boroughs.html,,7,"paragraph 3: See this history at Federal Hall and continue on the Lower Manhattan walk .
 paragraph 4: Where to begin: Start at Federal Hall on Wall Street for the civic story. The Lower Manhattan outing continues to the Tenement Museum, where booked tours explore a different side of the city’s history.
-paragraph 8: See this history at the Brooklyn Bridge , then follow the waterfront walk .
-paragraph 9: Where to begin: Explore Brooklyn Heights, the waterfront, and Downtown Brooklyn to see layers of civic and industrial history.
-paragraph 13: Visit Queens Museum in the World’s Fair park, then follow the Flushing walk .
-paragraph 15: Beyond the landmark: Read the World’s Fair landscape through the globe and the former city pavilion.
-paragraph 25: Beyond the landmark: Follow the harbor crossing to the history of the people who supplied the lights.",Needs human verification
+paragraph 9: See this history at the Brooklyn Bridge , then follow the waterfront walk .
+paragraph 10: Where to begin: Explore Brooklyn Heights, the waterfront, and Downtown Brooklyn to see layers of civic and industrial history.
+paragraph 15: Visit Queens Museum in the World’s Fair park, then follow the Flushing walk .
+paragraph 17: Beyond the landmark: Read the World’s Fair landscape through the globe and the former city pavilion.
+paragraph 29: Beyond the landmark: Follow the harbor crossing to the history of the people who supplied the lights.",Needs human verification
 Photo rights,place:federal-hall,https://commons.wikimedia.org/wiki/File:Federal_Hall_National_Memorial.jpg,1,Subject: The columned front of Federal Hall National Memorial; creator: Upstateherd; license: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/,Needs human verification
 General descriptions,outing:manhattan,https://www.nps.gov/feha/planyourvisit/ | https://www.tenement.org/faqs/,5,"summary: Follow the city’s shoreline and civic beginnings toward immigrant stories on the Lower East Side.
 start: The Battery, near Battery Place and State Street
@@ -71,4 +72,4 @@ Transportation,outing:manhattan,,1,estimated minutes: 240–330,Needs human veri
 Admission and reservations,outing:bronx,https://www.nybg.org/visit/ | https://arthuravenuebronx.com/,1,stop 1: Check garden admission and timed programs.,Needs human verification
 Venue operations,place:new-york-botanical-garden,https://www.nybg.org/,2,"address: 2900 Southern Boulevard, Bronx, NY 10458
 entrance: Main visitor entrance: 2900 Southern Boulevard. Metro-North visitors can use the Mosholu Entrance at 2950 Southern Boulevard.",Needs human verification
-History and culture,page:boroughs.html,https://nmaahc.si.edu/explore/stories/hip-hop-bronx,1,"paragraph 17: In the 1970s, the Bronx helped shape the emerging hip-hop scene. The National Museum of African American History and Culture highlights Bronx DJ Angelo “DJ Tony Tone” King and the turntable he used to make music.",Needs human verification
+History and culture,page:boroughs.html,https://aliceausten.org/home-and-museum/,1,"paragraph 26: Another local story: On Staten Island’s waterfront, the house known as Clear Comfort connects domestic history with photographer Alice Austen’s work. Find Alice Austen House on the map · Visitor information .",Needs human verification

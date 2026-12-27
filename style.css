@@ -3529,6 +3529,7 @@ main>section[aria-labelledby="featured-events-title"] .event-grid>.event-card:fi
 .source-research-claims{padding-left:20px;color:var(--text-muted);font-size:13px;line-height:1.6}
 .source-research-claims li+li{margin-top:10px}
 .source-research-claims a{color:var(--gold);text-underline-offset:3px}
+.source-review-note{display:block;margin-top:3px;color:var(--text-muted);font-size:12px;line-height:1.5}
 .source-empty[hidden],.source-group[hidden]{display:none}
 .source-toc{scroll-margin-top:80px}
 

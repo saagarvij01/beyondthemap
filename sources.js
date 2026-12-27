@@ -4,6 +4,7 @@ const sourceRights = document.getElementById("source-rights");
 const sourceBorough = document.getElementById("source-borough");
 const sourceCategory = document.getElementById("source-category");
 const sourceKind = document.getElementById("source-kind");
+const sourceTopic = document.getElementById("source-topic");
 const sourceCount = document.getElementById("source-count");
 const sourceEmpty = document.getElementById("source-empty");
 const sourceReset = document.getElementById("source-reset");
@@ -67,7 +68,7 @@ const sourceEntries = [...window.NYC_PLACES]
             if (details.licenseUrl) links.append(sourceLink(details.licenseUrl, "License details"));
         }
         const sourceUrls = new Set();
-        const venueLabel = place.status === "closed" ? "Venue history" : place.website.includes("openstreetmap.org/search") ? "Area map reference" : "Venue or operator source";
+        const venueLabel = place.websiteLabel || (place.status === "closed" ? "Venue history" : place.website.includes("openstreetmap.org/search") ? "Area map reference" : "Venue or operator source");
         links.append(sourceLink(place.website, venueLabel));
         sourceUrls.add(place.website);
         for (const [url, label] of [
@@ -121,6 +122,14 @@ const sourceEntries = [...window.NYC_PLACES]
                 const claim = document.createElement("li");
                 claim.append(reference.claim + " ", sourceLink(reference.url, reference.publisher));
                 if (reference.reviewedAt) claim.append(` · Claim checked ${reference.reviewedAt}`);
+                if (reference.category || reference.changeRate || reference.uncertainty) {
+                    const note = document.createElement("small");
+                    note.className = "source-review-note";
+                    note.textContent = [reference.category && `Topic: ${reference.category}`,
+                        reference.changeRate === "changes" ? "May change" : reference.changeRate === "stable" ? "Stable claim" : "",
+                        reference.uncertainty].filter(Boolean).join(" · ");
+                    claim.append(note);
+                }
                 claims.append(claim);
             }
             content.append(heading, claims);
@@ -134,9 +143,11 @@ const sourceEntries = [...window.NYC_PLACES]
             documented,
             representative: Boolean(image?.representative),
             hasResearch: Boolean(place.research?.length),
+            topics: new Set((place.research || []).map(reference => reference.category).filter(Boolean)),
             searchText: [place.name, place.borough, place.neighborhood, place.category, place.type, details.credit, details.license,
                 details.publisher, image?.title, image?.source,
-                ...(place.research || []).flatMap(reference => [reference.claim, reference.publisher])].join(" ").toLowerCase()
+                ...(place.research || []).flatMap(reference => [reference.claim, reference.publisher, reference.category,
+                    reference.changeRate, reference.uncertainty, reference.url])].join(" ").toLowerCase()
         };
     });
 
@@ -149,6 +160,12 @@ for (const category of [...new Set(sourceEntries.map(item => item.category).filt
     option.value = category;
     option.textContent = categoryLabels.get(category) || category.replace(/\b\w/g, letter => letter.toUpperCase());
     sourceCategory.append(option);
+}
+for (const topic of [...new Set(sourceEntries.flatMap(item => [...item.topics]))].sort()) {
+    const option = document.createElement("option");
+    option.value = topic;
+    option.textContent = topic.charAt(0).toUpperCase() + topic.slice(1);
+    sourceTopic.append(option);
 }
 
 for (const item of sourceEntries) {
@@ -176,7 +193,7 @@ function filterSources() {
     const category = sourceCategory.value;
     const kind = sourceKind.value;
     let shown = 0;
-    for (const {entry, searchText, representative, documented, borough:entryBorough, category:entryCategory, hasResearch} of sourceEntries) {
+    for (const {entry, searchText, representative, documented, borough:entryBorough, category:entryCategory, hasResearch, topics} of sourceEntries) {
         const matchesRights = !sourceRights.value ||
             (sourceRights.value === "illustration" && !documented) ||
             (sourceRights.value === "area" && documented && representative) ||
@@ -186,7 +203,8 @@ function filterSources() {
             (kind === "claims" && hasResearch) ||
             (kind === "photo" && documented);
         entry.hidden = !searchText.includes(query) || !matchesRights || !matchesKind ||
-            (borough && borough !== entryBorough) || (category && category !== entryCategory);
+            (borough && borough !== entryBorough) || (category && category !== entryCategory) ||
+            (sourceTopic.value && !topics.has(sourceTopic.value));
         if (!entry.hidden) shown += 1;
     }
     for (const {section, entries} of boroughGroups.values()) {
@@ -202,11 +220,13 @@ sourceRights.addEventListener("change", filterSources);
 sourceBorough.addEventListener("change", filterSources);
 sourceCategory.addEventListener("change", filterSources);
 sourceKind.addEventListener("change", filterSources);
+sourceTopic.addEventListener("change", filterSources);
 sourceReset.addEventListener("click", () => {
     sourceSearch.value = "";
     sourceBorough.value = "";
     sourceCategory.value = "";
     sourceKind.value = "";
+    sourceTopic.value = "";
     sourceRights.value = "";
     filterSources();
     sourceSearch.focus();
@@ -223,6 +243,7 @@ function revealSourceFromHash() {
         sourceBorough.value = "";
         sourceCategory.value = "";
         sourceKind.value = "";
+        sourceTopic.value = "";
         filterSources();
         target.querySelector("details").open = true;
     }

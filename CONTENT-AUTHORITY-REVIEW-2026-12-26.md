@@ -1,5 +1,35 @@
 # Content authority and reliability review
 
+## Research completeness pass
+
+Baseline: `81b9fe3035c455bbdb00cca2475795549575e309`. Reviewed December 26, 2026 using source pages and indexed excerpts. This is assisted desk research, not an in-person visit or independent student research.
+
+| Measure | Before | After |
+| --- | ---: | ---: |
+| Active destinations | 192 | 192 |
+| Active records with a specific citation and dated claim check | 46 | 191 |
+| Active records without a dated claim citation | 146 | 1 |
+| Descriptions revised | 0 | 145 |
+| Labeled illustrations | 26 | 26 |
+| Cultural destinations connected to borough guides | 0 | 4 |
+| Coordinates corrected | 0 | 0 |
+
+The remaining [Greenbelt trail bridge](map.html?place=greenbelt-trail-bridge) needs an exact trail and viewpoint match. Its photo credit identifies a Greenbelt bridge, but a camera location alone does not establish a visitor entrance or trail. Do not infer one. A dated citation supports the statement beside it, not every field in the listing.
+
+The four cultural sites now appear in their borough histories and map connections. Weeksville, the Noguchi Museum and the Bronx Documentary Center also have explicitly separate outing suggestions; the Alice Austen House is linked from Staten Island’s guide rather than added to a different route. All four remain in the shared search, saved-place and planner data. No outing was rerouted.
+
+The Voorlezer’s House entry now distinguishes the surviving building’s circa-1769 construction from its 1695 interpretation. The Pierre and Brooklyn Tom’s links previously pointed to other businesses; their references were corrected. Six citation destinations were retargeted after source checks, including two certificate failures. A timeout or access refusal alone does not prove a source is broken.
+
+The [citation HTTP log](docs/audit/citation-link-check-2026-12-26.csv) records 192 unique URLs: 161 returned 200, 23 returned 403, two returned 429, and six had a connection or TLS failure. Search-index excerpts helped check some restricted pages; those HTTP failures remain unresolved. An HTTP 200 establishes reachability, not factual support.
+
+All 23 outing records were reviewed against their listed stops, time scopes, return notes and existing source links. The [route worksheet](docs/audit/outing-route-review.csv) identifies long straight-line legs for further review. These are planning estimates, not live transit checks or walked routes. The new cultural suggestions are outside the stated time budgets.
+
+The 26 illustrated records retain labeled fallbacks. Searches for exact business branches did not establish suitable reusable photos; the [High Rock archival photographs](https://commons.wikimedia.org/wiki/Category:High_Rock_Park) document school visits rather than present-day trail conditions. No illustrations or photo credits were replaced in this pass.
+
+The Sources page now filters by claim topic and shows each claim’s category, change rate and uncertainty. Older reviews without a freshness assessment are marked as such in the data. The [research queue](docs/audit/research-queue.csv) remains a work list, not evidence of completed student work. Students should verify current access, schedules, admission and the remaining bridge location, and document any original observations honestly.
+
+## Earlier review (historical baseline)
+
 Baseline: `68af1fe1196956aac0a2a73e71bb6fb96e141df3`. Review date: December 26, 2026. This is a source and code review with targeted source checks, not an independent verification of every fact or an in-person visit.
 
 ## Measured changes

@@ -167,7 +167,8 @@ function selectPlace(place, focusPanel = false, returnFocus = document.activeEle
     const moreActions = makeElement("details", "map-selected-more");
     moreActions.append(makeElement("summary", "", "More actions"));
     const actions = makeElement("div", "map-selected-actions");
-    const reference = makeElement("a", "", place.website.includes("openstreetmap.org/search") ? "Area map reference ↗" : "Operator details ↗");
+    const reference = makeElement("a", "", place.websiteLabel ? place.websiteLabel + " ↗" :
+        place.website.includes("openstreetmap.org/search") ? "Area map reference ↗" : "Operator details ↗");
     reference.href = place.website;
     const plan = makeElement("a", "", "Start a plan here →");
     plan.href = `planner.html?place=${encodeURIComponent(place.id)}`;
@@ -210,6 +211,22 @@ function selectPlace(place, focusPanel = false, returnFocus = document.activeEle
         link.href = `boroughs.html#${boroughAnchor}`; row.append(link); connectionLinks.append(row);
     }
     connections.append(connectionLinks);
+    const culturalConnection = {
+        "weeksville-heritage-center": ["brooklyn-museum", "Compare community history with the museum’s art collections."],
+        "noguchi-museum": ["socrates-sculpture-park", "Compare the museum’s sculpture garden with a separate outdoor art space."],
+        "bronx-documentary-center": ["bronx-museum-of-arts", "Explore another Bronx approach to contemporary visual culture."],
+        "alice-austen-house": ["snug-harbor", "Compare a photographer’s house with the island’s historic cultural campus."]
+    }[place.id];
+    if (culturalConnection) {
+        const relatedPlace = mapPlaces.find(item => item.id === culturalConnection[0] && item.status !== "closed");
+        if (relatedPlace) {
+            const note = makeElement("p", "", culturalConnection[1] + " Plan travel separately.");
+            const link = makeElement("a", "", relatedPlace.name);
+            link.href = `map.html?place=${encodeURIComponent(relatedPlace.id)}`;
+            note.append(" ", link);
+            connections.append(note);
+        }
+    }
     information.append(connections);
     const dining = place.type !== 'eat' ? getRelatedPlaces(place, 2, item => item.type === 'eat') : [];
     if (dining.length) {

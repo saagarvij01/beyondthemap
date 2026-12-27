@@ -39,7 +39,7 @@ window.BTMSearch = (() => {
         const active = places.filter(p => p.status !== 'closed');
         const group = p => p.type === 'eat' ? 'Restaurants' : p.type === 'stay' ? 'Hotels' : ['shopping','markets'].includes(p.category) ? 'Shopping' : 'Attractions';
         return [
-            ...active.map(p => ({name:p.name, group:group(p), detail:`${p.neighborhood} · ${p.borough}`, terms:[p.category,p.description,...(p.interests || []), ...(p.category === 'parks' && p.costLevel === 0 ? ['free attractions public park'] : [])].join(' '), href:`map.html?place=${encodeURIComponent(p.id)}`, place:p})),
+            ...active.map(p => ({name:p.name, group:group(p), detail:`${p.neighborhood} · ${p.borough}`, terms:[p.category,p.description,p.searchTerms,...(p.interests || []), ...(p.category === 'parks' && p.costLevel === 0 ? ['free attractions public park'] : [])].join(' '), href:`map.html?place=${encodeURIComponent(p.id)}`, place:p})),
             ...walks.map(w => ({name:w.title, group:'Outings', detail:`${w.borough} · ${w.duration}${w.shortVersion ? ' · Short version' : ''}`, terms:[w.id,w.borough,w.summary,...(w.interests || [])].join(' ').replace(/-/g,' '), href:walkUrl(w.id)})),
             ...boroughs.map(b => ({name:b, group:'Boroughs', detail:'Browse places in this borough', terms:'New York City', href:`places.html?borough=${encodeURIComponent(b)}`})),
             ...[...new Map(active.map(p => [`${p.borough}|${p.neighborhood}`,p])).values()].map(p => ({name:p.neighborhood, group:'Neighborhoods', detail:p.borough, terms:p.borough, href:`places.html?borough=${encodeURIComponent(p.borough)}&area=${encodeURIComponent(p.neighborhood)}`})),

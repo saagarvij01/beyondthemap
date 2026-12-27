@@ -385,6 +385,32 @@ function createTimeBudget(walk) {
 }
 
 function createNearbyHandoff(walk) {
+    const culturalStops = {
+        "prospect-culture": ["weeksville-heritage-center", "Weeksville preserves the story of a free Black community in Crown Heights. It is a separate visit beyond this park and museum outing."],
+        "lic-art-waterfront": ["noguchi-museum", "For another view of sculpture in a former industrial building, consider the Noguchi Museum. It is a separate visit beyond the waterfront route."],
+        "bronx-concourse": ["bronx-documentary-center", "The Bronx Documentary Center presents documentary photography in Melrose. Check the exhibition venue before planning a separate visit."]
+    };
+    const cultural = culturalStops[walk.fullWalkId || walk.id];
+    if (cultural) {
+        const place = window.NYC_PLACES.find(item => item.id === cultural[0]);
+        if (!place) return null;
+        const section = document.createElement("section");
+        section.className = "walk-nearby";
+        const heading = textNode("h3", "", "Explore nearby");
+        heading.id = "walk-nearby-" + place.id;
+        section.setAttribute("aria-labelledby", heading.id);
+        section.append(textNode("div", "section-label", "Separate visit · off the route"), heading,
+            textNode("p", "", cultural[1]));
+        const links = document.createElement("div");
+        links.className = "walk-nearby-links";
+        const detail = textNode("a", "", `Explore ${place.name} on the map →`);
+        detail.href = `map.html?place=${encodeURIComponent(place.id)}`;
+        const official = textNode("a", "", "Check the venue’s visitor information ↗");
+        official.href = place.website;
+        links.append(detail, official);
+        section.append(links);
+        return section;
+    }
     if (walk.id !== "brooklyn") return null;
 
     const section = document.createElement("section");

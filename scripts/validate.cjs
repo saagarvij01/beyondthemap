@@ -46,6 +46,20 @@ for (const id of ["weeksville-heritage-center", "alice-austen-house", "noguchi-m
     check(byId.get(id)?.research?.some(r => r.reviewedAt) && images[id]?.source && credits[id]?.changes,
         "Missing dated claim or photo attribution: " + id);
 }
+for (const [id, borough] of [["weeksville-heritage-center","brooklyn"], ["alice-austen-house","staten"],
+    ["noguchi-museum","queens"], ["bronx-documentary-center","bronx"]]) {
+    const guide = read("boroughs.html").split(`id="${borough}"`)[1]?.split("</article>")[0];
+    check(guide?.includes(`map.html?place=${id}`), "Missing borough handoff: " + id);
+}
+for (const [walk, place] of [["prospect-culture","weeksville-heritage-center"],
+    ["lic-art-waterfront","noguchi-museum"], ["bronx-concourse","bronx-documentary-center"]]) {
+    check(walks.some(w => w.id === walk) && byId.has(place) &&
+        read("walks-page.js").includes(`"${walk}": ["${place}"`), "Missing cultural outing handoff: " + walk);
+}
+for (const place of places) for (const reference of place.research || []) {
+    check(Boolean(reference.category && reference.changeRate && reference.uncertainty),
+        "Missing claim review context: " + place.id);
+}
 const activePlaceCount = places.filter(place => place.status !== "closed").length;
 check(read("places.html").includes(`id="places-total">${activePlaceCount}</span>`), "Places static total is out of date");
 check(read("map.html").includes(`id="map-total">${activePlaceCount}</span>`), "Map static total is out of date");
@@ -229,6 +243,10 @@ check(sourceVisibleCount() === places.filter(place => place.borough === "Brookly
 boroughSelect.value = ""; categorySelect.value = "";
 sourceDoc.getElementById("source-kind").value = "claims"; sourceDoc.getElementById("source-kind").dispatch("change");
 check(sourceVisibleCount() === places.filter(place => place.research?.length).length, "Claim-specific source filter returned the wrong count");
+sourceDoc.getElementById("source-topic").value = "history"; sourceDoc.getElementById("source-topic").dispatch("change");
+check(sourceVisibleCount() === places.filter(place => place.research?.some(r => r.category === "history")).length,
+    "Claim topic filter returned the wrong count");
+sourceDoc.getElementById("source-topic").value = ""; sourceDoc.getElementById("source-topic").dispatch("change");
 sourceDoc.getElementById("source-kind").value = "photo"; sourceDoc.getElementById("source-kind").dispatch("change");
 check(sourceVisibleCount() === Object.keys(context.window.NYC_VERIFIED_PLACE_IMAGES).length, "Photo-rights filter returned the wrong count");
 sourceDoc.getElementById("source-kind").value = "";
