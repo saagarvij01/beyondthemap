@@ -269,8 +269,26 @@ function createOutingPicker() {
 
     const pickerKeys = ["time", "borough", "interest", "cost", "mode"];
     const defaultStatus = "Choose your preferences, then find matching outings.";
+    const submittedSummary = textNode("p", "outing-picker-submitted", "");
+    submittedSummary.hidden = true;
+    section.insertBefore(submittedSummary, results);
+    let lastSubmitted = null, lastStatus = "";
+    function choicesKey() {
+        const data = new FormData(form);
+        return JSON.stringify(pickerKeys.map(key => data.getAll(key)));
+    }
+    function reportEdits() {
+        if (lastSubmitted === null) return;
+        const message = choicesKey() === lastSubmitted ? lastStatus :
+            "Preferences changed. Select Find matching outings to update the results below.";
+        if (status.textContent !== message) status.textContent = message;
+    }
     function clearResults() {
         results.replaceChildren();
+        lastSubmitted = null;
+        lastStatus = "";
+        submittedSummary.hidden = true;
+        submittedSummary.textContent = "";
         status.textContent = defaultStatus;
     }
     function showMatches(updateUrl = true) {
@@ -287,10 +305,16 @@ function createOutingPicker() {
         if (updateUrl) replaceOutingParams(pickerKeys,
             pickerKeys.flatMap(key => data.getAll(key).map(value => [key, value])));
         if (!data.get("time") && !borough && !cost && !mode && !selectedTags.size) {
-            results.replaceChildren();
+            clearResults();
             status.textContent = "Choose at least one preference to narrow the outings.";
             return;
         }
+        lastSubmitted = choicesKey();
+        const labels = [...form.querySelectorAll("select")].filter(field => field.value)
+            .map(field => field.selectedOptions[0].textContent);
+        labels.push(...interestTags.filter(([value]) => interests.includes(value)).map(([, label]) => label));
+        submittedSummary.textContent = "Last search: " + labels.join(" · ");
+        submittedSummary.hidden = false;
         const matches = window.NYC_ALL_WALKS
             .filter(walk => window.NYC_OUTING_QUERY.matches(walk, {borough, minutes:maxMinutes, interests, cost, mode}))
             .map(walk => {
@@ -302,10 +326,11 @@ function createOutingPicker() {
 
         results.replaceChildren();
         if (!matches.length) {
-            status.textContent = "No outings match those choices. Clear a filter to compare more routes.";
+            lastStatus = "No outings match the submitted choices. Clear a filter to compare more routes.";
+            status.textContent = lastStatus;
             return;
         }
-        const resultHeading = textNode("h3", "outing-picker-results-title", "Outings matching your choices");
+        const resultHeading = textNode("h3", "outing-picker-results-title", "Results from your last search");
         const cards = matches.map(({walk, matchingStops}) => {
             const card = document.createElement("article");
             card.className = "outing-match-card";
@@ -335,8 +360,10 @@ function createOutingPicker() {
             return card;
         });
         results.append(resultHeading, ...cards);
-        status.textContent = `${matches.length} ${matches.length === 1 ? "outing" : "outings"} match your choices.`;
+        lastStatus = `${matches.length} ${matches.length === 1 ? "outing matches" : "outings match"} your submitted choices.`;
+        status.textContent = lastStatus;
     }
+    form.addEventListener("change", reportEdits);
     form.addEventListener("submit", event => {
         event.preventDefault();
         showMatches();
@@ -362,7 +389,7 @@ function createOutingPicker() {
             form.querySelector('input[name="interest"]:checked')) showMatches(false);
         else clearResults();
     }
-    window.addEventListener("popstate", () => setTimeout(restorePicker, 0));
+    outingHistoryRestorers.add(restorePicker);
     window.addEventListener("pageshow", event => { if (event.persisted) setTimeout(restorePicker, 0); });
     restorePicker();
     return section;
