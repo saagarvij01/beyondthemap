@@ -18,6 +18,8 @@ const {NYC_PLACES:places, NYC_ALL_WALKS:walks, NYC_VERIFIED_PLACE_IMAGES:images,
 const byId = new Map(places.map(p => [p.id, p]));
 const tileLifecycle = spawnSync(process.execPath, [path.join(root, "scripts/test-map-tiles.cjs")], {encoding:"utf8"});
 check(tileLifecycle.status === 0, "Map tile lifecycle failed: " + (tileLifecycle.stderr || tileLifecycle.error || ""));
+const guideRendering = spawnSync(process.execPath, [path.join(root, "scripts/test-guide-layout.cjs")], {encoding:"utf8"});
+check(guideRendering.status === 0, "Guide rendering failed: " + (guideRendering.stderr || guideRendering.error || ""));
 for (const place of places) {
     for (const reference of place.research || []) {
         check(Boolean(reference.claim && reference.publisher && /^https:\/\//.test(reference.url || "")),

@@ -1165,6 +1165,14 @@ for (const review of reviewedPlaceClaims) {
 // Editorial copy is independent of the claims above. Citations describe the
 // specific evidence reviewed; they do not certify every sentence on a card.
 const visitorIntroductions = {
+    "rockefeller-center": "Rockefeller Center’s Art Deco buildings surround public spaces in Midtown. Seasonal events change what you’ll find in the plaza.",
+    "grand-central": "Trains still pass through Grand Central. Step into the landmark main concourse to see the terminal’s architecture.",
+    "bryant-park": "The lawn is the center of this Midtown park. Its seasonal program changes how the space is used through the year.",
+    "dumbo-waterfront": "DUMBO’s cobbled streets lead to the waterfront, where the Manhattan Bridge frames the view.",
+    "frick-collection": "The Frick presents European paintings and decorative arts in a historic Fifth Avenue mansion.",
+    "museum-of-city-of-new-york": "At the Museum of the City of New York, exhibitions trace the city’s history through its communities and changing culture.",
+    "the-beekman": "The Beekman is a landmark hotel in the Financial District. Use it as a downtown base for the Brooklyn Bridge and Lower Manhattan.",
+    "twa-hotel": "The TWA Hotel occupies the landmark TWA Flight Center at JFK. Its airport location makes it a different base from a city neighborhood.",
     "greenbelt-trail-bridge": "The Nature Center Trail starts near Mitchell Crossing. The map pin marks the center, not the bridge; use the Greenbelt’s trail map to find it.",
     "metropolitan-museum": "The Met’s Fifth Avenue galleries bring art from many periods and places together. Choose a collection to explore before tackling the whole museum.",
     "flushing-meadows": "The Unisphere and surviving World’s Fair sites give this Queens park its distinctive landscape, with open lawns between the landmarks.",

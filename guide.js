@@ -19,7 +19,7 @@ function renderGuidePlaces(type, containerId) {
         (!price || !price.value || place.costLevel === Number(price.value)));
     document.getElementById("guide-count").textContent = `Showing ${guidePlaces.length} ${type === "eat" ? "food stops" : "places to stay"}`;
     document.getElementById("guide-empty").hidden = guidePlaces.length > 0;
-    container.replaceChildren(...guidePlaces.map(place => {
+    const cards = guidePlaces.map(place => {
         const card = document.createElement("article");
         card.className = "place-guide-card";
 
@@ -29,7 +29,8 @@ function renderGuidePlaces(type, containerId) {
         image.loading = "lazy";
         image.width = 800;
         image.height = 450;
-        window.loadNYCPlaceImage(image, place);
+        window.loadNYCPlaceImage(image, place, type === "stay"
+            ? "(max-width: 999px) 24vw, 16vw" : "(max-width: 999px) 24vw, 12vw");
         const areaView = document.createElement("span");
         areaView.className = "area-view-label";
         areaView.textContent = window.NYC_PHOTO_LABEL(place);
@@ -39,14 +40,14 @@ function renderGuidePlaces(type, containerId) {
         location.className = "place-guide-location";
         location.textContent = `${place.neighborhood} · ${place.borough}`;
 
-        const heading = document.createElement("h2");
+        const heading = document.createElement(type === "stay" ? "h3" : "h2");
         heading.textContent = place.name;
 
         const details = document.createElement("p");
         details.className = "place-guide-details";
         details.textContent = type === "eat"
             ? `${foodCuisine(place)} · ${foodMenu(place)} · ${["Free", "Budget", "Moderate", "Higher"][place.costLevel] || "Price varies"} tier`
-            : `${place.neighborhood} · ${["Free", "Budget", "Moderate", "Higher"][place.costLevel] || "Price varies"} tier`;
+            : `${["Free", "Budget", "Moderate", "Higher"][place.costLevel] || "Price varies"} tier`;
         const description = document.createElement("p");
         description.className = "place-guide-description";
         description.textContent = place.description;
@@ -120,9 +121,35 @@ function renderGuidePlaces(type, containerId) {
         actions.append(window.BTMSaved.button(place), website, mapLink);
         actions.append(...visitorSources);
         actions.append(credit);
-        card.append(image, areaView, location, heading, details, description, practical, actions, photoByline);
+        const copy = document.createElement("div");
+        copy.className = "place-guide-copy";
+        const photo = document.createElement("div");
+        photo.className = "place-guide-photo";
+        photo.append(image, areaView);
+        copy.append(location, heading, details, description, practical, actions, photoByline);
+        card.append(photo, copy);
         return card;
-    }));
+    });
+    if (type !== "stay") {
+        container.replaceChildren(...cards);
+        return;
+    }
+    // Borough headings keep the hotel list useful when filters span the city.
+    const groups = [];
+    for (const name of ["Manhattan", "Brooklyn", "Queens", "The Bronx", "Staten Island"]) {
+        const entries = cards.filter((card, index) => guidePlaces[index].borough === name);
+        if (!entries.length) continue;
+        const section = document.createElement("section");
+        section.className = "stay-borough-group";
+        const heading = document.createElement("h2");
+        heading.textContent = name;
+        const list = document.createElement("div");
+        list.className = "stay-borough-entries";
+        list.append(...entries);
+        section.append(heading, list);
+        groups.push(section);
+    }
+    container.replaceChildren(...groups);
 }
 
 function foodCuisine(place) {
@@ -133,7 +160,7 @@ function foodMenu(place) {
 }
 function setupGuide(type, id) {
     const borough = document.getElementById("guide-borough");
-    if (!borough) return;
+    if (!borough || !document.getElementById(id)) return;
     const area = document.getElementById("guide-area");
     const cuisine = document.getElementById("guide-cuisine");
     if (cuisine) {

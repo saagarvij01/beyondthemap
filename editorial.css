@@ -127,3 +127,135 @@
     }
     .home-walk-grid--editorial .home-walk-card--lead .home-walk-photo img { height: clamp(250px,29vw,420px); }
 }
+
+/* Dining is a browseable list of stops; stays are grouped by borough. */
+@media screen {
+    #food-places.place-guide-grid, #stay-places.place-guide-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .place-guide-grid .place-guide-card {
+        display: grid;
+        grid-template-columns: minmax(90px, 24%) minmax(0, 1fr);
+        gap: 1rem;
+        min-height: 0;
+        padding: 1rem 0;
+        border: 0;
+        border-top: 1px solid var(--border);
+        background: transparent;
+        align-items: start;
+    }
+    .place-guide-grid .place-guide-image {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 0;
+        aspect-ratio: 4 / 3;
+        object-fit: contain;
+        background: #0c1930;
+    }
+    .place-guide-copy { min-width: 0; }
+    .place-guide-copy h2, .place-guide-copy h3 {
+        margin: .2rem 0 .4rem;
+        font: 600 clamp(1.2rem, 1.8vw, 1.65rem)/1.2 'Playfair Display', Georgia, serif;
+    }
+    .place-guide-copy .place-guide-location { margin: 0; }
+    .place-guide-copy .place-guide-details { margin: .3rem 0; }
+    .place-guide-copy .place-photo-byline { margin-top: .5rem; }
+    .stay-borough-group { padding: 1.5rem 0; border-top: 2px solid var(--gold); }
+    .stay-borough-group > h2 {
+        margin: 0 0 1rem;
+        font: 600 clamp(1.6rem, 2.5vw, 2.2rem)/1.15 'Playfair Display', Georgia, serif;
+    }
+}
+@media screen and (min-width: 1000px) {
+    #food-places.place-guide-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 2rem;
+    }
+    .stay-borough-group {
+        display: grid;
+        grid-template-columns: minmax(150px, .55fr) minmax(0, 2fr);
+        column-gap: 2rem;
+    }
+    .stay-borough-group .place-guide-card:first-child { border-top: 0; }
+}
+
+/* A street or market is a directory entry, not a promotional tile. */
+@media screen {
+    .shopping .shopping-grid { gap: 0 2rem; }
+    .shopping .shopping-grid .shopping-place {
+        display: grid;
+        grid-template-columns: minmax(90px, 28%) minmax(0, 1fr);
+        gap: 1rem;
+        align-items: start;
+        min-height: 0;
+        padding: 1rem 0;
+        border: 0;
+        border-top: 1px solid var(--border);
+        border-radius: 0;
+        background: transparent;
+    }
+    .shopping .shopping-grid .shopping-place[hidden] { display: none; }
+    .shopping-photo .shopping-image {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 0;
+        aspect-ratio: 4 / 3;
+        object-fit: contain;
+        border-radius: 0;
+        background: #0c1930;
+    }
+    .shopping-copy { min-width: 0; }
+    .shopping-copy .shopping-index { display: block; margin-bottom: .3rem; }
+    .shopping-copy h2 { margin: 0 0 .5rem; font-size: clamp(1.25rem, 2vw, 1.7rem); }
+    .shopping-copy p { margin: .4rem 0; }
+    .shopping-copy .shopping-detail { font-weight: 600; }
+    .shopping-copy .place-photo-byline { font-size: .72rem; }
+}
+
+/* Dates carry the timeline; borough names need no numbered badges. */
+@media screen {
+    .borough-timeline .timeline {
+        border-left: 0;
+        padding-left: 0;
+    }
+    .borough-timeline .timeline article {
+        display: grid;
+        grid-template-columns: minmax(72px, 18%) minmax(0, 1fr);
+        gap: .75rem 1.25rem;
+        padding: 1rem 0;
+        margin: 0;
+        border-top: 1px solid var(--border);
+    }
+    .borough-timeline .timeline strong {
+        font: 600 clamp(1.35rem, 2.3vw, 1.9rem)/1.2 'Playfair Display', Georgia, serif;
+    }
+    .borough-timeline .timeline p { margin: 0; }
+    .borough-timeline .timeline a {
+        display: inline;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+}
+
+@media screen {
+    .stay-bases-grid { display: block; }
+    .stay-bases-grid article {
+        display: grid;
+        grid-template-columns: minmax(145px, .65fr) minmax(0, 1.6fr) minmax(100px, .6fr);
+        gap: .3rem 1.5rem;
+        align-items: baseline;
+        padding: 1rem 0;
+    }
+    .stay-bases-grid article h3 { grid-row: 1 / 3; margin: 0; }
+    .stay-bases-grid article p { margin: 0; }
+    .stay-bases-grid article p + p { grid-column: 2; }
+    .stay-bases-grid article a { grid-column: 3; grid-row: 1 / 3; }
+}
+@media screen and (max-width: 700px) {
+    .stay-bases-grid article { display: block; }
+    .stay-bases-grid article p, .stay-bases-grid article a { margin-top: .4rem; }
+}
