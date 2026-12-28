@@ -36,7 +36,20 @@ window.addEventListener("beforeprint", () => {
     pendingCollectionPhotos.clear();
 });
 
-// The signature routes lead the collection until a filter is selected.
+// The matcher and collection share a URL, but each owns a different set of keys.
+function replaceOutingParams(keys, entries = []) {
+    const url = new URL(location.href);
+    for (const key of keys) url.searchParams.delete(key);
+    for (const [key, value] of entries) if (value) url.searchParams.append(key, value);
+    try { history.replaceState(history.state, "", url); } catch { /* File URLs may restrict history. */ }
+}
+
+// Reset to the first option rather than relying on the browser's saved form state.
+function resetOutingFields(form) {
+    for (const select of form.querySelectorAll("select")) select.selectedIndex = 0;
+    for (const input of form.querySelectorAll('input[type="checkbox"]')) input.checked = false;
+}
+
 function createComparisonCard(walk, priority = false) {
     const article = document.createElement("article");
     article.className = "walk-card collection-card";
@@ -141,11 +154,16 @@ function createCollectionBrowser() {
     clear.type = "button"; clear.addEventListener("click", () => form.reset()); empty.append(clear);
     const shortSection = document.createElement("section");
     shortSection.id = "short-outings"; shortSection.className = "short-outings";
+    shortSection.tabIndex = -1;
     const shortHeading = textNode("h2", "section-heading", "Short versions");
+    shortHeading.id = "short-outings-title";
+    shortSection.setAttribute("aria-labelledby", shortHeading.id);
     const shortCards = document.createElement("div");
     shortCards.className = "collection-grid";
     shortCards.append(...window.NYC_SHORT_WALKS.map(walk => createComparisonCard(walk)));
-    shortSection.append(shortHeading, textNode("p", "", "Focused versions of three signature outings. Travel to and from the start is extra."), shortCards);
+    shortSection.append(shortHeading, textNode("p", "", "Focused versions of three signature outings, shown regardless of browse filters. Travel to and from the start is extra."), shortCards);
+    browser.tabIndex = -1;
+    const browseNames = ["borough", "interest", "duration", "cost", "mode"];
     function render() {
         const data = new FormData(form);
         const borough = data.get("borough"), interest = data.get("interest");
@@ -154,20 +172,13 @@ function createCollectionBrowser() {
         const matches = window.NYC_ALL_WALKS.filter(w => window.NYC_OUTING_QUERY.matches(w, {
             borough, interests: interest ? [interest] : [], minutes: duration, cost, mode
         }));
-        const url = new URL(location.href);
-        for (const name of ["borough", "interest", "duration", "cost", "mode"]) {
-            const value = data.get(name);
-            if (value) url.searchParams.set("browse_" + name, value);
-            else url.searchParams.delete("browse_" + name);
-        }
-        try { history.replaceState(history.state, "", url); } catch { /* Local files may restrict history. */ }
+        replaceOutingParams(browseNames.map(name => "browse_" + name),
+            browseNames.map(name => ["browse_" + name, data.get(name)]));
         const total = document.getElementById("outing-total");
         if (total) total.textContent =
             window.NYC_WALKS.length + " full outings · " + window.NYC_SHORT_WALKS.length + " short versions";
-        // Keep the signature section above the filters in place. Hiding it
-        // moves the focused filter and the visitor's scroll position.
+        // Keep both jump destinations visible while filters are active.
         featured.hidden = false;
-        shortSection.hidden = filtered;
         const shown = filtered ? matches : matches.filter(w => !w.signature && !w.shortVersion);
         releaseCollectionPhotos(grid);
         grid.replaceChildren(...shown.map(walk => createComparisonCard(walk)));
@@ -175,15 +186,27 @@ function createCollectionBrowser() {
             (filtered ? " match your filters, including short versions. Signatures remain above." : " total, including short versions · signatures shown above.");
         empty.hidden = matches.length > 0;
     }
-    for (const name of ["borough", "interest", "duration", "cost", "mode"]) {
-        const value = new URLSearchParams(location.search).get("browse_" + name);
-        const field = form.elements.namedItem(name);
-        if (value && [...field.options].some(option => option.value === value)) field.value = value;
+    function restoreFilters() {
+        resetOutingFields(form);
+        const requested = new URLSearchParams(location.search);
+        for (const name of browseNames) {
+            const value = requested.get("browse_" + name);
+            const field = form.elements.namedItem(name);
+            if ([...field.options].some(option => option.value === value)) field.value = value;
+        }
+        render();
     }
     form.addEventListener("submit", event => event.preventDefault());
     form.addEventListener("change", render);
-    form.addEventListener("reset", () => setTimeout(render, 0));
+    form.addEventListener("reset", event => {
+        event.preventDefault();
+        resetOutingFields(form);
+        render();
+    });
+    // Browser history can restore form values after popstate; apply the URL last.
+    window.addEventListener("popstate", () => setTimeout(restoreFilters, 0));
+    window.addEventListener("pageshow", event => { if (event.persisted) setTimeout(restoreFilters, 0); });
     browser.append(heading, textNode("p", "", "Filters use the longer time estimate. Costs refer to planned stops; travel to and from the outing is extra."), form, status, grid, empty);
-    render();
+    restoreFilters();
     return [featured, createOutingPicker(), browser, shortSection];
 }

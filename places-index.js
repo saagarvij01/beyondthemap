@@ -116,9 +116,9 @@ function createPlaceCard(place) {
     metadata.className = "place-index-meta";
     metadata.append(type, areaView);
 
-    const location = document.createElement("p");
-    location.className = "place-index-location";
-    location.textContent = `${place.neighborhood} · ${place.borough}`;
+    const locationLine = document.createElement("p");
+    locationLine.className = "place-index-location";
+    locationLine.textContent = `${place.neighborhood} · ${place.borough}`;
 
     const heading = document.createElement("h2");
     heading.textContent = place.name;
@@ -191,7 +191,7 @@ function createPlaceCard(place) {
         photoByline.textContent = "Original site illustration";
     }
     actions.append(saveButton, website, mapLink, ...sourceLinks, credit);
-    card.append(image, metadata, location, heading, practical, description, visitTip);
+    card.append(image, metadata, locationLine, heading, practical, description, visitTip);
     if (place.visitorGuidance) {
         const guidance = document.createElement("p");
         guidance.className = "place-index-practical";

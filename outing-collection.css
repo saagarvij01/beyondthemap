@@ -9,14 +9,8 @@
 /* Reserve the same column widths while the other signature cards load. */
 #signature-outings .collection-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr)); }
 .collection-card { display: flex; flex-direction: column; overflow: hidden; padding: 0; min-width: 0; }
-/* Keep offscreen cards available to keyboard and find-in-page without laying
-   out every route during the first paint. */
-@supports (content-visibility: auto) {
-  #all-outings .collection-card, #short-outings .collection-card {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 460px;
-  }
-}
+/* Keep card positions stable when a visitor follows a link after scrolling.
+   Photos still load on approach; skipping card layout can move click targets. */
 .collection-card-photo, .outing-cover-image { margin: 0; min-width: 0; }
 .collection-card-photo img, .outing-cover-image img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; background: #0c1930; }
 .collection-card-photo .place-photo-caption, .outing-cover-image .place-photo-caption { padding: .45rem .8rem; margin: 0; font-size: .75rem; color: var(--muted, #b8c7d8); }
@@ -72,3 +66,10 @@
 nav.collection-jumps { justify-content: flex-start; max-width: none; padding: 0; }
 
 .short-outings[hidden] { display: none; }
+
+/* Keep jump destinations and their focus indicators below the sticky header. */
+#all-outings, #day-picker, #short-outings { scroll-margin-top: 120px; }
+#all-outings:focus-visible, #day-picker:focus-visible, #short-outings:focus-visible { outline: none; }
+#all-outings:focus-visible > h2, #day-picker:focus-visible > h2, #short-outings:focus-visible > h2 {
+  outline: 3px solid #f2c94c; outline-offset: 4px; width: fit-content;
+}

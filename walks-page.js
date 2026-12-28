@@ -170,6 +170,7 @@ function createOutingPicker() {
     const section = document.createElement("section");
     section.className = "outing-picker";
     section.id = "day-picker";
+    section.tabIndex = -1;
     section.setAttribute("aria-labelledby", "outing-picker-title");
 
     const heading = textNode("h2", "", "Plan a day that fits you");
@@ -177,7 +178,7 @@ function createOutingPicker() {
     section.append(
         textNode("div", "section-label", "Find a route"),
         heading,
-        textNode("p", "outing-picker-intro", "Choose a time limit, borough, or interest. Time matches use the longer estimate shown for each outing. Return travel is listed separately when it is not included.")
+        textNode("p", "outing-picker-intro", "Choose a time limit, borough, cost, travel mode, or interest. Time matches use the longer estimate shown for each outing. Return travel is listed separately when it is not included.")
     );
 
     const form = document.createElement("form");
@@ -266,8 +267,13 @@ function createOutingPicker() {
     results.className = "outing-picker-results";
     section.append(status, results);
 
-    form.addEventListener("submit", event => {
-        event.preventDefault();
+    const pickerKeys = ["time", "borough", "interest", "cost", "mode"];
+    const defaultStatus = "Choose your preferences, then find matching outings.";
+    function clearResults() {
+        results.replaceChildren();
+        status.textContent = defaultStatus;
+    }
+    function showMatches(updateUrl = true) {
         const data = new FormData(form);
         const maxMinutes = Number(data.get("time")) * 60 || null;
         const borough = data.get("borough");
@@ -277,20 +283,14 @@ function createOutingPicker() {
                 .flatMap(([, , tags]) => tags)
         );
         const cost = data.get("cost"), mode = data.get("mode");
+        const interests = data.getAll("interest");
+        if (updateUrl) replaceOutingParams(pickerKeys,
+            pickerKeys.flatMap(key => data.getAll(key).map(value => [key, value])));
         if (!data.get("time") && !borough && !cost && !mode && !selectedTags.size) {
             results.replaceChildren();
             status.textContent = "Choose at least one preference to narrow the outings.";
             return;
         }
-        const interests = data.getAll("interest");
-        const url = new URL(location.href);
-        for (const name of ["time", "borough", "interest", "cost", "mode"]) url.searchParams.delete(name);
-        if (data.get("time")) url.searchParams.set("time", data.get("time"));
-        if (borough) url.searchParams.set("borough", borough);
-        if (cost) url.searchParams.set("cost", cost);
-        if (mode) url.searchParams.set("mode", mode);
-        interests.forEach(value => url.searchParams.append("interest", value));
-        try { history.replaceState(history.state, "", url); } catch { /* Local files may restrict history. */ }
         const matches = window.NYC_ALL_WALKS
             .filter(walk => window.NYC_OUTING_QUERY.matches(walk, {borough, minutes:maxMinutes, interests, cost, mode}))
             .map(walk => {
@@ -336,29 +336,35 @@ function createOutingPicker() {
         });
         results.append(resultHeading, ...cards);
         status.textContent = `${matches.length} ${matches.length === 1 ? "outing" : "outings"} match your choices.`;
+    }
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+        showMatches();
     });
 
-    form.addEventListener("reset", () => {
-        results.replaceChildren();
-        status.textContent = "Choose your preferences, then find matching outings.";
-        const url = new URL(location.href);
-        for (const name of ["time", "borough", "interest", "cost", "mode"]) url.searchParams.delete(name);
-        try { history.replaceState(history.state, "", url); } catch { /* Local files may restrict history. */ }
+    form.addEventListener("reset", event => {
+        event.preventDefault();
+        resetOutingFields(form);
+        clearResults();
+        replaceOutingParams(pickerKeys);
     });
-    const requested = new URLSearchParams(location.search);
-    for (const name of ['cost','mode']) {
-        const value = requested.get(name);
-        if ([...form.elements[name].options].some(option => option.value === value)) form.elements[name].value = value;
+    function restorePicker() {
+        resetOutingFields(form);
+        const requested = new URLSearchParams(location.search);
+        for (const name of ["time", "borough", "cost", "mode"]) {
+            const field = form.elements.namedItem(name);
+            const value = requested.get(name);
+            if ([...field.options].some(option => option.value === value)) field.value = value;
+        }
+        const interests = requested.getAll("interest");
+        for (const input of form.querySelectorAll('input[name="interest"]')) input.checked = interests.includes(input.value);
+        if (["time", "borough", "cost", "mode"].some(name => form.elements.namedItem(name).value) ||
+            form.querySelector('input[name="interest"]:checked')) showMatches(false);
+        else clearResults();
     }
-    const time = requested.get("time");
-    const borough = requested.get("borough");
-    const interests = requested.getAll("interest");
-    if (["3", "4.5", "5.5"].includes(time)) form.elements.time.value = time;
-    if ([...form.elements.borough.options].some(option => option.value === borough)) form.elements.borough.value = borough;
-    for (const input of form.querySelectorAll('input[name="interest"]')) input.checked = interests.includes(input.value);
-    if (form.elements.time.value || form.elements.borough.value || form.elements.cost.value || form.elements.mode.value || form.querySelector('input[name="interest"]:checked')) {
-        form.dispatchEvent(new Event("submit", {bubbles:true, cancelable:true}));
-    }
+    window.addEventListener("popstate", () => setTimeout(restorePicker, 0));
+    window.addEventListener("pageshow", event => { if (event.persisted) setTimeout(restorePicker, 0); });
+    restorePicker();
     return section;
 }
 

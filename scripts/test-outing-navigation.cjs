@@ -1,0 +1,292 @@
+// Browser regression: install playwright and its WebKit browser, then run:
+//   npx playwright install webkit
+//   node scripts/test-outing-navigation.cjs
+// PLAYWRIGHT_MODULE may point to an existing playwright-core installation.
+// SCREENSHOT_DIR optionally saves viewport screenshots outside the repository.
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const http = require("node:http");
+const path = require("node:path");
+const {webkit} = require(process.env.PLAYWRIGHT_MODULE || "playwright");
+const root = path.resolve(__dirname, "..");
+const types = {".html":"text/html", ".js":"text/javascript", ".css":"text/css", ".svg":"image/svg+xml",
+    ".webp":"image/webp", ".jpg":"image/jpeg", ".png":"image/png", ".woff2":"font/woff2"};
+const server = http.createServer((req, res) => {
+    let name = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+    if (name === "/") name = "/index.html";
+    let file = path.resolve(root, "." + name);
+    if (!file.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
+    if (!path.extname(file)) file += ".html";
+    fs.readFile(file, (error, data) => {
+        if (error) { res.writeHead(404).end(); return; }
+        res.setHeader("Content-Type", types[path.extname(file)] || "application/octet-stream");
+        res.end(data);
+    });
+});
+let passed = 0, failed = 0, clicks = 0, selections = 0;
+async function test(name, fn) {
+    try { await fn(); passed++; console.log("PASS", name); }
+    catch (error) { failed++; console.error("FAIL", name, error.message); }
+}
+const click = async locator => { await locator.click(); clicks++; };
+const select = async (locator, value) => { await locator.selectOption(value); selections++; };
+const picker = page => page.locator(".outing-picker-form");
+const browse = page => page.locator(".collection-filters");
+const params = page => new URL(page.url()).searchParams;
+async function expectedMatches(page) {
+    return page.evaluate(() => {
+        const data = new FormData(document.querySelector(".outing-picker-form"));
+        return window.NYC_ALL_WALKS.filter(w => window.NYC_OUTING_QUERY.matches(w, {
+            borough:data.get("borough"), minutes:Number(data.get("time")) * 60 || null,
+            interests:data.getAll("interest"), cost:data.get("cost"), mode:data.get("mode")
+        })).map(w => w.title);
+    });
+}
+async function submitPicker(page) {
+    await click(page.getByRole("button", {name:"Find matching outings"}));
+    assert.deepEqual(await page.locator(".outing-match-card h4").allTextContents(), await expectedMatches(page));
+}
+async function run() {
+    await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+    const base = `http://127.0.0.1:${server.address().port}`;
+    const browser = await webkit.launch({headless:true});
+    console.log("Browser:", browser.version());
+    const context = await browser.newContext({viewport:{width:1366, height:768}, reducedMotion:"reduce"});
+    // The site has external references; tests stay local and never load live map tiles.
+    await context.route("**/*", route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", error => errors.push(`${page.url()}: ${error.stack || error.message}`));
+    const open = (suffix = "") => page.goto(base + "/walks.html" + suffix, {waitUntil:"load"});
+    const field = (form, name) => form.locator(`select[name="${name}"]`);
+    try {
+        await test("short versions stay visible after filtering and following the jump", async () => {
+            await open();
+            await select(field(browse(page), "borough"), "Brooklyn");
+            await click(page.getByRole("link", {name:"See short versions"}));
+            assert.equal(new URL(page.url()).hash, "#short-outings");
+            assert.equal(await page.locator("#short-outings .collection-card:visible").count(), 3);
+            assert.equal(await page.locator("#short-outings").evaluate(el => el === document.activeElement), true);
+        });
+        await test("independent resets clear fields, results and only their own URL keys", async () => {
+            await open("?ref=demo&time=3&borough=Staten+Island&cost=free-space&mode=trail&interest=food&interest=history&browse_borough=Queens#day-picker");
+            await submitPicker(page);
+            assert.match(await page.locator(".outing-picker-status").innerText(), /No outings match/);
+            await click(page.getByRole("button", {name:"Clear choices"}));
+            for (const name of ["time", "borough", "cost", "mode"]) assert.equal(await field(picker(page), name).inputValue(), "");
+            assert.equal(await picker(page).locator("input:checked").count(), 0);
+            assert.equal(await page.locator(".outing-match-card").count(), 0);
+            assert.match(await page.locator(".outing-picker-status").innerText(), /Choose your preferences/);
+            for (const name of ["time", "borough", "cost", "mode", "interest"]) assert.equal(params(page).has(name), false);
+            assert.equal(params(page).get("browse_borough"), "Queens");
+            assert.equal(params(page).get("ref"), "demo");
+            await select(field(picker(page), "time"), "3");
+            await submitPicker(page);
+            await click(page.getByRole("button", {name:"Reset filters"}).first());
+            assert.equal(await field(browse(page), "borough").inputValue(), "");
+            assert.equal(params(page).has("browse_borough"), false);
+            assert.equal(params(page).get("time"), "3");
+            assert.equal(await field(picker(page), "time").inputValue(), "3");
+            assert.match(await page.locator(".collection-count").innerText(), /23 outings total/);
+            await click(page.getByRole("button", {name:"Reset filters"}).first());
+            await click(page.getByRole("button", {name:"Clear choices"}));
+        });
+        await test("every matcher option and interest produces the shared query results", async () => {
+            await open();
+            for (const name of ["time", "borough", "cost", "mode"]) {
+                const input = field(picker(page), name);
+                const values = await input.locator("option").evaluateAll(options => options.map(o => o.value));
+                for (const value of values.filter(Boolean)) {
+                    await click(page.getByRole("button", {name:"Clear choices"}));
+                    await select(input, value);
+                    await submitPicker(page);
+                }
+            }
+            const interests = picker(page).locator('input[name="interest"]');
+            for (let i = 0; i < await interests.count(); i++) {
+                await click(page.getByRole("button", {name:"Clear choices"}));
+                await click(interests.nth(i));
+                await submitPicker(page);
+            }
+            await click(page.getByRole("button", {name:"Clear choices"}));
+            await click(interests.nth(0)); await click(interests.nth(1));
+            await submitPicker(page);
+            assert.equal(params(page).getAll("interest").length, 2);
+            await click(page.getByRole("button", {name:"Clear choices"}));
+            await click(page.getByRole("button", {name:"Find matching outings"}));
+            assert.match(await page.locator(".outing-picker-status").innerText(), /at least one preference/);
+        });
+        await test("every browse option, combinations and empty-state reset", async () => {
+            await open();
+            for (const name of ["borough", "interest", "mode", "duration", "cost"]) {
+                const input = field(browse(page), name);
+                const values = await input.locator("option").evaluateAll(options => options.map(o => o.value));
+                for (const value of values.filter(Boolean)) {
+                    await select(input, value);
+                    assert.equal(params(page).get("browse_" + name), value);
+                    assert.equal(await page.locator("#short-outings").isVisible(), true);
+                }
+                await click(page.getByRole("button", {name:"Reset filters"}).first());
+            }
+            await select(field(browse(page), "borough"), "Manhattan");
+            await select(field(browse(page), "mode"), "trail");
+            assert.equal(await page.locator(".collection-empty").isVisible(), true);
+            await click(page.locator(".collection-empty button"));
+            assert.equal(await page.locator(".collection-empty").isVisible(), false);
+            assert.equal(params(page).has("browse_mode"), false);
+        });
+        await test("direct fragments, reload, back and forward restore both forms", async () => {
+            await open("?time=3&browse_borough=Brooklyn#day-picker");
+            await page.reload();
+            assert.equal(await field(picker(page), "time").inputValue(), "3");
+            assert.equal(await field(browse(page), "borough").inputValue(), "Brooklyn");
+            await click(page.getByRole("link", {name:"See short versions"}));
+            await select(field(browse(page), "borough"), "Queens");
+            await page.goBack();
+            await page.waitForFunction(() => document.querySelector('.collection-filters select[name="borough"]').value === "Brooklyn");
+            await page.goForward();
+            await page.waitForFunction(() => document.querySelector('.collection-filters select[name="borough"]').value === "Queens");
+            assert.equal(await field(picker(page), "time").inputValue(), "3");
+            await open("#short-outings");
+            assert.equal(await page.locator("#short-outings").isVisible(), true);
+            const top = await page.locator("#short-outings").evaluate(el => el.getBoundingClientRect().top);
+            assert.ok(top >= 0 && top < 768, `fragment position ${top}`);
+        });
+        await test("intro, navigation and footer links reach their local destinations", async () => {
+            await open();
+            await click(page.getByRole("link", {name:"Find a three-hour outing"}));
+            assert.equal(await field(picker(page), "time").inputValue(), "3");
+            assert.ok(await page.locator(".outing-match-card").count() > 0);
+            await open();
+            const links = page.locator("header nav a, footer a");
+            const destinations = await links.evaluateAll(items => items.map(a => a.href));
+            for (let i = 0; i < destinations.length; i++) {
+                await open();
+                await click(page.locator("header nav a, footer a").nth(i));
+                try { await page.waitForURL(destinations[i], {waitUntil:"domcontentloaded", timeout:8000}); }
+                catch { throw new Error(`Navigation ${i}: expected ${destinations[i]}, got ${page.url()}`); }
+                assert.equal(page.url(), destinations[i]);
+            }
+        });
+        await test("responsive layout and keyboard navigation at four widths", async () => {
+            for (const width of [390, 768, 1366, 1440]) {
+                await page.setViewportSize({width, height:width < 800 ? 850 : 768});
+                await open();
+                await page.getByRole("link", {name:"Browse with filters"}).focus();
+                await page.keyboard.press("Enter");
+                assert.equal(new URL(page.url()).hash, "#all-outings");
+                await field(browse(page), "borough").focus();
+                assert.equal(await field(browse(page), "borough").evaluate(el => el === document.activeElement), true);
+                await select(field(browse(page), "borough"), "Brooklyn");
+                await page.getByRole("link", {name:"See short versions"}).focus();
+                await page.keyboard.press("Enter");
+                assert.equal(await page.locator("#short-outings").evaluate(el => el === document.activeElement), true);
+                const dimensions = await page.evaluate(() => ({scroll:document.documentElement.scrollWidth, width:innerWidth}));
+                assert.ok(dimensions.scroll <= dimensions.width, `horizontal overflow at ${width}`);
+                if (process.env.SCREENSHOT_DIR) {
+                    // Collection images load on approach, so bring each into view first.
+                    const photos = page.locator("#short-outings img");
+                    for (let i = 0; i < await photos.count(); i++) {
+                        await photos.nth(i).scrollIntoViewIfNeeded();
+                        await page.waitForFunction(img => Boolean(img.getAttribute("src")), await photos.nth(i).elementHandle());
+                        await photos.nth(i).evaluate(img => img.decode());
+                    }
+                    await page.locator("#short-outings").evaluate(el => {
+                        el.scrollIntoView({block:"start", behavior:"instant"});
+                        el.focus({preventScroll:true});
+                    });
+                    fs.mkdirSync(process.env.SCREENSHOT_DIR, {recursive:true});
+                    await page.screenshot({path:path.join(process.env.SCREENSHOT_DIR, `outings-${width}.png`)});
+                }
+                await page.getByRole("button", {name:"Reset filters"}).first().focus();
+                await page.keyboard.press("Enter");
+                assert.equal(await field(browse(page), "borough").inputValue(), "");
+                await page.getByRole("button", {name:"Clear choices"}).focus();
+                await page.keyboard.press("Space");
+                assert.match(await page.locator(".outing-picker-status").innerText(), /Choose your preferences/);
+            }
+        });
+        await test("all collection detail and planner links open the matching outing and stops", async () => {
+            await page.setViewportSize({width:1366, height:768});
+            await open();
+            const routes = await page.evaluate(() => window.NYC_ALL_WALKS.map(w => ({id:w.id, title:w.title,
+                stops:w.steps.map(s => window.NYC_PLACES.find(p => p.id === s.id).name)})));
+            for (const route of routes) {
+                await open();
+                const card = page.locator(".collection-card").filter({has:page.getByRole("heading", {name:route.title, exact:true})});
+                await click(card.getByRole("link", {name:/See stops and directions/}));
+                try { await page.locator("#outing-stops > li").first().waitFor({timeout:8000}); }
+                catch { throw new Error(`Outing ${route.id}: no stops at ${page.url()}`); }
+                assert.ok((await page.locator("h1").innerText()).includes(route.title), route.id);
+                assert.equal(await page.locator("#outing-stops > li").count(), route.stops.length, route.id);
+                const stops = await page.locator("#outing-stops").innerText();
+                for (const stop of route.stops) assert.ok(stops.includes(stop), `${route.id}: ${stop}`);
+                await click(page.locator(".outing-plan-link").first());
+                await page.waitForFunction(title => document.querySelector("#planner-summary")?.textContent.includes(title), route.title);
+                assert.equal(params(page).get("walk"), route.id);
+                assert.ok((await page.locator("#planner-summary").innerText()).includes(route.title));
+                assert.equal(await page.locator(".planner-walk-legs > li").count(), route.stops.length, route.id);
+                await page.goBack();
+                await page.goBack();
+                await click(card.getByRole("link", {name:/Build .* into a trip/}));
+                await page.waitForFunction(title => document.querySelector("#planner-summary")?.textContent.includes(title), route.title);
+                assert.equal(params(page).get("walk"), route.id);
+                assert.ok((await page.locator("#planner-summary").innerText()).includes(route.title));
+            }
+        });
+        await test("matcher route, map and planner handoffs use the selected outing", async () => {
+            await open("?time=3");
+            const cards = page.locator(".outing-match-card");
+            const count = await cards.count();
+            assert.ok(count > 0);
+            for (let i = 0; i < count; i++) {
+                const card = cards.nth(i);
+                const title = await card.locator("h4").innerText();
+                const map = new URL(await card.getByRole("link", {name:/Map /}).getAttribute("href"));
+                const id = map.searchParams.get("walk");
+                assert.ok(id && map.searchParams.get("ids"));
+                await click(card.getByRole("link", {name:/See stops and visitor details/}));
+                await page.waitForFunction(title => document.querySelector("h1")?.textContent.includes(title), title);
+                assert.ok((await page.locator("h1").innerText()).includes(title));
+                await page.goBack();
+                await click(cards.nth(i).getByRole("link", {name:/Map /}));
+                assert.equal(params(page).get("walk"), id);
+                await page.locator(".map-route-actions").waitFor();
+                assert.ok(await page.locator("#map-places .map-place").count() > 0);
+                await page.goBack();
+                await click(cards.nth(i).getByRole("link", {name:/Add .* to the trip planner/}));
+                await page.waitForFunction(title => document.querySelector("#planner-summary")?.textContent.includes(title), title);
+                assert.equal(params(page).get("walk"), id);
+                assert.ok((await page.locator("#planner-summary").innerText()).includes(title));
+                await page.goBack();
+            }
+        });
+        await test("slow query script and failed initialization have useful outcomes", async () => {
+            await page.route("**/outing-query.js*", async route => {
+                await new Promise(resolve => setTimeout(resolve, 400));
+                await route.continue();
+            });
+            await open("#short-outings");
+            assert.equal(await page.locator("#short-outings").isVisible(), true);
+            await page.unroute("**/outing-query.js*");
+            await page.route("**/outing-query.js*", route => route.abort());
+            await open();
+            assert.match(await page.locator("#walks-grid").innerText(), /filters could not load/);
+            await page.unroute("**/outing-query.js*");
+        });
+        await test("places search still handles a landmark spelling alias and an empty query", async () => {
+            await page.goto(base + "/places.html");
+            await page.locator("#place-search").fill("Statue of Libery");
+            assert.match(await page.locator("#places-index").innerText(), /Statue of Liberty/);
+            await page.locator("#place-search").fill("no matching place xyz");
+            assert.match(await page.locator("#places-empty").innerText(), /No places match/);
+        });
+        await test("no unexpected JavaScript errors", async () => assert.deepEqual(errors, []));
+    } finally {
+        await browser.close();
+        await new Promise(resolve => server.close(resolve));
+    }
+    console.log(`${passed} groups passed, ${failed} failed; ${clicks} clicks, ${selections} selections.`);
+    if (failed) process.exitCode = 1;
+}
+run().catch(error => { console.error(error); server.close(); process.exitCode = 1; });
