@@ -39,7 +39,24 @@ window.addEventListener("beforeprint", () => {
 // The matcher and collection share a URL, but each owns a different set of keys.
 const outingHistoryRestorers = new Set();
 let outingHistorySearch = location.search;
+function normalizeShortFragment() {
+    if (location.hash !== "#browse-short-versions") return;
+    // Older shared links pointed at a card that disappeared after filtering.
+    // Keep the query and send them to the permanent short-version section.
+    const url = new URL(location.href);
+    url.hash = "short-outings";
+    history.replaceState(history.state, "", url);
+    requestAnimationFrame(() => {
+        const section = document.getElementById("short-outings");
+        if (!section) return;
+        section.focus({preventScroll:true});
+        section.scrollIntoView({block:"start", behavior:"instant"});
+    });
+}
+document.addEventListener("DOMContentLoaded", normalizeShortFragment, {once:true});
+window.addEventListener("hashchange", normalizeShortFragment);
 window.addEventListener("popstate", () => {
+    normalizeShortFragment();
     // Fragment jumps also fire popstate. Rebuilding cards for a hash-only
     // change removes the focused target and discards unsubmitted choices.
     if (location.search === outingHistorySearch) return;
@@ -156,6 +173,9 @@ function createCollectionBrowser() {
     form.append(reset);
     const status = textNode("p", "collection-count", "");
     status.setAttribute("role", "status");
+    const shortLink = textNode("a", "collection-short-link", "");
+    shortLink.href = "#short-outings";
+    shortLink.hidden = true;
     const grid = document.createElement("div");
     grid.className = "collection-grid";
     const empty = document.createElement("div");
@@ -173,10 +193,7 @@ function createCollectionBrowser() {
     const shortCards = document.createElement("div");
     shortCards.className = "collection-grid";
     const shortNote = textNode("p", "", "Focused versions of three signature outings. Travel to and from the start is extra.");
-    const shortLink = textNode("a", "collection-short-link", "See matching short versions in browse results →");
-    shortLink.href = "#browse-short-versions";
-    shortLink.hidden = true;
-    shortSection.append(shortHeading, shortNote, shortLink, shortCards);
+    shortSection.append(shortHeading, shortNote, shortCards);
     browser.tabIndex = -1;
     const browseNames = ["borough", "interest", "duration", "cost", "mode"];
     function render() {
@@ -192,28 +209,23 @@ function createCollectionBrowser() {
         const total = document.getElementById("outing-total");
         if (total) total.textContent =
             window.NYC_WALKS.length + " full outings · " + window.NYC_SHORT_WALKS.length + " short versions";
-        // Filtered results have one home. Keep the short-version jump useful
-        // without repeating matches already shown in the browse results.
+        // Short versions always live in their own section, even when filtered.
         featured.hidden = filtered;
-        const shown = filtered ? matches : matches.filter(w => !w.signature && !w.shortVersion);
+        const shown = matches.filter(w => !w.shortVersion && (filtered || !w.signature));
         releaseCollectionPhotos(grid);
-        const cards = shown.map(walk => {
-            const card = createComparisonCard(walk);
-            if (filtered && walk.shortVersion && !shown.slice(0, shown.indexOf(walk)).some(w => w.shortVersion)) {
-                card.id = "browse-short-versions";
-                card.tabIndex = -1;
-            }
-            return card;
-        });
-        grid.replaceChildren(...cards);
+        grid.replaceChildren(...shown.map(walk => createComparisonCard(walk)));
         releaseCollectionPhotos(shortCards);
-        const otherShorts = window.NYC_SHORT_WALKS.filter(w => !filtered || !matches.some(m => m.id === w.id));
-        shortCards.replaceChildren(...otherShorts.map(walk => createComparisonCard(walk)));
-        const matchingShorts = filtered && otherShorts.length < window.NYC_SHORT_WALKS.length;
-        shortLink.hidden = !matchingShorts;
-        shortNote.textContent = filtered
-            ? "Short versions outside your filters are shown here. Matching versions appear in Browse all outings. Travel to and from the start is extra."
-            : "Focused versions of three signature outings. Travel to and from the start is extra.";
+        const matchingShorts = window.NYC_SHORT_WALKS.filter(w => matches.some(m => m.id === w.id));
+        const showMatches = filtered && matchingShorts.length > 0;
+        shortCards.replaceChildren(...(showMatches ? matchingShorts : window.NYC_SHORT_WALKS)
+            .map(walk => createComparisonCard(walk)));
+        shortLink.hidden = !showMatches;
+        shortLink.textContent = `See ${matchingShorts.length} matching short ${matchingShorts.length === 1 ? "version" : "versions"} →`;
+        shortNote.textContent = !filtered
+            ? "Focused versions of three signature outings. Travel to and from the start is extra."
+            : showMatches
+                ? `${matchingShorts.length} of ${window.NYC_SHORT_WALKS.length} short versions match your filters. Reset filters to see all three. Travel to and from the start is extra.`
+                : "No short versions match your filters. All three are shown here as alternatives. Travel to and from the start is extra.";
         status.textContent = filtered
             ? `${matches.length} unique ${matches.length === 1 ? "outing matches" : "outings match"} your filters, including any signature and short versions.`
             : `${matches.length} unique outings: signatures above, other outings here, and short versions below.`;
@@ -239,7 +251,7 @@ function createCollectionBrowser() {
     // Browser history can restore form values after popstate; apply the URL last.
     outingHistoryRestorers.add(restoreFilters);
     window.addEventListener("pageshow", event => { if (event.persisted) setTimeout(restoreFilters, 0); });
-    browser.append(heading, textNode("p", "", "Filters use the longer time estimate. Costs refer to planned stops; travel to and from the outing is extra."), form, status, grid, empty);
+    browser.append(heading, textNode("p", "", "Filters use the longer time estimate. Costs refer to planned stops; travel to and from the outing is extra."), form, status, shortLink, grid, empty);
     restoreFilters();
     return [featured, createOutingPicker(), browser, shortSection];
 }

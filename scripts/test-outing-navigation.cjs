@@ -126,11 +126,10 @@ async function run() {
             const matching = await page.evaluate(() => window.NYC_ALL_WALKS.filter(w =>
                 window.NYC_OUTING_QUERY.matches(w, {borough:"Queens"})).length);
             assert.match(await page.locator(".collection-count").innerText(), new RegExp(`^${matching} unique outings match`));
-            await click(page.getByRole("link", {name:"See short versions"}));
-            await click(page.getByRole("link", {name:"See matching short versions in browse results"}));
-            assert.equal(new URL(page.url()).hash, "#browse-short-versions");
-            await page.waitForFunction(() => document.activeElement?.id === "browse-short-versions");
-            await click(page.locator("#browse-short-versions").getByRole("link", {name:/See stops and directions/}));
+            await click(page.getByRole("link", {name:/See 1 matching short version/}));
+            assert.equal(new URL(page.url()).hash, "#short-outings");
+            await page.waitForFunction(() => document.activeElement?.id === "short-outings");
+            await click(page.locator("#short-outings .collection-card").getByRole("link", {name:/See stops and directions/}));
             await page.waitForFunction(() => document.querySelector("h1")?.textContent.includes("Unisphere and Queens Museum"));
             await page.goBack();
             assert.equal(await field(browse(page), "borough").inputValue(), "Queens");
@@ -138,6 +137,66 @@ async function run() {
             const allTitles = await page.locator(".collection-card:visible h3").allTextContents();
             assert.equal(allTitles.length, 23);
             assert.equal(new Set(allTitles).size, 23);
+        });
+        await test("short jumps reach visible content for three, one and zero matches", async () => {
+            for (const [name, value, matching] of [["duration", "180", 3], ["borough", "Queens", 1], ["borough", "Brooklyn", 0]]) {
+                await open("?ref=team");
+                await select(field(browse(page), name), value);
+                const titles = await page.locator(".collection-card:visible h3").allTextContents();
+                assert.equal(new Set(titles).size, titles.length, "duplicate cards");
+                const duplicates = await page.locator("[id]").evaluateAll(nodes => {
+                    const ids = nodes.map(node => node.id);
+                    return ids.filter((id, i) => ids.indexOf(id) !== i);
+                });
+                assert.deepEqual(duplicates, [], "duplicate IDs");
+                const jump = page.getByRole("link", {name:"See short versions"});
+                await jump.focus();
+                await page.keyboard.press("Enter");
+                await page.waitForFunction(() => document.activeElement?.id === "short-outings");
+                assert.equal(new URL(page.url()).hash, "#short-outings");
+                assert.equal(params(page).get("browse_" + name), value);
+                assert.equal(await page.locator("#short-outings .collection-card:visible").count(), matching || 3);
+                const note = await page.locator("#short-outings > p").innerText();
+                assert.match(note, matching ? new RegExp(`${matching} of 3 short versions match`) : /No short versions match/);
+                const target = await page.locator("#short-outings").evaluate(el => ({
+                    visible:el.getBoundingClientRect().height > 0, top:el.getBoundingClientRect().top
+                }));
+                assert.ok(target.visible && target.top >= 0 && target.top < 768, JSON.stringify(target));
+                if (matching) {
+                    const link = page.getByRole("link", {name:new RegExp(`See ${matching} matching short version`)});
+                    await link.focus(); await page.keyboard.press("Enter");
+                    await page.waitForFunction(() => document.activeElement?.id === "short-outings");
+                }
+            }
+        });
+        await test("short fragments survive reset, reload and history without orphan targets", async () => {
+            await open("?ref=team&time=3#day-picker");
+            await select(field(browse(page), "duration"), "180");
+            await click(page.getByRole("link", {name:/See 3 matching short versions/}));
+            assert.equal(new URL(page.url()).hash, "#short-outings");
+            await page.getByRole("button", {name:"Reset filters"}).first().focus();
+            await page.keyboard.press("Enter");
+            assert.equal(await page.getByRole("button", {name:"Reset filters"}).first()
+                .evaluate(el => el === document.activeElement), true);
+            assert.equal(params(page).get("ref"), "team");
+            assert.equal(params(page).get("time"), "3");
+            assert.equal(params(page).has("browse_duration"), false);
+            assert.equal(new URL(page.url()).hash, "#short-outings");
+            assert.equal(await page.locator("#short-outings .collection-card:visible").count(), 3);
+            await page.reload();
+            assert.equal(await page.locator("#short-outings").isVisible(), true);
+            await page.goBack();
+            await page.waitForFunction(() => document.querySelector('.collection-filters select[name="duration"]').value === "180");
+            await page.goForward();
+            await page.waitForFunction(() => document.querySelector('.collection-filters select[name="duration"]').value === "");
+            assert.equal(await page.locator("#short-outings").isVisible(), true);
+            await open("?ref=team&browse_duration=180#browse-short-versions");
+            await page.waitForFunction(() => location.hash === "#short-outings");
+            await page.waitForFunction(() => document.activeElement?.id === "short-outings");
+            assert.equal(params(page).get("ref"), "team");
+            assert.equal(await page.locator("#short-outings .collection-card:visible").count(), 3);
+            await page.reload();
+            assert.equal(new URL(page.url()).hash, "#short-outings");
         });
         await test("matcher distinguishes submitted results from pending edits and preserves independent filters", async () => {
             await open("?browse_borough=Queens");
