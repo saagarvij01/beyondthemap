@@ -56,6 +56,7 @@ function overlaps(start, end, range) {
 
 function addFeaturedTripLinks(today, selectedDate) {
     for (const card of datedCards) {
+        if (card.dataset.eventStatus) continue;
         const start = card.querySelector("time[datetime]")?.dateTime;
         const end = card.dataset.eventEnd;
         if (!Number.isFinite(tripDateValue(start)) || !Number.isFinite(tripDateValue(end)) ||
@@ -83,7 +84,8 @@ function renderCurated(today, range) {
     for (const card of datedCards) {
         const start = card.querySelector("time[datetime]")?.dateTime;
         const end = card.dataset.eventEnd;
-        const valid = Number.isFinite(tripDateValue(start)) && Number.isFinite(tripDateValue(end)) && end >= start;
+        const valid = !card.dataset.eventStatus && Number.isFinite(tripDateValue(start)) &&
+            Number.isFinite(tripDateValue(end)) && end >= start;
         card.hidden = !valid || !boroughMatches(card) || !overlaps(start, end, range);
         if (!card.hidden) datedCount++;
     }
